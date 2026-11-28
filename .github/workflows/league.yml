@@ -10,6 +10,7 @@ on:
       - 'matchstats.json'
       - 'tools/league.py'            # 作り方や選手名の表記を変えたときも作り直す
       - 'tools/league_names.json'
+      - 'tools/pl_roles.py'          # 選手の役割（CF・WG・OM・DM・SB・CB・GK）の決め方
       - 'tools/cl_stats.py'
       - 'tools/past.py'              # 過去の試合結果（24/25〜）
       - 'tools/past_names.json'
@@ -41,7 +42,7 @@ jobs:
         run: |
           git config user.name "arsenal-archive-bot"
           git config user.email "gooner1031@users.noreply.github.com"
-          git add league.json cl.json past.json tools/cl_days.json tools/pl_days.json
+          git add league.json cl.json past.json tools/cl_days.json tools/pl_days.json tools/pl_roles.json
           git diff --cached --quiet && exit 0
           git commit -m "プレミアリーグ・CLの全試合とスタッツを自動更新"
           for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*5)); done

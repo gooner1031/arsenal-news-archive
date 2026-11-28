@@ -3500,16 +3500,28 @@ const CMPP={
     ['yc','イエローカード','Yellow cards','イエロー','Yellows',p=>p[7]],['rc','レッドカード','Red cards','レッド','Reds',p=>p[8]]],
   gk:[['min','出場時間（分）','Minutes','出場時間','Minutes',p=>p[4]],['st','先発','Starts','先発','Starts',p=>p[3]],['cs','無失点','Clean sheets','無失点','Clean sheets',p=>p[9]],['sv','セーブ','Saves','セーブ','Saves',p=>p[10]],['sv90','90分あたりのセーブ','Saves per 90','セーブ/90','Saves/90',cmp90(10),0,2,0,1],
     ['ps','PKセーブ','Penalties saved','PKセーブ','Pens saved',p=>p[21],0,0,23],['gc','失点','Goals conceded','失点の少なさ','Conceded',p=>p[17],1,0,23],['gc90','90分あたりの失点','Conceded per 90','失点/90の少なさ','Conceded/90',cmp90(17),1,2,23,1],['xgc','失点期待値','Expected goals conceded','失点期待値の少なさ','xGC',p=>p[18],1,2,23],
+    ['gp','失点阻止（失点期待値−失点）','Goals prevented (xGC − conceded)','失点阻止','Prevented',p=>Math.round((p[18]-p[17])*100)/100,0,2,23],
     ['rec','ボール回収','Recoveries','ボール回収','Recoveries',p=>p[16],0,0,17],['yc','イエローカード','Yellow cards','イエロー','Yellows',p=>p[7]],['rc','レッドカード','Red cards','レッド','Reds',p=>p[8]]]};
 /* はじめに選ばれている項目（「はじめの項目に戻す」でもこれになる）。変えるときはここのキーを並べ替えるだけ。
    クラブ＝結果（勝点）→攻撃（得点・xG・枠内シュート）→試合の支配（ポゼッション）→守備（失点・xGA・被シュート）。選手＝出場時間と結果（得点・アシスト）、あとは出場時間の差が出にくい90分あたり */
 const CMPDEF={pl:['xg','gfp','gap','pos','shp','conv','xga','xgd','shap'],cl:['gfp','gap','pos','shp','conv','shap'],
-  fw:['min','g','a','xg','xa','g90','xg90','thr'],am:['min','a','xa','xa90','cre','cre90','g','xg90'],cm:['min','a','xa90','cre90','rec90','tk90','dc90','inf'],df:['min','tk','tk90','cbi','rec','dc90','cs','gc'],gk:['min','cs','sv','sv90','gc90','ps']};
-/* 選手のポジション別の項目セット。FPL の位置は GK・DF・MF・FW の4つだけなので、MF は「攻撃（1.5列目・ウイング）」と「中盤（3列目）」に自動で分ける（cmpGrp）。比べ方は使う人が選び直せる */
-const CMPPG={fw:'of',am:'of',cm:'of',df:'of',gk:'gk'};
-const CMPGN={fw:['前線','Forwards','Forwards'],am:['1.5列目（攻撃的MF・ウイング）','Attacking mids & wingers','Attacking mids'],cm:['3列目（中盤）','Central midfielders','Central mids'],df:['DF','Defenders','Defenders'],gk:['GK','Goalkeepers','GK']};
-function cmpGrp(p){ if(p[2]===1) return 'gk'; if(p[2]===2) return 'df'; if(p[2]===4) return 'fw'; if(p[4]<270) return 'cm';
-  return ((p[12]+p[13])/p[4]*90-0.05*(p[22]||0)/p[4]*90>=0.05)?'am':'cm'; } /* MF：ゴール＋アシストの期待値が高く、守備貢献が少ないほど攻撃側 */
+  cf:['min','g','xg','g90','xg90','thr90','a','xa'],wg:['min','g','a','xa','xa90','cre90','xg90','thr90'],om:['min','a','xa','xa90','cre','cre90','g','xg90'],dm:['min','rec90','tk90','dc90','cbi90','xa90','cre90','inf'],
+  sb:['min','tk90','rec90','dc90','cs','a','xa90','cre90'],cb:['min','cbi','cbi90','tk90','rec90','dc90','cs','gc'],gk:['min','cs','sv','sv90','gp','gc90','ps']};
+/* 選手のポジション（役割）は7つ：CF・WG・OM（IH）・DM・SB・CB・GK。役割ごとに、はじめの項目（CMPDEF）と、順位を付ける母集団（同じ役割の選手）が変わる。
+   役割は league.json の squads の28列目（tools/pl_roles.py が ESPN の試合ごとの先発配置から数える）、29列目がその根拠（'DM9,OM2'＝先発した試合数／'~DM3'＝途中出場だけ／''＝FPL の位置から）。
+   画面には根拠をそのまま出し（cmpWhy）、使う人がチップで選び直せる。CMPGN＝[短い名前, 日本語の説明, 英語（複数形）, 英語の短い名前] */
+const CMPPG={cf:'of',wg:'of',om:'of',dm:'of',sb:'of',cb:'of',gk:'gk'};
+const CMPGN={cf:['CF','CF（センターフォワード）','centre-forwards','CF'],wg:['WG','WG（ウイング）','wingers','WG'],om:['OM（IH）','OM（攻撃的MF・インサイドハーフ）','attacking mids / No. 8s','OM (IH)'],dm:['DM','DM（守備的MF・ボランチ）','defensive mids','DM'],
+  sb:['SB','SB（サイドバック・ウイングバック）','full-backs / wing-backs','SB'],cb:['CB','CB（センターバック）','centre-backs','CB'],gk:['GK','GK','goalkeepers','GK']};
+const CMPGO=['cf','wg','om','dm','sb','cb'];
+function cmpGrp(p){ const r=String(p[27]||'').toLowerCase(); return CMPGN[r]?r:({1:'gk',2:'cb',3:'dm',4:'cf'})[p[2]]||'dm'; } /* 古い league.json（役割の列が無い）では FPL の位置から */
+/* その選手をどう分類したか（画面に出す根拠） */
+function cmpWhy(p){ const g=cmpGrp(p), src=String(p[28]||''), sub=src.charAt(0)==='~', L=src.replace('~','').split(',').filter(Boolean).map(x=>{ const m=x.match(/^([A-Z]+)(\d+)$/), k=m&&m[1].toLowerCase(); return m&&CMPGN[k]?[CMPGN[k],+m[2]]:null; }).filter(Boolean);
+  const ja=L.map(x=>x[0][0].replace(/（.*/,'')+' '+x[1]+'試合').join('・'), en=L.map(x=>x[0][3].replace(/ \(.*/,'')+' ×'+x[1]).join(', ');
+  if(g==='gk') return SL('GK（公式の登録）','GK (official registration)');
+  if(!L.length) return SL(CMPGN[g][0]+'（今季の出場記録なし。公式登録の'+(['','GK','DF','MF','FW'][p[2]]||'')+'から推定）',CMPGN[g][3]+' (no appearances found; estimated from official '+(['','GK','DF','MF','FW'][p[2]]||'')+' listing)');
+  return sub?SL(CMPGN[g][0]+'（先発なし。途中出場で代わった相手の位置から推定：'+ja+'）',CMPGN[g][3]+' (no starts; estimated from the players replaced: '+en+')')
+            :SL(CMPGN[g][0]+'（先発：'+ja+'）',CMPGN[g][3]+' (starts: '+en+')'); }
 let CMPLAST=null; /* 直前に表示した比較（画像にして共有するときに使う） */
 const CMPRMAX=12; /* レーダーに描く項目の上限（多いと読めない） */
 let CMPSEL=(()=>{ try{ const j=JSON.parse(localStorage.getItem('ana-cmp')||'{}'); return j&&typeof j==='object'?j:{}; }catch(e){ return {}; } })();
@@ -3536,17 +3548,29 @@ function lgCompare(Q0){
     const sq=k=>D.squads[Q[k]]||[], dflt=k=>{ const a=sq(k); let b=0; a.forEach((p,j)=>{ const z=a[b]; if(p[5]+p[6]>z[5]+z[6]||(p[5]+p[6]===z[5]+z[6]&&p[4]>z[4])) b=j; }); return b; };
     ['a','b'].forEach(k=>{ const pk='p'+k; if(!(Number.isInteger(Q[pk])&&Q[pk]>=0&&Q[pk]<sq(k).length)) Q[pk]=dflt(k); });
     if(Q.a===Q.b&&Q.pa===Q.pb&&sq('b').length>1) Q.pb=(Q.pa+1)%sq('b').length;
-    const psel=k=>'<select class="tm-sel" data-k="p'+k+'" data-noi18n aria-label="'+esc(SL('選手','Player'))+'">'+[[1,'GK'],[2,'DF'],[3,'MF'],[4,'FW']].map(g=>'<optgroup label="'+g[1]+'">'+sq(k).map((p,j)=>p[2]===g[0]?'<option value="'+j+'"'+(j===Q['p'+k]?' selected':'')+'>'+esc(SPEN?p[0]:(p[1]||p[0]))+'</option>':'').join('')+'</optgroup>').join('')+'</select>';
+    const psel=k=>'<select class="tm-sel" data-k="p'+k+'" data-noi18n aria-label="'+esc(SL('選手','Player'))+'">'+['gk','cb','sb','dm','om','wg','cf'].map(r=>[r,CMPGN[r][SPEN?3:0]]).map(g=>'<optgroup label="'+esc(g[1])+'">'+sq(k).map((p,j)=>cmpGrp(p)===g[0]?'<option value="'+j+'"'+(j===Q['p'+k]?' selected':'')+'>'+esc(SPEN?p[0]:(p[1]||p[0]))+'</option>':'').join('')+'</optgroup>').join('')+'</select>';
     const ps=[sq('a')[Q.pa],sq('b')[Q.pb]].filter(Boolean), cl=tmSerCls([Q.a===ars,Q.b===ars]);
     sels=pick('a',csel('a')+psel('a'),cl[0])+pick('b',csel('b')+psel('b'),cl[1]); col=tmCols([C[Q.a],C[Q.b]],cl);
     if(ps.length===2){ const gk=ps.every(p=>p[2]===1), auto=gk?'gk':cmpGrp(ps[0][2]===1?ps[1]:ps[0]), g=gk?'gk':(CMPGN[Q.grp]&&Q.grp!=='gk'?Q.grp:auto), pool=[], pool90=[]; D.squads.forEach(z=>z.forEach(p=>{ if(p[4]>0&&cmpGrp(p)===g){ pool.push(p); if(p[4]>=270) pool90.push(p); } }));
-      const len=Math.min.apply(null,pool.concat(ps).map(p=>p.length)), defs=CMPP[CMPPG[g]].filter(d=>!d[8]||len>=d[8]), sel=cmpSel(g,defs), items=cmpItems(defs,sel,ps,pool,pool90), nm=p=>'<span data-noi18n>'+esc(SPEN?p[0]:(p[1]||p[0]))+'</span>';
-      const gsel=Q.grp||'auto', gn=CMPGN[g][0].replace(/（.*/,'');
-      picker=(gk?'':'<div class="chips" id="cmpg" data-noi18n style="margin:0 0 10px">'+[['auto','自動','Auto']].concat(['fw','am','cm','df'].map(k=>[k,CMPGN[k][0].replace(/（.*/,''),CMPGN[k][2]])).map(x=>'<span class="chip'+(gsel===x[0]?' on':'')+'" data-v="'+x[0]+'">'+SL(x[1],x[2])+'</span>').join('')+'</div>')+
-        '<div class="tm-rn" data-noi18n style="text-align:left;padding:0 0 8px">'+SL('項目のセット：<b>'+CMPGN[g][0]+'</b>'+(gsel==='auto'&&!gk?'・選手から自動で判定':'')+'。順位は今季出場した'+gn+'の選手'+pool.length+'人の中で付けています。','Stat set: <b>'+CMPGN[g][1]+'</b>'+(gsel==='auto'&&!gk?' (picked from the players)':'')+'. Ranks are among the '+pool.length+' '+CMPGN[g][1].toLowerCase()+' with minutes this season.')+'</div>'+cmpPicker(g,defs,sel,Q);
+      const len=Math.min.apply(null,pool.concat(ps).map(p=>p.length)), defs=CMPP[CMPPG[g]].filter(d=>!d[8]||len>=d[8]), sel=cmpSel(g,defs), items=cmpItems(defs,sel,ps,pool,pool90), pt0=p=>SPEN?p[0]:(p[1]||p[0]), nm=p=>'<span data-noi18n>'+esc(pt0(p))+'</span>';
+      const gsel=CMPGN[Q.grp]&&Q.grp!=='gk'?Q.grp:'auto', gn=CMPGN[g][0].replace(/（.*/,''), an=ps[0][2]===1?ps[1]:ps[0];
+      picker=(gk?'':'<div class="chips" id="cmpg" data-noi18n style="margin:0 0 10px">'+[['auto','自動','Auto']].concat(CMPGO.map(k=>[k,CMPGN[k][0],CMPGN[k][3]])).map(x=>'<span class="chip'+(gsel===x[0]?' on':'')+'" data-v="'+x[0]+'">'+SL(x[1],x[2])+'</span>').join('')+'</div>')+
+        '<div class="tm-rn" data-noi18n style="text-align:left;padding:0 0 8px">'+SL('項目のセット：<b>'+CMPGN[g][1]+'</b>'+(gsel==='auto'&&!gk?'（'+esc(pt0(an))+'のポジションに合わせています）':'')+'。順位は今季出場した'+gn+'の選手'+pool.length+'人の中で付けています。','Stat set: <b>'+CMPGN[g][3]+'</b>'+(gsel==='auto'&&!gk?' (following '+esc(pt0(an))+')':'')+'. Ranks are among the '+pool.length+' '+CMPGN[g][2]+' with minutes this season.')+
+        '<br>'+ps.map(p=>esc(pt0(p))+'＝'+cmpWhy(p)).join(SL('／',' / '))+'</div>'+cmpPicker(g,defs,sel,Q)+
+        '<details class="tm-pkd" data-noi18n><summary>'+SL('ポジションの分け方','How positions are assigned')+'</summary><div class="tm-rn" style="text-align:left;padding:0 0 12px;line-height:1.7">'+
+        SL('CF・WG・OM（IH）・DM・SB・CB は、今季のプレミアリーグの試合ごとの<b>先発の配置</b>（ESPN の公開データ）から数え、先発した時間がいちばん長い位置をその選手のポジションにしています。GK はプレミアリーグ公式の登録です。上の「先発：DM 9試合・OM 2試合」がその内訳です。<br>'+
+           '・フォーメーションは ESPN の表記どおりです。4-3-3 のインサイドハーフが、4-2-3-1 の2ボランチの片方（DM）として記録されていることがあります。<br>'+
+           '・3バックのウイングバックは SB、3-4-2-1 の2シャドーは OM（IH）に入れています。試合中の配置変更は反映されません。<br>'+
+           '・先発が無い選手は、途中出場で代わった相手の位置から推定しています（「推定」と表示）。<br>'+
+           '・実際と違うと感じたら、上のチップで比べ方を選び直せます。ドリブル・パス成功率・空中戦・キーパスの本数は元データに無いので出せません（チャンス創出・ゴール脅威はプレミアリーグ公式の指数）。',
+           'CF, WG, OM (IH), DM, SB and CB are counted from each player\'s <b>starting position</b> in every Premier League match this season (ESPN public data); the position with the most minutes started is used. GK is the official Premier League registration. The line above ("starts: DM ×9, OM ×2") is that breakdown.<br>'+
+           '· Formations are as ESPN records them. A No. 8 in a 4-3-3 may be recorded as one of the two holding midfielders (DM) of a 4-2-3-1.<br>'+
+           '· Wing-backs in a back three count as SB; the two No. 10s of a 3-4-2-1 count as OM (IH). In-game position changes are not reflected.<br>'+
+           '· Players with no starts are estimated from the players they replaced (marked "estimated").<br>'+
+           '· If a position looks wrong, pick another with the chips above. Dribbles, pass accuracy, aerial duels and key-pass counts are not in the source data (creativity and threat are official Premier League indices).')+'</div></details>';
       const pt=p=>SPEN?p[0]:(p[1]||p[0]);
-      CMPLAST={col,S:ps.map((p,q)=>({t:pt(p),sub:pvShClub(C[q?Q.b:Q.a]),c:cl[q]})),items,sub:SL(LX.ja+' '+(D.season||'')+' · 選手',LX.en+' '+(D.season||'')+' · Players'),note:SL('外側ほどリーグ内の順位が上（今季出場した'+CMPGN[g][0].replace(/（.*/,'')+pool.length+'人中）','Further out = higher rank among '+pool.length+' '+CMPGN[g][1].toLowerCase())};
-      chart=tmChart(ps.map((p,q)=>({n:nm(p),c:cl[q]})),items,pool.length,SL('外側ほどリーグ内の順位が上（今季出場した'+CMPGN[g][0].replace(/（.*/,'')+pool.length+'人中）。項目名の下は順位','Further out = higher rank (among '+pool.length+' '+CMPGN[g][1].toLowerCase()+' with minutes this season). Under each label: rank'))+
+      CMPLAST={col,S:ps.map((p,q)=>({t:pt(p),sub:pvShClub(C[q?Q.b:Q.a]),c:cl[q]})),items,sub:SL(LX.ja+' '+(D.season||'')+' · 選手',LX.en+' '+(D.season||'')+' · Players'),note:SL('外側ほどリーグ内の順位が上（今季出場した'+gn+pool.length+'人中）','Further out = higher rank among '+pool.length+' '+CMPGN[g][2])};
+      chart=tmChart(ps.map((p,q)=>({n:nm(p),c:cl[q]})),items,pool.length,SL('外側ほどリーグ内の順位が上（今季出場した'+gn+pool.length+'人中）。項目名の下は順位','Further out = higher rank (among '+pool.length+' '+CMPGN[g][2]+' with minutes this season). Under each label: rank'))+
         '<div class="lg-src" data-noi18n>'+SL('今季の'+LX.ja+'の記録。合計の項目は出場時間が長い選手ほど大きくなります。「90分あたり」の順位は出場270分以上の'+pool90.length+'人の中で付けています。'+(gk?'':'GK同士を選ぶとGKの項目になります。')+(sel.length>CMPRMAX?'レーダーは先頭の'+CMPRMAX+'項目までです。':''),'This season in the '+LX.en+'. Totals favour players with more minutes; per-90 ranks are among the '+pool90.length+' players with 270+ minutes.'+(gk?'':' Pick two goalkeepers for goalkeeper stats.')+(sel.length>CMPRMAX?' The radar shows the first '+CMPRMAX+' stats.':''))+'</div>'; }
   } else {
     const ix=Q.a===Q.b?[Q.a]:[Q.a,Q.b], ser=tmClubSer(LX,ix);

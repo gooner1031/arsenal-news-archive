@@ -14,10 +14,12 @@
 - ポゼッション・シュート・枠内シュート・CK・ファウルは FPL に無いので、ESPN の公開データ（キー不要・非公式）の scoreboard から足す。
   ESPN は1日ずつしか取れないので、取得済みの日は tools/pl_days.json に保存して取り直さない（直近3日だけ毎回確認）。
   ESPN が取れないときは、この5項目だけ前回の値のままにする（他の項目は更新する）。
+- 選手の役割（CF・WG・OM・DM・SB・CB・GK）は tools/pl_roles.py が ESPN の試合ごとの先発配置から数える（取得済みの試合は tools/pl_roles.json）。
 - .github/workflows/league.yml が毎日の更新（season.json / matchstats.json の push）のたびに実行する。league.json は手で編集しない。
 """
 import json, os, sys, urllib.request
 from datetime import date, datetime, timedelta, timezone
+import pl_roles
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'league.json')
@@ -112,7 +114,7 @@ def espn_totals(days, clubs):
     return T, sorted(unknown)
 
 
-def build(boot, fixtures, names):
+def build(boot, fixtures, names, roles=None):
     teams = {t['id']: t for t in boot['teams']}
     order = sorted(teams)                                  # クラブは league.json の clubs の番号で指す
     idx = {tid: i for i, tid in enumerate(order)}
@@ -190,7 +192,9 @@ def build(boot, fixtures, names):
         t[7] = round(t[7], 1)
 
     # クラブごとの選手一覧（クラブのページ用）：[表示名, 日本語表記, ポジション(1=GK 2=DF 3=MF 4=FW), 先発, 出場時間, 得点, アシスト, イエロー, レッド, 無失点, セーブ, 状態, xG, xA, タックル, クリア・ブロック・インターセプト, ボール回収,
-    #  出場中の失点, 失点期待値, オウンゴール, PK失敗, PKセーブ, 守備貢献, クリエイティビティ（チャンス創出の指数）, スレット（ゴール脅威の指数）, インフルエンス（影響度の指数）, ボーナス点]
+    #  出場中の失点, 失点期待値, オウンゴール, PK失敗, PKセーブ, 守備貢献, クリエイティビティ（チャンス創出の指数）, スレット（ゴール脅威の指数）, インフルエンス（影響度の指数）, ボーナス点,
+    #  役割（GK/CB/SB/DM/OM/WG/CF）, 役割の根拠（'DM9,OM2'＝先発した試合数／'~DM3'＝途中出場だけ／''＝FPL の位置から）]
+    # 役割と根拠は tools/pl_roles.py（ESPN の試合ごとの先発配置）。選手の比較で、同じ役割の選手どうしを比べるのに使う
     # クリエイティビティ・スレット・インフルエンスは FPL 公式が計算する指数（パス・クロス・シュートなどから算出）で、パス数そのものではない
     # 状態＝'i' 負傷／'d' 出場微妙／'s' 出場停止／'u' 移籍・ローンで不在（今季の出場がある人だけ載せる）／'' 問題なし。FPL に登録されている選手だけ
     FLAG = {'i': 'i', 'd': 'd', 's': 's', 'u': 'u', 'n': 'u'}
@@ -204,7 +208,8 @@ def build(boot, fixtures, names):
                                        r2(xg(e)), r2(xa(e)), int(e.get('tackles') or 0), int(e.get('clearances_blocks_interceptions') or 0), int(e.get('recoveries') or 0),
                                        int(e.get('goals_conceded') or 0), r2(float(e.get('expected_goals_conceded') or 0)), int(e.get('own_goals') or 0),
                                        int(e.get('penalties_missed') or 0), int(e.get('penalties_saved') or 0), int(e.get('defensive_contribution') or 0),
-                                       round(float(e.get('creativity') or 0), 1), round(float(e.get('threat') or 0), 1), round(float(e.get('influence') or 0), 1), int(e.get('bonus') or 0)])
+                                       round(float(e.get('creativity') or 0), 1), round(float(e.get('threat') or 0), 1), round(float(e.get('influence') or 0), 1), int(e.get('bonus') or 0)]
+                                      + list((roles or {}).get(e['id']) or [{1: 'GK', 2: 'CB', 3: 'DM', 4: 'CF'}[e['element_type']], '']))
     data = {'note': 'tools/league.py が自動で作るファイル。手で編集しない', 'season': '26/27', 'mw': cur, 'clubs': clubs,
             'weeks': weeks, 'players': players, 'teams': tstats, 'squads': squads, 'xga': [round(v, 1) for v in xga]}
     return data, sorted(set(missing)), unknown
@@ -213,7 +218,11 @@ def build(boot, fixtures, names):
 def main():
     dry = '--dry' in sys.argv
     names = json.load(open(os.path.join(ROOT, 'tools', 'league_names.json'), encoding='utf-8'))
-    data, missing, unknown = build(get('bootstrap-static/'), get('fixtures/'), names)
+    boot, fixtures = get('bootstrap-static/'), get('fixtures/')
+    roles, lost = pl_roles.assign(boot, pl_roles.collect(fixtures, '--all' in sys.argv, write=not dry))
+    if lost:
+        print('役割：FPL の選手と名前が合わなかった ESPN の選手 %d人（FPL の位置から推定になる）:\n  ' % len(lost) + '\n  '.join(lost))
+    data, missing, unknown = build(boot, fixtures, names, roles)
     n = sum(len(w) for w in data['weeks'].values())
     if len(data['clubs']) != 20 or n < 300:               # おかしなデータで上書きしない
         sys.exit('FPL のデータが想定と違う（クラブ %d・試合 %d）。league.json は変えない' % (len(data['clubs']), n))
