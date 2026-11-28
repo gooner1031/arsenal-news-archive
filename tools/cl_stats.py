@@ -153,8 +153,8 @@ def build(days, stats, names):
         w.sort(key=lambda r: (r[0], r[1]))
     cur = next((k for k, *_ in wk if any(len(r) < 4 for r in weeks[k])), wk[-1][0] if wk else '')
 
-    # チーム別：[試合, 得点, 失点, 無失点, イエロー, レッド, ポゼッション合計, シュート, 枠内シュート, CK, ファウル]
-    T = [[0] * 11 for _ in order]
+    # チーム別：[試合, 得点, 失点, 無失点, イエロー, レッド, ポゼッション合計, シュート, 枠内シュート, CK, ファウル, 被シュート, 被枠内シュート, 相手のCK, 受けたファウル]
+    T = [[0] * 15 for _ in order]
     cards = {}
     for r in rows:
         if not r['fin']:
@@ -164,6 +164,8 @@ def build(days, stats, names):
             t[0] += 1; t[1] += gf; t[2] += ga; t[3] += 1 if ga == 0 else 0
             for i, v in enumerate(r['st'][ha]):
                 t[6 + i] += v
+            for i, v in enumerate(r['st']['a' if ha == 'h' else 'h'][1:]):    # 相手の シュート・枠内・CK・ファウル
+                t[11 + i] += v
         for kind, who, team in r['ev']:
             if team in idx:
                 T[idx[team]][4 if kind == 'y' else 5] += 1
