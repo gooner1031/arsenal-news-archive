@@ -17,6 +17,11 @@
 公式にあるのはイングランドの大会（リーグ・FAカップ・リーグカップなど）とUEFAの大会（CL・EL・ECL）が中心で、
 他国のリーグは一部だけ。シーズン×区分ごとに、出場とゴールが表と一致するときだけ as（{開幕年: {区分: アシスト}}）に入れる。
 合わない・公式にない区分は入れない（サイトでは「–」）。選手IDは FPL の公開データの code を使う。
+
+先発と出場時間（分）も同じ公式スタッツ（starts / timePlayed）から、同じ条件（出場とゴールが表と一致）で
+pt（{開幕年: {区分: [先発, 分]}}）に入れる。公式に記録のない項目は null（サイトでは「–」）。
+公式スタッツにはコミュニティ・シールドがないので、アーセナルでその1試合だけ「国内カップ・その他」が合わないシーズンは、
+ESPN の公開データ（その試合の summary の rosters。tools/lineup.py と同じ）で先発と分を足して pt に入れる（アシストは足さない）。
 """
 import argparse, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone, timedelta
@@ -418,11 +423,16 @@ def pl_ids(names):
 
 
 def official(pid, cache):
-    """公式サイトのスタッツ → {開幕年: {区分: [出場, ゴール, アシスト]}}。cache があれば1選手1ファイルで保存して使い回す。"""
+    """公式サイトのスタッツ → {開幕年: {区分: [出場, ゴール, アシスト, 先発, 分]}}（先発・分は記録がなければ None）。
+    cache があれば1選手1ファイルで保存して使い回す。"""
     fn = cache and os.path.join(cache, 'pl_%d.json' % pid)
     if fn and os.path.exists(fn):
         raw = json.load(open(fn, encoding='utf-8'))
+        if any(len(x) < 7 for x in raw):  # 先発・分を持たない古い形の保存は取り直す
+            raw = None
     else:
+        raw = None
+    if raw is None:
         raw = []
         for x in getj(PLAPI + '/v1/players/%d' % pid):
             c, y = x['id']['competitionId'], x['id']['seasonId']
@@ -441,14 +451,58 @@ def official(pid, cache):
                 if ver == 'v2':  # 読めなかった区分は入れない（下で出場数が合わず落ちる）
                     print('     - 公式スタッツの一部が読めない: %d %s %s (%s)' % (pid, c, y, code))
                 continue
-            raw.append([c, int(y), int(st.get('gamesPlayed') or 0), int(st.get('goals') or 0), int(st.get('goalAssists') or 0)])
+            raw.append([c, int(y), int(st.get('gamesPlayed') or 0), int(st.get('goals') or 0), int(st.get('goalAssists') or 0),
+                        int(st.get('starts') or 0) if st.get('timePlayed') is not None else None, int(st['timePlayed']) if st.get('timePlayed') is not None else None])  # 先発0回は starts の項目自体がない
             time.sleep(0.2)
         if fn:
             json.dump(raw, open(fn, 'w', encoding='utf-8'))
     out = {}
-    for c, y, ap, g, a_ in raw:
-        t = out.setdefault(y, {}).setdefault(PLCOMP[c], [0, 0, 0])
+    for c, y, ap, g, a_, st, mn in raw:
+        t = out.setdefault(y, {}).setdefault(PLCOMP[c], [0, 0, 0, 0, 0])
         t[0] += ap; t[1] += g; t[2] += a_
+        if not ap:
+            continue
+        if st is None and mn is not None:  # 先発0回は starts の項目自体がない
+            st = 0
+        # 出場のある大会で先発・分の記録が欠けていたら、その区分は「不明」にする
+        t[3] = None if st is None or t[3] is None else t[3] + st
+        t[4] = None if mn is None or t[4] is None else t[4] + mn
+    return out
+
+
+ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.charity/'
+_shield = {}
+
+
+def shield(y):
+    """その年のコミュニティ・シールドのアーセナルの出場選手 {名前(norm): [先発, 分, ゴール]}。試合がない・読めない年は {}。
+    分はサイトの試合データと同じ数え方（追加時間は含めない。46分の交代は45分）。退場者のいる選手は分を None にする。"""
+    if y in _shield:
+        return _shield[y]
+    out = {}
+    try:
+        ev = [e for e in getj(ESPN + 'teams/359/schedule?season=%d' % y).get('events', []) if e['competitions'][0]['status']['type'].get('completed')]
+        if len(ev) == 1:
+            for r in getj(ESPN + 'summary?event=' + ev[0]['id']).get('rosters', []):
+                if (r.get('team') or {}).get('id') != '359':
+                    continue
+                for q in r.get('roster', []):
+                    st = {x['name']: x.get('value') or 0 for x in q.get('stats', [])}
+                    if not (q.get('starter') or q.get('subbedIn')):
+                        continue
+                    ms = [int(m.group(1)) for m in (re.match(r"\s*(\d+)", (pl.get('clock') or {}).get('displayValue') or '') for pl in q.get('plays', []) if pl.get('substitution')) if m]
+                    ms = [45 if m == 46 else min(m, 90) for m in ms]
+                    n = 1 + bool(q.get('starter') and q.get('subbedOut')) if q.get('subbedIn') else int(bool(q.get('subbedOut')))
+                    if q.get('starter'):
+                        mn = ms[0] if q.get('subbedOut') and len(ms) == 1 else (90 if not q.get('subbedOut') else None)
+                    else:
+                        mn = max((ms[1] if q.get('subbedOut') else 90) - ms[0], 1) if len(ms) == (2 if q.get('subbedOut') else 1) else None
+                    if st.get('redCards'):
+                        mn = None
+                    out[norm(q['athlete']['displayName'])] = [int(bool(q.get('starter'))), mn, int(st.get('totalGoals') or 0)]
+    except Exception as e:
+        print('     - ESPN のコミュニティ・シールドが読めない: %d %s' % (y, e))
+    _shield[y] = out
     return out
 
 
@@ -505,21 +559,46 @@ def main():
             for k, v in parts(r).items():
                 t = W.setdefault(r['y'], {}).setdefault(k, [0, 0])
                 t[0] += v[0]; t[1] += v[1]
-        A, miss = {}, []
+        A, T, miss, shd = {}, {}, [], []
         for y, bs in sorted(W.items()):
             for k, v in bs.items():
                 o = O.get(y, {}).get(k)
                 if o and o[:2] == v:
                     A.setdefault(str(y), {})[k] = o[2]
+                    st, mn = o[3], o[4]
+                    if st is not None and not 0 <= st <= v[0]:
+                        st = None
+                    if mn is not None and not (v[0] <= mn <= v[0] * 120 if v[0] else mn == 0):
+                        mn = None
+                    if v[0] and (st is not None or mn is not None):
+                        T.setdefault(str(y), {})[k] = [st, mn]
+                elif v[0] and k == 'cup':
+                    # コミュニティ・シールド1試合だけの差なら、その試合を ESPN で足す（先発・分だけ）
+                    rs = [r for r in p['rows'] if r['y'] == y]
+                    cup2 = [sum(r['nc'][i] + r['lc'][i] for r in rs) for i in (0, 1)]
+                    ot = [sum(r['ot'][i] for r in rs) for i in (0, 1)]
+                    sh = shield(y).get(norm(e)) if ot[0] == 1 and all(r['club'] == 'Arsenal' for r in rs if r['ot'][0] or r['ot'][1]) else None
+                    if sh and sh[2] == ot[1] and (o[:2] == cup2 if o else cup2 == [0, 0]):
+                        st, mn = (o[3] if o else 0), (o[4] if o else 0)
+                        st = None if st is None else st + sh[0]
+                        mn = None if mn is None or sh[1] is None else mn + sh[1]
+                        if st is not None or mn is not None:
+                            T.setdefault(str(y), {})[k] = [st, mn]
+                            shd.append(y)
+                    else:
+                        miss.append('%d %s 表%r 公式%r' % (y, k, v, o[:2] if o else None))
                 elif v[0]:
                     miss.append('%d %s 表%r 公式%r' % (y, k, v, o[:2] if o else None))
         if A:
             p['as'] = A
+        if T:
+            p['pt'] = T
         n = sum(len(b) for b in W.values())
-        print('   アシスト %s: %d/%d 区分' % (e, sum(len(b) for b in A.values()), n) + ('  なし: ' + ' / '.join(miss) if miss else ''))
+        print('   アシスト %s: %d/%d 区分・先発と分 %d/%d 区分' % (e, sum(len(b) for b in A.values()), n, sum(len(b) for b in T.values()), n)
+              + ('（うちシールドを ESPN で足した年: %s）' % ', '.join(map(str, shd)) if shd else '') + ('  なし: ' + ' / '.join(miss) if miss else ''))
     if a.check:
         return 1 if bad else 0
-    J = {'src': 'Wikipedia (en) “Career statistics”, CC BY-SA 4.0; assists: premierleague.com', 't': datetime.now(JST).strftime('%Y-%m-%dT%H:%M+09:00'), 'players': out}
+    J = {'src': 'Wikipedia (en) “Career statistics”, CC BY-SA 4.0; assists, starts, minutes: premierleague.com (Community Shield starts/minutes: ESPN)', 't': datetime.now(JST).strftime('%Y-%m-%dT%H:%M+09:00'), 'players': out}
     with open(os.path.join(ROOT, 'careerstats.json'), 'w', encoding='utf-8') as f:
         json.dump(J, f, ensure_ascii=False, separators=(',', ':'))
         f.write('\n')
