@@ -3490,7 +3490,9 @@ const cmp90=i=>p=>cmpDiv(p[i],p[4],90);
 const CMPP={
   of:[['min','出場時間（分）','Minutes','出場時間','Minutes',p=>p[4]],['st','先発','Starts','先発','Starts',p=>p[3]],['g','得点','Goals','得点','Goals',p=>p[5]],['a','アシスト','Assists','アシスト','Assists',p=>p[6]],['ga','得点＋アシスト','Goals + assists','得点＋A','G+A',p=>p[5]+p[6]],
     ['xg','ゴール期待値（xG）','Expected goals (xG)','xG','xG',p=>p[12],0,2,17],['xa','アシスト期待値（xA）','Expected assists (xA)','xA','xA',p=>p[13],0,2,17],['xgi','得点関与の期待値（xG＋xA）','Expected goal involvements','xG＋xA','xG+xA',p=>p[12]+p[13],0,2,17],
-    ['tk','タックル','Tackles','タックル','Tackles',p=>p[14],0,0,17],['cbi','クリア・ブロック・インターセプト','Clearances, blocks & interceptions','守備（CBI）','CBI',p=>p[15],0,0,17],['rec','ボール回収','Recoveries','ボール回収','Recoveries',p=>p[16],0,0,17],['dc','守備貢献の合計','Defensive contributions','守備貢献','Def. contrib.',p=>p[22],0,0,23],
+    ['tk','タックル','Tackles','タックル','Tackles',p=>p[14],0,0,17],['cbi','クリア・ブロック・インターセプト','Clearances, blocks & interceptions','守備（CBI）','CBI',p=>p[15],0,0,17],['rec','ボール回収','Recoveries','ボール回収','Recoveries',p=>p[16],0,0,17],['dc','守備貢献の合計','Defensive contributions','守備貢献','Def. contrib.',p=>p[22],0,0,23],['cs','無失点（出場中のチーム）','Clean sheets (team, while on pitch)','無失点','Clean sheets',p=>p[9]],
+    ['cre','チャンス創出指数（クリエイティビティ）','Creativity (chance-creation index)','チャンス創出','Creativity',p=>p[23],0,0,27],['thr','ゴール脅威指数（スレット）','Threat (goal-threat index)','ゴール脅威','Threat',p=>p[24],0,0,27],['inf','影響度指数（インフルエンス）','Influence index','影響度','Influence',p=>p[25],0,0,27],['bon','ボーナスポイント','Bonus points','ボーナス点','Bonus pts',p=>p[26],0,0,27],
+    ['cre90','90分あたりのチャンス創出指数','Creativity per 90','チャンス創出/90','Creativity/90',cmp90(23),0,1,27,1],['thr90','90分あたりのゴール脅威指数','Threat per 90','ゴール脅威/90','Threat/90',cmp90(24),0,1,27,1],['dc90','90分あたりの守備貢献','Defensive contributions per 90','守備貢献/90','Def. contrib./90',cmp90(22),0,1,23,1],['cbi90','90分あたりのクリア・ブロック・インターセプト','CBI per 90','CBI/90','CBI/90',cmp90(15),0,1,17,1],
     ['g90','90分あたりの得点','Goals per 90','得点/90','Goals/90',cmp90(5),0,2,0,1],['a90','90分あたりのアシスト','Assists per 90','アシスト/90','Assists/90',cmp90(6),0,2,0,1],['xg90','90分あたりのxG','xG per 90','xG/90','xG/90',cmp90(12),0,2,17,1],['xa90','90分あたりのxA','xA per 90','xA/90','xA/90',cmp90(13),0,2,17,1],
     ['tk90','90分あたりのタックル','Tackles per 90','タックル/90','Tackles/90',cmp90(14),0,2,17,1],['rec90','90分あたりのボール回収','Recoveries per 90','回収/90','Recov./90',cmp90(16),0,2,17,1],
     ['gc','出場中の失点','Goals conceded while playing','失点の少なさ','Conceded',p=>p[17],1,0,23],['xgc','出場中の失点期待値','Expected goals conceded','失点期待値の少なさ','xGC',p=>p[18],1,2,23],['og','オウンゴール','Own goals','オウンゴール','Own goals',p=>p[19],0,0,23],['pm','PK失敗','Penalties missed','PK失敗','Pens missed',p=>p[20],0,0,23],
@@ -3500,7 +3502,13 @@ const CMPP={
     ['rec','ボール回収','Recoveries','ボール回収','Recoveries',p=>p[16],0,0,17],['yc','イエローカード','Yellow cards','イエロー','Yellows',p=>p[7]],['rc','レッドカード','Red cards','レッド','Reds',p=>p[8]]]};
 /* はじめに選ばれている項目（「はじめの項目に戻す」でもこれになる）。変えるときはここのキーを並べ替えるだけ。
    クラブ＝結果（勝点）→攻撃（得点・xG・枠内シュート）→試合の支配（ポゼッション）→守備（失点・xGA・被シュート）。選手＝出場時間と結果（得点・アシスト）、あとは出場時間の差が出にくい90分あたり */
-const CMPDEF={pl:['pts','gf','xg','sot','pos','ga','xga','sha'],cl:['gd','gf','sot','conv','pos','cs','ga','sha'],of:['min','g','a','xg90','xa90','tk90','rec90','cbi'],gk:['min','cs','sv','sv90','gc90','ps']};
+const CMPDEF={pl:['xg','gfp','gap','pos','shp','conv','xga','xgd','shap'],cl:['gfp','gap','pos','shp','conv','shap'],
+  fw:['min','g','a','xg','xa','g90','xg90','thr'],am:['min','a','xa','xa90','cre','cre90','g','xg90'],cm:['min','a','xa90','cre90','rec90','tk90','dc90','inf'],df:['min','tk','tk90','cbi','rec','dc90','cs','gc'],gk:['min','cs','sv','sv90','gc90','ps']};
+/* 選手のポジション別の項目セット。FPL の位置は GK・DF・MF・FW の4つだけなので、MF は「攻撃（1.5列目・ウイング）」と「中盤（3列目）」に自動で分ける（cmpGrp）。比べ方は使う人が選び直せる */
+const CMPPG={fw:'of',am:'of',cm:'of',df:'of',gk:'gk'};
+const CMPGN={fw:['前線','Forwards','Forwards'],am:['1.5列目（攻撃的MF・ウイング）','Attacking mids & wingers','Attacking mids'],cm:['3列目（中盤）','Central midfielders','Central mids'],df:['DF','Defenders','Defenders'],gk:['GK','Goalkeepers','GK']};
+function cmpGrp(p){ if(p[2]===1) return 'gk'; if(p[2]===2) return 'df'; if(p[2]===4) return 'fw'; if(p[4]<270) return 'cm';
+  return ((p[12]+p[13])/p[4]*90-0.05*(p[22]||0)/p[4]*90>=0.05)?'am':'cm'; } /* MF：ゴール＋アシストの期待値が高く、守備貢献が少ないほど攻撃側 */
 let CMPLAST=null; /* 直前に表示した比較（画像にして共有するときに使う） */
 const CMPRMAX=12; /* レーダーに描く項目の上限（多いと読めない） */
 let CMPSEL=(()=>{ try{ const j=JSON.parse(localStorage.getItem('ana-cmp')||'{}'); return j&&typeof j==='object'?j:{}; }catch(e){ return {}; } })();
@@ -3530,12 +3538,14 @@ function lgCompare(Q0){
     const psel=k=>'<select class="tm-sel" data-k="p'+k+'" data-noi18n aria-label="'+esc(SL('選手','Player'))+'">'+[[1,'GK'],[2,'DF'],[3,'MF'],[4,'FW']].map(g=>'<optgroup label="'+g[1]+'">'+sq(k).map((p,j)=>p[2]===g[0]?'<option value="'+j+'"'+(j===Q['p'+k]?' selected':'')+'>'+esc(SPEN?p[0]:(p[1]||p[0]))+'</option>':'').join('')+'</optgroup>').join('')+'</select>';
     const ps=[sq('a')[Q.pa],sq('b')[Q.pb]].filter(Boolean), cl=tmSerCls([Q.a===ars,Q.b===ars]);
     sels=pick('a',csel('a')+psel('a'),cl[0])+pick('b',csel('b')+psel('b'),cl[1]); col=tmCols([C[Q.a],C[Q.b]],cl);
-    if(ps.length===2){ const gk=ps.every(p=>p[2]===1), g=gk?'gk':'of', pool=[], pool90=[]; D.squads.forEach(z=>z.forEach(p=>{ if(p[4]>0&&(p[2]===1)===gk){ pool.push(p); if(p[4]>=270) pool90.push(p); } }));
-      const len=Math.min.apply(null,pool.concat(ps).map(p=>p.length)), defs=CMPP[g].filter(d=>!d[8]||len>=d[8]), sel=cmpSel(g,defs), items=cmpItems(defs,sel,ps,pool,pool90), nm=p=>'<span data-noi18n>'+esc(SPEN?p[0]:(p[1]||p[0]))+'</span>';
-      picker=cmpPicker(g,defs,sel,Q);
+    if(ps.length===2){ const gk=ps.every(p=>p[2]===1), auto=gk?'gk':cmpGrp(ps[0][2]===1?ps[1]:ps[0]), g=gk?'gk':(CMPGN[Q.grp]&&Q.grp!=='gk'?Q.grp:auto), pool=[], pool90=[]; D.squads.forEach(z=>z.forEach(p=>{ if(p[4]>0&&cmpGrp(p)===g){ pool.push(p); if(p[4]>=270) pool90.push(p); } }));
+      const len=Math.min.apply(null,pool.concat(ps).map(p=>p.length)), defs=CMPP[CMPPG[g]].filter(d=>!d[8]||len>=d[8]), sel=cmpSel(g,defs), items=cmpItems(defs,sel,ps,pool,pool90), nm=p=>'<span data-noi18n>'+esc(SPEN?p[0]:(p[1]||p[0]))+'</span>';
+      const gsel=Q.grp||'auto', gn=CMPGN[g][0].replace(/（.*/,'');
+      picker=(gk?'':'<div class="chips" id="cmpg" data-noi18n style="margin:0 0 10px">'+[['auto','自動','Auto']].concat(['fw','am','cm','df'].map(k=>[k,CMPGN[k][0].replace(/（.*/,''),CMPGN[k][2]])).map(x=>'<span class="chip'+(gsel===x[0]?' on':'')+'" data-v="'+x[0]+'">'+SL(x[1],x[2])+'</span>').join('')+'</div>')+
+        '<div class="tm-rn" data-noi18n style="text-align:left;padding:0 0 8px">'+SL('項目のセット：<b>'+CMPGN[g][0]+'</b>'+(gsel==='auto'&&!gk?'・選手から自動で判定':'')+'。順位は今季出場した'+gn+'の選手'+pool.length+'人の中で付けています。','Stat set: <b>'+CMPGN[g][1]+'</b>'+(gsel==='auto'&&!gk?' (picked from the players)':'')+'. Ranks are among the '+pool.length+' '+CMPGN[g][1].toLowerCase()+' with minutes this season.')+'</div>'+cmpPicker(g,defs,sel,Q);
       const pt=p=>SPEN?p[0]:(p[1]||p[0]);
-      CMPLAST={col,S:ps.map((p,q)=>({t:pt(p),sub:pvShClub(C[q?Q.b:Q.a]),c:cl[q]})),items,sub:SL(LX.ja+' '+(D.season||'')+' · 選手',LX.en+' '+(D.season||'')+' · Players'),note:SL('外側ほどリーグ内の順位が上（今季出場した'+(gk?'GK':'フィールド選手')+pool.length+'人中）','Further out = higher rank among '+pool.length+' '+(gk?'goalkeepers':'outfield players'))};
-      chart=tmChart(ps.map((p,q)=>({n:nm(p),c:cl[q]})),items,pool.length,SL('外側ほどリーグ内の順位が上（今季出場した'+(gk?'GK':'フィールド選手')+pool.length+'人中）。項目名の下は順位','Further out = higher rank (among '+pool.length+' '+(gk?'goalkeepers':'outfield players')+' with minutes this season). Under each label: rank'))+
+      CMPLAST={col,S:ps.map((p,q)=>({t:pt(p),sub:pvShClub(C[q?Q.b:Q.a]),c:cl[q]})),items,sub:SL(LX.ja+' '+(D.season||'')+' · 選手',LX.en+' '+(D.season||'')+' · Players'),note:SL('外側ほどリーグ内の順位が上（今季出場した'+CMPGN[g][0].replace(/（.*/,'')+pool.length+'人中）','Further out = higher rank among '+pool.length+' '+CMPGN[g][1].toLowerCase())};
+      chart=tmChart(ps.map((p,q)=>({n:nm(p),c:cl[q]})),items,pool.length,SL('外側ほどリーグ内の順位が上（今季出場した'+CMPGN[g][0].replace(/（.*/,'')+pool.length+'人中）。項目名の下は順位','Further out = higher rank (among '+pool.length+' '+CMPGN[g][1].toLowerCase()+' with minutes this season). Under each label: rank'))+
         '<div class="lg-src" data-noi18n>'+SL('今季の'+LX.ja+'の記録。合計の項目は出場時間が長い選手ほど大きくなります。「90分あたり」の順位は出場270分以上の'+pool90.length+'人の中で付けています。'+(gk?'':'GK同士を選ぶとGKの項目になります。')+(sel.length>CMPRMAX?'レーダーは先頭の'+CMPRMAX+'項目までです。':''),'This season in the '+LX.en+'. Totals favour players with more minutes; per-90 ranks are among the '+pool90.length+' players with 270+ minutes.'+(gk?'':' Pick two goalkeepers for goalkeeper stats.')+(sel.length>CMPRMAX?' The radar shows the first '+CMPRMAX+' stats.':''))+'</div>'; }
   } else {
     const ix=Q.a===Q.b?[Q.a]:[Q.a,Q.b], ser=tmClubSer(LX,ix);
@@ -3551,9 +3561,10 @@ function lgCompare(Q0){
 }
 /* 比較の操作（クラブ・選手の選択、項目の選択）。Q＝選択の状態、keep(fn)＝fn を実行してから描き直す関数 */
 function cmpBind(Q,keep){
+  const cg=$('#cmpg'); if(cg) cg.onclick=e=>{const c=e.target.closest('.chip'); if(!c) return; keep(()=>{ Q.grp=c.dataset.v; });};
   const cm=$('#cmpm'); if(cm) cm.onclick=e=>{const b=e.target.closest('button[data-v]'); if(!b) return; keep(()=>{ Q.m=b.dataset.v; });};
   document.querySelectorAll('#view .tm-sel').forEach(el=>el.onchange=()=>keep(()=>{ const k=el.dataset.k; Q[k]=+el.value; if(k==='a'||k==='b') Q['p'+k]=null; }));
-  const ck=$('#cmpk'), cd=$('#cmpd'); if(cd){ const g=cd.dataset.g, defs=(CMPC[g]||CMPP[g]), cur=()=>[...ck.querySelectorAll('.chip.on')].map(x=>x.dataset.v);
+  const ck=$('#cmpk'), cd=$('#cmpd'); if(cd){ const g=cd.dataset.g, defs=(CMPC[g]||CMPP[CMPPG[g]]), cur=()=>[...ck.querySelectorAll('.chip.on')].map(x=>x.dataset.v);
     cd.ontoggle=()=>{ Q.open=cd.open; };
     ck.onclick=e=>{ const c=e.target.closest('.chip'); if(!c) return; const v=cur(), k=c.dataset.v, j=v.indexOf(k); if(j>=0){ if(v.length<=1) return; v.splice(j,1); } else v.push(k); keep(()=>cmpSave(g,defs.map(d=>d[0]).filter(x=>v.indexOf(x)>=0))); };
     cd.querySelector('.tm-pkb').onclick=e=>{ const b=e.target.closest('button[data-v]'); if(!b) return; keep(()=>cmpSave(g,b.dataset.v==='all'?defs.map(d=>d[0]):CMPDEF[g].slice())); }; }
