@@ -3419,11 +3419,7 @@ function tmCols(ks,cl){ const out={}, used=[]; ks.map((k,q)=>q).sort((x,y)=>(ks[
   const c=cand.find(h=>used.every(u=>!tmNear(h,u)))||cand[2]; used.push(c); out[cl[q]]=[tmFit(c,0),tmFit(c,1)]; }); return out; }
 function tmColSty(co){ return Object.keys(co).map(k=>'--tm'+k+'l:'+co[k][0]+';--tm'+k+'d:'+co[k][1]).join(';'); }
 function tmSerCls(isArs){ return isArs.length<2?[isArs[0]?'A':'B']:isArs[0]?['A','B']:['B','A']; }
-const TMRL={gf:[['得点','Goals'],0],xg:[['xG','xG'],1],sh:[['シュート','Shots'],2],sot:[['枠内シュート','On target'],3],pos:[['ポゼッション','Possession'],4],ck:[['CK','Corners'],5],cs:[['無失点','Clean sheets'],6],ga:[['失点の少なさ','Goals against'],7]};
 function tmClubSer(X,ix){ const C=X.d.clubs, cl=tmSerCls(ix.map(c=>C[c]==='アーセナル')); return ix.map((c,q)=>({n:lgClub(C[c]),c:cl[q]})); }
-function tmClubItems(X,ix){ const D=X.d, C=D.clubs, T=D.teams||[], TS=X.tstats.filter(x=>!x[7]||(T[0]||[]).length>=x[7]), val=(x,c)=>+x[3](T[c]||[])||0;
-  return TS.map(x=>{ const all=C.map((_,j)=>val(x,j)), asc=!!x[4], R=TMRL[x[0]];
-    return {l:[x[1],x[2]],rl:R?R[0]:null,ro:R?R[1]:0,v:ix.map(c=>all[c]),r:ix.map(c=>1+all.filter(u=>asc?u<all[c]:u>all[c]).length),mx:Math.max.apply(null,all),dp:x[0]==='xg'||x[6]?1:0,sub:x[5]&&ix.length<2?x[5](T[ix[0]]||[]):''}; }); }
 /* 「比較」タブの項目。[キー, 日本語, 英語, レーダーの軸名(日), 軸名(英), 値の取り出し方, 少ないほど上か, 小数の桁, 必要な列数]
    クラブは t＝teams の1行、選手は p＝squads の1行。使う人がこの中から選ぶ（選んだ項目は端末に保存：ana-cmp） */
 const cmpDiv=(a,b,m)=>b?a/b*(m||1):0;
@@ -3453,7 +3449,9 @@ const CMPP={
   gk:[['min','出場時間（分）','Minutes','出場時間','Minutes',p=>p[4]],['st','先発','Starts','先発','Starts',p=>p[3]],['cs','無失点','Clean sheets','無失点','Clean sheets',p=>p[9]],['sv','セーブ','Saves','セーブ','Saves',p=>p[10]],['sv90','90分あたりのセーブ','Saves per 90','セーブ/90','Saves/90',cmp90(10),0,2,0,1],
     ['ps','PKセーブ','Penalties saved','PKセーブ','Pens saved',p=>p[21],0,0,23],['gc','失点','Goals conceded','失点の少なさ','Conceded',p=>p[17],1,0,23],['gc90','90分あたりの失点','Conceded per 90','失点/90の少なさ','Conceded/90',cmp90(17),1,2,23,1],['xgc','失点期待値','Expected goals conceded','失点期待値の少なさ','xGC',p=>p[18],1,2,23],
     ['rec','ボール回収','Recoveries','ボール回収','Recoveries',p=>p[16],0,0,17],['yc','イエローカード','Yellow cards','イエロー','Yellows',p=>p[7]],['rc','レッドカード','Red cards','レッド','Reds',p=>p[8]]]};
-const CMPDEF={pl:['gf','xg','sh','sot','pos','ck','cs','ga'],cl:['gf','sh','sot','pos','ck','cs','ga'],of:['min','g','a','xg','xa','tk','cbi','rec'],gk:['min','cs','sv','ps','gc','rec']};
+/* はじめに選ばれている項目（「はじめの項目に戻す」でもこれになる）。変えるときはここのキーを並べ替えるだけ。
+   クラブ＝結果（勝点）→攻撃（得点・xG・枠内シュート・決定率）→試合の支配（ポゼッション）→守備（無失点・失点）。選手＝出場時間と結果（得点・アシスト）、あとは出場時間の差が出にくい90分あたり */
+const CMPDEF={pl:['pts','gf','xg','sot','conv','pos','cs','ga'],cl:['gd','gf','sot','conv','pos','cs','ga'],of:['min','g','a','xg90','xa90','tk90','rec90','cbi'],gk:['min','cs','sv','sv90','gc90','ps']};
 let CMPLAST=null; /* 直前に表示した比較（画像にして共有するときに使う） */
 const CMPRMAX=12; /* レーダーに描く項目の上限（多いと読めない） */
 let CMPSEL=(()=>{ try{ const j=JSON.parse(localStorage.getItem('ana-cmp')||'{}'); return j&&typeof j==='object'?j:{}; }catch(e){ return {}; } })();
@@ -3618,8 +3616,9 @@ function vTeam(key,raw){
   } else {
     const ai=C.indexOf('アーセナル'), ix=ai>=0&&ai!==i?[i,ai]:[i];
     body='<h2 class="sec" style="margin-top:14px">STATS <small data-noi18n>'+SL(X.ja+'のチームスタッツと、'+C.length+'クラブ中の順位',X.en+' team stats and rank among '+C.length+' clubs')+'</small></h2>'+
-      lgCover('<div class="tm-cx" style="'+tmColSty(tmCols(ix.map(c=>C[c]),tmClubSer(X,ix).map(z=>z.c)))+'">'+tmChart(tmClubSer(X,ix),tmClubItems(X,ix),C.length,SL('外側ほどリーグ内の順位が上（'+C.length+'クラブ中）。項目名の下は順位','Further out = higher league rank (of '+C.length+' clubs). Under each label: rank'))+'</div>')+
-      '<button type="button" class="lg-more" id="tmcmp" data-noi18n style="margin-top:8px;background:var(--card);border-radius:12px">'+SL('📊 ほかのクラブ・選手と比べる →','📊 Compare with other clubs & players →')+'</button>'+
+      '<button type="button" class="lg-more" id="tmcmp" data-noi18n style="margin:0 0 10px;background:var(--card);border-radius:12px">'+SL('📊 ほかのクラブ・選手と比べる →','📊 Compare with other clubs & players →')+'</button>'+
+      (()=>{ const T=D.teams||[], defs=CMPC[key].filter(d=>!d[8]||(T[0]||[]).length>=d[8]), sel=cmpSel(key,defs), items=cmpItems(defs,sel,ix.map(c=>T[c]||[]),C.map((_,c)=>T[c]||[]));
+        return cmpPicker(key,defs,sel,TMS)+lgCover('<div class="tm-cx" style="'+tmColSty(tmCols(ix.map(c=>C[c]),tmClubSer(X,ix).map(z=>z.c)))+'">'+tmChart(tmClubSer(X,ix),items,C.length,SL('外側ほどリーグ内の順位が上（'+C.length+'クラブ中）。項目名の下は順位','Further out = higher league rank (of '+C.length+' clubs). Under each label: rank'))+'</div>'); })()+
       '<div class="lg-src" data-noi18n>'+SL('棒の長さは数字の大きさ（その項目のリーグ最多を端まで）。順位は数字の大きい順（失点は少ない順）。','Bar length shows the value (the league high fills the row). Ranks run from the highest value (fewest for goals conceded).')+'</div>';
   }
   const oi=tmFind(O,nm), cross=oi>=0?'<a class="tm-x" href="'+tmHref(key==='pl'?'cl':'pl',O.d.clubs[oi])+'" data-noi18n>'+SL(O.ja+'の成績・スタッツを見る →','See '+O.en+' results & stats →')+'</a>':'';
@@ -3630,6 +3629,7 @@ function vTeam(key,raw){
   const keep=fn=>{ const y=window.scrollY; fn(); vTeam(key,raw); window.scrollTo(0,y); };
   $('#tmt').onclick=e=>{ const b=e.target.closest('button[data-v]'); if(b) keep(()=>{ TMS.tab=b.dataset.v; }); };
   const mo=$('#tmmore'); if(mo) mo.onclick=()=>keep(()=>{ TMS.all=true; });
+  cmpBind(TMS,fn=>{ const y=window.scrollY; fn(); vTeam(key,raw); window.scrollTo(0,y); });
   const tc=$('#tmcmp'); if(tc) tc.onclick=()=>{ const ai=C.indexOf('アーセナル'); X.st.tab='cmp'; X.st.cmp={m:'club',a:i,b:ai>=0?ai:0}; TBL=key; go('table'+(key==='cl'?'-cl':'')); };
 }
 
