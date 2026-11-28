@@ -3430,11 +3430,16 @@ const CMPC={
     ['pos','平均ポゼッション（%）','Average possession (%)','ポゼッション','Possession',t=>cmpDiv(t[15],t[14]),0,1,20],['sh','シュート','Shots','シュート','Shots',t=>t[16],0,0,20],['sot','枠内シュート','Shots on target','枠内シュート','On target',t=>t[17],0,0,20],
     ['shp','1試合あたりのシュート','Shots per match','シュート/試合','Shots/match',t=>cmpDiv(t[16],t[14]),0,1,20],['conv','決定率（得点÷シュート・%）','Conversion (goals ÷ shots, %)','決定率','Conversion',t=>cmpDiv(t[1],t[16],100),0,1,20],['sotp','枠内率（%）','Shots on target (%)','枠内率','On target %',t=>cmpDiv(t[17],t[16],100),0,1,20],
     ['ck','コーナーキック','Corners','CK','Corners',t=>t[18],0,0,20],['fl','ファウル','Fouls','ファウル','Fouls',t=>t[19],0,0,20],['sv','セーブ','Saves','セーブ','Saves',t=>t[6]],
+    ['xga','失点期待値（xGA）','Expected goals against (xGA)','xGAの少なさ','xGA',t=>t[24],1,1,25],['xgd','xG差（xG−xGA）','xG difference (xG − xGA)','xG差','xG diff',t=>t[7]-t[24],0,1,25],
+    ['sha','被シュート','Shots against','被シュートの少なさ','Shots against',t=>t[20],1,0,25],['sota','被枠内シュート','Shots on target against','被枠内の少なさ','On target against',t=>t[21],1,0,25],['shap','1試合あたりの被シュート','Shots against per match','被シュート/試合','Shots ag./match',t=>cmpDiv(t[20],t[14]),1,1,25],
+    ['cka','相手のコーナーキック','Corners against','相手CKの少なさ','Corners against',t=>t[22],1,0,25],['fld','受けたファウル','Fouls won','受けたファウル','Fouls won',t=>t[23],0,0,25],
     ['home','ホームの勝点','Home points','ホーム勝点','Home pts',t=>t[8]*3+t[9]],['away','アウェーの勝点','Away points','アウェー勝点','Away pts',t=>t[11]*3+t[12]],['yc','イエローカード','Yellow cards','イエロー','Yellows',t=>t[4]],['rc','レッドカード','Red cards','レッド','Reds',t=>t[5]]],
   cl:[['gd','得失点差','Goal difference','得失点差','Goal diff',t=>t[1]-t[2]],['gf','得点','Goals scored','得点','Goals',t=>t[1]],['ga','失点','Goals conceded','失点の少なさ','Goals against',t=>t[2],1],['cs','無失点','Clean sheets','無失点','Clean sheets',t=>t[3]],
     ['gfp','1試合あたりの得点','Goals per match','得点/試合','Goals/match',t=>cmpDiv(t[1],t[0]),0,2],['gap','1試合あたりの失点','Conceded per match','失点/試合','Against/match',t=>cmpDiv(t[2],t[0]),1,2],
     ['pos','平均ポゼッション（%）','Average possession (%)','ポゼッション','Possession',t=>cmpDiv(t[6],t[0]),0,1],['sh','シュート','Shots','シュート','Shots',t=>t[7]],['sot','枠内シュート','Shots on target','枠内シュート','On target',t=>t[8]],
     ['shp','1試合あたりのシュート','Shots per match','シュート/試合','Shots/match',t=>cmpDiv(t[7],t[0]),0,1],['conv','決定率（得点÷シュート・%）','Conversion (goals ÷ shots, %)','決定率','Conversion',t=>cmpDiv(t[1],t[7],100),0,1],['sotp','枠内率（%）','Shots on target (%)','枠内率','On target %',t=>cmpDiv(t[8],t[7],100),0,1],
+    ['sha','被シュート','Shots against','被シュートの少なさ','Shots against',t=>t[11],1,0,15],['sota','被枠内シュート','Shots on target against','被枠内の少なさ','On target against',t=>t[12],1,0,15],['shap','1試合あたりの被シュート','Shots against per match','被シュート/試合','Shots ag./match',t=>cmpDiv(t[11],t[0]),1,1,15],
+    ['cka','相手のコーナーキック','Corners against','相手CKの少なさ','Corners against',t=>t[13],1,0,15],['fld','受けたファウル','Fouls won','受けたファウル','Fouls won',t=>t[14],0,0,15],
     ['ck','コーナーキック','Corners','CK','Corners',t=>t[9]],['fl','ファウル','Fouls','ファウル','Fouls',t=>t[10]],['yc','イエローカード','Yellow cards','イエロー','Yellows',t=>t[4]],['rc','レッドカード','Red cards','レッド','Reds',t=>t[5]]]};
 /* 選手。最後の 1 は「90分あたり」（順位は出場270分以上の選手の中で付ける） */
 const cmp90=i=>p=>cmpDiv(p[i],p[4],90);
@@ -3450,8 +3455,8 @@ const CMPP={
     ['ps','PKセーブ','Penalties saved','PKセーブ','Pens saved',p=>p[21],0,0,23],['gc','失点','Goals conceded','失点の少なさ','Conceded',p=>p[17],1,0,23],['gc90','90分あたりの失点','Conceded per 90','失点/90の少なさ','Conceded/90',cmp90(17),1,2,23,1],['xgc','失点期待値','Expected goals conceded','失点期待値の少なさ','xGC',p=>p[18],1,2,23],
     ['rec','ボール回収','Recoveries','ボール回収','Recoveries',p=>p[16],0,0,17],['yc','イエローカード','Yellow cards','イエロー','Yellows',p=>p[7]],['rc','レッドカード','Red cards','レッド','Reds',p=>p[8]]]};
 /* はじめに選ばれている項目（「はじめの項目に戻す」でもこれになる）。変えるときはここのキーを並べ替えるだけ。
-   クラブ＝結果（勝点）→攻撃（得点・xG・枠内シュート・決定率）→試合の支配（ポゼッション）→守備（無失点・失点）。選手＝出場時間と結果（得点・アシスト）、あとは出場時間の差が出にくい90分あたり */
-const CMPDEF={pl:['pts','gf','xg','sot','conv','pos','cs','ga'],cl:['gd','gf','sot','conv','pos','cs','ga'],of:['min','g','a','xg90','xa90','tk90','rec90','cbi'],gk:['min','cs','sv','sv90','gc90','ps']};
+   クラブ＝結果（勝点）→攻撃（得点・xG・枠内シュート）→試合の支配（ポゼッション）→守備（失点・xGA・被シュート）。選手＝出場時間と結果（得点・アシスト）、あとは出場時間の差が出にくい90分あたり */
+const CMPDEF={pl:['pts','gf','xg','sot','pos','ga','xga','sha'],cl:['gd','gf','sot','conv','pos','cs','ga','sha'],of:['min','g','a','xg90','xa90','tk90','rec90','cbi'],gk:['min','cs','sv','sv90','gc90','ps']};
 let CMPLAST=null; /* 直前に表示した比較（画像にして共有するときに使う） */
 const CMPRMAX=12; /* レーダーに描く項目の上限（多いと読めない） */
 let CMPSEL=(()=>{ try{ const j=JSON.parse(localStorage.getItem('ana-cmp')||'{}'); return j&&typeof j==='object'?j:{}; }catch(e){ return {}; } })();

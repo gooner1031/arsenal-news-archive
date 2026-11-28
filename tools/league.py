@@ -88,11 +88,12 @@ def espn_collect(old, everything=False):
 
 
 def espn_totals(days, clubs):
-    """クラブごとの [ESPNで数えた試合, ポゼッション合計, シュート, 枠内シュート, CK, ファウル]。clubs は league.json の clubs。"""
-    T = [[0] * 6 for _ in clubs]
+    """クラブごとの [ESPNで数えた試合, ポゼッション合計, シュート, 枠内シュート, CK, ファウル, 被シュート, 被枠内シュート, 相手のCK, 受けたファウル]。
+    clubs は league.json の clubs。「被〜」は対戦相手の数字の合計（1日の行は1試合につき2行が続けて並ぶので、隣の行が相手）。"""
+    T = [[0] * 10 for _ in clubs]
     unknown = set()
     for rows in days.values():
-        for name, *vals in rows:
+        for k, (name, *vals) in enumerate(rows):
             ja = ESPN_CLUBS.get(name)
             if ja not in clubs:
                 unknown.add(name)
@@ -101,6 +102,10 @@ def espn_totals(days, clubs):
             t[0] += 1
             for i, v in enumerate(vals):
                 t[1 + i] += v
+            if len(rows) % 2 == 0:                        # 相手の行（偶数番目と次の行が同じ試合）
+                opp = rows[k ^ 1][1:]
+                for i in range(4):
+                    t[6 + i] += opp[1 + i]
     for t in T:
         t[1] = round(t[1], 1)
         t[2:] = [int(v) for v in t[2:]]
@@ -161,7 +166,7 @@ def build(boot, fixtures, names):
                'cs': top(num('clean_sheets'), gks), 'sv': top(num('saves'), gks), 'ps': top(num('penalties_saved'), gks),
                'yc': top(num('yellow_cards')), 'rc': top(num('red_cards')), 'min': top(num('minutes'))}
     # クラブ別：[試合, 得点, 失点, 無失点, イエロー, レッド, セーブ, xG, ホーム勝, ホーム分, ホーム敗, アウェー勝, アウェー分, アウェー敗]
-    # （main がこの後ろに ESPN の [数えた試合, ポゼッション合計, シュート, 枠内シュート, CK, ファウル] を足す）
+    # （main がこの後ろに ESPN の [数えた試合, ポゼッション合計, シュート, 枠内シュート, CK, ファウル, 被シュート, 被枠内シュート, 相手のCK, 受けたファウル] と、失点期待値 xGA を足す）
     # 終わった試合から数える（カード・セーブは試合ごとの記録なので移籍した選手の分もずれない）。xG だけは今そのクラブにいる選手の合計
     tstats = [[0] * 14 for _ in order]
     for x in fixtures:
@@ -176,6 +181,11 @@ def build(boot, fixtures, names):
             t[(8 if side == 'h' else 11) + (0 if gf > ga else 1 if gf == ga else 2)] += 1
     for e in boot['elements']:
         tstats[idx[e['team']]][7] += xg(e)
+    # 失点期待値（xGA）：そのクラブのGKの「出場中の失点期待値」の合計（ピッチには常にGKが1人いるので、クラブ全体の値になる）。xG と同じく今そのクラブにいる選手の合計
+    xga = [0.0] * len(order)
+    for e in boot['elements']:
+        if e['element_type'] == 1:
+            xga[idx[e['team']]] += float(e.get('expected_goals_conceded') or 0)
     for t in tstats:
         t[7] = round(t[7], 1)
 
@@ -194,7 +204,7 @@ def build(boot, fixtures, names):
                                        int(e.get('goals_conceded') or 0), r2(float(e.get('expected_goals_conceded') or 0)), int(e.get('own_goals') or 0),
                                        int(e.get('penalties_missed') or 0), int(e.get('penalties_saved') or 0), int(e.get('defensive_contribution') or 0)])
     data = {'note': 'tools/league.py が自動で作るファイル。手で編集しない', 'season': '26/27', 'mw': cur, 'clubs': clubs,
-            'weeks': weeks, 'players': players, 'teams': tstats, 'squads': squads}
+            'weeks': weeks, 'players': players, 'teams': tstats, 'squads': squads, 'xga': [round(v, 1) for v in xga]}
     return data, sorted(set(missing)), unknown
 
 
@@ -217,6 +227,7 @@ def main():
         cache = json.load(open(CACHE, encoding='utf-8'))
     except Exception:
         cache = {}
+    xga = data.pop('xga')                                 # teams の最後（25列目）に足す
     days = espn_collect(cache, '--all' in sys.argv)
     if days is not None:
         extra, eu = espn_totals(days, data['clubs'])
@@ -228,9 +239,12 @@ def main():
             with open(CACHE, 'w', encoding='utf-8') as f:
                 json.dump(days, f, ensure_ascii=False, separators=(',', ':'))
                 f.write('\n')
-    elif old.get('clubs') == data['clubs'] and all(len(t) >= 20 for t in old.get('teams', [])):
+    elif old.get('clubs') == data['clubs'] and all(len(t) >= 24 for t in old.get('teams', [])):
         for t, o in zip(data['teams'], old['teams']):     # ESPN が取れないときは前回の値のまま
-            t += o[14:20]
+            t += o[14:24]
+    for t, v in zip(data['teams'], xga):                  # ESPN の10列が付いたときだけ xGA を25列目に置く（列の位置をずらさない）
+        if len(t) == 24:
+            t.append(v)
     same = {k: v for k, v in old.items() if k != 'asof'} == data
     print('第%d節・%d試合（うち終了 %d）・得点1位 %s %d' % (data['mw'], n, sum(1 for w in data['weeks'].values() for r in w if len(r) > 3),
                                                data['players']['g'][0]['e'], data['players']['g'][0]['v']), '・変更なし' if same else '')
