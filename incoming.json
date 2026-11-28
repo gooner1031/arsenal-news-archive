@@ -1297,7 +1297,7 @@
    "https://pbs.twimg.com/media/HYAa_cfawAAx9Ms.jpg",
    "https://pbs.twimg.com/media/HYAa_7abMAEnn5U.jpg"
   ],
-  "f": 125,
+  "f": 126,
   "r": 6,
   "k": [
    7,
@@ -1471,7 +1471,7 @@
    "https://www.dailymail.com/sport/football/article-16324183/Inside-Arsenals-tifo-culture-Emirates-banner-years-PSG-semi-final-fell-flat-led-fans-taking-control-prepare-unveil-new-design-Sundays-showdown-Man-City.html"
   ],
   "img": [],
-  "f": 152,
+  "f": 153,
   "r": 5,
   "kx": [
    3
@@ -1640,7 +1640,7 @@
    "https://www.getfootballnewsfrance.com/2026/he-would-like-to-come-back-but-feels-upset-about-what-happened-to-ethan-nwaneri-arsenal-defender-william-saliba-father-on-son-possible-return-to-marseille/"
   ],
   "img": [],
-  "f": 98,
+  "f": 99,
   "r": 1,
   "kx": [
    3
@@ -1672,7 +1672,7 @@
    "https://www.theguardian.com/football/2026/nov/27/arteta-sets-arsenal-100-point-premier-league-target-to-emulate-manchester-city?CMP=Share_iOSApp_Other"
   ],
   "img": [],
-  "f": 75,
+  "f": 76,
   "r": 1,
   "kx": [
    3
@@ -1709,12 +1709,28 @@
    "https://www.arsenal.com/news/u18s-report-arsenal-7-1-bournemouth-azvX55B94CbO"
   ],
   "img": [],
-  "f": 3,
+  "f": 9,
   "r": 0,
   "og": {
    "u": "https://www.arsenal.com/news/u18s-report-arsenal-7-1-bournemouth-azvX55B94CbO",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/689594643ac2-gettyimages-2302863144.webp",
    "t": "U18s report: Arsenal 7-1 Bournemouth"
+  }
+ },
+ {
+  "id": "2126804533850648937",
+  "d": "2026-11-29 07:24",
+  "t": "【アーセナル】（@Arsenal）\n​🔴 勝ち点9差へ突き放す大一番。\nマンチェスター・シティ戦プレビュー\n​🏥 最新チームニュース：ダウマンが出場停止明け、サカとスビメンディは欠場継続\n肩を負傷中のダビド・ラヤは出場が微妙な状況にある一方、筋肉系の負傷を抱えるブカヨ・サカとマルティン・スビメンディは引き続き欠場となる（サカは軽いトレーニングに復帰）。明るい材料として、3試合の出場停止処分を終えたマックス・ダウマンがプレミアリーグで再びプレー可能となった。対するマンチェスター・シティはマテウス・ヌネスが復帰し、欠場者は膝を負傷中のアントワーヌ・セメニョのみとほぼベストメンバーが揃う。\n​\n​📊 押さえておきたい注目スタッツ＆データ\n​直接対決の勢力図：2017年11月〜2023年4月まではシティに16戦15敗と圧倒されたが、直近9試合の公式戦ではアーセナルが3勝4分2敗と勝ち越しており、エミレーツでのリーグ戦も3戦無敗中。\n\n​シティの異例の失速：開幕7連勝のあと4試合未勝利となったのは、1904年のシェフィールド・ウェンズデイ以来フットボールリーグ史上2クラブ目の珍事\n\n​個人記録：カイ・ハヴァーツはシティ戦直近4試合で3ゴール1アシストに関与。マルティン・ウーデゴールはプレミア通算38アシストで、ノルウェー人歴代最多記録（モルテン・ガムスト・ペデルセンの40アシスト）まであと2つに迫っている。\n\n​主審情報：ジョン・ブルックス主審が担当。今季プレミア最多のレッドカード4枚・PK3回を宣告しているが、同主審担当時のアーセナルは直近5試合無敗（4勝1分）。https://www.arsenal.com/news/preview-arsenal-v-manchester-city-aXLun3X7jvs4",
+  "u": [
+   "https://www.arsenal.com/news/preview-arsenal-v-manchester-city-aXLun3X7jvs4"
+  ],
+  "img": [],
+  "f": 4,
+  "r": 0,
+  "og": {
+   "u": "https://www.arsenal.com/news/preview-arsenal-v-manchester-city-aXLun3X7jvs4",
+   "img": "https://assets.arsenal.com/prod/images/gm_preview/71b3aa976e68-arsenalpremierleaguefixture16x9homemancity.webp",
+   "t": "Preview: Arsenal v Manchester City"
   }
  }
 ]
