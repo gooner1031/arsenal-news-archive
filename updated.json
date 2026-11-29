@@ -20,8 +20,8 @@
 "srcEn": "NBC Sports, Wikipedia etc. (checked in 2+ sources)"
 },
 "fixtures": {
-"t": "2026-11-25T07:24+09:00",
-"h": "700e301300f8",
+"t": "2026-11-30T03:47+09:00",
+"h": "731c01c61351",
 "f": "season.json",
 "ja": "日程・結果",
 "en": "Fixtures & results",
@@ -47,8 +47,8 @@
 "srcEn": "Premier League (appointments), transfermarkt, worldfootball.net etc."
 },
 "matchstats": {
-"t": "2026-11-27T08:38+09:00",
-"h": "12c3cad8d26b",
+"t": "2026-11-30T03:47+09:00",
+"h": "f9f6b512b092",
 "f": "matchstats.json",
 "ja": "試合スタッツ・今季の選手スタッツ",
 "en": "Match stats & season player stats",
@@ -704,6 +704,10 @@
 "ms:2026-11-24": {
 "t": "2026-11-27T08:38+09:00",
 "h": "c248b61458f4"
+},
+"ms:2026-11-29": {
+"t": "2026-11-30T03:47+09:00",
+"h": "273107312b1f"
 }
 }
 }
