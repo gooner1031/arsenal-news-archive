@@ -16,6 +16,11 @@
 - サイトでは選手ページの「NOW｜現在の所属」（index.html の `nowBox()`）と、選手一覧の行に出る。退団の時期と移籍金は transfers.json から出す。日本語名の無いクラブは英語のまま出る。
 - 新しく people に足した選手は、次の実行で自動的に対象になる。読み取りを変えたら `python3 tools/test_now_club.py`（通信なし）。
 
+## 加入動画（profiles.json の vid）
+- 選手ページのプロフィールに「加入動画」の行を出す（index.html の `vidRow()`）。動画は埋め込まず、YouTube へのリンクにする。
+- profiles.json の各選手に `"vid":{"id":"YouTubeの動画ID","t":"動画タイトル","d":"YYYY-MM-DD（公開日。分からなければ省略可）","k":"welcome|interview|bts"}` を手で入れる。`k` は表示名（welcome＝加入発表／interview＝初インタビュー／bts＝加入初日の舞台裏）。
+- 入れるのは、アーセナル公式YouTubeチャンネル（チャンネルID `UCpryVRk_VDudG8SHXgWcG0w`）の動画だと確認できたものだけ。同じような題名のファンチャンネルの動画が多いので、題名だけで判断しない。確認できない選手・アカデミー出身の選手は `vid` を入れない（行ごと出ない）。
+
 ## 試合前のスタメン発表（lineup.json）
 - `tools/lineup.py` が ESPN の公開データ（試合ごとの summary の rosters。非公式・キー不要）からアーセナルのスタメン11人とベンチを取り、`lineup.json` に書く。手で編集しない。
 - `.github/workflows/lineup.yml` が15分ごとに起動し、次の試合（next.json）がキックオフ80分前以内のときだけ、発表まで2分ごとに確認する（キックオフ20分後まで）。それ以外は数秒で終わる。
