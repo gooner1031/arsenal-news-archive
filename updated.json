@@ -29,8 +29,8 @@
 "srcEn": "Sky Sports, BBC, Wikipedia etc. (checked in 2+ sources)"
 },
 "nextmatch": {
-"t": "2026-11-25T07:24+09:00",
-"h": "4ff13cea5ec0",
+"t": "2026-11-30T03:56+09:00",
+"h": "9fa28c0848e7",
 "f": "season.json",
 "ja": "次の試合（会場・相手の直近成績・過去の対戦）",
 "en": "Next match (venue, opponent form, head-to-head)",
@@ -38,8 +38,8 @@
 "srcEn": "BBC, ESPN, 11v11.com etc. (checked in 2+ sources)"
 },
 "referee": {
-"t": "2026-11-26T16:23+09:00",
-"h": "64fe636b9676",
+"t": "2026-11-30T03:56+09:00",
+"h": "dd6fefe2b3ba",
 "f": "season.json",
 "ja": "主審と直近のアーセナル戦",
 "en": "Referee & recent Arsenal matches",
