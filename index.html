@@ -298,7 +298,7 @@ body.menu-open .drawer{transform:none}body.menu-open .drawer-bg{opacity:1;pointe
 .mi-sum b{display:block;font-family:"Barlow Condensed";font-size:calc(30px*var(--fz,1));line-height:1}.mi-sum span{font-size:calc(12px*var(--fz,1));color:var(--fg-8a8070);font-weight:700}
 .mi-h2h{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--hair-06);font-size:calc(12.5px*var(--fz,1));flex-wrap:wrap}.mi-h2h:last-child{border:0}
 .mi-h2h .s{font-family:"Barlow Condensed";color:var(--fg-8a8070);font-weight:700}.mi-h2h .t{flex:1;font-weight:700}.mi-h2h .t b{font-family:"Barlow Condensed";font-size:calc(16px*var(--fz,1));margin:0 3px}.mi-h2h small{width:100%;padding-left:28px;color:var(--fg-8a8070);font-size:calc(11.5px*var(--fz,1))}
-.mi-f.lk,.mi-h2h.lk{text-decoration:none;color:inherit}.mi-f em,.mi-h2h em{font-style:normal;color:var(--fg-b0a694);font-weight:900;margin-left:2px}
+.mi-f.lk,.mi-h2h.lk,.mi-cl{text-decoration:none;color:inherit}.mi-tb a.mi-cl{display:block;margin:-7px -4px;padding:7px 4px}.mi-f em,.mi-h2h em{font-style:normal;color:var(--fg-b0a694);font-weight:900;margin-left:2px}
 .mi-f.com{background:var(--bg-fff1c9);margin:0 -6px;padding:4px 6px;border-radius:6px}
 .mi-note{font-size:calc(12px*var(--fz,1));color:var(--fg-8a8070);margin:-4px 0 6px;display:flex;align-items:center;gap:5px}.mi-note i{width:12px;height:12px;border-radius:3px;background:var(--bg-fff1c9);border:1px solid #E8D59A}
 .pchart{width:100%;height:auto;display:block}.pchart text{font-size:calc(11px*var(--fz,1));fill:#8A8070;font-family:"Barlow Condensed"}.pchart text.lb{font-size:calc(12px*var(--fz,1));font-weight:700}.rkbox{display:block;text-decoration:none;color:var(--fg-1a1a1a)}.rkbox .mi-h small{font-weight:700;color:var(--fg-8a8070);margin-left:6px;font-size:calc(12px*var(--fz,1))}
@@ -3246,6 +3246,9 @@ function posChart(u){ const H=SEA.posHist||{}, a=H['アーセナル'], b=H[u.o];
   const oc='#2B6CB0';
   return '<h2 class="sec">POSITION <small>節ごとの順位の推移</small></h2><div class="mi-box"><svg class="pchart" viewBox="0 0 '+W+' '+Ht+'">'+g+line(b,oc)+line(a,'#DB0007')+'</svg>'+
     '<div class="plg"><span><i style="background:#DB0007"></i>アーセナル '+a[a.length-1]+'位</span><span><i style="background:'+oc+'"></i>'+esc(u.o)+' '+b[b.length-1]+'位</span></div></div>'; }
+/* マッチ情報のクラブ名：押すとそのクラブのページへ（アーセナルは選手一覧）。順位表にないクラブはリンクなし。hd＝見出し用のクラス */
+function clLk(n,comp,html,hd){ const h=n==='アーセナル'?'#people':tmFor(n,comp);
+  return h?'<a class="mi-cl'+(hd?' '+hd:'')+'" href="'+h+'">'+html+'</a>':hd?'<div class="'+hd+'">'+html+'</div>':html; }
 function rb(r){ return '<i class="rb '+r+'">'+({W:'勝',D:'分',L:'負'}[r]||r)+'</i>'; }
 function vMatchInfo(){
   const u=nextMatch(); if(!u) return vHome();
@@ -3267,14 +3270,14 @@ function vMatchInfo(){
     const byFav=(a,b)=>(b.f||0)-(a.f||0)||(a.d<b.d?1:-1), pick=rel.filter(isNew).sort(byFav).concat(rel.filter(p=>!isNew(p)).sort(byFav)).slice(0,2);
     if(rel.length) pPosts+='<h2 class="sec">MATCH PREVIEW <small>'+esc(u.o)+'戦に向けたポスト（直近10日・'+rel.length+'件）</small></h2>'+pick.map(p=>card(p)).join('')+(rel.length>2&&ci>=0?'<a class="more" href="#club-'+ci+'" style="text-align:center;text-decoration:none">'+esc(u.o)+'に関するポストをもっと見る →</a>':''); }
   if(rows.length) pTable+='<h2 class="sec">STANDINGS <small>'+(isCL?'CLリーグフェーズ':'プレミアリーグ')+'</small></h2>'+spCover('<div class="mi-box"><table class="mi-tb"><tr><th></th><th></th><th>試合</th><th>得失点</th><th>勝点</th></tr>'+
-     rows.map(r=>'<tr'+(r.t==='アーセナル'?' class="ars"':'')+'><td>'+r.p+'</td><td>'+cName(r.t)+'</td><td>'+r.P+'</td><td>'+(gd(r)>0?'+':'')+gd(r)+'</td><td><b>'+r.Pts+'</b></td></tr>').join('')+'</table></div>');
+     rows.map(r=>'<tr'+(r.t==='アーセナル'?' class="ars"':'')+'><td>'+r.p+'</td><td>'+clLk(r.t,u.c,cName(r.t))+'</td><td>'+r.P+'</td><td>'+(gd(r)>0?'+':'')+gd(r)+'</td><td><b>'+r.Pts+'</b></td></tr>').join('')+'</table></div>');
   const af=SEA.results.slice(-5).reverse();
   const of=(N&&N.oppForm||[]).slice().reverse(), com=new Set(af.map(m=>m.o).filter(o=>of.some(m=>m.o===o)));
   const oppPL=(SEA.table||[]).some(r=>r.t===u.o);
   const fl=(L,ars)=>L.map(m=>{ const href=ars?mLink(m.o,m.d):''; const tag=href?'a':'div';
-    return '<'+tag+' class="mi-f'+(com.has(m.o)?' com':'')+(href?' lk':'')+'"'+(href?' href="'+href+'"':'')+'>'+(spHide(m.d)?'<i class="rb D">?</i>':rb(m.r))+'<span class="fo">'+(m.c||ars||oppPL?compTag(m.c):'')+'<u>'+(m.ha==='H'?'vs ':'@ ')+cIco(m.o)+esc(m.o)+'</u></span><b>'+spV(m.d,esc(m.sc))+'</b>'+(href?'<em>›</em>':'')+'</'+tag+'>'; }).join('');
-  pTable+='<h2 class="sec">FORM <small>直近5試合（新しい順）</small></h2><div class="mi-duo"><div class="mi-box"><div class="mi-h">アーセナル</div>'+fl(af,1)+'</div>'+
-     '<div class="mi-box"><div class="mi-h">'+cName(u.o)+'</div>'+(of.length?fl(of,0):'<div class="mi-na">データなし</div>')+'</div></div>'+(com.size?'<div class="mi-note"><i></i>共通の対戦相手</div>':'')+(spAny()&&posChart(u)?'<h2 class="sec">POSITION <small>節ごとの順位の推移</small></h2>'+spCover(''):posChart(u));
+    return '<'+tag+' class="mi-f'+(com.has(m.o)?' com':'')+(href?' lk':'')+'"'+(href?' href="'+href+'"':'')+'>'+(spHide(m.d)?'<i class="rb D">?</i>':rb(m.r))+'<span class="fo">'+(m.c||ars||oppPL?compTag(m.c):'')+'<u>'+(m.ha==='H'?'vs ':'@ ')+(href?cIco(m.o)+esc(m.o):clLk(m.o,m.c,cIco(m.o)+esc(m.o)))+'</u></span><b>'+spV(m.d,esc(m.sc))+'</b>'+(href?'<em>›</em>':'')+'</'+tag+'>'; }).join('');
+  pTable+='<h2 class="sec">FORM <small>直近5試合（新しい順）</small></h2><div class="mi-duo"><div class="mi-box">'+clLk('アーセナル',u.c,'アーセナル','mi-h')+fl(af,1)+'</div>'+
+     '<div class="mi-box">'+clLk(u.o,u.c,cName(u.o),'mi-h')+(of.length?fl(of,0):'<div class="mi-na">データなし</div>')+'</div></div>'+(com.size?'<div class="mi-note"><i></i>共通の対戦相手</div>':'')+(spAny()&&posChart(u)?'<h2 class="sec">POSITION <small>節ごとの順位の推移</small></h2>'+spCover(''):posChart(u));
   if(N&&N.h2h&&N.h2h.length){ const w=N.h2h.filter(m=>m.r==='W').length,d=N.h2h.filter(m=>m.r==='D').length,l=N.h2h.length-w-d;
     pH2h+='<h2 class="sec">HEAD TO HEAD <small>公式戦・直近'+N.h2h.length+'試合</small></h2><div class="mi-box">'+(N.h2h.some(m=>spHide(m.d))?'':'<div class="mi-sum"><div><b>'+w+'</b><span>アーセナル勝</span></div><div><b>'+d+'</b><span>分</span></div><div><b>'+l+'</b><span>'+esc(u.o)+'勝</span></div></div>')+
      N.h2h.map(m=>{ const [a,b]=m.sc.split('-'); const ah=m.h==='アーセナル'; const href=mLink(u.o,m.d), tg=href?'a':'div'; return '<'+tg+' class="mi-h2h'+(href?' lk':'')+'"'+(href?' href="'+href+'"':'')+'>'+(spHide(m.d)?'<i class="rb D">?</i>':rb(m.r))+'<span class="s">'+esc(m.s)+'</span><span class="t">'+esc(ah?'アーセナル':u.o)+' '+spV(m.d,'<b>'+a+'-'+b+'</b>')+' '+esc(ah?u.o:'アーセナル')+'</span>'+(href?'<em>›</em>':'')+'<small>'+(m.d?m.d.replace(/-/g,'/')+'・':'')+esc(m.c)+'</small></'+tg+'>'; }).join('')+'</div>';
