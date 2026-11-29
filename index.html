@@ -2714,6 +2714,11 @@ const ageChip=a=>a!=null?'<span data-noi18n>'+SL(a+'歳','Age '+a)+'</span>':'';
 // 契約満了（profiles.json は "Jun 2030" の形）
 function conChip(c){ const m=/^([A-Z][a-z]{2}) (\d{4})$/.exec(c||''), k=m?MON3.indexOf(m[1]):-1; if(k<0) return '';
   return '<span data-noi18n>'+SL('契約 〜'+m[2]+'年'+(k+1)+'月','Contract to '+c)+'</span>'; }
+/* 契約満了（"Jun 2030"）→「2030年6月まで」＋残り期間。形が違うときはそのまま出す */
+function conTxt(c){ const m=/^([A-Z][a-z]{2}) (\d{4})$/.exec(c||''), k=m?MON3.indexOf(m[1]):-1; if(k<0) return '<span data-noi18n>'+esc(c)+'</span>';
+  const t=JST(), r=(+m[2]-t.y)*12+(k+1-t.m), y=Math.floor(r/12), mo=r%12;
+  const left=r>0?SL('あと'+(y?y+'年':'')+(mo?mo+'か月':''),(y?y+' yr'+(y>1?'s':''):'')+(y&&mo?' ':'')+(mo?mo+' mo':'')+' left'):'';
+  return '<span data-noi18n>'+SL(m[2]+'年'+(k+1)+'月まで',esc(c))+'</span>'+(left?'<small class="mvs" data-noi18n>'+left+'</small>':''); }
 function bdayTxt(b){ const [y,m,d]=b.split('-').map(Number), a=ageFrom(b); return '<span data-noi18n>'+SL(y+'年'+m+'月'+d+'日（'+a+'歳）',d+' '+MON3[m-1]+' '+y+' ('+a+')')+'</span>'; }
 /* プロフィールの箱：紹介文 → 1行ずつの一覧 → デビュー・経歴（折りたたみ）。rows＝[[日本語,English,HTML],…] */
 function pCard(rows,h,off){ h=h||{}; rows=rows.filter(r=>r&&r[2]);
@@ -2741,9 +2746,14 @@ const VIDK={welcome:['加入発表','Signing announcement'],interview:['初イ�
 function vidRow(pr){ const v=pr&&pr.vid; if(!v||!/^[\w-]{11}$/.test(v.id||'')) return '';
   const d=/^(\d{4})-(\d{2})/.exec(v.d||''), when=d?SL(d[1]+'年'+(+d[2])+'月',MON3[+d[2]-1]+' '+d[1]):'', k=VIDK[v.k]||VIDK.welcome;
   return '<a class="vidl" data-noi18n href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener noreferrer"'+(v.t?' title="'+esc(v.t)+'"':'')+'>▶ '+SL(k[0],k[1])+' ↗</a><small class="mvs" data-noi18n>'+SL('アーセナル公式YouTube','Arsenal official YouTube')+(when?(SPEN?' · ':'・')+when:'')+'</small>'; }
+/* 背番号・身長・利き足（profiles.json の no・ht＝cm・ft＝"R"/"L"/"B"）。身長・利き足は tools/pl_bio.py がプレミアリーグ公式の選手データから入れる（bioAsof＝確認した日）。無い項目は行ごと出さない */
+const FOOTJ={R:['右','Right'],L:['左','Left'],B:['両足','Both']};
+function bioSrc(){ const d=/^(\d{4})-(\d{2})/.exec((PROF&&PROF.bioAsof)||''); return '<small class="mvs" data-noi18n>'+SL('プレミアリーグ公式','Premier League official')+(d?SL('・'+d[1]+'年'+(+d[2])+'月時点',' · '+MON3[+d[2]-1]+' '+d[1]):'')+'</small>'; }
+function bioRows(pr){ const f=FOOTJ[pr.ft], h=+pr.ht>0?+pr.ht:0;
+  return [['背番号','Shirt number',pr.no?'<span data-noi18n>'+esc(pr.no)+'</span>':''],['身長','Height',h?'<span data-noi18n>'+h+'cm</span>'+(f?'':bioSrc()):''],['利き足','Preferred foot',f?'<span data-noi18n>'+SL(f[0],f[1])+'</span>'+bioSrc():'']]; }
 function profCard(P){ const pr=prOf(P.e)||{}, b=BDAY[P.e];
-  return pCard([['生年月日','Born',b?bdayTxt(b):''],['国籍','Nationality',pr.nat?(FLAG[pr.nat]?'<span class="flag">'+FLAG[pr.nat]+'</span> ':'')+esc(pr.nat):''],
-    ['契約','Contract',pr.contract&&pr.contract!=='—'?'<span data-noi18n>'+esc(pr.contract)+'</span>'+(pr.note?'<small>'+esc(pr.note)+'</small>':''):''],['市場価値','Market value',mvRow(pr)],['加入動画','Signing video',vidRow(pr)],['SNS','SNS',snsRow(pr,1)]],pr.hist,pr.off); }
+  return pCard([['生年月日','Born',b?bdayTxt(b):''],['国籍','Nationality',pr.nat?(FLAG[pr.nat]?'<span class="flag">'+FLAG[pr.nat]+'</span> ':'')+esc(pr.nat):''],...bioRows(pr),
+    ['契約','Contract',pr.contract&&pr.contract!=='—'?conTxt(pr.contract)+(pr.note?'<small>'+esc(pr.note)+'</small>':''):''],['市場価値','Market value',mvRow(pr)],['加入動画','Signing video',vidRow(pr)],['SNS','SNS',snsRow(pr,1)]],pr.hist,pr.off); }
 const POSJ={GK:'GK',DF:'DF',MF:'MF',FW:'FW'};
 function ageFrom(b){ if(!b) return null; const [y,m,d]=b.split('-').map(Number), t=JST(); return t.y-y-((t.m<m||(t.m===m&&t.d<d))?1:0); }
 function acadList(q){
