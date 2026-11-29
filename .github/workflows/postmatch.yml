@@ -46,16 +46,20 @@ jobs:
           python3 tools/table.py
           python3 tools/widget_data.py
           python3 tools/stamp.py
+      - name: Highlights（スタッツのあと1時間ごと・最長24時間）
+        id: hl
+        continue-on-error: true
+        run: python3 tools/postmatch.py --hl
       - name: Commit
-        if: steps.get.outputs.updated == '1'
+        if: steps.get.outputs.updated == '1' || steps.hl.outputs.hl == '1'
         env:
           STAGE: ${{ steps.get.outputs.stage }}
           SCORE: ${{ steps.get.outputs.score }}
         run: |
           git config user.name "arsenal-archive-bot"
           git config user.email "gooner1031@users.noreply.github.com"
-          git add matchstats.json season.json postmatch.json league.json tools/pl_days.json tools/pl_roles.json updated.json next.json fixtures.ics fixtures-en.ics
+          git add highlights.json matchstats.json season.json postmatch.json league.json tools/pl_days.json tools/pl_roles.json updated.json next.json fixtures.ics fixtures-en.ics
           git diff --cached --quiet && exit 0
-          git commit -m "試合後の更新（${STAGE}回目）：${SCORE}"
+          git commit -m "試合後の更新（${STAGE:-ハイライト確認}${STAGE:+回目}）${SCORE:+：}${SCORE}"
           for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*5)); done
           exit 1
