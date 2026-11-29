@@ -1054,6 +1054,8 @@ html.svm-on{overflow:hidden}
 .td-fs i{font-style:normal;font-size:calc(12px*var(--fz,1));font-weight:900;padding:2px 7px;border-radius:6px;color:#fff;background:rgba(0,0,0,.28)}
 .td-fs i.rW{background:#1E7A46}.td-fs i.rL{background:#C8102E}.td-fs i.rD{background:#8A8272}
 .td-fs .spz{color:inherit;background:rgba(0,0,0,.18);border-color:currentColor}
+.hz-go{display:block;margin-top:12px;padding:11px 14px;border-radius:999px;background:var(--red,#C8102E);color:#fff;text-align:center;font-weight:800;font-size:calc(14px*var(--fz,1))}
+.td-go{grid-column:1/-1;display:block;margin-top:10px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);text-align:center;font-weight:800;font-size:calc(14px*var(--fz,1))}
 .td-nx .td-tx>span{flex:1;min-width:0}.td-nx .td-tx small{flex-basis:100%}
 .td-nx .td-cd{font-family:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;font-weight:800;font-size:calc(13px*var(--fz,1));color:var(--redt);white-space:nowrap}
 /* 推しフィード（お気に入り選手のポスト） */
@@ -2348,7 +2350,8 @@ function tdResCard(r,label){ const hc=clubCol(r.ha==='H'?'アーセナル':r.o),
       '<span class="td-k">'+label+'<i>'+esc(r.c)+'</i></span>'+
       '<span class="td-vs">'+cIco(r.o)+'<b><span>'+esc(r.o)+'</span>'+tdL('戦',' ')+'</b><em>'+(r.ha==='H'?tdL('ホーム','Home'):tdL('アウェイ','Away'))+'</em></span>'+
       '<span class="td-when"><b>'+(r.ft?tdDate(r.ft,true):tdDate(r.d))+'</b> <span>'+tdL('試合終了','Full time')+'</span></span>'+
-      '<span class="td-fs">'+spV(r.d,'<b>'+esc(r.sc)+'</b><i class="r'+esc(r.r)+'">'+(r.r==='W'?tdL('勝','W'):r.r==='L'?tdL('敗','L'):tdL('分','D'))+'</i>')+'</span></a>'+
+      '<span class="td-fs">'+spV(r.d,'<b>'+esc(r.sc)+'</b><i class="r'+esc(r.r)+'">'+(r.r==='W'?tdL('勝','W'):r.r==='L'?tdL('敗','L'):tdL('分','D'))+'</i>')+'</span>'+
+      '<span class="td-go" data-noi18n>'+tdL('スコア・スタッツ・採点を見る ›','Score, stats & ratings ›')+'</span></a>'+
       momLine(r,href)+(typeof pvBubble==='function'?pvBubble('rate',r.d,href):''); }
 /* ===== 昨日のアーセナル（朝のダイジェスト）=====
    朝（日本時間4:00〜14:59）はホームの一番上に前日1日分のまとめを出し、夜は「今日のアーセナル」の下に1行で出す。
@@ -2588,9 +2591,9 @@ new MutationObserver(()=>wcInit()).observe(document.getElementById('view')||docu
 function hzHero(){ const u=nextMatch(), rc=tdRecent(u);
   const team=(n)=>'<div class="hz-tm">'+cIco(n)+'<b>'+esc(n)+'</b></div>';
   if(rc){ const r=rc.r, href=mLink(r.o,r.d)||'#fixtures', H=r.ha==='H';
-    return '<a class="hz hz-res" href="'+href+'"><div class="hz-top"><span class="hz-c">'+esc(r.c)+'</span><span>'+tdL('試合終了','Full time')+' · '+tdDate(r.d)+'</span></div>'+
+    return '<a class="hz hz-res" href="'+href+'"><div class="hz-top"><span class="hz-c">'+esc(r.c)+'</span><span>'+tdL('試合終了','Full time')+' · '+tdDate(r.ft||r.jst||r.d)+'</span></div>'+
       '<div class="hz-mid">'+team(H?'アーセナル':r.o)+'<div class="hz-ctr"><b class="hz-sc">'+spV(r.d,esc(r.sc))+'</b>'+(spHide(r.d)?'':'<em class="hz-r r'+esc(r.r)+'">'+(r.r==='W'?tdL('勝利','Win'):r.r==='L'?tdL('敗戦','Loss'):tdL('引き分け','Draw'))+'</em>')+'</div>'+team(H?r.o:'アーセナル')+'</div>'+
-      (u?'<div class="hz-bot"><span>'+tdL('次','Next')+'</span>'+cIco(u.o)+'<b>'+esc(u.o)+'</b><small>'+(u.jst?tdDate(u.jst,true):tdDate(u.d))+'</small></div>':'')+'</a>'+momLine(r,href)+(typeof pvBubble==='function'?pvBubble('rate',r.d,href):''); }
+      (u?'<div class="hz-bot"><span>'+tdL('次','Next')+'</span>'+cIco(u.o)+'<b>'+esc(u.o)+'</b><small>'+(u.jst?tdDate(u.jst,true):tdDate(u.d))+'</small></div>':'')+'<span class="hz-go" data-noi18n>'+tdL('スコア・スタッツ・採点を見る ›','Score, stats & ratings ›')+'</span></a>'+momLine(r,href)+(typeof pvBubble==='function'?pvBubble('rate',r.d,href):''); }
   if(!u) return '';
   const H=u.ha==='H', isToday=u.jst&&u.jst.slice(0,10)===ydKey(0);
   return '<a class="hz" href="#matchinfo"><div class="hz-top"><span class="hz-c">'+esc(u.c)+'</span><span>'+(isToday?tdL('今日の試合','Matchday'):tdL('次の試合','Next match'))+'</span></div>'+
