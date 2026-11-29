@@ -1458,7 +1458,11 @@ function hlBtn(club,d,ha,comp){
   if(jp) h+='<a class="hlb on" href="'+esc(jp.u)+'" target="_blank" rel="noopener">▶ ハイライトを見る（日本語）<small>YouTube｜'+jnm+'公式 ハイライト</small></a>';
   const jq=()=>{ const cn=jsrc==='wowow'?'UEFAチャンピオンズリーグ':/FA/.test(comp)?'FAカップ':'カラバオカップ', pair=ha==='A'?club+' アーセナル':'アーセナル '+club;
     return '<a class="hlb" href="https://www.youtube.com/results?search_query='+encodeURIComponent(pair+' ハイライト '+cn+' '+jnm)+'" target="_blank" rel="noopener">▶ 日本語ハイライトをYouTubeで探す<small>'+jnm+'公式の日本語ハイライトを検索</small></a>'; };
-  const ars=al.length?HL.filter(x=>x.src==='arsenal'&&x.h&&x.s===start&&((/^Arsenal/.test(x.h.trim()))===(ha!=='A'))&&(()=>{ const o=(/^Arsenal/.test(x.h.trim())?x.a:x.h).toLowerCase(); return al.some(z=>o.includes(z.toLowerCase())); })()):[];
+  // Arsenal公式は、この試合の動画と確かめられたものだけ出す（同じ相手・同じシーズンの別の試合を取り違えない）：
+  // 結果が入っていればタイトルのスコアが一致するもの。なければ投稿日が試合日の前日〜5日後のもの。どちらも確かめられなければ出さない
+  const rs=((typeof SEA!=='undefined'&&SEA&&SEA.results)||[]).find(r=>r.d===d&&r.o===club), osc=rs&&rs.sc?(ha==='A'?rs.sc.split('-').reverse().join('-'):rs.sc):'';
+  const hlOk=x=>{ const dt=x.p?(new Date(x.p+'T00:00:00Z').getTime()-t0)/86400e3:null; if(dt!=null&&(dt<-1||dt>5)) return false; return x.sc&&osc?x.sc===osc:dt!=null; };
+  const ars=al.length?HL.filter(x=>x.src==='arsenal'&&x.h&&x.s===start&&hlOk(x)&&((/^Arsenal/.test(x.h.trim()))===(ha!=='A'))&&(()=>{ const o=(/^Arsenal/.test(x.h.trim())?x.a:x.h).toLowerCase(); return al.some(z=>o.includes(z.toLowerCase())); })()):[];
   const av=ars.find(x=>!x.ext)||ars[0]||(al.length?HL.find(x=>x.src==='arsenal'&&!x.h&&x.p&&(()=>{ const dt=(new Date(x.p+'T00:00:00Z').getTime()-t0)/86400e3; return dt>=0&&dt<=3&&al.some(z=>x.t.toLowerCase().includes(z.toLowerCase())); })()):null);
   const ex=ars.find(x=>x.ext&&x!==av);
   if(av) h+='<a class="hlb on" href="'+esc(av.u)+'" target="_blank" rel="noopener">▶ 公式ハイライト（英語）<small>YouTube｜Arsenal 公式チャンネル</small></a>';
