@@ -1055,6 +1055,7 @@ html.svm-on{overflow:hidden}
 .td-fs i.rW{background:#1E7A46}.td-fs i.rL{background:#C8102E}.td-fs i.rD{background:#8A8272}
 .td-fs .spz{color:inherit;background:rgba(0,0,0,.18);border-color:currentColor}
 .hz-go{display:block;margin-top:12px;padding:11px 14px;border-radius:999px;background:var(--red,#C8102E);color:#fff;text-align:center;font-weight:800;font-size:calc(14px*var(--fz,1))}
+#rkc{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}#rkc .chip{flex:none;white-space:nowrap}
 .td-go{grid-column:1/-1;display:block;margin-top:10px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);text-align:center;font-weight:800;font-size:calc(14px*var(--fz,1))}
 .td-nx .td-tx>span{flex:1;min-width:0}.td-nx .td-tx small{flex-basis:100%}
 .td-nx .td-cd{font-family:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;font-weight:800;font-size:calc(13px*var(--fz,1));color:var(--redt);white-space:nowrap}
@@ -3361,7 +3362,8 @@ function clTableHTML(rows){
     '<div class="clkey"><span><i class="k1"></i>1〜8位：ベスト16へ</span><span><i class="k2"></i>9〜24位：プレーオフ</span><span><i class="k3"></i>25位以下：敗退</span></div>';
 }
 let RKC='';
-function rankSec(){ const H=SEA.posHist||{}; if(!H['アーセナル']) return ''; const others=SEA.table.map(r=>r.t).filter(t=>t!=='アーセナル'&&H[t]);
+function rankSec(){ const H=SEA.posHist||{}; if(!H['アーセナル']) return ''; const lr=((SEA.results||[]).slice(-1)[0]||{}).o, nx=(typeof nextMatch==='function'&&nextMatch()||{}).o, pri=[lr,nx].filter((t,i,a)=>t&&a.indexOf(t)===i),
+    others=pri.concat(SEA.table.map(r=>r.t).filter(t=>!pri.includes(t))).filter(t=>t!=='アーセナル'&&H[t]); /* 直近の対戦相手・次の対戦相手を先頭に、あとは順位順 */
   return '<h2 class="sec">POSITION <small>節ごとの順位の推移</small></h2><div class="mi-box">'+(others.length?'<div class="chips" id="rkc" style="margin-bottom:6px"><span class="chip'+(!RKC?' on':'')+'" data-v="">アーセナルのみ</span>'+others.map(t=>'<span class="chip'+(RKC===t?' on':'')+'" data-v="'+esc(t)+'">vs '+cName(t)+'</span>').join('')+'</div>':'')+
     rankChart(RKC?['アーセナル',RKC]:['アーセナル'])+'<div class="profas">緑帯＝CL圏（4位以内）・赤帯＝降格圏</div></div>'; }
 /* ===== プレミアリーグ・チャンピオンズリーグの全試合と、選手・チームのスタッツ =====
