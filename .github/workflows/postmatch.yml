@@ -1,0 +1,54 @@
+name: postmatch
+# 試合後の更新（tools/postmatch.py）。キックオフ120分後に ESPN で試合終了を確認し、スコア・スタッツ・スタメン/交代（採点の対象）を入れる。
+# 終了していなければ3分おきに再確認（最大キックオフ+300分）。そのあと +60分（2回目）と翌朝7:25 JST以降（3回目）に取り直す。
+# GitHub の cron は遅れる・間引かれることがあるので、次の出番が100分以内なら起動した実行の中で待つ（長い実行は予約が1本遅れても取りこぼさないため）。
+# 取りこぼしが心配なときは、外部のタイマー（Claude の定期タスクなど）から workflow_dispatch で起動してもよい。
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      day:
+        description: '試合日（YYYY-MM-DD）。空なら自動'
+        required: false
+      now:
+        description: '待たずにいまの ESPN で入れる（true）'
+        required: false
+        default: 'false'
+permissions:
+  contents: write
+concurrency:
+  group: postmatch
+  cancel-in-progress: false
+jobs:
+  postmatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update
+        id: get
+        env:
+          DAY: ${{ github.event.inputs.day }}
+          NOW: ${{ github.event.inputs.now }}
+        run: |
+          args=""
+          [ -n "$DAY" ] && args="$args --day $DAY"
+          [ "$NOW" = "true" ] && args="$args --now"
+          python3 tools/postmatch.py $args
+      - name: Cards（FPL と照合）
+        if: steps.get.outputs.updated == '1'
+        run: python3 tools/cards.py
+      - name: Commit
+        if: steps.get.outputs.updated == '1'
+        env:
+          STAGE: ${{ steps.get.outputs.stage }}
+          SCORE: ${{ steps.get.outputs.score }}
+        run: |
+          git config user.name "arsenal-archive-bot"
+          git config user.email "gooner1031@users.noreply.github.com"
+          git add matchstats.json season.json postmatch.json
+          git diff --cached --quiet && exit 0
+          git commit -m "試合後の更新（${STAGE}回目）：${SCORE}"
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*5)); done
+          exit 1
