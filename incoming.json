@@ -1471,7 +1471,7 @@
    "https://www.dailymail.com/sport/football/article-16324183/Inside-Arsenals-tifo-culture-Emirates-banner-years-PSG-semi-final-fell-flat-led-fans-taking-control-prepare-unveil-new-design-Sundays-showdown-Man-City.html"
   ],
   "img": [],
-  "f": 158,
+  "f": 159,
   "r": 5,
   "kx": [
    3
@@ -1567,7 +1567,7 @@
    "https://www.nytimes.com/athletic/7816513/2026/11/27/arsenal-saliba-arteta-city-raya/"
   ],
   "img": [],
-  "f": 52,
+  "f": 53,
   "r": 1,
   "kx": [
    3
@@ -1709,7 +1709,7 @@
    "https://www.arsenal.com/news/u18s-report-arsenal-7-1-bournemouth-azvX55B94CbO"
   ],
   "img": [],
-  "f": 36,
+  "f": 37,
   "r": 0,
   "og": {
    "u": "https://www.arsenal.com/news/u18s-report-arsenal-7-1-bournemouth-azvX55B94CbO",
@@ -1725,8 +1725,8 @@
    "https://www.arsenal.com/news/preview-arsenal-v-manchester-city-aXLun3X7jvs4"
   ],
   "img": [],
-  "f": 101,
-  "r": 5,
+  "f": 108,
+  "r": 6,
   "og": {
    "u": "https://www.arsenal.com/news/preview-arsenal-v-manchester-city-aXLun3X7jvs4",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/71b3aa976e68-arsenalpremierleaguefixture16x9homemancity.webp",
@@ -1741,7 +1741,7 @@
    "https://twitter.com/HandofArsenal/status/2126814331472097293"
   ],
   "img": [],
-  "f": 74,
+  "f": 75,
   "r": 1
  },
  {
@@ -1752,8 +1752,24 @@
    "https://www.nytimes.com/athletic/7814235/2026/11/29/rice-fernandez-anderson-why-arsenal-versus-manchester-city-is-the-battle-of-the-100m-midfielders/"
   ],
   "img": [],
-  "f": 8,
-  "r": 0,
+  "f": 27,
+  "r": 1,
   "ogx": 1
+ },
+ {
+  "id": "2127012885947953226",
+  "d": "2026-11-29 21:12",
+  "t": "【BBC 】（@SamiMokbel_BBC）\n​🧤 ダビド・ラヤ、マンチェスター・シティ戦出場へ最終メディカルチェック。\n​先週末のニューカッスル戦で肩を負傷したダビド・ラヤが、日曜日のマンチェスター・シティ戦に向けた最終メディカルチェックを受ける模様。負傷は神経系の問題とみられ、週後半に状態が改善して練習にも復帰しており、ゴーサインが出れば先発起用される見込みだ。https://www.bbc.com/sport/football/articles/cwdd1mvgv188o",
+  "u": [
+   "https://www.bbc.com/sport/football/articles/cwdd1mvgv188o"
+  ],
+  "img": [],
+  "f": 12,
+  "r": 0,
+  "og": {
+   "u": "https://www.bbc.com/sport/football/articles/cwdd1mvgv188o",
+   "img": "https://ichef.bbci.co.uk/ace/branded_sport/1200/cpsprodpb/a01d/live/2d053140-ebe1-11f1-8b3e-2f7fe53d3e04.jpg",
+   "t": "Arsenal news: David Raya awaits medical clearance to face Man City in Premier League"
+  }
  }
 ]
