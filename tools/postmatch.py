@@ -14,7 +14,7 @@
 選手の「採点」はサイト側（Cloudflare Worker）で、試合終了＝キックオフ115分後から受け付ける。ここで matchstats.json に
 スタメン・交代が入ることで、採点の対象選手が「出場選手」に確定する（それまでは lineup.json のスタメン＋ベンチ）。
 """
-import argparse, json, os, sys, time
+import argparse, json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -173,11 +173,91 @@ def due(m, state, now):
     return None, None
 
 
+# ---- ハイライト動画：スタッツを入れた（1回目の更新）あと、1時間ごとに最長24時間、Arsenal公式の動画を探す ----
+HL_EVERY = 60      # 確認の間隔（分）
+HL_UNTIL = 24      # 1回目の更新から何時間まで
+HL_WAIT = 20       # 次の確認までこの分数以内なら、起動した実行の中で待つ
+
+
+def hl_found(m, rec_sc, new_ids=None):
+    """highlights.json に、この試合と確かめられた Arsenal公式の動画があるか。照合は index.html の hlOk と同じ考え方：
+    タイトルのスコア（ホームが先）が結果と一致し、相手が合い、投稿日があれば試合日の前日〜5日後。"""
+    ko = datetime.fromisoformat(m['ko']).astimezone(timezone.utc)
+    ha = m.get('ha', 'H')
+    me, op = rec_sc.split('-')
+    want = (me, op) if ha != 'A' else (op, me)
+    words = [w.lower() for w in re.findall(r"[A-Za-z]{4,}", m.get('o_en', ''))]
+    for x in load('highlights.json', []) or []:
+        if x.get('src') != 'arsenal': continue
+        t = x.get('t', '')
+        mm = re.search(r'([A-Za-z .&\'-]+?)\s+vs\.?\s+([A-Za-z .&\'-]+?)\s*\((\d+)\s*[-–]\s*(\d+)', t)
+        if not mm: continue
+        h, a, hs, as_ = mm.group(1).strip(), mm.group(2).strip(), mm.group(3), mm.group(4)
+        if (hs, as_) != want: continue
+        mine_home = h.lower().startswith('arsenal')
+        if mine_home != (ha != 'A'): continue
+        opp = (a if mine_home else h).lower()
+        if words and not any(w in opp for w in words): continue
+        if not x.get('p') and new_ids is not None and x['id'] not in new_ids: continue   # 投稿日のない動画は、今回の取得で初めて見つかったものだけ（過去の試合の動画を取り違えない）
+        if x.get('p'):
+            dt = (datetime.fromisoformat(x['p']).replace(tzinfo=timezone.utc) - ko).total_seconds() / 86400
+            if dt < -1.5 or dt > 5: continue
+        return x
+    return None
+
+
+def highlights(a):
+    """戻り値：highlights.json を更新したら True。postmatch.json の hl に回数・最終確認・見つかった動画を記録"""
+    now = datetime.now(timezone.utc)
+    P = load('postmatch.json', {}) or {}
+    for d, st in sorted(P.items(), reverse=True):
+        if st.get('stage', 0) < 1 or 'at' not in st: continue
+        at = datetime.fromisoformat(st['at'])
+        if now > at + timedelta(hours=HL_UNTIL): continue
+        hl = st.setdefault('hl', {})
+        if hl.get('found'): continue
+        due = datetime.fromisoformat(hl['last']) + timedelta(minutes=HL_EVERY) if hl.get('last') else at + timedelta(minutes=HL_EVERY)
+        if not a.now:
+            wait = (due - now).total_seconds()
+            if wait > HL_WAIT * 60:
+                print('ハイライト：次は %s JST' % due.astimezone(JST).strftime('%m/%d %H:%M')); continue
+            if wait > 0:
+                print('ハイライト：%d 分待つ' % (wait // 60)); sys.stdout.flush(); time.sleep(wait)
+        m = next((x for x in (load('next.json', {}) or {}).get('matches', []) if x['d'] == d), None) or {}
+        S = (load('matchstats.json', {}) or {}).get(d, {})
+        m = dict(m, d=d, ko=m.get('ko') or (load('lineup.json', {}) or {}).get('ko') or '', ha=S.get('ha') or m.get('ha', 'H'),
+                 o_en=m.get('o_en') or (load('lineup.json', {}) or {}).get('o_en', ''))
+        if not m['ko'] or not S.get('sc'): continue
+        before = open(os.path.join(ROOT, 'highlights.json'), encoding='utf-8').read() if os.path.exists(os.path.join(ROOT, 'highlights.json')) else ''
+        ids0 = {x['id'] for x in (json.loads(before) if before else [])}
+        r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'fetch_highlights.py')], cwd=ROOT, capture_output=True, text=True)
+        print(r.stdout[-400:]); 
+        if r.returncode: print('fetch_highlights 失敗', r.stderr[-300:])
+        hl['n'] = hl.get('n', 0) + 1; hl['last'] = now.isoformat(timespec='seconds')
+        ids1 = {x['id'] for x in (load('highlights.json', []) or [])}
+        f = hl_found(m, S['sc'], ids1 - ids0)
+        if f: hl['found'] = f['id']; print('ハイライト見つかった：', f['t'][:80], f['u'])
+        else: print('ハイライト：まだ見つからない（%d回目）' % hl['n'])
+        if not a.dry:
+            save('postmatch.json', P, indent=1)
+        after = open(os.path.join(ROOT, 'highlights.json'), encoding='utf-8').read()
+        if a.dry:
+            open(os.path.join(ROOT, 'highlights.json'), 'w', encoding='utf-8').write(before); return False
+        return True
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--now', action='store_true', help='出番を待たずに、いまの ESPN の状態で入れる')
     ap.add_argument('--day'); ap.add_argument('--dry', action='store_true')
+    ap.add_argument('--hl', action='store_true', help='ハイライト動画の確認だけ行う（スタッツ・順位表は触らない）')
     a = ap.parse_args()
+    if a.hl:
+        up = highlights(a)
+        if up and os.environ.get('GITHUB_OUTPUT'):
+            with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write('hl=1\n')
+        return 0
     now = datetime.now(timezone.utc)
     m = find_match(now, a.day)
     if not m:
@@ -219,7 +299,7 @@ def main():
     save('matchstats.json', ms)
     save('season.json', add_result(m, dict(rec, et=et)), compact=True)
     P[m['d']] = {'stage': stage, 'at': state.get('at') if stage > 1 else datetime.now(timezone.utc).isoformat(timespec='seconds'),
-                 'last': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'espn': str(eid), 'o': m['o'], 'sc': rec['sc']}
+                 'last': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'espn': str(eid), 'o': m['o'], 'sc': rec['sc'], **({'hl': state['hl']} if state.get('hl') else {})}
     save('postmatch.json', P, indent=1)
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a') as f: f.write('updated=1\nstage=%d\nscore=%s\n' % (stage, rec['sc']))
