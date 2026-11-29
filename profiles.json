@@ -149,10 +149,8 @@
    },
    "off": "https://www.arsenal.com/men/players/william-saliba",
    "vid": {
-    "id": "4fJU3ifsVaQ",
-    "t": "William Saliba's first Arsenal interview | #SalibaSigns",
-    "d": "2019-07-25",
-    "k": "interview"
+    "id": "6riXBNdva4c",
+    "k": "welcome"
    },
    "sns": {
     "ig": "w.saliba4",
@@ -188,10 +186,10 @@
    },
    "off": "https://www.arsenal.com/men/players/gabrielmagalhaes",
    "vid": {
-    "id": "zYqDtj6JSYY",
-    "t": "🇧🇷 Gabriel Magalhaes' first Arsenal interview",
+    "id": "2ZmxTqnbTCE",
+    "t": "🇧🇷 SURPRISE! Gabriel Magalhaes joins The Arsenal! | The Group Chat with David Luiz & Willian",
     "d": "2020-09-01",
-    "k": "interview"
+    "k": "welcome"
    },
    "sns": {
     "x": "biel_m04",
@@ -680,10 +678,10 @@
    },
    "off": "https://www.arsenal.com/fixtures/men/players/martin-odegaard-aFG815b4qbiD",
    "vid": {
-    "id": "Gog2TKtBmQE",
-    "t": "Welcome to The Arsenal, Martin Odegaard | First Interview",
-    "d": "2021-01-27",
-    "k": "interview"
+    "id": "TS4SqprZS9A",
+    "t": "Welcome høme, Martin Ødegaard 👋 🇳🇴",
+    "d": "2021-08-20",
+    "k": "welcome"
    },
    "sns": {
     "ig": "odegaard.98",
@@ -724,10 +722,10 @@
    },
    "off": "https://www.arsenal.com/fixtures/men/players/eberechi-eze-aWlc50m8VG3W",
    "vid": {
-    "id": "RsEzSV3DCPk",
-    "t": "BEHIND THE SCENES | Ebere Eze's first day at The Arsenal ❤",
-    "d": "2025-08-26",
-    "k": "bts"
+    "id": "2oKLeI64aHE",
+    "t": "Welcome home, Ebere Eze ✊",
+    "d": "2025-08-23",
+    "k": "welcome"
    },
    "sns": {
     "x": "EbereEze10",
@@ -846,10 +844,10 @@
     ]
    },
    "vid": {
-    "id": "SfTiECmQVhY",
-    "t": "BEHIND THE SCENES | Christos Tzolis' first day as an Arsenal player 🎥",
-    "d": "2026-07-25",
-    "k": "bts"
+    "id": "jM6r1B-SSkg",
+    "t": "CHRISTOS TZOLIS IS A GUNNER ✍",
+    "d": "2026-07-23",
+    "k": "welcome"
    },
    "sns": {
     "ig": "christostzolis",
@@ -926,7 +924,13 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "L",
-   "ht": 193
+   "ht": 193,
+   "vid": {
+    "id": "l8r9jXtzh7Y",
+    "t": "Welcome to The Arsenal, Kai Havertz! #shorts",
+    "d": "2023-06-28",
+    "k": "welcome"
+   }
   },
   "Viktor Gyökeres": {
    "no": 14,
