@@ -4756,7 +4756,7 @@ function pvPredForm(d,o){ const S=PV[d], I=pvIn(d), u=nextMatch(), home=!u||u.ha
     C.map(x=>'<div class="pvg">'+esc(x[0])+'</div><div class="pvchips">'+x[1].map(chip).join('')+'</div>').join('')+'</div>'+
     '<button type="button" class="pvgo'+(S.pred.mine?' gh':'')+'" onclick="pvSendPred(\''+d+'\')">'+(S.pred.mine?SL('予想を更新','Update prediction'):SL('この予想で送信','Submit prediction'))+'</button>'+
     (PVERR[d+'p']?'<p class="pvn pverr">'+esc(PVERR[d+'p'])+'</p>':'')+
-    '<p class="pvn"><b>'+pvNum(S.pred.n)+SL('人','')+'</b>'+SL('が予想済み・みんなの予想はキックオフ後に公開',' predictions so far · revealed at kick-off')+'<br>'+(S.pred.mine?SL('送信済み（キックオフまで変えられます）','Saved (you can change it until kick-off)'):SL('ログイン不要・この端末から1つだけ（送り直すと上書き）','No login · one per device (resubmitting overwrites)'))+'</p>'+(S.pred.mine?pvShBtn('pred',d):''); }
+    pvDist(S)+'<p class="pvn"><b>'+pvNum(S.pred.n)+SL('人','')+'</b>'+SL('が予想済み',' predictions so far')+'<br>'+(S.pred.mine?SL('送信済み（キックオフまで変えられます）','Saved (you can change it until kick-off)'):SL('ログイン不要・この端末から1つだけ（送り直すと上書き）','No login · one per device (resubmitting overwrites)'))+'</p>'+(S.pred.mine?pvShBtn('pred',d):''); }
 /* 受付前（キックオフの24時間より前）：いつから予想できるかを案内する */
 function pvOpenAt(ms){ const t=new Date(ms+9*3600e3), mo=t.getUTCMonth()+1, da=t.getUTCDate(), hh=String(t.getUTCHours()).padStart(2,'0'), mm=String(t.getUTCMinutes()).padStart(2,'0');
   if(!SPEN) return mo+'月'+da+'日 '+hh+':'+mm+'（日本時間）';
@@ -4946,7 +4946,7 @@ function pvShDrawPred(o,P,ico){ const W=1200,H=675, cv=document.createElement('c
     x+=pvShPill(c,x,y-23,SL('スコア','Score')+(o.res.ex?' ○':' ×'),o.res.ex,P)+10; x+=pvShPill(c,x,y-23,SL('勝敗','Result')+(o.res.oc?' ○':' ×'),o.res.oc,P)+10;
     if(o.res.sp) pvShPill(c,x,y-23,SL('得点者','Scorer')+(o.res.sh.length?' ○':' ×'),o.res.sh.length>0,P);
     if(o.res.exP!=null) pvTx(c,SL('スコア的中 ','Exact score ')+o.res.exP+'%','900 24px '+PVF.j,P.ink2,W-72,y,{bl:'middle',al:'right'}); }
-  else pvTx(c,o.phase==='open'||o.phase==='early'?SL('みんなの予想はキックオフ後に公開','Everyone’s picks revealed at kick-off')+(o.n?SL('・'+pvNum(o.n)+'人が予想中',' · '+pvNum(o.n)+' predictions so far'):'')
+  else pvTx(c,o.phase==='open'||o.phase==='early'?SL('みんなの予想は試合前から見られます','Everyone’s picks are visible before kick-off')+(o.n?SL('・'+pvNum(o.n)+'人が予想中',' · '+pvNum(o.n)+' predictions so far'):'')
       :SL('結果が出たら答え合わせ','Checked once the result is in'),'700 26px '+PVF.j,P.ink2,72,y,{bl:'middle',max:W-144});
   pvShFoot(c,P,W,H,ico); return cv; }
 

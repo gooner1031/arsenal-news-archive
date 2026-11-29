@@ -71,9 +71,9 @@ async function getState(env, m, dev) {
   ]);
   const out = { m, now, ko: info.ko, ft: ph.ft || null, close: ph.close || null, opens: ph.opens || null };
 
-  // 予想：締切前は人数だけ。締切後は分布、結果が入れば的中
-  const predAgg = await cached('pred-' + m + '-' + (ph.pred === 'open' || ph.pred === 'early' ? 'n' : info.final ? 'f' + info.final.h + info.final.a + info.final.scorers.join(',') : 'c'), 30, async () => {
-    if (ph.pred === 'open' || ph.pred === 'early') {
+  // 予想：受付前は人数だけ。受付中から分布を公開（キックオフ前でも見られる）、結果が入れば的中
+  const predAgg = await cached('pred-' + m + '-' + (ph.pred === 'early' ? 'n' : ph.pred === 'open' ? 'o' : info.final ? 'f' + info.final.h + info.final.a + info.final.scorers.join(',') : 'c'), 30, async () => {
+    if (ph.pred === 'early') {
       const c = await env.DB.prepare('SELECT COUNT(*) AS n FROM pred WHERE m = ?').bind(m).first();
       return { n: c ? c.n : 0 };
     }
