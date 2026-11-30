@@ -1791,8 +1791,8 @@
    "https://www.arsenal.com/news/goalscorer-timber-on-crazy-chaotic-game-against-city-aMxxp0G91NAx"
   ],
   "img": [],
-  "f": 55,
-  "r": 1,
+  "f": 56,
+  "r": 2,
   "kx": [
    3
   ],
@@ -1810,7 +1810,7 @@
    "https://www.arsenal.com/news/artetas-mixed-emotions-after-battling-back-against-city-alax78R3mnVq"
   ],
   "img": [],
-  "f": 30,
+  "f": 32,
   "r": 0,
   "kx": [
    3
@@ -1829,7 +1829,7 @@
    "https://www.nytimes.com/athletic/7814595/2026/11/29/arsenal-man-city-haaland-timber-havertz-fernandez/"
   ],
   "img": [],
-  "f": 66,
+  "f": 67,
   "r": 3,
   "kx": [
    3
@@ -1921,8 +1921,8 @@
    "https://www.football.london/arsenal-fc/key-pro-ref-error-emerges-34983991"
   ],
   "img": [],
-  "f": 41,
-  "r": 3,
+  "f": 46,
+  "r": 4,
   "og": {
    "u": "https://www.football.london/arsenal-fc/key-pro-ref-error-emerges-34983991",
    "img": "https://i2-prod.football.london/article34983990.ece/ALTERNATES/s1200d/0_GettyImages-2307388322.jpg",
@@ -1937,12 +1937,28 @@
    "https://www.fourfourtwo.com/competition/henry-winter-the-premier-league-have-to-step-in-amid-manchester-city-refereeing-conspiracies"
   ],
   "img": [],
-  "f": 14,
+  "f": 16,
   "r": 1,
   "og": {
    "u": "https://www.fourfourtwo.com/competition/henry-winter-the-premier-league-have-to-step-in-amid-manchester-city-refereeing-conspiracies",
    "img": "https://cdn.mos.cms.futurecdn.net/vkKij5GgEnjhrQjRm75tGK-2560-80.jpg",
    "t": "HENRY WINTER: The Premier League have to step in amid Manchester City refereeing conspiracies"
+  }
+ },
+ {
+  "id": "2127536068404933072",
+  "d": "2026-12-01 07:51",
+  "t": "【BBC 】（@SamiMokbel_BBC）\n​🚨 ジョシュ・クロエンケ共同会長がアーセナルの練習場を訪問、移籍戦略会議に出席\n​米国への帰国前にロンドン・コルニーを訪れ、今後の移籍市場に向けたスカッド編成の実行計画について説明を受けた模様。ミケル・アルテタ監督とスポーティングディレクターのアンドレア・ベルタは、今後2回の移籍市場で特に攻撃の左サイドを中心とした前線の強化を望んでいるほか、一部選手の売却も検討しているという。https://www.bbc.com/sport/football/articles/cmvg2vj6ljj1o",
+  "u": [
+   "https://www.bbc.com/sport/football/articles/cmvg2vj6ljj1o"
+  ],
+  "img": [],
+  "f": 3,
+  "r": 0,
+  "og": {
+   "u": "https://www.bbc.com/sport/football/articles/cmvg2vj6ljj1o",
+   "img": "https://ichef.bbci.co.uk/ace/branded_sport/1200/cpsprodpb/a1cf/live/9a72f3d0-ecd5-11f1-9a25-b9be7adf4eca.jpg",
+   "t": "Arsenal chief Kroenke attends transfer summit at Hertfordshire base"
   }
  }
 ]
