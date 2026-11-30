@@ -1760,6 +1760,12 @@ nwSave();
 const PREVD=NW.c.news;
 // 推しフィードの既読の基準（fav）。この機能より前からの利用者は、ニュースの基準から始める
 if(NW.s.fav==null){ NW.s.fav=NW.c.news; NW.c.fav=NW.c.news; nwSave(); } else if(NW.c.fav==null){ NW.c.fav=NW.s.fav; nwSave(); }
+// 掲示板の既読の基準（board・ミリ秒。サーバーの時刻と比べる）。初めての人は今の時点から始める（NEWは出ない）
+if(NW.s.board==null){ NW.s.board=Date.now(); NW.c.board=NW.s.board; nwSave(); } else if(NW.c.board==null){ NW.c.board=NW.s.board; nwSave(); }
+const NWB={now:0,th:null};
+// 掲示板の一覧を1回読んで、メニューの赤い点に使う（サーバー側で30秒使い回し）。読めなければ何も出さない
+function nwBoard(){ if(typeof pvApi!=='function') return; pvApi().then(api=>api?fetch(api+'/api/board'):null).then(r=>r&&r.ok?r.json():null).then(j=>{ if(j&&j.threads){ NWB.now=j.now; NWB.th=j.threads; nwDots(); } }).catch(()=>{}); }
+const nwBdNew=t=>t.last>NW.c.board;
 const isNew=p=>p.d>PREVD;
 // 試合結果の基準はデータが届いてから決める（初回は最新の結果まで見たことにする）
 function nwMx(){ if(NW.s.mx==null&&typeof SEA!=='undefined'&&SEA&&SEA.results){ const L=SEA.results.map(r=>r.d).filter(d=>!NW.mx0||d<NW.mx0).sort(); NW.s.mx=NW.c.mx=L.length?L[L.length-1]:''; delete NW.mx0; nwSave(); } }
@@ -1774,14 +1780,16 @@ function nwDots(){ if(!META) return; nwMx();
     transfers:(()=>{ try{ return trBuild().some(r=>r.last>NW.s.tr); }catch(e){ return false; } })(),
     matches:!!(SEA&&SEA.results&&SEA.results.some(r=>r.d>NW.s.mx)),
     fun:(()=>{ try{ const q=todayQuiz(); return !!q&&qState().last!==q.key&&NW.s.fun.slice(0,10)<nwQuizKey(); }catch(e){ return false; } })(),
+    board:!!(NWB.th&&NWB.th.some(t=>t.last>NW.s.board)),
     feed:(()=>{ try{ return fdPosts().some(p=>fdNew(p,NW.s.fav)); }catch(e){ return false; } })()};
-  const hr={latest:'#latest',transfers:'#transfers',matches:'#calendar',fun:'#fun',feed:'#feed'};
+  const hr={board:'#board',latest:'#latest',transfers:'#transfers',matches:'#calendar',fun:'#fun',feed:'#feed'};
   document.querySelectorAll('#mnav a[data-t]').forEach(a=>a.classList.toggle('nwdot',!!has[a.dataset.t]));
   Object.keys(hr).forEach(k=>{ const a=document.querySelector('.drawer a[href="'+hr[k]+'"]'); if(a) a.classList.toggle('nwdot',!!has[k]); }); }
 // 開いたセクションを「見た」にする（NEWマーク自体はこの訪問中は残る）
 function nwSeen(h){ const now=NWF(Date.now()); let k=null;
   if(h==='latest'||h==='new') k='news'; else if(h==='transfers'||/^tr-/.test(h)) k='tr'; else if(h==='fun') k='fun'; else if(h==='feed') k='fav';
   if(k) NW.s[k]=now;
+  if(h==='board') NW.s.board=Math.max(NWB.now||0,Date.now());
   if(h==='calendar'||h==='fixtures'||h==='matches'||h==='matchinfo'){ nwMx(); const L=(SEA&&SEA.results||[]).map(r=>r.d).sort(); if(L.length) NW.s.mx=L[L.length-1]; }
   nwSave(); nwDots(); }
 /* ---- JST today ---- */
@@ -4515,6 +4523,7 @@ Promise.all([FIRSTP,fetch('meta.json').then(r=>r.json()),fetch('season.json').th
   if(RESTGO) RESTGO(); // 描画の処理中も回線を遊ばせない
   route();
   svBoot();
+  nwBoard(); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) nwBoard(); });
   // 後から届いたポストを合流して今の画面を描き直す（移籍トラッカーの集計も作り直す）
   const setPosts=np=>{ POSTS=np; TRC=null; const y=window.scrollY; route(); window.scrollTo(0,y); };
   const fullD=PART?FULLP.then(full=>{ if(Array.isArray(full)&&full.length) setPosts(mergeIncoming(full,META,inc||[])); }).catch(()=>{}):Promise.resolve();
@@ -5531,13 +5540,20 @@ function bdHead(){ return '<div class="dhead fun"><div class="grp">★ BOARD</di
 function bdRules(){ return SL('選手・審判・ほかの人への誹謗中傷、個人情報、宣伝は書かないでください。リンクは貼れません。管理人が確認し、削除することがあります。','No abuse toward players, referees or other fans, no personal information, no ads. Links are not allowed. The admin reviews comments and may remove them.'); }
 
 /* --- 一覧 --- */
+// 通知タブ：「すべて」と「新着」（前回の訪問より後に、新しいスレッドか書き込みがあったもの）。基準は NW.c.board（訪問中は変わらない）
+const bdNewN=j=>j.threads.filter(nwBdNew).length;
+const bdShown=j=>NWB.tab==='new'?j.threads.filter(nwBdNew):j.threads;
+function bdNewBar(j){ const n=bdNewN(j);
+  return '<div class="chips bdtabs" style="margin:0 0 10px"><span class="chip'+(NWB.tab==='new'?'':' on')+'" onclick="bdTab(\'all\')">'+SL('すべて','All')+'</span><span class="chip'+(NWB.tab==='new'?' on':'')+'" onclick="bdTab(\'new\')">🔔 '+SL('新着','New')+(n?' <b style="color:#DB0007">'+n+'</b>':'')+'</span></div>'+
+    (NWB.tab==='new'&&!n?'<div class="bdempty">'+SL('前回から新しい書き込みはありません。','Nothing new since your last visit.')+'</div>':''); }
+function bdTab(k){ NWB.tab=k; if(BD.list&&location.hash==='#board') vBoard(); }
 function vBoard(){ V().innerHTML='<div data-noi18n id="bdv">'+bdHead()+'<div id="bdlist"><div class="bdempty">'+SL('読み込み中…','Loading…')+'</div></div></div>'; bdStop();
   bdCall('/api/board').then(j=>{ if(location.hash!=='#board') return; const el=document.getElementById('bdlist'); if(!el) return;
     if(!j.threads){ el.innerHTML='<div class="bdempty">'+(j.status===0?SL('掲示板は準備中です。','The board is not available yet.'):SL('読み込めませんでした。時間をおいてお試しください。','Could not load. Please try again later.'))+'</div>'; return; }
-    BD.list=j; el.innerHTML=(bdKey()?'<div class="bdbar">🔑 '+SL('管理人モード','Admin mode')+'<a href="#board-admin">'+SL('確認待ち・管理','Review / manage')+'</a></div>':'')+
+    BD.list=j; NWB.now=j.now; NWB.th=j.threads; nwDots(); el.innerHTML=(bdKey()?'<div class="bdbar">🔑 '+SL('管理人モード','Admin mode')+'<a href="#board-admin">'+SL('確認待ち・管理','Review / manage')+'</a></div>':'')+
       '<a class="pvgo" href="#board-'+(bdKey()?'admin':'new')+'" style="display:block;box-sizing:border-box;text-align:center;text-decoration:none;margin:0 0 12px">＋ '+SL('スレッドを立てる','Start a thread')+'</a>'+
-      (j.threads.length?'<div class="bdl">'+j.threads.map(t=>{ const end=t.kind==='poll'?!bdOpen(t,j.now):t.locked;
-        return '<a class="bdt'+(end&&!t.pin?' end':'')+'" href="#board-'+t.id+'">'+bdKind(t,j.now)+'<div class="bdtt">'+esc(bdTitle(t))+'</div><div class="bdm">'+(t.kind==='poll'?'<span>🗳 '+SL(pvNum(t.nv)+'票',pvNum(t.nv)+' votes')+'</span>':'')+(t.nocom?'':'<span>💬 '+SL(pvNum(t.nc)+'件',pvNum(t.nc))+'</span>')+(t.nc?'<span>'+SL('最新 ','Latest ')+bdAgo(t.last,j.now)+'</span>':'')+'</div></a>'; }).join('')+'</div>'
+      bdNewBar(j)+(j.threads.length?'<div class="bdl">'+bdShown(j).map(t=>{ const end=t.kind==='poll'?!bdOpen(t,j.now):t.locked;
+        return '<a class="bdt'+(end&&!t.pin?' end':'')+'" href="#board-'+t.id+'">'+bdKind(t,j.now)+'<div class="bdtt">'+(nwBdNew(t)?'<span class="nb">NEW</span> ':'')+esc(bdTitle(t))+'</div><div class="bdm">'+(t.kind==='poll'?'<span>🗳 '+SL(pvNum(t.nv)+'票',pvNum(t.nv)+' votes')+'</span>':'')+(t.nocom?'':'<span>💬 '+SL(pvNum(t.nc)+'件',pvNum(t.nc))+'</span>')+(t.nc?'<span>'+SL('最新 ','Latest ')+bdAgo(t.last,j.now)+'</span>':'')+'</div></a>'; }).join('')+'</div>'
         :'<div class="bdempty">'+SL('まだスレッドがありません。','No threads yet.')+'</div>')+
       '<p class="bdnote">'+SL('スレッドは誰でも立てられます。コメントと投票もログインなしでできます。保存するのは、ニックネーム・本文・時刻・端末ごとのランダムな番号・元に戻せない形にしたIPアドレスだけです（連投や荒らしを防ぐため）。削除の依頼は','Anyone can start a thread. You can also comment and vote without logging in. We store only your nickname, text, time, a random per-device number and an irreversibly hashed IP address (to prevent spam and abuse). To request removal, use ')+'<a href="#contact">CONTACT</a>'+SL('へ。','.')+'</p>'; }); }
 
@@ -5594,7 +5610,7 @@ function bdSend(id){ const I=BD.in[id]; bdIn(id); BD.err=''; BD.msg=''; const bo
   (bdKey()?bdAdm('say',{t:id,name:name,body:body,re:re}):bdCall('/api/board/post',{t:id,dev:pvDev(),name:name,body:body,re:re})).then(j=>{ if(!j.ok){ BD.err=bdE(j); if(j.status===404) I.re=null; return bdPaint(id); } I.re=null;
     try{ localStorage.setItem('ana-bdn',name); }catch(e){} I.body=''; const S=BD.T[id]; j.com.mine=true;
     if(j.st===0){ S.coms.unshift(j.com); S.t.nc++; BD.msg=SL('書き込みました。','Posted.'); } else { (S.wait=S.wait||[]).unshift(j.com); BD.msg=SL('受け付けました。管理人の確認後に表示されます。','Received. It will appear after the admin checks it.'); }
-    bdPaint(id); }); }
+    NW.s.board=Math.max(NWB.now||0,Date.now()); nwSave(); nwDots(); bdPaint(id); }); }
 function bdRe(id,c){ const S=BD.T[id], I=BD.in[id], x=c&&S.coms.find(k=>k.id===c); bdIn(id); I.re=x?{id:x.id,name:bdNm(x)}:null; BD.err=''; BD.msg=''; bdPaint(id); if(x){ const b=document.getElementById('bdbody'); if(b){ b.scrollIntoView({block:'center',behavior:'smooth'}); b.focus({preventScroll:true}); } } }
 function bdJump(c){ const el=document.getElementById('bdc-'+c); if(!el) return; el.scrollIntoView({block:'center',behavior:'smooth'}); el.classList.add('hit'); setTimeout(()=>el.classList.remove('hit'),1600); }
 function bdMore(id){ const S=BD.T[id], last=S.coms[S.coms.length-1]; if(!last) return; bdCall('/api/board/t?id='+id+'&before='+last.id).then(j=>{ if(!j.coms) return; const ids=new Set(S.coms.map(c=>c.id)); S.coms=S.coms.concat(j.coms.filter(c=>!ids.has(c.id))); S.more=j.more; bdPaint(id); }); }
