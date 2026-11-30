@@ -1,7 +1,7 @@
 {
 "note": "tools/now_club.py が自動で作るファイル。手で直すときは tools/now_club.json の fix に書く",
 "src": "Wikipedia (en) infobox, CC BY-SA 4.0",
-"asof": "2026-11-28",
+"asof": "2026-11-30",
 "players": {
 "Aaron Ramsdale": {
 "st": "club",
@@ -243,7 +243,7 @@
 "c": "Al-Hilal",
 "y": "2026",
 "ars": "2019–2026",
-"upd": "2026-10-23",
+"upd": "2026-11-28",
 "u": "https://en.wikipedia.org/wiki/Gabriel_Martinelli",
 "cJ": "アル・ヒラル"
 },
@@ -261,7 +261,7 @@
 "c": "Betis",
 "y": "2023",
 "ars": "2013–2022",
-"upd": "2026-11-21",
+"upd": "2026-11-28",
 "u": "https://en.wikipedia.org/wiki/H%C3%A9ctor_Beller%C3%ADn",
 "cJ": "レアル・ベティス"
 },
@@ -289,7 +289,7 @@
 "c": "Porto",
 "y": "2026",
 "ars": "2023–2026",
-"upd": "2026-11-08",
+"upd": "2026-11-29",
 "u": "https://en.wikipedia.org/wiki/Jakub_Kiwior",
 "cJ": "ポルト"
 },
@@ -334,7 +334,7 @@
 "c": "Celtic",
 "y": "2025",
 "ars": "2019–2025",
-"upd": "2026-11-21",
+"upd": "2026-11-29",
 "u": "https://en.wikipedia.org/wiki/Kieran_Tierney",
 "cJ": "セルティック"
 },
@@ -378,7 +378,7 @@
 "c": "Stevenage",
 "y": "2026",
 "ars": "2020–2023",
-"upd": "2026-11-24",
+"upd": "2026-11-28",
 "u": "https://en.wikipedia.org/wiki/Matt_Smith_%28footballer%2C_born_2000%29",
 "cJ": "スティーヴネイジ"
 },
@@ -409,7 +409,7 @@
 "c": "Fenerbahçe",
 "y": "2026",
 "ars": "2018–2022",
-"upd": "2026-11-21",
+"upd": "2026-11-29",
 "u": "https://en.wikipedia.org/wiki/Matteo_Guendouzi",
 "cJ": "フェネルバフチェ"
 },
@@ -475,7 +475,7 @@
 "c": "Lille",
 "y": "2025",
 "ars": "2012–2018",
-"upd": "2026-11-21",
+"upd": "2026-11-28",
 "u": "https://en.wikipedia.org/wiki/Olivier_Giroud",
 "cJ": "リール"
 },
@@ -514,7 +514,7 @@
 "c": "Deportivo A Coruña",
 "y": "2026",
 "ars": "2018–2022",
-"upd": "2026-11-21",
+"upd": "2026-11-29",
 "u": "https://en.wikipedia.org/wiki/Pierre-Emerick_Aubameyang",
 "cJ": "デポルティボ・ラ・コルーニャ"
 },
