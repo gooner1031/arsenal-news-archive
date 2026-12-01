@@ -29,8 +29,8 @@
 "srcEn": "Sky Sports, BBC, Wikipedia etc. (checked in 2+ sources)"
 },
 "nextmatch": {
-"t": "2026-11-30T03:56+09:00",
-"h": "9fa28c0848e7",
+"t": "2026-12-01T16:07+09:00",
+"h": "62b7f01fe2fb",
 "f": "season.json",
 "ja": "次の試合（会場・相手の直近成績・過去の対戦）",
 "en": "Next match (venue, opponent form, head-to-head)",
@@ -47,8 +47,8 @@
 "srcEn": "Premier League (appointments), transfermarkt, worldfootball.net etc."
 },
 "matchstats": {
-"t": "2026-11-30T03:47+09:00",
-"h": "f9f6b512b092",
+"t": "2026-12-01T16:07+09:00",
+"h": "6de9ebbe1f7c",
 "f": "matchstats.json",
 "ja": "試合スタッツ・今季の選手スタッツ",
 "en": "Match stats & season player stats",
@@ -706,8 +706,8 @@
 "h": "c248b61458f4"
 },
 "ms:2026-11-29": {
-"t": "2026-11-30T03:47+09:00",
-"h": "273107312b1f"
+"t": "2026-12-01T16:07+09:00",
+"h": "50a879953f16"
 }
 }
 }
