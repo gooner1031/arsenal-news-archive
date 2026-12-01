@@ -1810,8 +1810,8 @@
    "https://www.arsenal.com/news/artetas-mixed-emotions-after-battling-back-against-city-alax78R3mnVq"
   ],
   "img": [],
-  "f": 34,
-  "r": 1,
+  "f": 35,
+  "r": 0,
   "kx": [
    3
   ],
@@ -1844,8 +1844,8 @@
    "https://www.nytimes.com/athletic/7821999/2026/11/29/arsenal-man-city-penalty-maresca/"
   ],
   "img": [],
-  "f": 32,
-  "r": 1,
+  "f": 33,
+  "r": 2,
   "ogx": 1
  },
  {
@@ -1921,7 +1921,7 @@
    "https://www.football.london/arsenal-fc/key-pro-ref-error-emerges-34983991"
   ],
   "img": [],
-  "f": 52,
+  "f": 53,
   "r": 5,
   "og": {
    "u": "https://www.football.london/arsenal-fc/key-pro-ref-error-emerges-34983991",
@@ -1953,7 +1953,7 @@
    "https://www.bbc.com/sport/football/articles/cmvg2vj6ljj1o"
   ],
   "img": [],
-  "f": 65,
+  "f": 70,
   "r": 3,
   "og": {
    "u": "https://www.bbc.com/sport/football/articles/cmvg2vj6ljj1o",
@@ -1969,7 +1969,7 @@
    "https://www.nytimes.com/athletic/7825323/2026/11/30/man-city-arsenal-penalty-decision/"
   ],
   "img": [],
-  "f": 34,
+  "f": 37,
   "r": 1,
   "ogx": 1
  }
