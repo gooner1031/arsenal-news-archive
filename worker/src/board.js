@@ -77,9 +77,10 @@ export async function thread(env, id, dev, before) {
 
 const banned = async (env, dev, iph) => !!(await env.DB.prepare('SELECT k FROM bban WHERE k = ? OR k = ?').bind(dev, iph).first());
 
-async function notify(env, ctx, msg) {
+// 管理人のスマホへの通知（ntfy.sh）。link を省くと管理画面、渡すとそのスレッドが開く
+async function notify(env, ctx, msg, link) {
   if (!env.NTFY_TOPIC) return;
-  const p = fetch('https://ntfy.sh/' + encodeURIComponent(env.NTFY_TOPIC), { method: 'POST', body: msg, headers: { Title: 'Arsenal News Archive', Tags: 'speech_balloon', Click: env.SITE + '#board-admin' } }).catch(() => {});
+  const p = fetch('https://ntfy.sh/' + encodeURIComponent(env.NTFY_TOPIC), { method: 'POST', body: msg, headers: { Title: 'Arsenal News Archive', Tags: 'speech_balloon', Click: env.SITE + (link || '#board-admin') } }).catch(() => {});
   if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
 }
 
@@ -112,7 +113,11 @@ export async function post(env, ctx, b, iph, admin) {
     .bind(t, dev, iph, chk.name, chk.body, chk.st, admin ? 1 : 0, chk.why, now).run();
   const id = r.meta && r.meta.last_row_id;
   if (par) await env.DB.prepare('INSERT OR REPLACE INTO bre (c, re) VALUES (?, ?)').bind(id, par.id).run();
-  if (chk.st === 0) await recount(env, t); else await notify(env, ctx, '掲示板：確認待ちのコメントが1件あります（' + th.title + '）');
+  if (chk.st === 0) {
+    await recount(env, t);
+    // 公開されたコメントも管理人に知らせる（管理人自身の書き込みは除く）
+    if (!admin) await notify(env, ctx, '掲示板：新しい書き込み（' + th.title + '）\n' + (chk.name ? chk.name + '：' : '') + excerpt(chk.body), '#board-' + t);
+  } else await notify(env, ctx, '掲示板：確認待ちのコメントが1件あります（' + th.title + '）');
   return { ok: true, st: chk.st, com: { id, name: chk.name, body: chk.body, adm: !!admin, ts: now, re: par ? reRow(par.id, par) : undefined } };
 }
 
@@ -133,7 +138,10 @@ export async function create(env, ctx, b, iph) {
     .bind(v.kind, v.tag, v.title, '', v.body, '', v.opts ? JSON.stringify(v.opts) : null, v.close, v.late, v.hold ? 2 : 0, now, now).run();
   const id = r.meta && r.meta.last_row_id;
   await env.DB.prepare('INSERT INTO bown (t, dev, iph, why, ts) VALUES (?, ?, ?, ?, ?)').bind(id, dev, iph, v.why, now).run();
-  if (v.hold) await notify(env, ctx, '掲示板：確認待ちのスレッドが1件あります（' + v.title + '）'); else await drop('board-list');
+  if (v.hold) await notify(env, ctx, '掲示板：確認待ちのスレッドが1件あります（' + v.title + '）'); else {
+    await drop('board-list');
+    await notify(env, ctx, '掲示板：新しいスレッドが立ちました（' + v.title + '）', '#board-' + id);
+  }
   return { ok: true, id, hold: !!v.hold };
 }
 
