@@ -2514,7 +2514,21 @@
    "u": "https://www.dailymail.com/sport/football/article-16335159/aaron-ramsdale-championship-drop-arsenal.html?ns_mchannel=rss&ns_campaign=1490&ito=social-twitter_dailymailsport",
    "img": "https://i.dailymail.com/1s/2026/12/01/08/112825851-0-image-m-29_1796113936731.jpg",
    "t": "Aaron Ramsdale speaks out on drop from title-chaser to FOURTH-CHOICE"
-  }
+  },
+  "k": [
+   3,
+   14
+  ],
+  "p": [
+   27
+  ],
+  "c": [
+   28
+  ],
+  "so": [
+   3
+  ],
+  "rv": 1
  },
  {
   "id": "2127738118992511340",
@@ -2530,6 +2544,15 @@
    "u": "https://arsenalyouth.wordpress.com/2026/12/01/u16-prospect-jaden-maghoma-relishing-midfield-role-for-arsenal-u18s/",
    "img": "https://arsenalyouth.wordpress.com/wp-content/uploads/2026/12/img_8177.jpg",
    "t": "U16 prospect Jaden Maghoma relishing midfield role for Arsenal U18s"
-  }
+  },
+  "k": [
+   7
+  ],
+  "p": [
+   225
+  ],
+  "c": [],
+  "so": [],
+  "rv": 1
  }
 ]
