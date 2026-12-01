@@ -9,7 +9,27 @@
   "img": [],
   "f": 164,
   "r": 8,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   6,
+   8,
+   7,
+   24
+  ],
+  "p": [
+   32,
+   13,
+   20,
+   213
+  ],
+  "c": [
+   15
+  ],
+  "so": [
+   2,
+   17
+  ],
+  "rv": 1
  },
  {
   "id": "2123551118290759930",
@@ -21,7 +41,21 @@
   "img": [],
   "f": 75,
   "r": 1,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   0,
+   16
+  ],
+  "p": [
+   65
+  ],
+  "c": [
+   40
+  ],
+  "so": [
+   2
+  ],
+  "rv": 1
  },
  {
   "id": "2123551926344409500",
@@ -33,7 +67,21 @@
   "img": [],
   "f": 168,
   "r": 5,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   8,
+   5,
+   3
+  ],
+  "p": [
+   4
+  ],
+  "c": [],
+  "so": [
+   2,
+   17
+  ],
+  "rv": 1
  },
  {
   "id": "2123559747186307564",
@@ -45,7 +93,27 @@
   "img": [],
   "f": 130,
   "r": 4,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   16,
+   15,
+   9
+  ],
+  "p": [
+   2,
+   23,
+   17,
+   42,
+   4,
+   6,
+   0
+  ],
+  "c": [],
+  "so": [
+   0,
+   36
+  ],
+  "rv": 1
  },
  {
   "id": "2123615415192694853",
@@ -59,13 +127,23 @@
   "r": 9,
   "ovr": 1,
   "k": [
-   3
+   3,
+   6
   ],
   "og": {
    "u": "https://sports.yahoo.com/articles/mykhailo-mudryk-reveals-former-agent-203041002.html?guccounter=1",
    "img": "https://s.yimg.com/lo/mysterio/api/43822e0e216ee831423858e9a38e80a2bc140d6d3c176c17460acfc4b9e8a943/lightyear_networkapi/resizefill_w1200_h675%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Froundtable_sports_arsenal_fc_183%2F194f7b276572ecf306fb3e0ec3271c32.jpg",
    "t": "Mykhailo Mudryk Reveals How His Former Agent Prevented Him From Joining Arsenal"
-  }
+  },
+  "p": [
+   57
+  ],
+  "c": [
+   0,
+   45
+  ],
+  "so": [],
+  "rv": 1
  },
  {
   "id": "2123616275540971697",
@@ -79,7 +157,17 @@
   "r": 3,
   "k": [
    3
-  ]
+  ],
+  "p": [
+   57
+  ],
+  "c": [
+   0
+  ],
+  "so": [
+   4
+  ],
+  "rv": 1
  },
  {
   "id": "2123723179931910311",
@@ -94,7 +182,29 @@
   "kx": [
    3
   ],
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   19,
+   21,
+   22,
+   16
+  ],
+  "p": [
+   0,
+   5,
+   1,
+   18,
+   2,
+   4
+  ],
+  "c": [
+   6
+  ],
+  "so": [
+   0,
+   36
+  ],
+  "rv": 1
  },
  {
   "id": "2123749223170740651",
@@ -109,7 +219,22 @@
   "kx": [
    3
   ],
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   24,
+   3,
+   17
+  ],
+  "p": [
+   0,
+   39
+  ],
+  "c": [],
+  "so": [
+   0,
+   36
+  ],
+  "rv": 1
  },
  {
   "id": "2123769357180555622",
@@ -125,7 +250,25 @@
    "u": "https://www.arsenal.com/news/five-big-moments-from-the-international-break-aKfY12o5DIGs",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/9a52363e637f-singapore-singapore-bruno-guimarc3a3es-of-brazil-leads-the-team-out-prior-to-t.webp",
    "t": "Five big moments from the international break"
-  }
+  },
+  "k": [
+   8
+  ],
+  "p": [
+   4,
+   26,
+   17,
+   37,
+   13,
+   42,
+   12,
+   6
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2124054408908730769",
@@ -137,7 +280,24 @@
   "img": [],
   "f": 105,
   "r": 2,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   19,
+   3,
+   10
+  ],
+  "p": [
+   26,
+   0
+  ],
+  "c": [
+   6
+  ],
+  "so": [
+   2,
+   17
+  ],
+  "rv": 1
  },
  {
   "id": "2124107646676688911",
@@ -153,7 +313,23 @@
    "u": "https://www.arsenal.com/news/preview-newcastle-united-v-arsenal-aSvdm5s8P3nk",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/2d38ae41200b-arsenalpremierleaguefixture16x9homealt.webp",
    "t": "Preview: Newcastle United v Arsenal"
-  }
+  },
+  "k": [
+   19,
+   10
+  ],
+  "p": [
+   4,
+   2,
+   0
+  ],
+  "c": [
+   6
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2124262160801112381",
@@ -172,7 +348,24 @@
    "u": "https://www.arsenal.com/news/every-word-from-artetas-post-newcastle-press-conference-aop8h7I5pgzE",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/fe5ec41ace4a-newcastle-upon-tyne-england-mikel-arteta-manager-of-arsenal-looks-on-before-the.webp",
    "t": "Every word from Arteta's post-Newcastle press conference"
-  }
+  },
+  "k": [
+   20,
+   3,
+   21
+  ],
+  "p": [
+   0,
+   23,
+   26
+  ],
+  "c": [
+   6
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2124333492763062723",
@@ -1715,7 +1908,25 @@
    "u": "https://www.arsenal.com/news/u18s-report-arsenal-7-1-bournemouth-azvX55B94CbO",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/689594643ac2-gettyimages-2302863144.webp",
    "t": "U18s report: Arsenal 7-1 Bournemouth"
-  }
+  },
+  "k": [
+   7,
+   2,
+   20
+  ],
+  "p": [
+   174,
+   183,
+   170,
+   193
+  ],
+  "c": [
+   14
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2126804533850648937",
@@ -1731,7 +1942,28 @@
    "u": "https://www.arsenal.com/news/preview-arsenal-v-manchester-city-aXLun3X7jvs4",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/71b3aa976e68-arsenalpremierleaguefixture16x9homemancity.webp",
    "t": "Preview: Arsenal v Manchester City"
-  }
+  },
+  "k": [
+   19,
+   22,
+   21,
+   10
+  ],
+  "p": [
+   20,
+   23,
+   1,
+   18,
+   6,
+   4
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2126820460025503865",
@@ -1742,7 +1974,18 @@
   ],
   "img": [],
   "f": 81,
-  "r": 1
+  "r": 1,
+  "k": [
+   22
+  ],
+  "p": [
+   23
+  ],
+  "c": [],
+  "so": [
+   9
+  ],
+  "rv": 1
  },
  {
   "id": "2127004913427513669",
@@ -1754,7 +1997,27 @@
   "img": [],
   "f": 60,
   "r": 3,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   4,
+   19,
+   15
+  ],
+  "p": [
+   2,
+   15,
+   0,
+   157,
+   220,
+   221
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   0
+  ],
+  "rv": 1
  },
  {
   "id": "2127012885947953226",
@@ -1770,7 +2033,22 @@
    "u": "https://www.bbc.com/sport/football/articles/cwdd1mvgv188o",
    "img": "https://ichef.bbci.co.uk/ace/branded_sport/1200/cpsprodpb/a01d/live/2d053140-ebe1-11f1-8b3e-2f7fe53d3e04.jpg",
    "t": "Arsenal news: David Raya awaits medical clearance to face Man City in Premier League"
-  }
+  },
+  "k": [
+   22,
+   21
+  ],
+  "p": [
+   23
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   6,
+   7
+  ],
+  "rv": 1
  },
  {
   "id": "2127069634532933816",
@@ -1781,7 +2059,21 @@
   ],
   "img": [],
   "f": 85,
-  "r": 2
+  "r": 2,
+  "k": [
+   21,
+   22,
+   3
+  ],
+  "p": [
+   0,
+   2
+  ],
+  "c": [],
+  "so": [
+   40
+  ],
+  "rv": 1
  },
  {
   "id": "2127164209108828287",
@@ -1800,7 +2092,21 @@
    "u": "https://www.arsenal.com/news/goalscorer-timber-on-crazy-chaotic-game-against-city-aMxxp0G91NAx",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/9f6b609b1489-london-england-jurrien-timber-of-arsenal-gestures-during-the-premier-league-2026.webp",
    "t": "Goalscorer Timber on \"crazy, chaotic game\" against City"
-  }
+  },
+  "k": [
+   3,
+   20
+  ],
+  "p": [
+   17
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2127172300932014385",
@@ -1819,7 +2125,21 @@
    "u": "https://www.arsenal.com/news/artetas-mixed-emotions-after-battling-back-against-city-alax78R3mnVq",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/bf63b719c8bf-london-england-enzo-maresca-manager-of-manchester-city-and-mikel-arteta-manager.webp",
    "t": "Arteta's mixed emotions after battling back against City"
-  }
+  },
+  "k": [
+   3,
+   20
+  ],
+  "p": [
+   0
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2127173495146848431",
@@ -1834,7 +2154,32 @@
   "kx": [
    3
   ],
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   20,
+   4,
+   3,
+   2
+  ],
+  "p": [
+   12,
+   17,
+   0,
+   157,
+   2,
+   35,
+   26,
+   222
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   0,
+   51,
+   36
+  ],
+  "rv": 1
  },
  {
   "id": "2127174015144059190",
@@ -1846,7 +2191,21 @@
   "img": [],
   "f": 33,
   "r": 2,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   14
+  ],
+  "p": [
+   12,
+   222
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   0
+  ],
+  "rv": 1
  },
  {
   "id": "2127175243584458800",
@@ -1861,7 +2220,22 @@
   "kx": [
    3
   ],
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   3,
+   14
+  ],
+  "p": [
+   220,
+   12
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   2
+  ],
+  "rv": 1
  },
  {
   "id": "2127175686389723495",
@@ -1876,7 +2250,22 @@
   "kx": [
    3
   ],
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   12,
+   14
+  ],
+  "p": [
+   58,
+   12
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   2
+  ],
+  "rv": 1
  },
  {
   "id": "2127177199765840240",
@@ -1892,7 +2281,28 @@
    "u": "https://www.theguardian.com/football/2026/nov/29/arsenal-manchester-city-premier-league-match-report",
    "img": "https://i.guim.co.uk/img/media/eff060b479a0a243ad9bcdbefd8a7747b0b9da6c/928_450_3003_2403/master/3003.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=32d9da067a3d516811da9475fb42b703",
    "t": "Timber earns Arsenal dramatic draw with Manchester City before late VAR controversy"
-  }
+  },
+  "k": [
+   20,
+   2
+  ],
+  "p": [
+   17,
+   6,
+   12,
+   2,
+   0,
+   157,
+   58,
+   221
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   18
+  ],
+  "rv": 1
  },
  {
   "id": "2127178174287270321",
@@ -1911,7 +2321,25 @@
    "u": "https://www.theguardian.com/football/2026/nov/29/arsenal-manchester-city-viktor-gyokeres-handball-penalty-premier-league",
    "img": "https://i.guim.co.uk/img/media/8dbbaeb3b9e513843a6a283e585aeb067bdae22c/624_424_1005_804/master/1005.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=ba6892a9a2cac8a06a8e18bdf26dcfc6",
    "t": "Gyökeres hands us the perfect finale to a Premier League age of rage classic | Barney Ronay"
-  }
+  },
+  "k": [
+   15,
+   20
+  ],
+  "p": [
+   12,
+   0,
+   2,
+   15
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   18,
+   85
+  ],
+  "rv": 1
  },
  {
   "id": "2127336038310051865",
@@ -1927,7 +2355,29 @@
    "u": "https://www.football.london/arsenal-fc/key-pro-ref-error-emerges-34983991",
    "img": "https://i2-prod.football.london/article34983990.ece/ALTERNATES/s1200d/0_GettyImages-2307388322.jpg",
    "t": "Pro Ref error emerges as Josh Kroenke schedules crucial Arsenal transfer meeting"
-  }
+  },
+  "k": [
+   0,
+   17,
+   22
+  ],
+  "p": [
+   64,
+   0,
+   2,
+   12,
+   166,
+   43
+  ],
+  "c": [
+   1,
+   19
+  ],
+  "so": [
+   30,
+   49
+  ],
+  "rv": 1
  },
  {
   "id": "2127387896697307363",
@@ -1943,7 +2393,21 @@
    "u": "https://www.fourfourtwo.com/competition/henry-winter-the-premier-league-have-to-step-in-amid-manchester-city-refereeing-conspiracies",
    "img": "https://cdn.mos.cms.futurecdn.net/vkKij5GgEnjhrQjRm75tGK-2560-80.jpg",
    "t": "HENRY WINTER: The Premier League have to step in amid Manchester City refereeing conspiracies"
-  }
+  },
+  "k": [
+   15,
+   14
+  ],
+  "p": [
+   12
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   75
+  ],
+  "rv": 1
  },
  {
   "id": "2127536068404933072",
@@ -1959,7 +2423,23 @@
    "u": "https://www.bbc.com/sport/football/articles/cmvg2vj6ljj1o",
    "img": "https://ichef.bbci.co.uk/ace/branded_sport/1200/cpsprodpb/a1cf/live/9a72f3d0-ecd5-11f1-9a25-b9be7adf4eca.jpg",
    "t": "Arsenal chief Kroenke attends transfer summit at Hertfordshire base"
-  }
+  },
+  "k": [
+   17,
+   0,
+   9
+  ],
+  "p": [
+   64,
+   0,
+   19
+  ],
+  "c": [],
+  "so": [
+   6,
+   7
+  ],
+  "rv": 1
  },
  {
   "id": "2127564550606311523",
@@ -1971,6 +2451,25 @@
   "img": [],
   "f": 44,
   "r": 1,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   14,
+   3
+  ],
+  "p": [
+   12,
+   157,
+   222,
+   220,
+   8,
+   20
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   0
+  ],
+  "rv": 1
  }
 ]
