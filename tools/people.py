@@ -196,6 +196,8 @@ ROWS = [
  ('academy','キャダク・オニール',"Ceadach O'Neill",["Ceadach O'Neill"]),
  ('academy','ジェイデン・オバ','Jayden Oba',['Jayden Oba']),
  ('academy','テオ・オダジ＝ウクエク','Theo Odaji-Ukueku',['Theo Odaji-Ukueku']),
+ ('academy','マイロ・バーナード','Mylo Bernard',['マイロ・バーナード', 'Mylo Bernard']),
+ ('academy','ヴィンセント・ジョセフ','Vincent Joseph',['ヴィンセント・ジョセフ', 'Vincent Joseph']),
  ('academy','ジョシュ・オグナイケ','Joshua Ogunnaike',['ジョシュ・オグンナイケ', 'オグナイケ', 'オグンナイケ', 'Joshua Ogunnaike']),
  ('academy','ハビーブ・オグンネイエ','Habeeb Ogunneye',['ハビブ・オグンネイェ', 'ハビーブ・オグンネイ', 'オグンネイェ', 'オグンネイエ', 'Habeeb Ogunneye']),
  ('academy','アブラハム・オウス＝ギャシ','Abraham Owusu-Gyasi',['Abraham Owusu-Gyasi']),
