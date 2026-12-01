@@ -30,7 +30,7 @@
 },
 "nextmatch": {
 "t": "2026-12-01T16:07+09:00",
-"h": "62b7f01fe2fb",
+"h": "da909c20f0a9",
 "f": "season.json",
 "ja": "次の試合（会場・相手の直近成績・過去の対戦）",
 "en": "Next match (venue, opponent form, head-to-head)",
@@ -38,8 +38,8 @@
 "srcEn": "BBC, ESPN, 11v11.com etc. (checked in 2+ sources)"
 },
 "referee": {
-"t": "2026-12-01T16:06+09:00",
-"h": "36b0fc3baabf",
+"t": "2026-12-01T16:07+09:00",
+"h": "6a682fffa78f",
 "f": "season.json",
 "ja": "主審と直近のアーセナル戦",
 "en": "Referee & recent Arsenal matches",
@@ -92,8 +92,8 @@
 "srcEn": "arsenal.com, Wikipedia, BBC, Sky Sports etc."
 },
 "milestones": {
-"t": "2026-11-24T10:41+09:00",
-"h": "6981cba29485",
+"t": "2026-12-01T16:07+09:00",
+"h": "217ec4f9771e",
 "f": "milestones.json",
 "ja": "記念試合（プレミアリーグ出場数）",
 "en": "Milestones (Premier League appearances)",
@@ -119,8 +119,8 @@
 "srcEn": "arsenal.com 2026/27 U21 squad list"
 },
 "academystats": {
-"t": "2026-11-25T07:22+09:00",
-"h": "bc580944671f",
+"t": "2026-12-01T16:07+09:00",
+"h": "123b18200d75",
 "f": "academystats.json",
 "ja": "アカデミーの今季成績",
 "en": "Academy season stats",
