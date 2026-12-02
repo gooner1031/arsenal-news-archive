@@ -248,6 +248,7 @@ body.menu-open .drawer{transform:none}body.menu-open .drawer-bg{opacity:1;pointe
 .hist .hr{margin-top:10px}.hist .hr>span{display:block;font-family:"Barlow Condensed";font-size:calc(12px*var(--fz,1));color:var(--fg-9a9080);font-weight:700;letter-spacing:.08em}.hist .hr p{margin:2px 0 0;font-size:calc(13px*var(--fz,1));font-weight:700;color:#fff;line-height:1.5}
 .hist .hpath{margin-top:4px;border-left:2px solid #3A342B;padding-left:12px}.hist .hpath>div{position:relative;font-size:calc(13px*var(--fz,1));font-weight:700;color:#fff;line-height:1.5;padding:2px 0}.hist .hpath>div i{position:absolute;left:-17px;top:9px;width:8px;height:8px;border-radius:50%;background:#FF4D4D}
 .hist .hsrc{margin-top:10px;font-size:calc(11px*var(--fz,1));color:var(--fg-8a8070);text-align:right}.hist .hsrc a{color:#FF8A8A}
+.hist .hstory{border-top:1px solid #3A342B;margin-top:10px;padding-top:12px}.hist .hsi{margin-top:10px}.hist .hsi b{display:block;font-size:calc(13.5px*var(--fz,1));font-weight:800;color:#F1DFA8;line-height:1.5}.hist .hsi p{margin:3px 0 0;font-size:calc(13px*var(--fz,1));line-height:1.7;color:#E8E0D2;font-weight:500}.hist .prw>p.hon{font-size:calc(12.5px*var(--fz,1));line-height:1.6}
 .ast{margin:14px 0 4px;background:var(--bg-221e19);border-radius:10px;padding:12px 14px}.ast .hh{font-family:Anton,sans-serif;font-size:calc(15px*var(--fz,1));letter-spacing:.06em;color:#FF4D4D}.ast .hh small{font-family:inherit;font-size:calc(12px*var(--fz,1));color:var(--fg-9a9080);margin-left:6px;letter-spacing:0}
 .ast table{width:100%;border-collapse:collapse;margin-top:8px;font-size:calc(12.5px*var(--fz,1));color:#fff}.ast th{font-family:"Barlow Condensed";font-size:calc(12.5px*var(--fz,1));font-weight:700;letter-spacing:.06em;color:var(--fg-9a9080);text-align:center;padding:4px 2px;border-bottom:1px solid #3A342B}.ast th:first-child,.ast td:first-child{text-align:left}
 .ast td{padding:7px 2px;text-align:center;font-weight:700;border-bottom:1px solid #3A342B}.ast td b{font-family:"Barlow Condensed";font-size:calc(18px*var(--fz,1))}.ast td small{display:block;font-size:calc(11px*var(--fz,1));color:var(--fg-9a9080);font-weight:600}.ast tr.tot td{border-bottom:0;color:#FF8A8A}
@@ -2716,7 +2717,12 @@ function snsRow(o,inl){
   return '<'+tg+' class="sns'+(inl?' in':'')+'">'+(s.x?a('https://x.com/'+encodeURIComponent(s.x),X,'',s.x):'')+(s.ig?a('https://www.instagram.com/'+encodeURIComponent(s.ig)+'/',IG,'Instagram',s.ig):'')+'</'+tg+'>';
 }
 /* 選手プロフィール。トップチーム一覧(profiles.json)に無い選手は、U21登録リスト(academy.json)の国籍・背番号・経歴で補う */
-function prOf(e){ const p=PROF&&PROF.players&&PROF.players[e]; if(p) return p; const a=ACAD&&ACAD.players&&ACAD.players.find(x=>x.e===e);
+/* OB・レジェンドの経歴とエピソード（legends.json。手で書く。書き方は README の「レジェンドの経歴・エピソード」）。
+   nat＝国籍、rec＝アーセナル通算 [日本語,English]、hon＝アーセナルでの主なタイトル [[日本語,English],…]、
+   hist＝{bio,debut,first,path,story:[[見出し,本文],…],en:{同じ項目の英語}}。英語表示では hist.en を使う。 */
+let LEG=null; const LEGP=fetch('legends.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ LEG=j; return j; });
+function legOf(e){ return (LEG&&LEG.players&&LEG.players[e])||null; }
+function prOf(e){ const p=PROF&&PROF.players&&PROF.players[e]; if(p) return p; const l=legOf(e); if(l) return l; const a=ACAD&&ACAD.players&&ACAD.players.find(x=>x.e===e);
   return a?{no:a.no||'',nat:a.nat||'',hist:a.hist,off:a.off,acad:1}:null; }
 /* 選手ページの見出し（背番号・名前・ラベル・ボタン）。o＝{grp,no,name,en,cnt,chips,act} */
 function pHero(o){ const ch=(o.chips||[]).filter(Boolean);
@@ -2737,15 +2743,16 @@ function conTxt(c){ const m=/^([A-Z][a-z]{2}) (\d{4})$/.exec(c||''), k=m?MON3.in
   return '<span data-noi18n>'+SL(m[2]+'年'+(k+1)+'月まで',esc(c))+'</span>'+(left?'<small class="mvs" data-noi18n>'+left+'</small>':''); }
 function bdayTxt(b){ const [y,m,d]=b.split('-').map(Number), a=ageFrom(b); return '<span data-noi18n>'+SL(y+'年'+m+'月'+d+'日（'+a+'歳）',d+' '+MON3[m-1]+' '+y+' ('+a+')')+'</span>'; }
 /* プロフィールの箱：紹介文 → 1行ずつの一覧 → デビュー・経歴（折りたたみ）。rows＝[[日本語,English,HTML],…] */
-function pCard(rows,h,off){ h=h||{}; rows=rows.filter(r=>r&&r[2]);
+function pCard(rows,h,off,src){ h=h||{}; if(SPEN&&h.en) h=Object.assign({},h,h.en); rows=rows.filter(r=>r&&r[2]);
+  const story=(h.story||[]).length?'<div class="hstory"><div class="hh">STORY'+(SPEN?'':' <small>エピソード</small>')+'</div>'+h.story.map(x=>'<div class="hsi"><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></div>').join('')+'</div>':'';
   const hr=[]; if(h.debut) hr.push(['Debut｜デビュー',esc(h.debut)]); if(h.first) hr.push(['First goal｜初ゴール',esc(h.first)]);
   const path=(h.path||[]).length?'<div class="hr"><span>Career｜経歴</span><div class="hpath">'+h.path.map(x=>'<div><i></i>'+esc(x)+'</div>').join('')+'</div></div>':'';
-  if(!rows.length&&!hr.length&&!path&&!h.bio) return '';
+  if(!rows.length&&!hr.length&&!path&&!h.bio&&!story) return '';
   const more=hr.map(r=>'<div class="hr"><span>'+r[0]+'</span><p>'+r[1]+'</p></div>').join('')+path;
   return '<div class="hist"><div class="hh">PROFILE'+(SPEN?'':' <small>プロフィール</small>')+'</div>'+(h.bio?'<p class="hbio">'+esc(h.bio)+'</p>':'')+
     rows.map(r=>'<div class="prw"><span data-noi18n>'+SL(r[0],r[1])+'</span><p>'+r[2]+'</p></div>').join('')+
-    (more?'<details class="hmore"><summary data-noi18n>'+SL('デビュー・経歴を見る','Debut & career')+'</summary>'+more+'</details>':'')+
-    ((h.bio||more)?'<div class="hsrc">出典：アーセナル公式サイトほか'+(off?'｜<a href="'+esc(off)+'" target="_blank" rel="noopener">公式プロフィール ↗</a>':'')+'</div>':'')+'</div>'; }
+    story+(more?'<details class="hmore"><summary data-noi18n>'+SL('デビュー・経歴を見る','Debut & career')+'</summary>'+more+'</details>':'')+
+    ((h.bio||more||story)?(src||'<div class="hsrc">出典：アーセナル公式サイトほか'+(off?'｜<a href="'+esc(off)+'" target="_blank" rel="noopener">公式プロフィール ↗</a>':'')+'</div>'):'')+'</div>'; }
 /* 市場価値（profiles.json の mv＝{eur:百万ユーロ, asof:"YYYY-MM-DD"か"YYYY-MM", u:出典ページ}）。Transfermarkt の推定値を手で入れる。
    ポンドと円の目安は profiles.json 直下の mvGbp（1ユーロ＝何ポンド）・mvJpy（1ユーロ＝何円）があるときだけ出す（入力時点のレート）。mv が無い選手は行ごと出さない。 */
 function mvEur(v){ return v>=1?'€'+(+v.toFixed(1))+'m':'€'+Math.round(v*1000)+'k'; }
@@ -2767,9 +2774,12 @@ const FOOTJ={R:['右','Right'],L:['左','Left'],B:['両足','Both']};
 function bioSrc(){ const d=/^(\d{4})-(\d{2})/.exec((PROF&&PROF.bioAsof)||''); return '<small class="mvs" data-noi18n>'+SL('プレミアリーグ公式','Premier League official')+(d?SL('・'+d[1]+'年'+(+d[2])+'月時点',' · '+MON3[+d[2]-1]+' '+d[1]):'')+'</small>'; }
 function bioRows(pr){ const f=FOOTJ[pr.ft], h=+pr.ht>0?+pr.ht:0;
   return [['背番号','Shirt number',pr.no?'<span data-noi18n>'+esc(pr.no)+'</span>':''],['身長','Height',h?'<span data-noi18n>'+h+'cm</span>'+(f?'':bioSrc()):''],['利き足','Preferred foot',f?'<span data-noi18n>'+SL(f[0],f[1])+'</span>'+bioSrc():'']]; }
-function profCard(P){ const pr=prOf(P.e)||{}, b=BDAY[P.e];
-  return pCard([['生年月日','Born',b?bdayTxt(b):''],['国籍','Nationality',pr.nat?(FLAG[pr.nat]?'<span class="flag">'+FLAG[pr.nat]+'</span> ':'')+esc(pr.nat):''],...bioRows(pr),
-    ['契約','Contract',pr.contract&&pr.contract!=='—'?conTxt(pr.contract)+(pr.note?'<small>'+esc(pr.note)+'</small>':''):''],['市場価値','Market value',mvRow(pr)],['加入動画','Signing video',vidRow(pr)],['SNS','SNS',snsRow(pr,1)]],pr.hist,pr.off); }
+function legSrc(P){ const d=nowOf(P.e), u=d&&d.u;
+  return '<div class="hsrc" data-noi18n>'+SL('出典：アーセナル公式サイト・','Sources: arsenal.com, ')+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">Wikipedia ↗</a>':'Wikipedia')+SL('ほか',' and others')+'｜<a href="#contact-'+((location.hash||'').slice(1).replace(/[^A-Za-z0-9_-]/g,'')||'home')+'">'+SL('間違いを指摘','Report an error')+'</a></div>'; }
+function profCard(P){ const pr=prOf(P.e)||{}, b=BDAY[P.e], lg=legOf(P.e)===pr;
+  return pCard([['生年月日','Born',b?bdayTxt(b):''],['国籍','Nationality',pr.nat?(FLAG[pr.nat]?'<span class="flag">'+FLAG[pr.nat]+'</span> ':'')+esc(pr.nat):''],
+    ['アーセナル通算','Arsenal career',lg&&pr.rec?'<span data-noi18n>'+esc(SL(pr.rec[0],pr.rec[1]))+'</span>':''],['主なタイトル','Honours at Arsenal',lg&&(pr.hon||[]).length?'<span data-noi18n>'+pr.hon.map(x=>esc(SL(x[0],x[1]))).join('<br>')+'</span>':''],...bioRows(pr),
+    ['契約','Contract',pr.contract&&pr.contract!=='—'?conTxt(pr.contract)+(pr.note?'<small>'+esc(pr.note)+'</small>':''):''],['市場価値','Market value',mvRow(pr)],['加入動画','Signing video',vidRow(pr)],['SNS','SNS',snsRow(pr,1)]],pr.hist,pr.off,lg?legSrc(P):''); }
 const POSJ={GK:'GK',DF:'DF',MF:'MF',FW:'FW'};
 function ageFrom(b){ if(!b) return null; const [y,m,d]=b.split('-').map(Number), t=JST(); return t.y-y-((t.m<m||(t.m===m&&t.d<d))?1:0); }
 function acadList(q){
@@ -2854,6 +2864,7 @@ function nowBody(P){ const d=nowOf(P.e); if(!d) return '';
 function vPerson(i){
   const P=META.people[i]; if(!P) return vHome();
   if(P.g==='アカデミー'){ const j=((ACAD&&ACAD.players)||[]).findIndex(x=>x.e===P.e); if(j>=0) return vAcad(j); } // アカデミー選手はアカデミーのページ（プロフィール・今季成績＋ポスト）
+  if(!LEG&&!(PROF&&PROF.players&&PROF.players[P.e])){ const H=location.hash; LEGP.then(j=>{ if(j&&j.players&&j.players[P.e]&&location.hash===H) route(); }); } // レジェンドの経歴が後から読めたら描き直す
   const base=POSTS.filter(p=>(p.p||[]).includes(i));
   const co={}; base.forEach(p=>(p.p||[]).forEach(j=>{if(j!==i) co[j]=(co[j]||0)+1;}));
   const rel=Object.keys(co).map(Number).sort((a,b)=>co[b]-co[a]).slice(0,10);

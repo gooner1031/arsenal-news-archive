@@ -16,6 +16,12 @@
 - サイトでは選手ページの「NOW｜現在の所属」（index.html の `nowBox()`）と、選手一覧の行に出る。退団の時期と移籍金は transfers.json から出す。日本語名の無いクラブは英語のまま出る。
 - 新しく people に足した選手は、次の実行で自動的に対象になる。読み取りを変えたら `python3 tools/test_now_club.py`（通信なし）。
 
+## レジェンドの経歴・エピソード（legends.json）
+- 「OB・レジェンド」の人のページに、紹介文・アーセナル通算・主なタイトル・「STORY｜エピソード」・デビューと経歴を出す（index.html の `legOf()`・`pCard()`・`profCard()`）。手で書くファイル。
+- 名前は meta.json の people の英語表記（`e`）と同じにする。`nat`＝国籍、`rec`＝アーセナル通算 `[日本語, English]`、`hon`＝アーセナルでの主なタイトル `[[日本語, English], …]`、`hist`＝`bio`（紹介文）・`debut`・`first`（初ゴール）・`path`（経歴）・`story`（`[[見出し, 本文], …]`）。`hist.en` に同じ項目の英語を入れる（英語表示ではこちらを使う）。無い項目は出ない。
+- 書くのはアーセナル公式サイトと英語版 Wikipedia で確認できた事実だけ（推測で埋めない）。出場数・得点はアーセナル公式の数字。今の所属や肩書きは nowclub.json の「NOW｜現在の所属」に任せ、ここには書かない。
+- 現役選手（profiles.json）は今までどおり profiles.json の `hist` に書く。両方にある名前は profiles.json を優先する。
+
 ## 加入動画（profiles.json の vid）
 - 選手ページのプロフィールに「加入動画」の行を出す（index.html の `vidRow()`）。動画は埋め込まず、YouTube へのリンクにする。
 - profiles.json の各選手に `"vid":{"id":"YouTubeの動画ID","t":"動画タイトル","d":"YYYY-MM-DD（公開日。分からなければ省略可）","k":"welcome|interview|bts"}` を手で入れる。`k` は表示名（welcome＝加入発表／interview＝初インタビュー／bts＝加入初日の舞台裏）。
