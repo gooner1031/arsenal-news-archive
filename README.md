@@ -314,3 +314,10 @@
 - `note`（例：`New deal agreed in principle (Nov 2026)`）は日本語表示では `conNote()` が日本語にする。決まった言い回し（New deal agreed in principle / Extension agreed / New deal signed / New N-year deal agreed）以外はそのまま出るので、新しい言い回しを使うときは `conNote()` に足す。
 - 「契約のポスト N件」は、直近半年のポストのうち種類が「契約」でその選手が付いているものの数。
 - 新契約が正式発表されたら `contract` を手で直す（自動では変わらない）。
+
+## 移籍の噂の選手のプロフィール（rumors.json）
+- `tools/rumor_profiles.py` が、meta.json の people のうち「他クラブ選手・移籍候補」の人について、英語版 Wikipedia の選手ページ冒頭の情報欄から生年月日・身長・今のクラブ（ローン中なら所属元）・フル代表の通算を取り、`rumors.json` に書く。キー不要。手で編集しない。`tools/now_club.py` の読み取りを使い回している。
+- サイトでは選手ページの「PROFILE｜移籍の噂の選手」の箱（index.html の `rumBox()`）に出す。年齢は生年月日から毎日計算する。出場・ゴールは「今のクラブでの通算」（今季だけの数字ではない）。ローン中の選手は出場・ゴールを出さない。
+- 設定は `tools/rumor_profiles.json`。`title`＝Wikipedia のページ名が選手名と違う人（同名の別人がいる選手。生年月日の無い情報欄は別人とみなして載せない）／`ja`＝クラブの英語名→日本語名（サイトのクラブ名と同じ表記に。`tools/now_club.json` の `ja` も使う）／`natJ`＝代表の日本語名／`skip`・`fix`（手での上書き）。日本語名の無いクラブ・代表は実行ログに出る。取れなかった項目は入れず、取れなかった選手は前回の値を残す。
+- 新しく「他クラブ選手・移籍候補」に足した人は、次に `python3 tools/rumor_profiles.py`（一部だけなら `--only "Name1,Name2"`、書き込まず確認は `--dry`）を回すと入る。定期実行はまだ付けていない（移籍期間の後に手で回す）。
+- 市場価値・今季の成績は入っていない（Transfermarkt などはこの環境から取れないため）。
