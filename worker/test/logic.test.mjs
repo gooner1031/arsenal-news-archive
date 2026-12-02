@@ -97,6 +97,17 @@ test('試合データから結果と出場選手を取り出す', () => {
   assert.deepEqual(L.playersOf(null, { d: 'x', xi: ['A'], bench: ['Z'] }, 'x'), { src: 'lineup', list: ['A', 'Z', L.MANAGER] });
 });
 
+test('得点者予想：人数は予想得点数まで（最大5人）、オウンゴールは OG にまとめる', () => {
+  assert.deepEqual([0, 1, 3, 4, 5, 6, 9].map(L.maxScorers), [0, 1, 3, 4, 5, 5, 5]);
+  const ms = { sc: '3-1', goals: [{ t: 'A', p: 'Saka', nt: '' }, { t: 'A', p: 'Ndidi', nt: 'オウンゴール（トロサールのシュートが当たる）' }, { t: 'A', p: 'Mosquera', nt: 'オウンゴール' },
+    { t: 'O', p: 'Hincapié', nt: 'オウンゴール' }, { t: 'A', p: 'Madueke', nt: 'CK直接（当初はダーロウのOGと判定）' }] };
+  const fin = L.finalOf(ms);
+  assert.deepEqual(fin.scorers, ['Saka', L.OG, 'Madueke']);   // アーセナルの選手のオウンゴール（相手の得点）は数えない
+  const r = L.aggPred([{ h: 3, a: 1, s: [L.OG] }, { h: 2, a: 0, s: ['Rice'] }, { h: 4, a: 0, s: ['Saka', 'Rice', 'Eze', L.OG] }], fin);
+  assert.equal(r.res.scorerN, 3);
+  assert.equal(r.res.scorer, 2);
+});
+
 test('シーズン通算：試合ごとの平均を1試合1票で平均し、MOTMは1位の回数で並べる', () => {
   const g = (n, v) => Array.from({ length: n }, () => v);
   const m1 = L.seasonMatch('2026-09-06', 'チェルシー',
