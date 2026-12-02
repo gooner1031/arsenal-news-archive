@@ -306,3 +306,11 @@
 - `season.json` の `table`・`tableAsof`・`posHist`（全20クラブの節ごとの順位）は、`league.json`（FPL の全試合結果）から `tools/table.py` が作る。順位は 勝ち点→得失点差→総得点。`posHist` は全試合が終わっている節だけ。手書きだった表と一致することを確認済み。
 - 試合後の更新（`.github/workflows/postmatch.yml`）が `league.py` → `table.py` → `widget_data.py` → `stamp.py` の順に実行するので、順位表・節ごとの推移・最終更新時刻も試合後に変わる。
 - 「節ごとの順位の推移」の比較相手は全クラブから選べる。直近の対戦相手・次の対戦相手が先頭に並ぶ（`rankSec()`）。チップは横スクロール。
+
+## 契約満了の一覧（#contracts）
+- メニューの CONTRACTS、選手一覧の上のボタン、選手ページの「契約」の行から開く（index.html の `vContracts()`）。
+- profiles.json の `contract`（"Jun 2030" の形）を残り期間の短い順に並べ、満了の年ごとにまとめる。「ポジション別」にも切り替えられる。`contract` が "—" や別の形の選手は「満了の時期が未確認」に出る。profiles.json に無い選手は出ない。
+- 棒は残り期間（5年で満杯）。2年未満は赤、3年未満は黄。
+- `note`（例：`New deal agreed in principle (Nov 2026)`）は日本語表示では `conNote()` が日本語にする。決まった言い回し（New deal agreed in principle / Extension agreed / New deal signed / New N-year deal agreed）以外はそのまま出るので、新しい言い回しを使うときは `conNote()` に足す。
+- 「契約のポスト N件」は、直近半年のポストのうち種類が「契約」でその選手が付いているものの数。
+- 新契約が正式発表されたら `contract` を手で直す（自動では変わらない）。
