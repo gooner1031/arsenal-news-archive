@@ -133,12 +133,12 @@ async function postPredict(req, env, b, cors) {
   const { m, dev } = b, h = b.h, a = b.a;
   if (!L.validMatch(m) || !L.validDev(dev) || !L.validScore(h) || !L.validScore(a)) return err('入力が正しくありません', 400, cors);
   const s = Array.isArray(b.s) ? [...new Set(b.s)] : [];
-  if (s.length > Math.min(3, h) || !s.every(L.validName)) return err('得点者は最大3人（アーセナルの得点数まで）です', 400, cors);
+  if (s.length > L.maxScorers(h) || !s.every(L.validName)) return err('得点者は最大' + L.MAX_SCORERS + '人（アーセナルの得点数まで）です', 400, cors);
   const info = await matchInfo(env, m), now = Date.now();
   const pp = L.phase(info.ko, now).pred;
   if (pp === 'early') return err('予想はキックオフの24時間前から受け付けます', 409, cors);
   if (pp !== 'open') return err('この試合の予想は締め切りました', 409, cors);
-  if (info.squad && !s.every(p => info.squad.includes(p))) return err('スタメン・ベンチに入らなかった選手は選べません。選び直してください', 400, cors);
+  if (info.squad && !s.every(p => p === L.OG || info.squad.includes(p))) return err('スタメン・ベンチに入らなかった選手は選べません。選び直してください', 400, cors);
   const iph = await ipHash(req, env, m);
   if (await ipCap(env, 'pred', m, iph, dev)) return err('同じ回線からの送信が多すぎます', 429, cors);
   await env.DB.prepare('INSERT INTO pred (m, dev, iph, h, a, s, ts) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) ON CONFLICT(m, dev) DO UPDATE SET h = ?4, a = ?5, s = ?6, ts = ?7, iph = ?3')

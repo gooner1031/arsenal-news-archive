@@ -74,6 +74,10 @@ export function aggMotm(rows) {
   return { n: rows.length, rank };
 }
 
+// 得点者予想：選べるのはアーセナルの予想得点数まで（最大 MAX_SCORERS 人）。OG はオウンゴール（相手のオウンゴールでアーセナルに入った得点）
+export const MAX_SCORERS = 5, OG = 'OG';
+export const maxScorers = h => Math.min(MAX_SCORERS, h);
+
 // 予想の集計。rows = [{h, a, s:[names]}]。final = {h, a, scorers:[names]}（試合後のみ）
 export function aggPred(rows, final) {
   const sc = {}, pk = {};
@@ -112,7 +116,8 @@ export function squadOf(lu, m) {
 export function finalOf(ms) {
   if (!ms || !ms.sc || !/^\d+-\d+$/.test(ms.sc)) return null;
   const [h, a] = ms.sc.split('-').map(Number);
-  const scorers = [...new Set((ms.goals || []).filter(g => g.t === 'A' && g.p).map(g => g.p))];
+  // オウンゴール（nt が「オウンゴール」で始まる。p は相手選手の名前）は、誰のものでも OG にまとめる
+  const scorers = [...new Set((ms.goals || []).filter(g => g.t === 'A' && g.p).map(g => /^オウンゴール/.test(g.nt || '') ? OG : g.p))];
   return { h, a, scorers };
 }
 

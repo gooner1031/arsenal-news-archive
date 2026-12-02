@@ -4781,7 +4781,9 @@ let PVAPI=null, PVAPIP=null; const PV={}, PVIN={}, PVERR={}; let PVT=null;
 function pvApi(){ if(PVAPIP) return PVAPIP; PVAPIP=fetch('vote-api.json?'+Math.floor(Date.now()/3600e3)).then(r=>r.ok?r.json():null).then(j=>{ PVAPI=j&&j.url?j.url.replace(/\/$/,''):''; return PVAPI; }).catch(()=>{ PVAPI=''; return ''; }); return PVAPIP; }
 function pvDev(){ let d=''; try{ d=localStorage.getItem('ana-dev')||''; }catch(e){}
   if(!/^[A-Za-z0-9-]{16,64}$/.test(d)){ d=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)); try{ localStorage.setItem('ana-dev',d); }catch(e){} } return d; }
-function pvNm(e,full){ if(SPEN) return full?e:e.split(' ').slice(-1)[0];
+const PVOG='OG', PVMAX=5; // 得点者予想：オウンゴールの印と、選べる人数の上限（アーセナルの予想得点数まで・最大5）
+const pvMax=h=>Math.min(PVMAX,h);
+function pvNm(e,full){ if(e===PVOG) return full?SL('オウンゴール','Own goal'):'OG'; if(SPEN) return full?e:e.split(' ').slice(-1)[0];
   const i=META.people.findIndex(p=>p.e===e); let n=i>=0?META.people[i].n:''; if(!n){ const A=(ACAD&&ACAD.players)||[], j=A.findIndex(x=>x.e===e); n=j>=0&&A[j].j?A[j].j:e; }
   return full||n.indexOf('・')<0?n:n.split('・').pop(); }
 function pvPos(e){ const p=META.people.find(p=>p.e===e); return p&&p.pos||''; }
@@ -4821,15 +4823,16 @@ function pvHtml(kind,d,o){ const S=PV[d]; if(!S) return '';
 /* ---- 試合前の予想 ---- */
 function pvIn(d){ const S=PV[d]; if(!PVIN[d]){ const m=S&&S.pred.mine; PVIN[d]={h:m?m.h:1,a:m?m.a:0,s:m?m.s.slice():[],r:Object.assign({},S&&S.rate.mine||{}),mo:(S&&S.motm.mine||[]).slice(),edR:false,edM:false}; } return PVIN[d]; }
 function pvCands(d){ const L=(typeof luNow==='function')&&luNow(); const u=nextMatch();
-  if(L&&L.bench&&L.bench.length&&u&&u.d===d) return [[SL('スタメン（発表済み）','Starting XI'),L.xi.slice()],[SL('ベンチ','Bench'),L.bench.slice()]];
+  const og=[SL('その他','Other'),[PVOG]];
+  if(L&&L.bench&&L.bench.length&&u&&u.d===d) return [[SL('スタメン（発表済み）','Starting XI'),L.xi.slice()],[SL('ベンチ','Bench'),L.bench.slice()],og];
   const P=META.people.filter(p=>p.g==='アーセナル選手'&&p.pos);
-  return ['FW','MF','DF','GK'].map(k=>[k,P.filter(p=>p.pos===k).map(p=>p.e)]).filter(x=>x[1].length); }
-function pvPredForm(d,o){ const S=PV[d], I=pvIn(d), u=nextMatch(), home=!u||u.ha!=='A'; let max=Math.min(3,I.h);
+  return ['FW','MF','DF','GK'].map(k=>[k,P.filter(p=>p.pos===k).map(p=>p.e)]).filter(x=>x[1].length).concat([og]); }
+function pvPredForm(d,o){ const S=PV[d], I=pvIn(d), u=nextMatch(), home=!u||u.ha!=='A'; let max=pvMax(I.h);
   const team=(isA,k)=>'<div class="pvtm"><u>'+(isA?SL('アーセナル','Arsenal'):esc(SPEN&&u&&u.o_en?u.o_en:o||''))+'</u><div class="pvst"><button type="button" aria-label="−" onclick="pvSc(\''+d+'\',\''+k+'\',-1)">−</button><b>'+I[k]+'</b><button type="button" aria-label="+" onclick="pvSc(\''+d+'\',\''+k+'\',1)">＋</button></div></div>';
   const C=pvCands(d); window.PVC=window.PVC||{}; PVC[d]=[].concat(...C.map(x=>x[1]));
-  I.s=I.s.filter(e=>PVC[d].includes(e)); max=Math.min(3,I.h);
+  I.s=I.s.filter(e=>PVC[d].includes(e)).slice(0,max);
   const gone=((S.pred.mine&&S.pred.mine.s)||[]).filter(e=>!PVC[d].includes(e)); // スタメン・ベンチ発表で候補から外れた選手を選んでいた人
-  const chip=e=>{ const on=I.s.includes(e), k=PVC[d].indexOf(e); return '<button type="button" class="pvchip" aria-pressed="'+on+'"'+(!on&&I.s.length>=max?' disabled':'')+' onclick="pvPick(\''+d+'\','+k+')">'+esc(pvNm(e))+'</button>'; };
+  const chip=e=>{ const on=I.s.includes(e), k=PVC[d].indexOf(e); return '<button type="button" class="pvchip" aria-pressed="'+on+'"'+(!on&&I.s.length>=max?' disabled':'')+' onclick="pvPick(\''+d+'\','+k+')">'+esc(e===PVOG?SL('オウンゴール（OG）','Own goal (OG)'):pvNm(e))+'</button>'; };
   const res=I.h>I.a?SL('アーセナルの勝ち','Arsenal win'):I.h<I.a?SL('アーセナルの負け','Arsenal defeat'):SL('引き分け','Draw');
   const don=gone.length?'<div class="pvc pvgone">'+SL('😢 どんまい：'+gone.map(e=>esc(pvNm(e))).join('・')+' はスタメン・ベンチに入らなかったため、得点者予想は外れ扱いになります。選び直すこともできます。','Tough luck: '+gone.map(e=>esc(pvNm(e))).join(', ')+(gone.length>1?' are':' is')+' not in the squad, so that scorer pick counts as a miss. You can pick again.')+(typeof qwSrc==='function'?pvDonmai(d,gone):'')+'</div>':'';
   return '<h2 class="sec">PREDICT <small>'+SL('試合前のスコア予想','Score prediction')+'</small></h2>'+don+
@@ -4877,8 +4880,8 @@ function pvDonmai(d,gone){ const key=d+'|'+gone.join(','); if(PVDMP[key]!==undef
   const L=typeof QW_RESET!=='undefined'?QW_RESET:[]; const w=(h%2===0||!L.length)?PVDM[(h>>>1)%PVDM.length]:L[(h>>>1)%L.length];
   const c=w.c?'<div class="qwn">'+SL(w.c[0],w.c[1])+'</div>':'';
   return PVDMP[key]='<div class="qw" style="margin-top:8px"><p class="qwq">'+(SPEN?'“'+esc(w.en)+'”':'「'+esc(w.j)+'」')+'</p>'+c+qwSrc(w)+(SPEN&&w.tr?'<div class="qwn">'+'English is a translation of the Japanese post.'+'</div>':'')+'</div>'; }
-function pvSc(d,k,x){ const I=pvIn(d); I[k]=Math.max(0,Math.min(9,I[k]+x)); I.s=I.s.slice(0,Math.min(3,I.h)); pvPaint(d); }
-function pvPick(d,k){ const I=pvIn(d), e=PVC[d][k]; if(!e) return; const i=I.s.indexOf(e); if(i>=0) I.s.splice(i,1); else if(I.s.length<Math.min(3,I.h)) I.s.push(e); pvPaint(d); }
+function pvSc(d,k,x){ const I=pvIn(d); I[k]=Math.max(0,Math.min(9,I[k]+x)); if(!I.k||I.k.slice(0,I.s.length).join('|')!==I.s.join('|')) I.k=I.s.slice(); I.s=I.k.slice(0,pvMax(I.h)); pvPaint(d); } // 点を減らして外れた得点者は覚えておき、点を戻せば元に戻す（選び直したら忘れる）
+function pvPick(d,k){ const I=pvIn(d), e=PVC[d][k]; if(!e) return; const i=I.s.indexOf(e); if(i>=0) I.s.splice(i,1); else if(I.s.length<pvMax(I.h)) I.s.push(e); I.k=null; pvPaint(d); }
 function pvSend(path,body,d,key){ PVERR[d+key]=''; return fetch(PVAPI+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(Object.assign({m:d,dev:pvDev()},body))})
   .then(r=>r.json().catch(()=>({})).then(j=>{ if(!r.ok) throw new Error(j.error||SL('送信できませんでした','Could not submit')); return j; }))
   .then(()=>pvLoad(d)).catch(e=>{ PVERR[d+key]=e.message||SL('通信できませんでした','Network error'); pvPaint(d); }); }
