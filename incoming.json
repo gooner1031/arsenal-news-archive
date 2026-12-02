@@ -2563,7 +2563,7 @@
    "https://twitter.com/HandofArsenal/status/2127890938106175717"
   ],
   "img": [],
-  "f": 62,
+  "f": 63,
   "r": 1,
   "k": [
    5,
@@ -2619,7 +2619,7 @@
    "https://www.arsenal.com/news/mikel-arteta-issues-update-on-declan-rice-aFxGi3A1HS2s"
   ],
   "img": [],
-  "f": 67,
+  "f": 68,
   "r": 1,
   "og": {
    "u": "https://www.arsenal.com/news/mikel-arteta-issues-update-on-declan-rice-aFxGi3A1HS2s",
@@ -2654,7 +2654,7 @@
    "https://www.arsenal.com/long-read/meslier-starting-over-again-aFiyl8k6ZSMU"
   ],
   "img": [],
-  "f": 37,
+  "f": 38,
   "r": 2,
   "n": 3,
   "ids": [
@@ -2784,7 +2784,7 @@
    "https://www.theguardian.com/football/2026/nov/30/var-is-not-going-to-go-away-and-it-may-have-just-done-manchester-city-a-favour"
   ],
   "img": [],
-  "f": 16,
+  "f": 18,
   "r": 0,
   "og": {
    "u": "https://www.theguardian.com/football/2026/nov/30/var-is-not-going-to-go-away-and-it-may-have-just-done-manchester-city-a-favour",
@@ -2945,7 +2945,7 @@
    "https://www.teamtalk.com/arsenal/100m-antonio-nusa-january-transfer-josh-kroenke-green-light"
   ],
   "img": [],
-  "f": 147,
+  "f": 151,
   "r": 3,
   "og": {
    "u": "https://www.teamtalk.com/arsenal/100m-antonio-nusa-january-transfer-josh-kroenke-green-light",
@@ -3008,7 +3008,7 @@
    "https://www.skysports.com/football/news/13618826/ezri-konsa-arsenal-defender-discusses-competition-with-the-returning-william-saliba-and-importance-of-mikel-arteta"
   ],
   "img": [],
-  "f": 45,
+  "f": 47,
   "r": 0,
   "og": {
    "u": "https://www.skysports.com/football/news/13618826/ezri-konsa-arsenal-defender-discusses-competition-with-the-returning-william-saliba-and-importance-of-mikel-arteta",
@@ -3040,7 +3040,7 @@
    "https://www.bbc.com/sport/football/articles/cq0mdx42exzgo"
   ],
   "img": [],
-  "f": 82,
+  "f": 85,
   "r": 3,
   "og": {
    "u": "https://www.bbc.com/sport/football/articles/cq0mdx42exzgo",
@@ -3066,7 +3066,7 @@
    "https://twitter.com/Arsenal/status/2128204938715226305"
   ],
   "img": [],
-  "f": 1,
+  "f": 10,
   "r": 0,
   "k": [
    2
@@ -3077,5 +3077,18 @@
    1
   ],
   "rv": 1
+ },
+ {
+  "id": "2128217920799166498",
+  "d": "2026-12-03 05:01",
+  "t": "スタメンが一気に代わりましたね。これをいい刺激にして頑張って欲しい💪🔴  https://twitter.com/Arsenal/status/2128202602269880646",
+  "u": [
+   "https://twitter.com/Arsenal/status/2128202602269880646"
+  ],
+  "img": [
+   "https://pbs.twimg.com/media/HYjy6xQaMAEbKen.jpg"
+  ],
+  "f": 13,
+  "r": 0
  }
 ]
