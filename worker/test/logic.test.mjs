@@ -136,3 +136,17 @@ test('シーズンの区切りは8月', () => {
   assert.equal(L.seasonOf('2027-07-31'), 2026);
   assert.deepEqual(L.seasonRange(2026), ['2026-08-01', '2027-07-31']);
 });
+
+test('スタメン取り込みの起動：85分前〜キックオフ20分後で、まだ入っていないときだけ', () => {
+  const ko = '2026-12-03T05:15:00+09:00', t = Date.parse(ko);
+  const next = { matches: [{ d: '2026-12-02', o: 'ブレントフォード', ko }, { d: '2026-12-06', o: 'トッテナム', ko: '2026-12-07T01:30:00+09:00' }] };
+  const none = { d: '2026-11-29', o: 'マンチェスター・シティ', xi: new Array(11).fill('x') };
+  const got = { d: '2026-12-02', o: 'ブレントフォード', xi: new Array(11).fill('x') };
+  assert.equal(L.lineupDue(next, none, t - 86 * 60e3), false);      // まだ早い
+  assert.equal(L.lineupDue(next, none, t - 84 * 60e3), true);
+  assert.equal(L.lineupDue(next, none, t + 10 * 60e3), true);
+  assert.equal(L.lineupDue(next, got, t - 30 * 60e3), false);       // 取り込み済み
+  assert.equal(L.lineupDue(next, none, t + 21 * 60e3), false);      // 次の試合（まだ遠い）に移る
+  assert.equal(L.lineupDue({ matches: [] }, none, t), false);
+  assert.equal(L.lineupDue(null, null, t), false);
+});

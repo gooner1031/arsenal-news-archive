@@ -178,7 +178,26 @@ async function postBallot(req, env, b, cors, kind) {
   return json({ ok: true, edited: !!cur }, 200, cors);
 }
 
+// 5分ごとのタイマー：スタメンの取り込み（lineup ワークフロー）を、必要な時間帯だけ GitHub に起動してもらう。
+// GH_TOKEN（Actions の書き込み権限だけを持つトークン）が無ければ何もしない。すでに実行中・待機中なら重ねて起動しない。
+async function kickLineup(env) {
+  if (!env.GH_TOKEN || !env.GH_REPO) return 'no-token';
+  const [nx, lu] = await Promise.all([siteJson(env, 'next.json', 60), siteJson(env, 'lineup.json', 60)]);
+  if (!L.lineupDue(nx, lu, Date.now())) return 'not-due';
+  const h = { authorization: 'Bearer ' + env.GH_TOKEN, accept: 'application/vnd.github+json', 'user-agent': 'ana-vote-timer', 'x-github-api-version': '2022-11-28' };
+  const api = 'https://api.github.com/repos/' + env.GH_REPO + '/actions/workflows/lineup.yml';
+  for (const st of ['in_progress', 'queued']) {
+    const r = await fetch(api + '/runs?per_page=1&status=' + st, { headers: h });
+    if (r.ok && ((await r.json()).total_count || 0) > 0) return 'running';
+  }
+  const r = await fetch(api + '/dispatches', { method: 'POST', headers: { ...h, 'content-type': 'application/json' }, body: JSON.stringify({ ref: 'main' }) });
+  return r.status === 204 ? 'dispatched' : 'error-' + r.status;
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(kickLineup(env).catch(() => 'error'));
+  },
   async fetch(req, env, ctx) {
     const cors = corsFor(req, env), url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });

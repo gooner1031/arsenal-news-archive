@@ -40,6 +40,7 @@
 - 配置（フォーメーション図）は ESPN の formationPlace（背番号の慣習どおり 1=GK 2=右SB 3=左SB 4・5・6=中央 7=右 8=中央 9=CF 10=トップ下 11=左）と formation の文字列から決める目安。試合前のデータにはポジション略号が `D``M``F` 程度しかないため。配置の作り方を変えたら `LAYOUT` を上げると、試合前なら lineup.json を作り直す。
 - サイトでは次の試合と一致する間だけ、ホームとマッチ情報に「STARTING XI 発表されたスタメン」を出す（index.html の `luBox()`）。試合が終わると自動で消え、試合後のスタッツ（matchstats.json）に切り替わる。
 - 通知：リポジトリの Secrets に `NTFY_TOPIC` を入れると、取り込んだときに ntfy.sh へ送る（無料・登録不要）。スマホの ntfy アプリでそのトピック名を購読すると届く。トピック名は推測されにくい文字列にする。
+- GitHub の定期起動（cron）は混雑で間引かれ、数時間あくことがある（2026-12 に2回、スタメンを取り逃した）。そこで集計サーバー（`worker/`）が5分ごとのタイマーで、次の試合がキックオフ85分前〜20分後にあり、スタメンがまだ入っていないときだけ、GitHub に lineup を起動してもらう（`kickLineup()`・判定は `logic.js` の `lineupDue()`）。すでに実行中・待機中なら重ねて起動しない。使うには、リポジトリの Secrets に `GH_DISPATCH_TOKEN`（このリポジトリだけを対象にした fine-grained トークンで、Repository permissions の Actions を Read and write）を入れて、worker を Run workflow する。無ければタイマーは何もしない（従来の15分ごとの起動だけで動く）。
 - 過去の試合で取り込みを試す：`python3 tools/lineup.py --event <ESPNの試合番号> --league eng.1`（書き込み・通知なし）。
 
 ## 自分のスタメンを作る（#myxi）
