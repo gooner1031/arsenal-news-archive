@@ -2891,7 +2891,29 @@
    "u": "https://www.arsenal.com/news/preview-brentford-v-arsenal-atvJm4S6sR84",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/cfc0b8b08c63-arsenalpremierleaguefixture16x9third.png",
    "t": "Preview: Brentford v Arsenal"
-  }
+  },
+  "k": [
+   19,
+   21,
+   22,
+   10
+  ],
+  "p": [
+   0,
+   23,
+   1,
+   18,
+   2,
+   6,
+   26
+  ],
+  "c": [
+   19
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2128053319600058565",
@@ -2902,7 +2924,18 @@
   ],
   "img": [],
   "f": 33,
-  "r": 0
+  "r": 0,
+  "k": [
+   22
+  ],
+  "p": [
+   2
+  ],
+  "c": [],
+  "so": [
+   9
+  ],
+  "rv": 1
  },
  {
   "id": "2128056279646216693",
@@ -2918,7 +2951,24 @@
    "u": "https://www.teamtalk.com/arsenal/100m-antonio-nusa-january-transfer-josh-kroenke-green-light",
    "img": "https://images.teamtalk.com/content/uploads/2026/12/01081321/An-Arsenal-bid-for-RB-Leipzig-winger-Antonio-Nusa-has-been-approved-by-Josh-Kroenke.jpg",
    "t": "Arsenal: Josh Kroenke green lights elite January transfer plan, with £84m Antonio Nusa stance revealed"
-  }
+  },
+  "k": [
+   0
+  ],
+  "p": [
+   166,
+   64,
+   19,
+   0,
+   18
+  ],
+  "c": [
+   34
+  ],
+  "so": [
+   14
+  ],
+  "rv": 1
  },
  {
   "id": "2128057216213364868",
@@ -2934,7 +2984,21 @@
    "u": "https://www.teamtalk.com/arsenal/cristhian-mosquera-decision-january-exit-inter-milan-fenerbahce-benfica",
    "img": "https://images.teamtalk.com/content/uploads/2026/12/01133818/Two-Images-Collage-Mikel-Arteta-Cristhian-Mosquera-1.jpg",
    "t": "Arsenal reach decision on January exit for £33.4m-rated star as Euro giants prepare offer"
-  }
+  },
+  "k": [
+   0
+  ],
+  "p": [
+   46
+  ],
+  "c": [
+   52
+  ],
+  "so": [
+   14,
+   90
+  ],
+  "rv": 1
  },
  {
   "id": "2128060458565517348",
@@ -2950,7 +3014,23 @@
    "u": "https://www.skysports.com/football/news/13618826/ezri-konsa-arsenal-defender-discusses-competition-with-the-returning-william-saliba-and-importance-of-mikel-arteta",
    "img": "https://e0.365dm.com/26/12/1600x900/skysports-konsa-saliba_7421625.jpg?20261201173155&outputformat=webp",
    "t": "Ezri Konsa: Arsenal defender discusses competition with the returning William Saliba and importance of Mikel Arteta"
-  }
+  },
+  "k": [
+   3
+  ],
+  "p": [
+   37,
+   5,
+   0,
+   109
+  ],
+  "c": [
+   7
+  ],
+  "so": [
+   8
+  ],
+  "rv": 1
  },
  {
   "id": "2128062302490636726",
@@ -2966,7 +3046,17 @@
    "u": "https://www.bbc.com/sport/football/articles/cq0mdx42exzgo",
    "img": "https://ichef.bbci.co.uk/ace/branded_sport/1200/cpsprodpb/25c8/live/ab927d20-ecc6-11f1-b324-798a232d0975.jpg",
    "t": "Arsenal fixtures: Do festive games give Gunners a title advantage?"
-  }
+  },
+  "k": [
+   10,
+   2
+  ],
+  "p": [],
+  "c": [],
+  "so": [
+   6
+  ],
+  "rv": 1
  },
  {
   "id": "2128216317065093315",
@@ -2977,6 +3067,15 @@
   ],
   "img": [],
   "f": 1,
-  "r": 0
+  "r": 0,
+  "k": [
+   2
+  ],
+  "p": [],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]
