@@ -2871,6 +2871,9 @@ function rumOf(e){ return (RUM&&RUM.players&&RUM.players[e])||null; }
 function rumPr(e){ const d=rumOf(e); return d&&d.natJ?{nat:d.natJ}:null; }
 function rumBox(P){ if(P.g!==RUMG) return ''; const d=rumOf(P.e); if(!d) return '';
   const nm=(j,e)=>esc(SL(j||e,e)), rows=[], loan=!!d.parent, b=d.b&&/^(\d{4})-(\d{2})-(\d{2})$/.exec(d.b), age=ageOf(P.e);
+  const ix=META.people.indexOf(P), K0=META.cats.indexOf('移籍・噂'), t=JST(), td=Date.UTC(t.y,t.m-1,t.d);
+  let last=null, n30=0; if(K0>=0) POSTS.forEach(p=>{ if((p.p||[]).includes(ix)&&(p.k||[]).includes(K0)){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(p.d||''); if(!m) return; const ago=Math.round((td-Date.UTC(+m[1],+m[2]-1,+m[3]))/864e5); if(last==null||ago<last.ago) last={ago,m}; if(ago<=30) n30++; } });
+  if(last) rows.push([SL('最後の噂','Latest rumour'),SL((+last.m[2])+'月'+(+last.m[3])+'日（'+(last.ago<=0?'今日':last.ago+'日前')+'）',(+last.m[3])+' '+MON3[+last.m[2]-1]+(last.ago<=0?' (today)':' ('+last.ago+' day'+(last.ago>1?'s':'')+' ago)'))+'<small style="display:block;opacity:.7;font-size:.85em;margin-top:2px">'+SL('直近30日の噂のポスト '+n30+'件','Rumour posts in the last 30 days: '+n30)+'</small>']);
   if(loan) rows.push([SL('所属元','Parent club'),nm(d.parentJ,d.parent)]);
   if(b) rows.push([SL('生年月日','Born'),SL(+b[1]+'年'+(+b[2])+'月'+(+b[3])+'日'+(age!=null?'（'+age+'歳）':''),(+b[3])+' '+MON3[+b[2]-1]+' '+b[1]+(age!=null?' ('+age+')':''))]);
   if(d.nat) rows.push([SL('代表','National team'),(FLAG[d.natJ]?'<span class="flag">'+FLAG[d.natJ]+'</span> ':'')+nm(d.natJ,d.nat)+(d.ncaps!=null?SL('・'+d.ncaps+'試合'+(d.ngoals!=null?' '+d.ngoals+'ゴール':''),' · '+d.ncaps+' caps'+(d.ngoals!=null?', '+d.ngoals+' goals':'')):'')]);
@@ -3865,7 +3868,7 @@ function rkSeg(on){ return '<div class="seg"><a href="#ranking" class="'+(on==='
 const FVK='ana-fav-players-v1'; let FV={};
 try{ FV=JSON.parse(localStorage.getItem(FVK)||'{}')||{}; }catch(e){ FV={}; }
 function fvSave(){ try{ localStorage.setItem(FVK,JSON.stringify(FV)); }catch(e){} }
-function fvBtn(P){ const on=!!FV[P.e]; return '<button class="fvb'+(on?' on':'')+'" type="button" data-noi18n data-e="'+esc(P.e)+'">'+fvLbl(on)+'</button>'; }
+function fvBtn(P){ const on=!!FV[P.e]; if(P.g===RUMG&&!on) return ''; /* 移籍の噂の選手は推し登録を出さない（すでに登録済みの人は外せるよう残す） */ return '<button class="fvb'+(on?' on':'')+'" type="button" data-noi18n data-e="'+esc(P.e)+'">'+fvLbl(on)+'</button>'; }
 const fvLbl=on=>on?tdL('★ 推し登録済み','★ Following'):tdL('☆ 推しに登録','☆ Follow player');
 const fvStar=P=>{ const on=!!FV[P.e]; return '<button class="fvs'+(on?' on':'')+'" type="button" data-e="'+esc(P.e)+'" aria-pressed="'+on+'" aria-label="'+esc(tdL('推しに登録・解除','Follow or unfollow'))+'">'+(on?'★':'☆')+'</button>'; };
 const fvHint=()=>{ const n=Object.keys(FV).length; return '<i>☆</i><span>'+tdL('☆ を押すと「推し」に登録。推しのポストだけが届くようになります。','Tap ☆ to follow a player and get just their posts.')+'</span>'+(n?'<a href="#feed">'+tdL('推し '+n+'人 →','Following '+n+' →')+'</a>':''); };
