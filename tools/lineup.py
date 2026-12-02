@@ -19,7 +19,7 @@ JST = timezone(timedelta(hours=9))
 ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer/%s/%s'
 LEAGUE = {'プレミアリーグ': 'eng.1', 'チャンピオンズリーグ': 'uefa.champions', 'FA杯': 'eng.fa',
           'カラバオ杯': 'eng.league_cup', 'コミュニティ・シールド': 'eng.charity'}
-LAYOUT = 2      # 配置の作り方の版。変えたら上げる（lineup.json の v と違えば、試合前のうちに作り直す）
+LAYOUT = 3      # 配置の作り方の版。変えたら上げる（lineup.json の v と違えば、試合前のうちに作り直す）
 WINDOW = 80      # キックオフの何分前から確認を始めるか
 GIVEUP = 20      # キックオフ後この分数まで出なければあきらめる
 EVERY = 120      # 確認の間隔（秒）
@@ -84,8 +84,16 @@ def group_of(ab):
     return 'M'
 
 
-def arrange(starters, formation=None):
-    """starters: [(e, position略号, formationPlace)] → (GK→FW・各列は右→左の順の11人, 'a-b-c-d')"""
+CENTRAL = {4, 5, 6, 8}   # 中央の番号（ダブルボランチ・センターバック）。ESPN の左右は目安なので、利き足の傾向で入れ替える
+
+
+def foot_rank(ft):
+    return {'R': 0, 'L': 2}.get(ft, 1)       # 右利きほど右（図の左側）、左利きほど左
+
+
+def arrange(starters, formation=None, foot=None):
+    """starters: [(e, position略号, formationPlace)] → (GK→FW・各列は右→左の順の11人, 'a-b-c-d')
+    foot: {選手の英語名: 'R'|'L'}。同じ列の中央の選手（番号 4・5・6・8）は、右利き＝右・左利き＝左の傾向で並べる（利き足が分かる人だけ・同じ足なら ESPN の並びのまま）"""
     gk = [x for x in starters if group_of(x[1]) == 'G'][:1]
     out_f = [x for x in starters if x not in gk]
     band = {'D': 0, 'M': 1, 'F': 2}
@@ -99,6 +107,10 @@ def arrange(starters, formation=None):
     out, i = [e for e, _, _ in gk], 0
     for n in rows:
         grp = sorted(out_f[i:i + n], key=lambda x: (RIGHT.get(x[2], 3), x[2])); i += n
+        if foot:
+            pos = [k for k, x in enumerate(grp) if x[2] in CENTRAL]
+            mid = sorted((grp[k] for k in pos), key=lambda x: foot_rank(foot.get(x[0])))   # 安定ソート：同じ足なら元の順
+            for k, x in zip(pos, mid): grp[k] = x
         out += [e for e, _, _ in grp]
     return out, '-'.join(str(n) for n in rows)
 
@@ -124,7 +136,9 @@ def read_lineup(league, eid):
         R = r.get('roster') or []
         st = [p for p in R if p.get('starter')]
         if len(st) != 11: return None
-        xi, fm = arrange([(match_name(p['athlete'].get('displayName'), ars, others), (p.get('position') or {}).get('abbreviation'), int(p.get('formationPlace') or 0)) for p in st], r.get('formation'))
+        pf = (load('profiles.json', {}) or {}).get('players', {})
+        foot = {e: v['ft'] for e, v in pf.items() if v.get('ft') in ('R', 'L')}
+        xi, fm = arrange([(match_name(p['athlete'].get('displayName'), ars, others), (p.get('position') or {}).get('abbreviation'), int(p.get('formationPlace') or 0)) for p in st], r.get('formation'), foot)
         bench = [match_name(p['athlete'].get('displayName'), ars, others) for p in R if not p.get('starter')]
         return {'xi': xi, 'bench': bench, 'fm': fm}
     return None
