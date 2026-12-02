@@ -193,7 +193,7 @@ ROWS = [
  ('academy','テショーン・ムリサ','Teshaun Murisa',['Teshaun Murisa']),
  ('academy','エマーソン・ヌワネリ','Emerson Nwaneri',['エメルソン・ヌワネリ', 'Emerson Nwaneri']),
  ('academy','ルーカス・マーティン・ニーガード','Lucas Martin Nygaard',['ルーカス・マーティン','Lucas Martin Nygaard']),
- ('academy','キャダク・オニール',"Ceadach O'Neill",["Ceadach O'Neill"]),
+ ('academy','ケイダック・オニール',"Ceadach O'Neill",['キャダク・オニール', 'シーダッチ・オニール', "Ceadach O'Neill"]),
  ('academy','ジェイデン・オバ','Jayden Oba',['Jayden Oba']),
  ('academy','テオ・オダジ＝ウクエク','Theo Odaji-Ukueku',['Theo Odaji-Ukueku']),
  ('academy','マイロ・バーナード','Mylo Bernard',['マイロ・バーナード', 'Mylo Bernard']),
