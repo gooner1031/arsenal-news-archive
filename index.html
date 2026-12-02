@@ -4657,9 +4657,12 @@ Promise.all([FIRSTP,fetch('meta.json').then(r=>r.json()),fetch('season.json').th
 .pv .cnr.s1 .cnt small{color:var(--redt,#C8102E)}
 .pv .cnr .cnn{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);font-size:calc(11px*var(--fz,1));font-weight:800;color:var(--ink2)}
 .pv .cnsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px;text-align:center}
-.pv .cnsum div{background:var(--paper2);border-radius:10px;padding:8px 4px}
+.pv .cnsum button{background:var(--paper2);border:2px solid transparent;border-radius:10px;padding:8px 4px;min-height:56px;cursor:pointer;font:inherit;color:inherit}
+.pv .cnsum button.on{background:var(--card);border-color:var(--ink)}
 .pv .cnsum b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:calc(22px*var(--fz,1));line-height:1.1;color:var(--ink)}
 .pv .cnsum span{font-size:calc(11.5px*var(--fz,1));font-weight:800;color:var(--ink3)}
+
+.pv .cnsum button.on span{color:var(--ink)}
 .pv .cnsum .s1 b{color:var(--redt,#C8102E)}
 .pv .rtbar{height:5px;border-radius:3px;background:var(--paper2);margin-top:4px;overflow:hidden;position:relative}
 .pv .rtbar i{display:block;height:100%;background:var(--ink3)}
@@ -5355,7 +5358,7 @@ function prtPill(RA,e){ const x=RA&&RA[e]; if(!x) return '';
 /* ===== 契約満了の一覧（#contracts） =====
    profiles.json の contract（"Jun 2030"）と note を、残り期間の短い順に並べる。値は手で入れたもの（README「契約満了の一覧」）。
    棒＝残り期間（5年で満杯）。2年未満＝赤、3年未満＝黄。note のある選手は「新契約の動き」として出す（満了日は発表後に手で直す）。 */
-let CNS='t';
+let CNY=null;
 function conNote(s){ if(SPEN||!s) return s||''; const d=/\((\w{3}) (\d{4})\)\s*$/.exec(s), k=d?MON3.indexOf(d[1]):-1, w=k>=0?'（'+d[2]+'年'+(k+1)+'月）':'', b=s.replace(/\s*\([^)]*\)\s*$/,''), y=/^New (\d+)-year deal agreed$/.exec(b);
   const M={'New deal agreed in principle':'新契約で原則合意','Extension agreed':'契約延長で合意','New deal signed':'新契約にサイン'}; return y?'新たな'+y[1]+'年契約で合意'+w:(M[b]?M[b]+w:s); }
 function conLeft(c){ const m=/^([A-Z][a-z]{2}) (\d{4})$/.exec(c||''), k=m?MON3.indexOf(m[1]):-1; if(k<0) return null; const t=JST(); return {y:+m[2],mo:k+1,r:(+m[2]-t.y)*12+(k+1-t.m)}; }
@@ -5374,17 +5377,17 @@ function vContracts(){
       '<div class="cnt">'+(o.c?'<b>'+SL(o.c.y+'年'+o.c.mo+'月',MON3[o.c.mo-1]+' '+o.c.y)+'</b><small>'+dur(o.c.r)+'</small>':'<small>'+SL('未確認','Not confirmed')+'</small>')+'</div></a>'; };
   const ys=[...new Set(L.map(o=>o.c.y))], as=/^(\d{4})-(\d{2})-(\d{2})/.exec((PROF&&PROF.asof)||'');
   let h='<div class="dhead"><div class="grp">CONTRACTS</div><h1>'+SL('契約満了の一覧','Contract expiry list')+'</h1><div class="al">'+SL('トップチーム'+(L.length+U.length)+'人','First team: '+(L.length+U.length)+' players')+(as?SL('｜'+as[1]+'年'+(+as[2])+'月'+(+as[3])+'日時点',' · as of '+(+as[3])+' '+MON3[+as[2]-1]+' '+as[1]):'')+'</div></div>'+
-    '<div class="filters"><div class="row"><div class="chips" id="cns">'+[['t',SL('満了が近い順','Soonest first')],['p',SL('ポジション別','By position')]].map(v=>'<span class="chip'+(v[0]===CNS?' on':'')+'" data-v="'+v[0]+'">'+v[1]+'</span>').join('')+'</div></div></div><div class="pv">';
-  h+='<div class="pvc"><p class="pvl">'+SL('満了の年ごとの人数','Players by expiry year')+'</p><div class="cnsum">'+ys.map(y=>{ const g=L.filter(o=>o.c.y===y); return '<div class="'+cls(g[0].c.r).trim()+'"><b>'+g.length+'</b><span>'+y+SL('年','')+'</span></div>'; }).join('')+'</div></div>';
+    '<div class="pv">';
+  const tabs=ys.map(y=>{ const g=L.filter(o=>o.c.y===y); return [String(y),g.length,y+SL('年',''),cls(g[0].c.r).trim()]; }).concat(U.length?[['u',U.length,SL('未確認','Unconfirmed'),'']]:[],[['all',L.length+U.length,SL('すべて','All'),'']]);
+  if(CNY==null||!tabs.some(t=>t[0]===CNY)) CNY=tabs[0][0];
+  h+='<div class="pvc"><p class="pvl">'+SL('満了の年を選ぶ','Pick an expiry year')+'<span>'+SL('数字は人数','Number = players')+'</span></p><div class="cnsum" id="cny" role="tablist">'+tabs.map(t=>'<button type="button" role="tab" aria-selected="'+(t[0]===CNY)+'" class="'+t[3]+(t[0]===CNY?' on':'')+'" data-v="'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span></button>').join('')+'</div></div>';
   const card=(t,sub,g)=>g.length?'<div class="pvc"><p class="pvl">'+t+'<span>'+sub+'</span></p>'+g.map(row).join('')+'</div>':'';
-  if(CNS==='p') ['GK','DF','MF','FW'].forEach(p=>{ const g=L.filter(o=>o.x.pos===p); h+=card(p,SL(g.length+'人',g.length+(g.length>1?' players':' player')),g); });
-  else ys.forEach(y=>{ const g=L.filter(o=>o.c.y===y); h+=card(SL(y+'年'+g[0].c.mo+'月に満了','Expires '+MON3[g[0].c.mo-1]+' '+y),dur(g[0].c.r)+SL('・'+g.length+'人',' · '+g.length),g); });
-  if(CNS==='p'){ const g=L.filter(o=>!['GK','DF','MF','FW'].includes(o.x.pos)); h+=card(SL('その他','Other'),'',g); }
-  h+=card(SL('満了の時期が未確認','Expiry not confirmed'),SL(U.length+'人',String(U.length)),U);
+  ys.forEach(y=>{ if(CNY!=='all'&&CNY!==String(y)) return; const g=L.filter(o=>o.c.y===y); h+=card(SL(y+'年'+g[0].c.mo+'月に満了','Expires '+MON3[g[0].c.mo-1]+' '+y),dur(g[0].c.r)+SL('・'+g.length+'人',' · '+g.length),g); });
+  if(CNY==='all'||CNY==='u') h+=card(SL('満了の時期が未確認','Expiry not confirmed'),SL(U.length+'人',String(U.length)),U);
   h+='<p class="pvn">'+SL('棒は残り期間（5年で満杯）。赤＝2年未満、黄＝3年未満。「契約のポスト」は直近半年に契約の話題でその選手が出たポストの数です。<br>満了の時期は報道をもとに手で入れた目安で、延長オプションは含みません。新契約が合意と報じられた選手は、正式発表のあとに満了の時期を直します。','Bars show time left (full at 5 years). Red = under 2 years, amber = under 3. “Contract posts” counts posts from the last six months that mention the player in a contract story.<br>Expiry dates are entered by hand from reports and exclude option years. Where a new deal is reported as agreed, the date is updated after the official announcement.')+'</p>';
   h+='<a class="rtgo" href="#transfers">'+SL('🔁 移籍トラッカーを見る →','🔁 Transfer tracker →')+'</a></div>'+dsrc('players');
   V().innerHTML='<div data-noi18n>'+h+'</div>';
-  document.querySelectorAll('#cns .chip').forEach(c=>c.onclick=()=>{ CNS=c.dataset.v; vContracts(); }); }
+  document.querySelectorAll('#cny button').forEach(c=>c.onclick=()=>{ CNY=c.dataset.v; const y=scrollY; vContracts(); scrollTo(0,y); }); }
 
 function prtNote(RA){ return '<a class="prtnote" href="#ratings" data-noi18n><span>'+SL('右の数字＝みんなの採点（今季'+RA.n+'試合の平均）','Right = fan rating (avg of '+RA.n+' matches)')+'</span><b>'+SL('ランキング →','Ranking →')+'</b></a>'; }
 function personRt(P){ if(!P||!/^(アーセナル選手|監督・スタッフ|アカデミー)$/.test(P.g||'')) return '';
