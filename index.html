@@ -2687,7 +2687,7 @@ const ROLE={'Mikel Arteta':['監督','Manager'],'Andrea Berta':['スポーツデ
  'Edu Gaspar':['元スポーツディレクター（〜2024年11月）','Former Sporting Director (until Nov 2024)'],'Tim Lewis':['元エグゼクティブ副会長（〜2025年9月）','Former Executive Vice-Chair (until Sep 2025)'],
  'Jason Ayto':['元アシスタント・スポーツディレクター／暫定SD（〜2025年）','Former Assistant/Interim Sporting Director (until 2025)'],'Arsène Wenger':['元監督（1996〜2018年）','Former manager (1996–2018)']};
 const roleOf=e=>{ const r=ROLE[e]; return r?r[SPEN?1:0]:''; };
-const FLAG={'スペイン':'🇪🇸','フランス':'🇫🇷','ブラジル':'🇧🇷','イングランド':'🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}','オランダ':'🇳🇱','イタリア':'🇮🇹','エクアドル':'🇪🇨','ノルウェー':'🇳🇴','ギリシャ':'🇬🇷','ドイツ':'🇩🇪','スウェーデン':'🇸🇪','ポルトガル':'🇵🇹','ベルギー':'🇧🇪','日本':'🇯🇵','ウクライナ':'🇺🇦','ポーランド':'🇵🇱','デンマーク':'🇩🇰','ガーナ':'🇬🇭','スイス':'🇨🇭','アメリカ':'🇺🇸'};
+const FLAG={'スペイン':'🇪🇸','フランス':'🇫🇷','ブラジル':'🇧🇷','イングランド':'🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}','オランダ':'🇳🇱','イタリア':'🇮🇹','エクアドル':'🇪🇨','ノルウェー':'🇳🇴','ギリシャ':'🇬🇷','ドイツ':'🇩🇪','スウェーデン':'🇸🇪','ポルトガル':'🇵🇹','ベルギー':'🇧🇪','日本':'🇯🇵','ウクライナ':'🇺🇦','ポーランド':'🇵🇱','デンマーク':'🇩🇰','ガーナ':'🇬🇭','スイス':'🇨🇭','アメリカ':'🇺🇸','アルゼンチン':'🇦🇷','カナダ':'🇨🇦','コンゴ民主共和国':'🇨🇩','エジプト':'🇪🇬','ナイジェリア':'🇳🇬','セルビア':'🇷🇸','スロベニア':'🇸🇮'};
 
 function ageOf(e){ const b=BDAY[e]; if(!b) return null; const [y,m,d]=b.split('-').map(Number), t=JST(); return t.y-y-((t.m<m||(t.m===m&&t.d<d))?1:0); }
 function injBox(P){ const n=PROF&&PROF.inj&&PROF.inj[P.e]; if(!n) return ''; return '<div class="injb"><b>✚ 負傷中</b>'+esc(n)+injSrc()+'</div>'; }
@@ -2707,7 +2707,7 @@ function dsrc(keys,o){ o=o||{}; const S=(UPD&&UPD.sections)||{}, sec=[].concat(k
 // 投稿日時 "YYYY-MM-DD HH:MM"（JST）を updated.json と同じ形に
 function jstIso(d){ return d?String(d).slice(0,10)+'T'+(String(d).slice(11,16)||'00:00')+'+09:00':''; }
 function personSrc(P){ const pr=prOf(P.e), k=[];
-  if(pr) k.push(pr.acad?'academy':'players'); if(BDAY[P.e]) k.push('birthdays');
+  if(pr) k.push(pr.acad?'academy':'players'); if(BDAY[P.e]&&!rumOf(P.e)) k.push('birthdays'); if(rumOf(P.e)) k.push('rumors');
   if(personStats(P)) k.push('matchstats');
   return k.length?dsrc(k,{dark:1}):''; }
 function snsRow(o,inl){
@@ -2863,8 +2863,39 @@ function nowBody(P){ const d=nowOf(P.e); if(!d) return '';
   return '<div class="nl"><span>'+SL('NOW｜現在の所属','CURRENT CLUB')+'</span>'+badge+'</div><div class="nr">'+ic+'<div><b>'+main+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div></div>'+
     (rows.length?'<div class="nd">'+rows.map(r=>'<div><span>'+r[0]+'</span><p>'+r[1]+'</p></div>').join('')+'</div>':'')+
     '<div class="ns">'+SL('出典：','Source: ')+(d.u?'<a href="'+esc(d.u)+'" target="_blank" rel="noopener">Wikipedia ↗</a>':'Wikipedia')+(lf?SL('・移籍データ',', transfer data'):'')+(NOWC.asof?'｜'+SL(NOWC.asof.replace(/-/g,'/')+' 確認','checked '+NOWC.asof):'')+'｜<a href="#contact-'+((location.hash||'').slice(1).replace(/[^A-Za-z0-9_-]/g,'')||'home')+'">'+SL('間違いを指摘','Report an error')+'</a></div>'; }
+/* 移籍の噂の選手（g＝「他クラブ選手・移籍候補」）のプロフィール。rumors.json は tools/rumor_profiles.py が英語版Wikipediaの情報欄から作る（手で直すときは tools/rumor_profiles.json）。
+   生年月日は BDAY に足して、年齢チップ・ヒーローの国籍に使う。出場・ゴールは「今のクラブでの通算」（今季だけの数字ではない）。 */
+const RUMG='他クラブ選手・移籍候補';
+let RUM=null, RUMX=null; const RUMP=Promise.all([fetch('rumors.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('rumorplus.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,x])=>{ RUM=j; RUMX=x; if(j&&j.players) Object.keys(j.players).forEach(e=>{ if(j.players[e].b&&!BDAY[e]) BDAY[e]=j.players[e].b; }); return j; });
+function rumOf(e){ return (RUM&&RUM.players&&RUM.players[e])||null; }
+function rumPr(e){ const d=rumOf(e); return d&&d.natJ?{nat:d.natJ}:null; }
+function rumBox(P){ if(P.g!==RUMG) return ''; const d=rumOf(P.e); if(!d) return '';
+  const nm=(j,e)=>esc(SL(j||e,e)), rows=[], loan=!!d.parent, b=d.b&&/^(\d{4})-(\d{2})-(\d{2})$/.exec(d.b), age=ageOf(P.e);
+  const ix=META.people.indexOf(P), K0=META.cats.indexOf('移籍・噂'), t=JST(), td=Date.UTC(t.y,t.m-1,t.d);
+  let last=null, n30=0; if(K0>=0) POSTS.forEach(p=>{ if((p.p||[]).includes(ix)&&(p.k||[]).includes(K0)){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(p.d||''); if(!m) return; const ago=Math.round((td-Date.UTC(+m[1],+m[2]-1,+m[3]))/864e5); if(last==null||ago<last.ago) last={ago,m}; if(ago<=30) n30++; } });
+  if(last) rows.push([SL('最後の噂','Latest rumour'),SL((+last.m[2])+'月'+(+last.m[3])+'日（'+(last.ago<=0?'今日':last.ago+'日前')+'）',(+last.m[3])+' '+MON3[+last.m[2]-1]+(last.ago<=0?' (today)':' ('+last.ago+' day'+(last.ago>1?'s':'')+' ago)'))+'<small style="display:block;opacity:.7;font-size:.85em;margin-top:2px">'+SL('直近30日の噂のポスト '+n30+'件','Rumour posts in the last 30 days: '+n30)+'</small>']);
+  if(loan) rows.push([SL('所属元','Parent club'),nm(d.parentJ,d.parent)]);
+  if(b) rows.push([SL('生年月日','Born'),SL(+b[1]+'年'+(+b[2])+'月'+(+b[3])+'日'+(age!=null?'（'+age+'歳）':''),(+b[3])+' '+MON3[+b[2]-1]+' '+b[1]+(age!=null?' ('+age+')':''))]);
+  if(d.nat) rows.push([SL('代表','National team'),(FLAG[d.natJ]?'<span class="flag">'+FLAG[d.natJ]+'</span> ':'')+nm(d.natJ,d.nat)+(d.ncaps!=null?SL('・'+d.ncaps+'試合'+(d.ngoals!=null?' '+d.ngoals+'ゴール':''),' · '+d.ncaps+' caps'+(d.ngoals!=null?', '+d.ngoals+' goals':'')):'')]);
+  if(d.ht) rows.push([SL('身長','Height'),d.ht+'cm']);
+  if(d.apps!=null&&d.c) rows.push([SL('今のクラブでの通算','Career at this club'),SL(d.apps+'試合'+(d.goals!=null?' '+d.goals+'ゴール':''),d.apps+' apps'+(d.goals!=null?', '+d.goals+' goals':''))+'<small style="display:block;opacity:.7;font-size:.85em;margin-top:2px">'+SL('今季だけの数字ではありません','All seasons, not this season only')+'</small>']);
+  /* いまの噂の選手：今季のプレータイム・G+A（プレミアリーグは rumors.json の s＝FPL、他は rumorplus.json の st＝手入力）と市場価値（rumorplus.json の mv） */
+  const X=RUMX&&RUMX.players&&RUMX.players[P.e]||null, S=d.s?{lg:'Premier League',lgJ:'プレミアリーグ',min:d.s.min,gs:d.s.st,g:d.s.g,a:d.s.a,fpl:d.s.gw}:(X&&X.st)||null, sm=(a,b)=>'<small style="display:block;opacity:.7;font-size:.85em;margin-top:2px">'+SL(a,b)+'</small>', plus=[];
+  if(S){ const dt=S.thru&&/^\d{4}-(\d{2})-(\d{2})$/.exec(S.thru), thr=dt?SL('・'+(+dt[1])+'月'+(+dt[2])+'日の試合まで',' · up to '+(+dt[2])+' '+MON3[+dt[1]-1]):'';
+    plus.push([SL('今季のプレータイム','Minutes this season'),SL(S.min+'分'+(S.ap!=null?'（'+S.ap+'試合・先発'+S.gs+'）':S.gs!=null?'（先発'+S.gs+'）':''),S.min+' min'+(S.ap!=null?' ('+S.ap+' apps, '+S.gs+' starts)':S.gs!=null?' ('+S.gs+' starts)':''))+sm(S.lgJ+'のみ（カップ戦・欧州の分は含まない）'+(S.fpl?'・FPL 第'+S.fpl+'節時点':'')+thr,S.lg+' only (no cups or Europe)'+(S.fpl?' · FPL, GW'+S.fpl:'')+thr)]);
+    plus.push([SL('今季のG+A','Goals + assists'),SL(S.g+'ゴール '+S.a+'アシスト（計'+(S.g+S.a)+'）',S.g+' goals, '+S.a+' assists ('+(S.g+S.a)+')')]); }
+  if(X&&X.mv&&+X.mv.eur>0){ const v=+X.mv.eur, ad=/^(\d{4})-(\d{2})/.exec(RUMX.asof||''), y=SPEN?'':mvYen(v);
+    plus.push([SL('市場価値','Market value'),mvEur(v)+(y?SL('（'+y+'）',' ('+y+')'):'')+'<small style="display:block;opacity:.7;font-size:.85em;margin-top:2px">'+(X.mv.u?'<a href="'+esc(X.mv.u)+'" target="_blank" rel="noopener">':'')+SL('FotMob掲載の推定','FotMob estimate')+(ad?SL('・'+ad[1]+'年'+(+ad[2])+'月時点',' · '+MON3[+ad[2]-1]+' '+ad[1]):'')+(X.mv.u?' ↗</a>':'')+'</small>']); }
+  rows.unshift(...plus);
+  const main=d.c?nm(d.cJ,d.c):SL('所属クラブ未確認','Club unknown'), sub=d.y?SL(d.y+'年〜','Since '+d.y):'';
+  const H=location.hash;
+  return '<div class="nowc" data-noi18n><div class="nl"><span>'+SL('PROFILE｜移籍の噂の選手','PROFILE | TRANSFER TARGET')+'</span>'+(loan?'<em>'+SL('ローン中','On loan')+'</em>':'')+'</div>'+
+    (d.c?'<div class="nr">'+cIco(d.cJ||d.c)+'<div><b>'+main+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div></div>':'')+
+    (rows.length?'<div class="nd">'+rows.map(r=>'<div><span>'+r[0]+'</span><p>'+r[1]+'</p></div>').join('')+'</div>':'')+
+    '<div class="ns">'+SL('出典：','Source: ')+(d.u?'<a href="'+esc(d.u)+'" target="_blank" rel="noopener">Wikipedia ↗</a>':'Wikipedia')+(RUM.asof?'｜'+SL(RUM.asof.replace(/-/g,'/')+' 確認','checked '+RUM.asof):'')+'｜<a href="#contact-'+((H||'').slice(1).replace(/[^A-Za-z0-9_-]/g,'')||'home')+'">'+SL('間違いを指摘','Report an error')+'</a></div></div>'; }
 function vPerson(i){
   const P=META.people[i]; if(!P) return vHome();
+  if(P.g===RUMG&&!RUM){ const H=location.hash; RUMP.then(j=>{ if(j&&location.hash===H) route(); }); } // 噂の選手のプロフィールが後から読めたら描き直す
   if(P.g==='アカデミー'){ const j=((ACAD&&ACAD.players)||[]).findIndex(x=>x.e===P.e); if(j>=0) return vAcad(j); } // アカデミー選手はアカデミーのページ（プロフィール・今季成績＋ポスト）
   if(!LEG&&!(PROF&&PROF.players&&PROF.players[P.e])){ const H=location.hash; LEGP.then(j=>{ if(j&&j.players&&j.players[P.e]&&location.hash===H) route(); }); } // レジェンドの経歴が後から読めたら描き直す
   const base=POSTS.filter(p=>(p.p||[]).includes(i));
@@ -2872,11 +2903,11 @@ function vPerson(i){
   const rel=Object.keys(co).map(Number).sort((a,b)=>co[b]-co[a]).slice(0,10);
   const cc={}; base.forEach(p=>(p.c||[]).forEach(j=>cc[j]=(cc[j]||0)+1));
   const rc=Object.keys(cc).map(Number).sort((a,b)=>cc[b]-cc[a]).slice(0,6);
-  const pr=prOf(P.e)||{}, rl=roleOf(P.e);
+  const pr=prOf(P.e)||rumPr(P.e)||{}, rl=roleOf(P.e);
   const head='<button class="back" type="button" onclick="history.back()">← 戻る</button><div class="dhead">'+
     pHero({grp:esc(P.g),no:pr.no,name:P.n,en:P.e,cnt:base.length,chips:[rl?'<span>'+esc(rl)+'</span>':'',posChip(P.pos),natChip(pr.nat),ageChip(ageOf(P.e)),conChip(pr.contract)],
       act:fvBtn(P)+'<div class="xshw">'+xShare(SPEN?P.e+': news, transfers & stats in one place #Arsenal':P.n+'のニュース・移籍・スタッツまとめ #アーセナル','#person-'+i)+'</div>'})+
-    injBox(P)+nowBox(P)+personStats(P)+(P.g==='アーセナル選手'?cmpSlot({k:'p:'+i,m:'pl',p:[P.n,P.e],fold:['📊 ほかの選手とスタッツを比較','📊 Compare stats with another player']}):'')+personRt(P)+profCard(P)+personSrc(P)+
+    injBox(P)+nowBox(P)+rumBox(P)+personStats(P)+(P.g==='アーセナル選手'?cmpSlot({k:'p:'+i,m:'pl',p:[P.n,P.e],fold:['📊 ほかの選手とスタッツを比較','📊 Compare stats with another player']}):'')+personRt(P)+(rumOf(P.e)?'':profCard(P))+personSrc(P)+
     (rel.length?'<div class="rel"><div class="lbl">一緒に出てくる人物</div><div class="hscroll">'+rel.map(j=>'<a class="chip" href="#person-'+j+'">'+esc(META.people[j].n)+' <em>'+co[j]+'</em></a>').join('')+'</div></div>':'')+
     (rc.length?'<div class="rel"><div class="lbl">関連クラブ</div><div class="hscroll">'+rc.map(j=>'<a class="chip" href="#club-'+j+'">'+esc(META.clubs[j])+' <em>'+cc[j]+'</em></a>').join('')+'</div></div>':'')+'</div>';
   subFilter(base,h=>V().innerHTML=head+h);
@@ -3845,7 +3876,7 @@ function rkSeg(on){ return '<div class="seg"><a href="#ranking" class="'+(on==='
 const FVK='ana-fav-players-v1'; let FV={};
 try{ FV=JSON.parse(localStorage.getItem(FVK)||'{}')||{}; }catch(e){ FV={}; }
 function fvSave(){ try{ localStorage.setItem(FVK,JSON.stringify(FV)); }catch(e){} }
-function fvBtn(P){ const on=!!FV[P.e]; return '<button class="fvb'+(on?' on':'')+'" type="button" data-noi18n data-e="'+esc(P.e)+'">'+fvLbl(on)+'</button>'; }
+function fvBtn(P){ const on=!!FV[P.e]; if(P.g===RUMG&&!on) return ''; /* 移籍の噂の選手は推し登録を出さない（すでに登録済みの人は外せるよう残す） */ return '<button class="fvb'+(on?' on':'')+'" type="button" data-noi18n data-e="'+esc(P.e)+'">'+fvLbl(on)+'</button>'; }
 const fvLbl=on=>on?tdL('★ 推し登録済み','★ Following'):tdL('☆ 推しに登録','☆ Follow player');
 const fvStar=P=>{ const on=!!FV[P.e]; return '<button class="fvs'+(on?' on':'')+'" type="button" data-e="'+esc(P.e)+'" aria-pressed="'+on+'" aria-label="'+esc(tdL('推しに登録・解除','Follow or unfollow'))+'">'+(on?'★':'☆')+'</button>'; };
 const fvHint=()=>{ const n=Object.keys(FV).length; return '<i>☆</i><span>'+tdL('☆ を押すと「推し」に登録。推しのポストだけが届くようになります。','Tap ☆ to follow a player and get just their posts.')+'</span>'+(n?'<a href="#feed">'+tdL('推し '+n+'人 →','Following '+n+' →')+'</a>':''); };
