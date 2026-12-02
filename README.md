@@ -16,10 +16,16 @@
 - サイトでは選手ページの「NOW｜現在の所属」（index.html の `nowBox()`）と、選手一覧の行に出る。退団の時期と移籍金は transfers.json から出す。日本語名の無いクラブは英語のまま出る。
 - 新しく people に足した選手は、次の実行で自動的に対象になる。読み取りを変えたら `python3 tools/test_now_club.py`（通信なし）。
 
-## レジェンドの経歴・エピソード（legends.json）
-- 「OB・レジェンド」の人のページに、紹介文・アーセナル通算・主なタイトル・「STORY｜エピソード」・デビューと経歴を出す（index.html の `legOf()`・`pCard()`・`profCard()`）。手で書くファイル。
-- 名前は meta.json の people の英語表記（`e`）と同じにする。`nat`＝国籍、`rec`＝アーセナル通算 `[日本語, English]`、`hon`＝アーセナルでの主なタイトル `[[日本語, English], …]`、`hist`＝`bio`（紹介文）・`debut`・`first`（初ゴール）・`path`（経歴）・`story`（`[[見出し, 本文], …]`）。`hist.en` に同じ項目の英語を入れる（英語表示ではこちらを使う）。無い項目は出ない。
-- 書くのはアーセナル公式サイトと英語版 Wikipedia で確認できた事実だけ（推測で埋めない）。出場数・得点はアーセナル公式の数字。今の所属や肩書きは nowclub.json の「NOW｜現在の所属」に任せ、ここには書かない。
+## レジェンド・OB・過去の所属選手（legends.json）
+- 元所属の人は、選手一覧と選手ページで3つの区分に分けて出す（index.html の `grpOf()`）。meta.json の `g` は「過去の所属選手」「OB・レジェンド」のままで、表示のときに決める。
+  - **レジェンド**＝legends.json の `legends` に英語名がある人。手で選ぶ（銅像がある・無敗優勝などの主力・主将・歴代記録が目安）。
+  - **OB（引退）**＝現役を引退した人。nowclub.json の `st` が `ret`（引退）か `staff`（監督・コーチ）。
+  - **過去の所属選手（現役）**＝今も他クラブでプレーしている人（`st` が `club`・`loan`・`free`）。引退すると毎週の nowclub.json の更新で自動的に OB に移る。nowclub.json にまだ無い人は元の `g` で決める。
+- legends.json の `players` に、選手ページのプロフィールへ出す内容を入れる（index.html の `legOf()`・`pCard()`・`profCard()`）。名前は meta.json の people の英語表記（`e`）と同じにする。
+  - `nat`＝国籍、`yrs`＝アーセナル在籍（公式戦に出た最初と最後の年）、`rec`＝アーセナル通算 `[日本語, English]`、`hon`＝アーセナルでの主なタイトル `[[日本語, English], …]`、`hist`＝`bio`（紹介文）・`debut`・`first`（初ゴール）・`path`（経歴）・`story`（`[[見出し, 本文], …]`）。`hist.en` に同じ項目の英語を入れる（英語表示ではこちらを使う）。無い項目は出ない。
+- 名簿：2010年以降に公式戦へ出た選手は、英語版 Wikipedia の選手一覧（List of Arsenal F.C. players の3ページ。`rosterAsof` 時点）から在籍・通算出場・得点を入れてある。紹介文はその数字から作った1文。エピソードと年表は主要選手から順に手で足す。
+- 選手を足すときは、meta.json の people の末尾（途中に入れるとポストの番号がずれる）、tools/people.py、tools/positions.py、legends.json に入れる。Wikipedia のページ名が選手名と違うときは tools/now_club.json の `title` にも書く。
+- 書くのはアーセナル公式サイトと英語版 Wikipedia で確認できた事実だけ（推測で埋めない）。今の所属や肩書きは nowclub.json の「NOW｜現在の所属」に任せ、ここには書かない。
 - 現役選手（profiles.json）は今までどおり profiles.json の `hist` に書く。両方にある名前は profiles.json を優先する。
 
 ## 加入動画（profiles.json の vid）
