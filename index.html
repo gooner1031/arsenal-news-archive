@@ -2646,7 +2646,8 @@ function vPeople(){
   const pc={}; POSTS.forEach(p=>(p.p||[]).forEach(i=>pc[i]=(pc[i]||0)+1));
   const PL={GK:'GK',DF:'DF',MF:'MF',FW:'FW'}, PO=['GK','DF','MF','FW'];
   let POSF=(()=>{try{return sessionStorage.getItem('ana-pos')||'all';}catch(e){return 'all';}})();
-  const tabs=[['all','すべて'],['GK','GK'],['DF','DF'],['MF','MF'],['FW','FW'],['staff','監督・スタッフ']].concat((ACAD&&ACAD.players&&ACAD.players.length)?[['academy','アカデミー']]:[]);
+  const tabs=[['all','すべて'],['GK','GK'],['DF','DF'],['MF','MF'],['FW','FW'],['staff','監督・スタッフ']].concat((ACAD&&ACAD.players&&ACAD.players.length)?[['academy','アカデミー']]:[]).concat([['legend','OB・レジェンド'],['former','過去の所属選手']]);
+  const GRPF={legend:'OB・レジェンド',former:'過去の所属選手'}; // グループだけを出すタブ
   V().innerHTML='<a class="hlb" href="#stats" style="margin:0 0 10px">📊 今季の選手スタッツ（ゴール・アシスト・出場）<small>ランキングを見る →</small></a><a class="hlb" href="#contracts" style="margin:0 0 10px">📝 契約満了の一覧<small>残り期間の短い順に見る →</small></a>'+cmpSlot({k:'people',m:'pl',fold:['📊 選手を選んでスタッツを比較','📊 Pick players and compare stats']})+'<div class="filters"><div class="row"><input class="finput" id="pf" type="search" placeholder="名前で探す（例：サカ、冨安）"></div>'+
     '<div class="row"><div class="chips" id="pp">'+tabs.map(([k,l])=>'<span class="chip'+(k===POSF?' on':'')+'" data-v="'+k+'">'+l+'</span>').join('')+'</div></div></div><div class="fvhint" id="fvh" data-noi18n>'+fvHint()+'</div><div id="pg"></div>';
   const isStaff=g=>/監督|スタッフ/.test(g);
@@ -2657,11 +2658,12 @@ function vPeople(){
     let out='';
     META.groups.forEach(g=>{
       if(/他クラブ|アカデミー/.test(g)) return; // アカデミー選手は「アカデミー」タブ（academy.json）に出す
+      if(GRPF[POSF]&&g!==GRPF[POSF]) return;
       if(POSF==='staff'&&!isStaff(g)) return;
       if(POSF!=='all'&&POSF!=='staff'&&isStaff(g)) return;
-      let ids=META.people.map((x,i)=>i).filter(i=>META.people[i].g===g&&pc[i]&&(!q||norm(META.people[i].n+' '+META.people[i].e).includes(q))&&(POSF==='all'||POSF==='staff'||META.people[i].pos===POSF));
+      let ids=META.people.map((x,i)=>i).filter(i=>META.people[i].g===g&&pc[i]&&(!q||norm(META.people[i].n+' '+META.people[i].e).includes(q))&&(POSF==='all'||POSF==='staff'||GRPF[POSF]||META.people[i].pos===POSF));
       if(!ids.length) return;
-      if(POSF==='all'&&!isStaff(g)) ids.sort((a,b)=>(PO.indexOf(META.people[a].pos)+9)%9-(PO.indexOf(META.people[b].pos)+9)%9||pc[b]-pc[a]);
+      if((POSF==='all'||GRPF[POSF])&&!isStaff(g)) ids.sort((a,b)=>(PO.indexOf(META.people[a].pos)+9)%9-(PO.indexOf(META.people[b].pos)+9)%9||pc[b]-pc[a]);
       else ids.sort((a,b)=>pc[b]-pc[a]);
       const mx=Math.max(...ids.map(i=>pc[i]));
       const lim=(q||POSF!=='all')?ids.length:12;
