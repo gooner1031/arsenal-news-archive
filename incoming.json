@@ -2563,7 +2563,7 @@
    "https://twitter.com/HandofArsenal/status/2127890938106175717"
   ],
   "img": [],
-  "f": 61,
+  "f": 62,
   "r": 1,
   "k": [
    5,
@@ -2689,7 +2689,7 @@
    "https://www.arsenal.com/news/sol-campbell-inducted-into-premier-league-hall-of-fame-aT8UR4d2d9w5"
   ],
   "img": [],
-  "f": 84,
+  "f": 85,
   "r": 2,
   "kx": [
    3
@@ -2882,7 +2882,7 @@
    "https://www.arsenal.com/news/preview-brentford-v-arsenal-atvJm4S6sR84"
   ],
   "img": [],
-  "f": 18,
+  "f": 19,
   "r": 0,
   "kx": [
    3
@@ -2901,7 +2901,7 @@
    "https://twitter.com/HandofArsenal/status/2128052915537600613"
   ],
   "img": [],
-  "f": 32,
+  "f": 33,
   "r": 0
  },
  {
@@ -2912,8 +2912,8 @@
    "https://www.teamtalk.com/arsenal/100m-antonio-nusa-january-transfer-josh-kroenke-green-light"
   ],
   "img": [],
-  "f": 145,
-  "r": 2,
+  "f": 147,
+  "r": 3,
   "og": {
    "u": "https://www.teamtalk.com/arsenal/100m-antonio-nusa-january-transfer-josh-kroenke-green-light",
    "img": "https://images.teamtalk.com/content/uploads/2026/12/01081321/An-Arsenal-bid-for-RB-Leipzig-winger-Antonio-Nusa-has-been-approved-by-Josh-Kroenke.jpg",
@@ -2928,7 +2928,7 @@
    "https://www.teamtalk.com/arsenal/cristhian-mosquera-decision-january-exit-inter-milan-fenerbahce-benfica"
   ],
   "img": [],
-  "f": 43,
+  "f": 46,
   "r": 2,
   "og": {
    "u": "https://www.teamtalk.com/arsenal/cristhian-mosquera-decision-january-exit-inter-milan-fenerbahce-benfica",
@@ -2944,7 +2944,7 @@
    "https://www.skysports.com/football/news/13618826/ezri-konsa-arsenal-defender-discusses-competition-with-the-returning-william-saliba-and-importance-of-mikel-arteta"
   ],
   "img": [],
-  "f": 43,
+  "f": 45,
   "r": 0,
   "og": {
    "u": "https://www.skysports.com/football/news/13618826/ezri-konsa-arsenal-defender-discusses-competition-with-the-returning-william-saliba-and-importance-of-mikel-arteta",
@@ -2960,12 +2960,23 @@
    "https://www.bbc.com/sport/football/articles/cq0mdx42exzgo"
   ],
   "img": [],
-  "f": 78,
+  "f": 82,
   "r": 3,
   "og": {
    "u": "https://www.bbc.com/sport/football/articles/cq0mdx42exzgo",
    "img": "https://ichef.bbci.co.uk/ace/branded_sport/1200/cpsprodpb/25c8/live/ab927d20-ecc6-11f1-b324-798a232d0975.jpg",
    "t": "Arsenal fixtures: Do festive games give Gunners a title advantage?"
   }
+ },
+ {
+  "id": "2128216317065093315",
+  "d": "2026-12-03 04:54",
+  "t": "❤ https://twitter.com/Arsenal/status/2128204938715226305",
+  "u": [
+   "https://twitter.com/Arsenal/status/2128204938715226305"
+  ],
+  "img": [],
+  "f": 1,
+  "r": 0
  }
 ]
