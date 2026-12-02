@@ -2866,7 +2866,7 @@ function nowBody(P){ const d=nowOf(P.e); if(!d) return '';
 /* 移籍の噂の選手（g＝「他クラブ選手・移籍候補」）のプロフィール。rumors.json は tools/rumor_profiles.py が英語版Wikipediaの情報欄から作る（手で直すときは tools/rumor_profiles.json）。
    生年月日は BDAY に足して、年齢チップ・ヒーローの国籍に使う。出場・ゴールは「今のクラブでの通算」（今季だけの数字ではない）。 */
 const RUMG='他クラブ選手・移籍候補';
-let RUM=null; const RUMP=fetch('rumors.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ RUM=j; if(j&&j.players) Object.keys(j.players).forEach(e=>{ if(j.players[e].b&&!BDAY[e]) BDAY[e]=j.players[e].b; }); return j; });
+let RUM=null, RUMX=null; const RUMP=Promise.all([fetch('rumors.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('rumorplus.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([j,x])=>{ RUM=j; RUMX=x; if(j&&j.players) Object.keys(j.players).forEach(e=>{ if(j.players[e].b&&!BDAY[e]) BDAY[e]=j.players[e].b; }); return j; });
 function rumOf(e){ return (RUM&&RUM.players&&RUM.players[e])||null; }
 function rumPr(e){ const d=rumOf(e); return d&&d.natJ?{nat:d.natJ}:null; }
 function rumBox(P){ if(P.g!==RUMG) return ''; const d=rumOf(P.e); if(!d) return '';
@@ -2879,6 +2879,14 @@ function rumBox(P){ if(P.g!==RUMG) return ''; const d=rumOf(P.e); if(!d) return 
   if(d.nat) rows.push([SL('代表','National team'),(FLAG[d.natJ]?'<span class="flag">'+FLAG[d.natJ]+'</span> ':'')+nm(d.natJ,d.nat)+(d.ncaps!=null?SL('・'+d.ncaps+'試合'+(d.ngoals!=null?' '+d.ngoals+'ゴール':''),' · '+d.ncaps+' caps'+(d.ngoals!=null?', '+d.ngoals+' goals':'')):'')]);
   if(d.ht) rows.push([SL('身長','Height'),d.ht+'cm']);
   if(d.apps!=null&&d.c) rows.push([SL('今のクラブでの通算','Career at this club'),SL(d.apps+'試合'+(d.goals!=null?' '+d.goals+'ゴール':''),d.apps+' apps'+(d.goals!=null?', '+d.goals+' goals':''))+'<small style="display:block;opacity:.7;font-size:.85em;margin-top:2px">'+SL('今季だけの数字ではありません','All seasons, not this season only')+'</small>']);
+  /* いまの噂の選手：今季のプレータイム・G+A（プレミアリーグは rumors.json の s＝FPL、他は rumorplus.json の st＝手入力）と市場価値（rumorplus.json の mv） */
+  const X=RUMX&&RUMX.players&&RUMX.players[P.e]||null, S=d.s?{lg:'Premier League',lgJ:'プレミアリーグ',min:d.s.min,gs:d.s.st,g:d.s.g,a:d.s.a,fpl:d.s.gw}:(X&&X.st)||null, sm=(a,b)=>'<small style="display:block;opacity:.7;font-size:.85em;margin-top:2px">'+SL(a,b)+'</small>', plus=[];
+  if(S){ const dt=S.thru&&/^\d{4}-(\d{2})-(\d{2})$/.exec(S.thru), thr=dt?SL('・'+(+dt[1])+'月'+(+dt[2])+'日の試合まで',' · up to '+(+dt[2])+' '+MON3[+dt[1]-1]):'';
+    plus.push([SL('今季のプレータイム','Minutes this season'),SL(S.min+'分'+(S.ap!=null?'（'+S.ap+'試合・先発'+S.gs+'）':S.gs!=null?'（先発'+S.gs+'）':''),S.min+' min'+(S.ap!=null?' ('+S.ap+' apps, '+S.gs+' starts)':S.gs!=null?' ('+S.gs+' starts)':''))+sm(S.lgJ+'のみ（カップ戦・欧州の分は含まない）'+(S.fpl?'・FPL 第'+S.fpl+'節時点':'')+thr,S.lg+' only (no cups or Europe)'+(S.fpl?' · FPL, GW'+S.fpl:'')+thr)]);
+    plus.push([SL('今季のG+A','Goals + assists'),SL(S.g+'ゴール '+S.a+'アシスト（計'+(S.g+S.a)+'）',S.g+' goals, '+S.a+' assists ('+(S.g+S.a)+')')]); }
+  if(X&&X.mv&&+X.mv.eur>0){ const v=+X.mv.eur, ad=/^(\d{4})-(\d{2})/.exec(RUMX.asof||''), y=SPEN?'':mvYen(v);
+    plus.push([SL('市場価値','Market value'),mvEur(v)+(y?SL('（'+y+'）',' ('+y+')'):'')+'<small style="display:block;opacity:.7;font-size:.85em;margin-top:2px">'+(X.mv.u?'<a href="'+esc(X.mv.u)+'" target="_blank" rel="noopener">':'')+SL('FotMob掲載の推定','FotMob estimate')+(ad?SL('・'+ad[1]+'年'+(+ad[2])+'月時点',' · '+MON3[+ad[2]-1]+' '+ad[1]):'')+(X.mv.u?' ↗</a>':'')+'</small>']); }
+  rows.unshift(...plus);
   const main=d.c?nm(d.cJ,d.c):SL('所属クラブ未確認','Club unknown'), sub=d.y?SL(d.y+'年〜','Since '+d.y):'';
   const H=location.hash;
   return '<div class="nowc" data-noi18n><div class="nl"><span>'+SL('PROFILE｜移籍の噂の選手','PROFILE | TRANSFER TARGET')+'</span>'+(loan?'<em>'+SL('ローン中','On loan')+'</em>':'')+'</div>'+

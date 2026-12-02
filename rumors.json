@@ -12,6 +12,15 @@
    "ncaps": 45,
    "ngoals": 16,
    "u": "https://en.wikipedia.org/wiki/Benjamin_%C5%A0e%C5%A1ko",
+   "s": {
+    "lg": "Premier League",
+    "min": 76,
+    "st": 0,
+    "g": 1,
+    "a": 0,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "マンチェスター・ユナイテッド",
    "natJ": "スロベニア"
   },
@@ -26,6 +35,15 @@
    "ncaps": 28,
    "ngoals": 3,
    "u": "https://en.wikipedia.org/wiki/Morgan_Rogers",
+   "s": {
+    "lg": "Premier League",
+    "min": 1060,
+    "st": 12,
+    "g": 5,
+    "a": 2,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "チェルシー",
    "natJ": "イングランド"
   },
@@ -54,6 +72,15 @@
    "ncaps": 64,
    "ngoals": 19,
    "u": "https://en.wikipedia.org/wiki/Alexander_Isak",
+   "s": {
+    "lg": "Premier League",
+    "min": 921,
+    "st": 11,
+    "g": 7,
+    "a": 1,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "リヴァプール",
    "natJ": "スウェーデン"
   },
@@ -109,6 +136,15 @@
    "ncaps": 28,
    "ngoals": 3,
    "u": "https://en.wikipedia.org/wiki/Mykhailo_Mudryk",
+   "s": {
+    "lg": "Premier League",
+    "min": 16,
+    "st": 0,
+    "g": 0,
+    "a": 0,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "トッテナム",
    "parentJ": "チェルシー",
    "natJ": "ウクライナ"
@@ -124,6 +160,15 @@
    "ncaps": 61,
    "ngoals": 68,
    "u": "https://en.wikipedia.org/wiki/Erling_Haaland",
+   "s": {
+    "lg": "Premier League",
+    "min": 1069,
+    "st": 12,
+    "g": 10,
+    "a": 0,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "マンチェスター・シティ",
    "natJ": "ノルウェー"
   },
@@ -138,6 +183,15 @@
    "ncaps": 34,
    "ngoals": 6,
    "u": "https://en.wikipedia.org/wiki/Bradley_Barcola",
+   "s": {
+    "lg": "Premier League",
+    "min": 723,
+    "st": 9,
+    "g": 0,
+    "a": 4,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "リヴァプール",
    "natJ": "フランス"
   },
@@ -166,6 +220,15 @@
    "ncaps": 95,
    "ngoals": 15,
    "u": "https://en.wikipedia.org/wiki/Youri_Tielemans",
+   "s": {
+    "lg": "Premier League",
+    "min": 799,
+    "st": 11,
+    "g": 1,
+    "a": 1,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "マンチェスター・ユナイテッド",
    "natJ": "ベルギー"
   },
@@ -194,6 +257,15 @@
    "ncaps": 38,
    "ngoals": 4,
    "u": "https://en.wikipedia.org/wiki/Sandro_Tonali",
+   "s": {
+    "lg": "Premier League",
+    "min": 967,
+    "st": 11,
+    "g": 0,
+    "a": 1,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "トッテナム",
    "natJ": "イタリア"
   },
@@ -329,6 +401,15 @@
    "ncaps": 78,
    "ngoals": 19,
    "u": "https://en.wikipedia.org/wiki/Marcus_Rashford",
+   "s": {
+    "lg": "Premier League",
+    "min": 352,
+    "st": 4,
+    "g": 0,
+    "a": 0,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "マンチェスター・ユナイテッド",
    "natJ": "イングランド"
   },
@@ -385,6 +466,15 @@
    "ncaps": 10,
    "ngoals": 0,
    "u": "https://en.wikipedia.org/wiki/Jorrel_Hato",
+   "s": {
+    "lg": "Premier League",
+    "min": 412,
+    "st": 6,
+    "g": 0,
+    "a": 3,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "チェルシー",
    "natJ": "オランダ"
   },
@@ -427,6 +517,15 @@
    "ncaps": 36,
    "ngoals": 5,
    "u": "https://en.wikipedia.org/wiki/Mason_Mount",
+   "s": {
+    "lg": "Premier League",
+    "min": 196,
+    "st": 1,
+    "g": 0,
+    "a": 0,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "マンチェスター・ユナイテッド",
    "natJ": "イングランド"
   },
@@ -441,6 +540,15 @@
    "ncaps": 2,
    "ngoals": 0,
    "u": "https://en.wikipedia.org/wiki/Alex_Scott_%28footballer%2C_born_2003%29",
+   "s": {
+    "lg": "Premier League",
+    "min": 497,
+    "st": 5,
+    "g": 1,
+    "a": 3,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "ボーンマス",
    "natJ": "イングランド"
   },
@@ -455,6 +563,15 @@
    "ncaps": 38,
    "ngoals": 3,
    "u": "https://en.wikipedia.org/wiki/Antoine_Semenyo",
+   "s": {
+    "lg": "Premier League",
+    "min": 553,
+    "st": 6,
+    "g": 2,
+    "a": 3,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "マンチェスター・シティ",
    "natJ": "ガーナ"
   },
@@ -506,6 +623,15 @@
    "ncaps": 46,
    "ngoals": 13,
    "u": "https://en.wikipedia.org/wiki/Mohammed_Kudus",
+   "s": {
+    "lg": "Premier League",
+    "min": 699,
+    "st": 7,
+    "g": 0,
+    "a": 3,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "トッテナム",
    "natJ": "ガーナ"
   },
@@ -519,6 +645,15 @@
    "ncaps": 59,
    "ngoals": 14,
    "u": "https://en.wikipedia.org/wiki/Omar_Marmoush",
+   "s": {
+    "lg": "Premier League",
+    "min": 749,
+    "st": 9,
+    "g": 1,
+    "a": 0,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "トッテナム",
    "parentJ": "マンチェスター・シティ",
    "natJ": "エジプト"
@@ -534,6 +669,15 @@
    "ncaps": 8,
    "ngoals": 2,
    "u": "https://en.wikipedia.org/wiki/Joshua_Zirkzee",
+   "s": {
+    "lg": "Premier League",
+    "min": 196,
+    "st": 1,
+    "g": 1,
+    "a": 0,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "マンチェスター・ユナイテッド",
    "natJ": "オランダ"
   },
@@ -548,6 +692,15 @@
    "ncaps": 31,
    "ngoals": 9,
    "u": "https://en.wikipedia.org/wiki/Kaoru_Mitoma",
+   "s": {
+    "lg": "Premier League",
+    "min": 0,
+    "st": 0,
+    "g": 0,
+    "a": 0,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "ブライトン",
    "natJ": "日本"
   },
@@ -602,6 +755,15 @@
    "ncaps": 18,
    "ngoals": 0,
    "u": "https://en.wikipedia.org/wiki/Aaron_Wan-Bissaka",
+   "s": {
+    "lg": "Premier League",
+    "min": 363,
+    "st": 4,
+    "g": 0,
+    "a": 0,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "アストン・ヴィラ",
    "parentJ": "ウェストハム",
    "natJ": "コンゴ民主共和国"
@@ -631,6 +793,15 @@
    "ncaps": 2,
    "ngoals": 1,
    "u": "https://en.wikipedia.org/wiki/Eli_Junior_Kroupi",
+   "s": {
+    "lg": "Premier League",
+    "min": 127,
+    "st": 1,
+    "g": 0,
+    "a": 1,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "ボーンマス",
    "natJ": "フランス"
   },
@@ -703,6 +874,15 @@
    "ncaps": 23,
    "ngoals": 0,
    "u": "https://en.wikipedia.org/wiki/Elliot_Anderson",
+   "s": {
+    "lg": "Premier League",
+    "min": 966,
+    "st": 11,
+    "g": 1,
+    "a": 1,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "マンチェスター・シティ",
    "natJ": "イングランド"
   },
@@ -717,6 +897,15 @@
    "ncaps": 51,
    "ngoals": 8,
    "u": "https://en.wikipedia.org/wiki/Enzo_Fern%C3%A1ndez",
+   "s": {
+    "lg": "Premier League",
+    "min": 691,
+    "st": 8,
+    "g": 2,
+    "a": 0,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "マンチェスター・シティ",
    "natJ": "アルゼンチン"
   },
@@ -731,6 +920,15 @@
    "ncaps": 50,
    "ngoals": 8,
    "u": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%A9my_Doku",
+   "s": {
+    "lg": "Premier League",
+    "min": 551,
+    "st": 6,
+    "g": 1,
+    "a": 2,
+    "gw": 13,
+    "src": "FPL"
+   },
    "cJ": "マンチェスター・シティ",
    "natJ": "ベルギー"
   }

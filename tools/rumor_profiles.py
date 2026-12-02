@@ -6,7 +6,9 @@
   c / cJ … 今のクラブ（英語名／日本語名）、y … そのクラブに入った年、loan … ローン中なら所属元（parent / parentJ）
   apps / goals … 今のクラブでの通算の出場・ゴール（情報欄の値。今季だけの数字ではない）
   nat / natJ … 代表（年代別は除く）、ncaps / ngoals … フル代表の通算
+  s … 今季のプレミアリーグの成績（出場時間・先発・ゴール・アシスト）。今のクラブがプレミアリーグの選手だけ、FPL（Fantasy Premier League）の公開データから入れる。
 取れなかった項目は入れない（推測で埋めない）。取れなかった選手は前回の値を残す。
+市場価値と、プレミアリーグ以外の今季の成績は自動で取れる元が無いので、rumorplus.json に手で入れる（README「移籍の噂の選手のプロフィール」）。
 手での上書き・ページ名・日本語名は tools/rumor_profiles.json（title＝Wikipediaのページ名／ja＝クラブの日本語名を足す／natJ＝代表の日本語名／skip／fix）。
 クラブの日本語名は tools/now_club.json の ja も使う。
 
@@ -117,6 +119,41 @@ def parse(txt):
     return r
 
 
+FPL = 'https://fantasy.premierleague.com/api/bootstrap-static/'
+FPL_CLUB = {'Man City': 'Manchester City', 'Man Utd': 'Manchester United', 'Spurs': 'Tottenham Hotspur',
+            "Nott'm Forest": 'Nottingham Forest', 'Newcastle': 'Newcastle United', 'Leeds': 'Leeds United',
+            'Brighton': 'Brighton & Hove Albion', 'West Ham': 'West Ham United', 'Wolves': 'Wolverhampton Wanderers'}
+
+
+def fold(s):
+    import unicodedata
+    return re.sub(r'[^a-z ]', '', unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower().replace('-', ' ')).strip()
+
+
+def fpl_stats(out):
+    """今のクラブがプレミアリーグの選手に、FPL の今季の出場時間・先発・ゴール・アシストを入れる。名前（全部の語が一致）とクラブが合う1人だけ。"""
+    try:
+        j = json.loads(urllib.request.urlopen(urllib.request.Request(FPL, headers=nc.UA), timeout=60).read().decode('utf-8'))
+    except Exception as ex:
+        print('FPL取得失敗（今季の成績は前回の値のまま）: %s' % ex, file=sys.stderr)
+        return
+    team = {t['id']: FPL_CLUB.get(t['name'], t['name']) for t in j['teams']}
+    gw = next((e['id'] for e in j['events'] if e.get('is_current')), None)
+    for e, r in out.items():
+        r.pop('s', None)
+        club = r.get('c')
+        if not club:
+            continue
+        want = set(fold(e).split())
+        hit = [x for x in j['elements'] if set(fold(x['first_name'] + ' ' + x['second_name']).split()) <= want
+               and fold(x['second_name']).split()[-1] in want and (team[x['team']] == club or team[x['team']] in club or club in team[x['team']])]
+        if len(hit) == 1:
+            x = hit[0]
+            r['s'] = {'lg': 'Premier League', 'min': x['minutes'], 'st': x.get('starts'), 'g': x['goals_scored'], 'a': x['assists'], 'gw': gw, 'src': 'FPL'}
+        elif len(hit) > 1:
+            print('FPLで複数一致のため入れない: %s' % e, file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', default='')
@@ -157,6 +194,7 @@ def main():
         r['u'] = 'https://en.wikipedia.org/wiki/' + urllib.parse.quote(t.replace(' ', '_'))
         out[e] = r
         time.sleep(1.5)
+    fpl_stats(out)
     miss = set()
     for e, r in out.items():
         for k in [k for k in r if k.endswith('J')]:
@@ -176,7 +214,7 @@ def main():
                 miss.add('代表: ' + r['nat'])
     for e in sorted(out):
         r = out[e]
-        print('%-26s %s %3s | %-22s %s %s | %s %s/%s' % (e, r.get('b'), r.get('ht', '-'), r.get('c'), r.get('y', ''), ('(loan from %s)' % r['parent']) if r.get('parent') else '', r.get('nat'), r.get('ncaps'), r.get('ngoals')))
+        print('%-26s %s %3s | %-22s %s %s | %s %s/%s%s' % (e, r.get('b'), r.get('ht', '-'), r.get('c'), r.get('y', ''), ('(loan from %s)' % r['parent']) if r.get('parent') else '', r.get('nat'), r.get('ncaps'), r.get('ngoals'), (' | FPL %s分 先発%s %sG %sA' % (r['s']['min'], r['s']['st'], r['s']['g'], r['s']['a'])) if r.get('s') else ''))
     if bad:
         print('\n取れなかった選手（ページ名を tools/rumor_profiles.json の title に足す）: ' + ', '.join(bad))
     if miss:

@@ -1,0 +1,28 @@
+{
+ "note": "移籍の噂の選手のうち「いまの噂」になっている選手の市場価値と今季の成績（手で入れる。書き方は README の「移籍の噂の選手のプロフィール」）。プレミアリーグの選手の今季の成績は rumors.json（FPL）から自動で入るので、ここには入れない。",
+ "asof": "2026-12-02",
+ "players": {
+  "Antonio Nusa": {
+   "mv": {"eur": 48, "u": "https://www.fotmob.com/players/1248482/antonio-nusa"},
+   "st": {"lg": "Bundesliga", "lgJ": "ブンデスリーガ", "ap": 11, "gs": 10, "min": 833, "g": 5, "a": 7, "thru": "2026-11-29", "u": "https://www.fotmob.com/players/1248482/antonio-nusa"}
+  },
+  "Vinícius Júnior": {
+   "mv": {"eur": 99, "u": "https://www.fotmob.com/en-GB/players/846033"},
+   "st": {"lg": "LaLiga", "lgJ": "ラ・リーガ", "ap": 10, "gs": 8, "min": 708, "g": 1, "a": 3, "thru": "2026-11-28", "u": "https://www.fotmob.com/en-GB/players/846033"}
+  },
+  "Iván Fresneda": {
+   "mv": {"eur": 21, "u": "https://www.fotmob.com/de/players/1325998/ivan-fresneda"},
+   "st": {"lg": "Liga Portugal", "lgJ": "ポルトガルリーグ", "ap": 12, "gs": 10, "min": 914, "g": 0, "a": 4, "thru": "2026-11-29", "u": "https://www.fotmob.com/de/players/1325998/ivan-fresneda"}
+  },
+  "Julián Álvarez": {
+   "mv": {"eur": 100, "u": "https://www.fotmob.com/players/974753/j-alvarez"},
+   "st": {"lg": "LaLiga", "lgJ": "ラ・リーガ", "ap": 10, "gs": 5, "min": 585, "g": 2, "a": 4, "thru": "2026-11-28", "u": "https://www.fotmob.com/players/974753/j-alvarez"}
+  },
+  "Alex Scott": {
+   "mv": {"eur": 68, "u": "https://www.fotmob.com/players/1233655/alex-scott"}
+  },
+  "Eli Junior Kroupi": {
+   "mv": {"eur": 80, "u": "https://www.fotmob.com/da/players/1460534/eli-junior-kroupi"}
+  }
+ }
+}
