@@ -2564,7 +2564,19 @@
   ],
   "img": [],
   "f": 43,
-  "r": 1
+  "r": 1,
+  "k": [
+   5,
+   22
+  ],
+  "p": [
+   1
+  ],
+  "c": [],
+  "so": [
+   9
+  ],
+  "rv": 1
  },
  {
   "id": "2127898945691247023",
@@ -2583,7 +2595,21 @@
    "u": "https://www.arsenal.com/news/arteta-on-brentford-theyve-got-better-and-better-awHl55y7Lxuj",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/ad78c50fe46c-gettyimages-2192055250.jpg",
    "t": "Arteta on Brentford: 'They've got better and better'"
-  }
+  },
+  "k": [
+   19,
+   3
+  ],
+  "p": [
+   0
+  ],
+  "c": [
+   19
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2127899801295691910",
@@ -2599,7 +2625,26 @@
    "u": "https://www.arsenal.com/news/mikel-arteta-issues-update-on-declan-rice-aFxGi3A1HS2s",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/022eb6eda964-liverpool-england-arsenals-declan-rice-prepares-to-take-a-corner-during-the-pre.jpeg",
    "t": "Injury update: Will Declan Rice play against Brentford?"
-  }
+  },
+  "k": [
+   5,
+   21,
+   22,
+   19
+  ],
+  "p": [
+   2,
+   1,
+   23,
+   0
+  ],
+  "c": [
+   19
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2127905309767381266",
@@ -2620,7 +2665,21 @@
    "u": "https://www.arsenal.com/long-read/meslier-starting-over-again-aFiyl8k6ZSMU",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/7b2178f1cc55-nottingham-england-illan-meslier-of-arsenal-looks-on-during-the-warm-up-before.jpeg",
    "t": "Illan Meslier: Starting over again"
-  }
+  },
+  "k": [
+   3,
+   6
+  ],
+  "p": [
+   96
+  ],
+  "c": [
+   21
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2127989431324070043",
@@ -2639,7 +2698,20 @@
    "u": "https://www.arsenal.com/news/sol-campbell-inducted-into-premier-league-hall-of-fame-aT8UR4d2d9w5",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/2aca2d273d60-261125premierleaguehalloffame7387rt-copy.webp",
    "t": "Sol Campbell inducted into Premier League Hall of Fame"
-  }
+  },
+  "k": [
+   1,
+   3,
+   10
+  ],
+  "p": [
+   125
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2128003641441415288",
@@ -2655,7 +2727,22 @@
    "u": "https://www.arsenal.com/feature/the-inside-story-of-sol-campbells-arrival-in-2001-aBbjl8p7EnFL",
    "img": "https://assets.arsenal.com/prod/images/gm_medium_list_thumbnail/f29efa6a8cd6-sol-campbell-with-arsene-wenger-in-2001.avif",
    "t": "The inside story of Sol Campbell's arrival in 2001"
-  }
+  },
+  "k": [
+   6,
+   3
+  ],
+  "p": [
+   125,
+   47
+  ],
+  "c": [
+   3
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2128012696687903023",
@@ -2671,7 +2758,23 @@
    "u": "https://www.arsenal.com/feature/young-gun-ceadach-oneill-aLFTT8X7qLUB",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/cb295d355ffc-fleetwood-england-ceadach-oneill-of-arsenal-during-the-carabao-cup-fourth-round.jpeg",
    "t": "Young Gun: Ceadach O'Neill"
-  }
+  },
+  "k": [
+   7,
+   3,
+   8,
+   6
+  ],
+  "p": [
+   196
+  ],
+  "c": [
+   57
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2128015294409167168",
@@ -2687,7 +2790,22 @@
    "u": "https://www.theguardian.com/football/2026/nov/30/var-is-not-going-to-go-away-and-it-may-have-just-done-manchester-city-a-favour",
    "img": "https://i.guim.co.uk/img/media/74d7a21151541abfc22707cfcf86e820131bf6bc/691_373_3613_2892/master/3613.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctb3BpbmlvbnMucG5n&enable=upscale&s=fef9702d8f1e1c8350f8e75451f76526",
    "t": "VAR is not going to go away and it may have just done Manchester City a favour | Barney Ronay"
-  }
+  },
+  "k": [
+   15,
+   14
+  ],
+  "p": [
+   12
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   18,
+   85
+  ],
+  "rv": 1
  },
  {
   "id": "2128016151523569932",
@@ -2702,7 +2820,24 @@
   "kx": [
    3
   ],
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   19,
+   3,
+   15
+  ],
+  "p": [
+   0,
+   112
+  ],
+  "c": [
+   19
+  ],
+  "so": [
+   0,
+   51
+  ],
+  "rv": 1
  },
  {
   "id": "2128020623637225658",
@@ -2718,6 +2853,25 @@
    "u": "https://www.dailymail.com/sport/football/article-16336347/Mikel-Arteta-league-table-VAR-decisions-Arsenal-calls-against-Premier-League-rivals.html?banner=premier-league-2026",
    "img": "https://i.dailymail.com/1s/2026/12/01/17/112837855-0-image-m-99_1796145931590.jpg",
    "t": "Mikel Arteta reveals he has created a league table of VAR decisions"
-  }
+  },
+  "k": [
+   3,
+   14,
+   10
+  ],
+  "p": [
+   0,
+   12,
+   17,
+   222
+  ],
+  "c": [
+   1
+  ],
+  "so": [
+   3,
+   29
+  ],
+  "rv": 1
  }
 ]
