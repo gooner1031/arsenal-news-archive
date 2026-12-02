@@ -309,7 +309,7 @@
 
 ## 契約満了の一覧（#contracts）
 - メニューの CONTRACTS、選手一覧の上のボタン、選手ページの「契約」の行から開く（index.html の `vContracts()`）。
-- profiles.json の `contract`（"Jun 2030" の形）を残り期間の短い順に並べ、満了の年ごとにまとめる。「ポジション別」にも切り替えられる。`contract` が "—" や別の形の選手は「満了の時期が未確認」に出る。profiles.json に無い選手は出ない。
+- profiles.json の `contract`（"Jun 2030" の形）を残り期間の短い順に並べ、満了の年ごとのタブで切り替える（はじめは一番近い年。「すべて」で全員）。`contract` が "—" や別の形の選手は「満了の時期が未確認」に出る。profiles.json に無い選手は出ない。
 - 棒は残り期間（5年で満杯）。2年未満は赤、3年未満は黄。
 - `note`（例：`New deal agreed in principle (Nov 2026)`）は日本語表示では `conNote()` が日本語にする。決まった言い回し（New deal agreed in principle / Extension agreed / New deal signed / New N-year deal agreed）以外はそのまま出るので、新しい言い回しを使うときは `conNote()` に足す。
 - 「契約のポスト N件」は、直近半年のポストのうち種類が「契約」でその選手が付いているものの数。
