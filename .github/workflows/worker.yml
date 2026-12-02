@@ -21,6 +21,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       BOARD_ADMIN_KEY: ${{ secrets.BOARD_ADMIN_KEY }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
       WRANGLER: npx -y wrangler@4.156.0
     steps:
       - uses: actions/checkout@v4
@@ -76,6 +77,8 @@ jobs:
             else printf '%s' "$BOARD_ADMIN_KEY" | $WRANGLER secret put ADMIN_KEY; fi
           else echo "::notice::BOARD_ADMIN_KEY が未登録のため、掲示板の管理は使えません"; fi
           if [ -n "$NTFY_TOPIC" ]; then printf '%s' "$NTFY_TOPIC" | $WRANGLER secret put NTFY_TOPIC; fi
+          # スタメン取り込みの起動用（Secrets の GH_DISPATCH_TOKEN：このリポジトリの Actions を「読み書き」できる細かい権限のトークン）。無ければタイマーは何もしない
+          if [ -n "$GH_DISPATCH_TOKEN" ]; then printf '%s' "$GH_DISPATCH_TOKEN" | $WRANGLER secret put GH_TOKEN; else echo "::notice::GH_DISPATCH_TOKEN が未登録のため、スタメンの起動タイマーは動きません"; fi
       - name: Write vote-api.json
         if: steps.chk.outputs.go == '1'
         run: |
