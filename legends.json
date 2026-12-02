@@ -1,0 +1,1334 @@
+{
+ "note": "OB・レジェンドの経歴とエピソード。手で書くファイル（書き方は README の「レジェンドの経歴・エピソード」）。事実はアーセナル公式サイトと英語版 Wikipedia で確認する",
+ "asof": "2026-12-02",
+ "players": {
+  "Arsène Wenger": {
+   "nat": "フランス",
+   "rec": [
+    "1,235試合を指揮（1996〜2018）",
+    "1,235 matches in charge (1996–2018)"
+   ],
+   "hon": [
+    [
+     "リーグ優勝 3回（1998・2002・2004）",
+     "League titles: 3 (1998・2002・2004)"
+    ],
+    [
+     "FAカップ 7回（1998・2002・2003・2005・2014・2015・2017）",
+     "FA Cups: 7 (1998・2002・2003・2005・2014・2015・2017)"
+    ]
+   ],
+   "hist": {
+    "bio": "アーセナルを22年間率いたフランス人監督。食事や練習方法を一新してクラブを変え、プレミアリーグ3回、FAカップ7回の優勝をもたらした。2003/04シーズンにはリーグ戦を1度も負けずに優勝している。来日して名古屋グランパスエイトを率いた経験もある。",
+    "debut": "1996年10月12日 ブラックバーン戦（プレミアリーグ・アウェー・2-0勝利）※監督としての初戦",
+    "path": [
+     "1949年10月22日　フランス・ストラスブールで誕生",
+     "1984年　ナンシーで初めてトップチームの監督になる",
+     "1987年　モナコの監督に就任（1987/88シーズンにフランスリーグ優勝）",
+     "1995年　来日し、名古屋グランパスエイトの監督に就任（天皇杯優勝）",
+     "1996年10月　アーセナルの監督に就任",
+     "1997/98年　就任2季目でプレミアリーグとFAカップの2冠",
+     "2001/02年　2度目の2冠",
+     "2003/04年　リーグ戦を無敗（26勝12分）で優勝",
+     "2006年　クラブ初のチャンピオンズリーグ決勝へ進出。本拠地がエミレーツ・スタジアムに移る",
+     "2018年5月　22年間の指揮を終えて退任",
+     "2019年11月　FIFAのグローバル・フットボール・デベロップメント部門の責任者に就任"
+    ],
+    "story": [
+     [
+      "「アーセン・フー？」からの出発",
+      "就任当時、イングランドではほとんど無名で、地元紙には「Arsène Who?（アーセンって誰？）」という見出しが出た。就任後は食事の見直しやストレッチの導入などで選手の体づくりを変え、2季目にリーグとFAカップの2冠を達成した。"
+     ],
+     [
+      "49試合無敗",
+      "2003年5月から2004年10月まで、リーグ戦49試合を負けなかった。2003/04シーズンは38試合を無敗で終え、このチームは「インヴィンシブルズ（無敵のチーム）」と呼ばれている。"
+     ]
+    ],
+    "en": {
+     "bio": "The French manager who led Arsenal for 22 years. He changed the club with new ideas on diet and training and won three Premier League titles and a record seven FA Cups, including the unbeaten league season of 2003/04. Before Arsenal he managed Nagoya Grampus Eight in Japan.",
+     "debut": "12 October 1996 v Blackburn Rovers (Premier League, away, won 2–0) — first match as manager",
+     "path": [
+      "22 Oct 1949: born in Strasbourg, France",
+      "1984: first senior managerial job at Nancy",
+      "1987: appointed Monaco manager (French champions in 1987/88)",
+      "1995: moved to Japan to manage Nagoya Grampus Eight (won the Emperor’s Cup)",
+      "Oct 1996: took charge of Arsenal",
+      "1997/98: Premier League and FA Cup Double in his second season",
+      "2001/02: a second Double",
+      "2003/04: won the league unbeaten (26 wins, 12 draws)",
+      "2006: Arsenal’s first Champions League final; the club moved to Emirates Stadium",
+      "May 2018: stepped down after 22 years",
+      "Nov 2019: became FIFA’s Chief of Global Football Development"
+     ],
+     "story": [
+      [
+       "From “Arsène Who?”",
+       "He was little known in England when he arrived, and one newspaper headline asked “Arsène Who?”. He changed the players’ diet and introduced stretching and new training habits, and won the league and FA Cup Double in his second season."
+      ],
+      [
+       "49 games unbeaten",
+       "From May 2003 to October 2004 Arsenal went 49 league games without defeat. The 2003/04 side finished all 38 league games unbeaten and are known as the Invincibles."
+      ]
+     ]
+    }
+   }
+  },
+  "Thierry Henry": {
+   "nat": "フランス",
+   "rec": [
+    "377試合・228得点（クラブ歴代最多得点）",
+    "377 apps · 228 goals (club record)"
+   ],
+   "hon": [
+    [
+     "リーグ優勝 2回（2002・2004）",
+     "League titles: 2 (2002・2004)"
+    ],
+    [
+     "FAカップ 2回（2002・2003）",
+     "FA Cups: 2 (2002・2003)"
+    ],
+    [
+     "プレミアリーグ得点王 4回",
+     "Premier League Golden Boot: 4"
+    ]
+   ],
+   "hist": {
+    "bio": "アーセナルの歴代最多228得点を記録したフランス代表FW。ユヴェントスではウイングで起用されていたが、ベンゲル監督のもとでストライカーに転向し、プレミアリーグ得点王を4回獲得した。2003/04シーズンの無敗優勝の中心選手で、エミレーツ・スタジアムの外には銅像が立っている。",
+    "debut": "1999年8月7日 レスター・シティ戦（プレミアリーグ・ホーム・2-1勝利・途中出場）",
+    "first": "1999年9月18日 サウサンプトン戦（プレミアリーグ・アウェー・1-0勝利）",
+    "path": [
+     "1977年8月17日　フランス・パリ近郊のレ・ジュリスで誕生",
+     "1994年　モナコでプロデビュー（当時の監督はベンゲル）",
+     "1998年　フランス代表としてW杯優勝",
+     "1999年1月　ユヴェントスへ移籍",
+     "1999年8月　アーセナルへ移籍（報道で約1100万ポンド）",
+     "2000年　フランス代表としてEURO優勝",
+     "2001/02年　プレミアリーグとFAカップの2冠",
+     "2003/04年　リーグ30得点で無敗優勝に貢献",
+     "2005年10月　イアン・ライトを抜いてクラブ歴代最多得点者になる",
+     "2006年　主将としてチャンピオンズリーグ決勝に出場",
+     "2007年6月　バルセロナへ移籍（2009年に3冠）",
+     "2010年　ニューヨーク・レッドブルズへ移籍",
+     "2012年1月　短期ローンでアーセナルに復帰",
+     "2014年12月　現役を引退"
+    ],
+    "story": [
+     [
+      "ウイングからストライカーへ",
+      "加入当初はなかなか点が取れなかったが、モナコ時代の恩師ベンゲル監督がストライカーとして起用し続けた。1年目から公式戦26得点を挙げ、最終的に228得点でクラブの歴代最多得点者になった。"
+     ],
+     [
+      "復帰戦の決勝ゴール",
+      "2012年1月、ニューヨークからの短期ローンで5年ぶりに復帰。FAカップ3回戦のリーズ戦に途中出場し、この試合唯一のゴールを決めた。"
+     ]
+    ],
+    "en": {
+     "bio": "Arsenal’s all-time leading scorer with 228 goals. Used as a winger at Juventus, the France forward was converted into a striker by Arsène Wenger and won the Premier League Golden Boot four times. He was central to the unbeaten title of 2003/04 and has a statue outside Emirates Stadium.",
+     "debut": "7 August 1999 v Leicester City (Premier League, home, won 2–1, as a substitute)",
+     "first": "18 September 1999 v Southampton (Premier League, away, won 1–0)",
+     "path": [
+      "17 Aug 1977: born in Les Ulis, near Paris",
+      "1994: professional debut for Monaco under Arsène Wenger",
+      "1998: World Cup winner with France",
+      "Jan 1999: joined Juventus",
+      "Aug 1999: signed for Arsenal (reported £11m)",
+      "2000: European Championship winner with France",
+      "2001/02: Premier League and FA Cup Double",
+      "2003/04: 30 league goals in the unbeaten title season",
+      "Oct 2005: passed Ian Wright as the club’s record scorer",
+      "2006: captained Arsenal in the Champions League final",
+      "Jun 2007: joined Barcelona (treble in 2009)",
+      "2010: joined New York Red Bulls",
+      "Jan 2012: returned to Arsenal on a short loan",
+      "Dec 2014: retired from playing"
+     ],
+     "story": [
+      [
+       "From winger to striker",
+       "Goals were slow to come at first, but Wenger, his coach at Monaco, kept playing him up front. He scored 26 goals in his first season and finished with 228, the most in the club’s history."
+      ],
+      [
+       "A winner on his return",
+       "In January 2012 he came back on a short loan from New York, five years after leaving. He came off the bench against Leeds United in the FA Cup third round and scored the only goal of the game."
+      ]
+     ]
+    }
+   }
+  },
+  "Cesc Fàbregas": {
+   "nat": "スペイン",
+   "rec": [
+    "303試合・57得点",
+    "303 apps · 57 goals"
+   ],
+   "hon": [
+    [
+     "FAカップ 1回（2005）",
+     "FA Cups: 1 (2005)"
+    ]
+   ],
+   "hist": {
+    "bio": "バルセロナの下部組織から16歳でアーセナルに加わったスペイン代表MF。加入直後にクラブ最年少出場と最年少得点の記録を作り、21歳で主将になった。スペイン代表ではW杯1回とEURO2回の優勝を経験している。",
+    "debut": "2003年10月28日 ロザラム戦（リーグカップ・ホーム）※16歳177日で当時のクラブ最年少出場",
+    "first": "2003年12月2日 ウォルヴァーハンプトン戦（リーグカップ・5-1勝利）※クラブ最年少得点",
+    "path": [
+     "1987年5月4日　スペイン・カタルーニャ州アレニス・デ・マルで誕生",
+     "1997年　バルセロナの下部組織（ラ・マシア）に加入",
+     "2003年9月　16歳でアーセナルに加入",
+     "2003年10月　リーグカップのロザラム戦でデビュー",
+     "2005年　FAカップ優勝",
+     "2006年　19歳でチャンピオンズリーグ決勝に先発",
+     "2008年　スペイン代表としてEURO優勝",
+     "2008年11月　アーセナルの主将に就任",
+     "2010年　スペイン代表としてW杯優勝（決勝でイニエスタの決勝点をアシスト）",
+     "2011年8月　バルセロナへ移籍",
+     "2014年　チェルシーへ移籍（プレミアリーグ優勝2回）",
+     "2019年　モナコへ移籍",
+     "2022年　コモ（イタリア）へ移籍",
+     "2023年7月　現役を引退"
+    ],
+    "story": [
+     [
+      "16歳でつくった最年少記録",
+      "16歳177日でのデビューも、その5週間後の初ゴールも、当時のクラブ最年少記録だった。ヴィエラが退団した2005年からは中盤の中心になり、翌年にはヴィエラの背番号4を引き継いだ。"
+     ],
+     [
+      "骨折したまま決めたPK",
+      "2010年3月のチャンピオンズリーグ準々決勝バルセロナ戦（2-2）で、終盤に自ら得たPKを決めて同点にした。試合後、PKを蹴る前の接触で右足の腓骨が折れていたことが分かった。"
+     ]
+    ],
+    "en": {
+     "bio": "A Spain midfielder who joined Arsenal from Barcelona’s academy at 16. He set club records as the youngest player and youngest scorer soon after arriving, and became captain at 21. With Spain he won one World Cup and two European Championships.",
+     "debut": "28 October 2003 v Rotherham United (League Cup, home) — aged 16 years 177 days, then the club’s youngest ever player",
+     "first": "2 December 2003 v Wolverhampton Wanderers (League Cup, won 5–1) — the club’s youngest ever scorer",
+     "path": [
+      "4 May 1987: born in Arenys de Mar, Catalonia, Spain",
+      "1997: joined Barcelona’s La Masia academy",
+      "Sep 2003: joined Arsenal aged 16",
+      "Oct 2003: debut against Rotherham in the League Cup",
+      "2005: FA Cup winner",
+      "2006: started the Champions League final aged 19",
+      "2008: European Championship winner with Spain",
+      "Nov 2008: named Arsenal captain",
+      "2010: World Cup winner with Spain (assisted Iniesta’s winner in the final)",
+      "Aug 2011: joined Barcelona",
+      "2014: joined Chelsea (two Premier League titles)",
+      "2019: joined Monaco",
+      "2022: joined Como in Italy",
+      "Jul 2023: retired from playing"
+     ],
+     "story": [
+      [
+       "Youngest ever at 16",
+       "His debut at 16 years 177 days and his first goal five weeks later were both club records at the time. After Patrick Vieira left in 2005 he became the centre of the midfield, and a year later he took over Vieira’s number 4 shirt."
+      ],
+      [
+       "A penalty on a broken leg",
+       "In the Champions League quarter-final against Barcelona in March 2010 (2–2) he won a late penalty and scored it himself to equalise. It was found afterwards that his right fibula had been broken in the challenge before he took the kick."
+      ]
+     ]
+    }
+   }
+  },
+  "Jack Wilshere": {
+   "nat": "イングランド",
+   "rec": [
+    "197試合・14得点",
+    "197 apps · 14 goals"
+   ],
+   "hon": [
+    [
+     "FAカップ 2回（2014・2015）",
+     "FA Cups: 2 (2014・2015)"
+    ]
+   ],
+   "hist": {
+    "bio": "9歳でアーセナルのアカデミーに入り、16歳でトップチームにデビューしたイングランド代表MF。狭い場所でもボールを運べる技術で10代から中盤の中心を担ったが、度重なるケガに苦しんだ。引退後はアーセナルのU18チームの監督を務めた。",
+    "debut": "2008年9月13日 ブラックバーン戦（プレミアリーグ・アウェー・4-0勝利・途中出場）※16歳256日でクラブのリーグ戦最年少出場",
+    "path": [
+     "1992年1月1日　イングランド・スティーブニッジで誕生",
+     "2001年　9歳でアーセナルのアカデミーに加入",
+     "2008年9月　16歳でトップチームデビュー",
+     "2010年1月　ボルトンへ半年間のローン",
+     "2010年8月　18歳でイングランド代表デビュー",
+     "2011年2月　チャンピオンズリーグのバルセロナ戦（2-1勝利）に先発",
+     "2014年・2015年　FAカップ連覇",
+     "2016/17年　ボーンマスへローン",
+     "2018年夏　契約満了で退団し、ウェストハムへ",
+     "2022年7月　30歳で現役を引退し、アーセナルU18チームの監督に就任"
+    ],
+    "story": [
+     [
+      "19歳で迎えたバルセロナ戦",
+      "2011年2月、チャンピオンズリーグ決勝トーナメント1回戦の第1戦で、シャビ、イニエスタ、ブスケツのいるバルセロナの中盤を相手に先発し、2-1の逆転勝利に貢献した。"
+     ],
+     [
+      "2年連続の年間ベストゴール",
+      "2013年10月のノリッジ戦で、ワンタッチのパスをつないで決めたゴールがBBCの2013/14シーズン年間ベストゴールに選ばれた。翌シーズンもウェスト・ブロムウィッチ戦のミドルシュートで同じ賞を受けている。"
+     ]
+    ],
+    "en": {
+     "bio": "An England midfielder who joined Arsenal’s academy at nine and made his first-team debut at 16. His ability to carry the ball through tight spaces made him a key player as a teenager, but repeated injuries held him back. After retiring he coached Arsenal’s Under-18s.",
+     "debut": "13 September 2008 v Blackburn Rovers (Premier League, away, won 4–0, as a substitute) — aged 16 years 256 days, the club’s youngest league debutant",
+     "path": [
+      "1 Jan 1992: born in Stevenage, England",
+      "2001: joined Arsenal’s academy aged nine",
+      "Sep 2008: first-team debut aged 16",
+      "Jan 2010: half-season loan at Bolton Wanderers",
+      "Aug 2010: England debut aged 18",
+      "Feb 2011: started the 2–1 Champions League win over Barcelona",
+      "2014 and 2015: back-to-back FA Cups",
+      "2016/17: on loan at Bournemouth",
+      "Summer 2018: left at the end of his contract and joined West Ham United",
+      "Jul 2022: retired at 30 and became Arsenal Under-18s head coach"
+     ],
+     "story": [
+      [
+       "Barcelona at 19",
+       "In February 2011, in the first leg of the Champions League round of 16, he started against a Barcelona midfield of Xavi, Iniesta and Busquets as Arsenal came from behind to win 2–1."
+      ],
+      [
+       "Goal of the Season, twice",
+       "His goal against Norwich City in October 2013, finishing a move of one-touch passes, was voted the BBC’s Goal of the Season for 2013/14. He won the same award the next season for a long-range strike against West Bromwich Albion."
+      ]
+     ]
+    }
+   }
+  },
+  "Ian Wright": {
+   "nat": "イングランド",
+   "rec": [
+    "288試合・185得点（クラブ歴代2位）",
+    "288 apps · 185 goals (2nd in club history)"
+   ],
+   "hon": [
+    [
+     "リーグ優勝 1回（1998）",
+     "League titles: 1 (1998)"
+    ],
+    [
+     "FAカップ 2回（1993・1998）",
+     "FA Cups: 2 (1993・1998)"
+    ],
+    [
+     "リーグカップ 1回（1993）",
+     "League Cups: 1 (1993)"
+    ],
+    [
+     "カップウィナーズカップ（1994）",
+     "European Cup Winners’ Cup (1994)"
+    ]
+   ],
+   "hist": {
+    "bio": "185得点でクラブ歴代2位の得点数を持つイングランド代表FW。プロになったのは21歳と遅く、クリスタル・パレスで結果を残して1991年に当時のクラブ最高額でアーセナルへ移った。加入から6シーズン続けてチーム得点王になっている。",
+    "debut": "1991年9月25日 レスター・シティ戦（リーグカップ・アウェー・1-1）※この試合で初ゴール",
+    "first": "1991年9月25日 レスター・シティ戦（リーグカップ）。3日後のリーグ戦デビューのサウサンプトン戦ではハットトリック",
+    "path": [
+     "1963年11月3日　ロンドン南東部のウーリッジで誕生",
+     "1985年　21歳でクリスタル・パレスとプロ契約",
+     "1990年　FAカップ決勝のマンチェスター・ユナイテッド戦に途中出場して2得点（3-3）",
+     "1991年2月　イングランド代表デビュー",
+     "1991年9月　アーセナルへ移籍（当時のクラブ最高額の250万ポンド）",
+     "1991/92年　リーグ得点王",
+     "1993年　FAカップとリーグカップの2冠",
+     "1994年　カップウィナーズカップ優勝（決勝は出場停止）",
+     "1997年9月　クリフ・バスティンのクラブ最多得点記録を更新",
+     "1997/98年　プレミアリーグとFAカップの2冠",
+     "1998年7月　ウェストハムへ移籍",
+     "2000年　現役を引退"
+    ],
+    "story": [
+     [
+      "少し早かった「Just Done It」",
+      "1997年9月13日のボルトン戦。記録更新まであと2点で迎え、1点目を決めた時点で「179 Just Done It」と書いたシャツを見せてしまった。実際にはまだ記録に並んだだけだったが、数分後に2点目を決めて本当に更新し、この試合はハットトリックで終えた。"
+     ],
+     [
+      "21歳でつかんだプロ契約",
+      "10代のころはプロクラブの入団テストに受からず、左官などの仕事をしながらアマチュアでプレーしていた。クリスタル・パレスと契約したのは22歳になる直前で、そこから6年でアーセナルのクラブ最高額の選手になった。"
+     ]
+    ],
+    "en": {
+     "bio": "An England striker whose 185 goals put him second on Arsenal’s all-time list. He turned professional late, at 21, made his name at Crystal Palace and joined Arsenal for a club-record fee in 1991. He was the club’s top scorer in each of his first six seasons.",
+     "debut": "25 September 1991 v Leicester City (League Cup, away, 1–1) — scored on his debut",
+     "first": "25 September 1991 v Leicester City (League Cup). Three days later he scored a hat-trick on his league debut at Southampton",
+     "path": [
+      "3 Nov 1963: born in Woolwich, south-east London",
+      "1985: signed professional terms with Crystal Palace aged 21",
+      "1990: scored twice as a substitute in the FA Cup final against Manchester United (3–3)",
+      "Feb 1991: England debut",
+      "Sep 1991: joined Arsenal for a club-record £2.5m",
+      "1991/92: the league’s top scorer",
+      "1993: FA Cup and League Cup double",
+      "1994: Cup Winners’ Cup winner (suspended for the final)",
+      "Sep 1997: broke Cliff Bastin’s club scoring record",
+      "1997/98: Premier League and FA Cup Double",
+      "Jul 1998: joined West Ham United",
+      "2000: retired from playing"
+     ],
+     "story": [
+      [
+       "“Just Done It”, a little early",
+       "On 13 September 1997 against Bolton he needed two goals for the record. After the first he lifted his shirt to show a vest reading “179 Just Done It”, although he had only equalled it. He scored again minutes later to break it for real and finished the game with a hat-trick."
+      ],
+      [
+       "A professional at 21",
+       "He failed trials at professional clubs as a teenager and played non-league football while working as a plasterer. He signed for Crystal Palace just before turning 22, and six years later he was Arsenal’s record signing."
+      ]
+     ]
+    }
+   }
+  },
+  "Santi Cazorla": {
+   "nat": "スペイン",
+   "rec": [
+    "180試合・29得点",
+    "180 apps · 29 goals"
+   ],
+   "hon": [
+    [
+     "FAカップ 2回（2014・2015）",
+     "FA Cups: 2 (2014・2015)"
+    ]
+   ],
+   "hist": {
+    "bio": "左右どちらの足でも同じように蹴れるスペイン代表MF。2012年にマラガから加入し、1年目にクラブの年間最優秀選手に選ばれた。2016年からの大ケガで選手生命が危ぶまれたが、スペインに戻って復帰し、40歳までプレーを続けた。",
+    "debut": "2012年8月18日 サンダーランド戦（プレミアリーグ・ホーム・0-0）",
+    "path": [
+     "1984年12月13日　スペイン・アストゥリアス州ジャネラで誕生",
+     "2003年　レアル・オビエドの下部組織からビジャレアルへ",
+     "2008年　スペイン代表としてEURO優勝",
+     "2011年　マラガへ移籍",
+     "2012年8月　アーセナルへ移籍",
+     "2012年　スペイン代表としてEURO優勝（2度目）",
+     "2012/13年　加入1年目でクラブの年間最優秀選手",
+     "2014年　FAカップ優勝（決勝で直接FKを決める）",
+     "2015年　FAカップ連覇",
+     "2016年10月　ルドゴレツ戦で負傷。これがアーセナルでの最後の試合になる",
+     "2018年　契約満了で退団し、ビジャレアルに復帰",
+     "2020年　アル・サッド（カタール）へ移籍",
+     "2023年　少年時代を過ごしたレアル・オビエドに復帰"
+    ],
+    "story": [
+     [
+      "9年ぶりのタイトルを呼んだFK",
+      "2014年のFAカップ決勝ハル・シティ戦。開始8分で0-2とされたが、17分に直接FKを決めて反撃の口火を切った。チームは延長の末に3-2で勝ち、9年ぶりのタイトルを手にした。"
+     ],
+     [
+      "8回の手術を乗り越えた復帰",
+      "2016年10月に痛めた右のアキレス腱は感染症を起こし、8回の手術を受けた。二度と歩けなくなる、足を失うおそれもあるとまで言われたが、約2年の離脱を経てビジャレアルで復帰し、2019年にはスペイン代表にも戻った。"
+     ]
+    ],
+    "en": {
+     "bio": "A two-footed Spain midfielder who joined from Málaga in 2012 and was Arsenal’s Player of the Season in his first year. A serious injury from 2016 put his career in doubt, but he returned to play in Spain and carried on until he was 40.",
+     "debut": "18 August 2012 v Sunderland (Premier League, home, 0–0)",
+     "path": [
+      "13 Dec 1984: born in Llanera, Asturias, Spain",
+      "2003: moved from Real Oviedo’s youth system to Villarreal",
+      "2008: European Championship winner with Spain",
+      "2011: joined Málaga",
+      "Aug 2012: signed for Arsenal",
+      "2012: a second European Championship with Spain",
+      "2012/13: Arsenal Player of the Season in his first year",
+      "2014: FA Cup winner (scored a free kick in the final)",
+      "2015: FA Cup winner again",
+      "Oct 2016: injured against Ludogorets, his last game for Arsenal",
+      "2018: left at the end of his contract and rejoined Villarreal",
+      "2020: joined Al Sadd in Qatar",
+      "2023: returned to his boyhood club Real Oviedo"
+     ],
+     "story": [
+      [
+       "The free kick that ended nine years",
+       "In the 2014 FA Cup final Arsenal were 2–0 down to Hull City after eight minutes. His direct free kick on 17 minutes started the comeback, and Arsenal won 3–2 after extra time for their first trophy in nine years."
+      ],
+      [
+       "Back after eight operations",
+       "The Achilles injury of October 2016 became infected and needed eight operations. There were fears he might never walk again or could even lose the foot. After almost two years out he returned with Villarreal and was recalled by Spain in 2019."
+      ]
+     ]
+    }
+   }
+  },
+  "Per Mertesacker": {
+   "nat": "ドイツ",
+   "rec": [
+    "221試合・10得点",
+    "221 apps · 10 goals"
+   ],
+   "hon": [
+    [
+     "FAカップ 3回（2014・2015・2017）",
+     "FA Cups: 3 (2014・2015・2017)"
+    ]
+   ],
+   "hist": {
+    "bio": "身長198cmのドイツ代表センターバック。スピードはなかったが、読みと位置取りで守備をまとめ、2014年にはW杯で優勝した。2016年から主将を務め、引退後はアーセナルのアカデミー責任者として若手の育成にあたった。",
+    "debut": "2011年9月10日 スウォンジー戦（プレミアリーグ・ホーム・1-0勝利）",
+    "path": [
+     "1984年9月29日　ドイツ・ハノーファーで誕生",
+     "2003年　ハノーファー96でブンデスリーガデビュー",
+     "2004年　20歳でドイツ代表デビュー",
+     "2006年　ブレーメンへ移籍（2009年にドイツカップ優勝）",
+     "2011年8月　移籍期限の最終日にアーセナルへ加入",
+     "2014年　FAカップ優勝。夏にドイツ代表としてW杯優勝",
+     "2015年　FAカップ連覇（決勝でゴール）",
+     "2016年　アーセナルの主将に就任",
+     "2017年　FAカップ優勝（主将としてトロフィーを掲げる）",
+     "2018年　現役を引退し、アカデミーの責任者に就任"
+    ],
+    "story": [
+     [
+      "今季初先発で迎えたFAカップ決勝",
+      "2017年のFAカップ決勝チェルシー戦。ケガでシーズンのほとんどを欠場し、先発はこの試合が今季初めてだった。守備陣に欠場者が相次ぐなか3バックの中央で90分間プレーし、リーグ王者を相手に2-1の勝利に導いた。"
+     ],
+     [
+      "愛称は「BFG」",
+      "サポーターからは「BFG（Big Friendly German＝大きくて優しいドイツ人）」の愛称で呼ばれ、スタジアムではこの名前のチャントが歌われた。"
+     ]
+    ],
+    "en": {
+     "bio": "A 6ft 6in Germany centre-back who made up for a lack of pace with reading of the game and positioning, and won the World Cup in 2014. He was club captain from 2016 and, after retiring, ran Arsenal’s academy.",
+     "debut": "10 September 2011 v Swansea City (Premier League, home, won 1–0)",
+     "path": [
+      "29 Sep 1984: born in Hanover, Germany",
+      "2003: Bundesliga debut for Hannover 96",
+      "2004: Germany debut aged 20",
+      "2006: joined Werder Bremen (German Cup winner in 2009)",
+      "Aug 2011: signed for Arsenal on transfer deadline day",
+      "2014: FA Cup winner, then World Cup winner with Germany",
+      "2015: FA Cup winner again (scored in the final)",
+      "2016: named Arsenal captain",
+      "2017: lifted the FA Cup as captain",
+      "2018: retired and became academy manager"
+     ],
+     "story": [
+      [
+       "First start of the season, in the FA Cup final",
+       "He missed almost all of 2016/17 through injury, and the 2017 FA Cup final against Chelsea was his first start of the season. With several defenders unavailable he played 90 minutes in the middle of a back three as Arsenal beat the league champions 2–1."
+      ],
+      [
+       "The “BFG”",
+       "Supporters called him the BFG, for “Big Friendly German”, and sang a chant with that name at the stadium."
+      ]
+     ]
+    }
+   }
+  },
+  "Mesut Özil": {
+   "nat": "ドイツ",
+   "rec": [
+    "254試合・44得点",
+    "254 apps · 44 goals"
+   ],
+   "hon": [
+    [
+     "FAカップ 3回（2014・2015・2017）",
+     "FA Cups: 3 (2014・2015・2017)"
+    ]
+   ],
+   "hist": {
+    "bio": "レアル・マドリーから当時のクラブ最高額で加入したドイツ代表の司令塔。視野の広さとパスで攻撃を組み立て、2015/16シーズンにはプレミアリーグで19アシストを記録した。加入1年目のFAカップ優勝で、クラブは9年ぶりのタイトルを手にした。",
+    "debut": "2013年9月14日 サンダーランド戦（プレミアリーグ・アウェー・3-1勝利）※開始11分でアシスト",
+    "first": "2013年10月1日 ナポリ戦（チャンピオンズリーグ・ホーム・2-0勝利）",
+    "path": [
+     "1988年10月15日　ドイツ・ゲルゼンキルヒェンで誕生",
+     "2006年　シャルケでブンデスリーガデビュー",
+     "2008年1月　ブレーメンへ移籍（2009年にドイツカップ優勝）",
+     "2010年　W杯での活躍を経てレアル・マドリーへ移籍",
+     "2012年　レアル・マドリーでスペインリーグ優勝",
+     "2013年9月　アーセナルへ移籍（当時のクラブ最高額。報道で約4250万ポンド）",
+     "2014年　FAカップ優勝。夏にドイツ代表としてW杯優勝",
+     "2015/16年　プレミアリーグで19アシスト",
+     "2017年　3度目のFAカップ優勝",
+     "2018年7月　ドイツ代表を引退",
+     "2021年1月　フェネルバフチェへ移籍",
+     "2023年3月　現役を引退"
+    ],
+    "story": [
+     [
+      "移籍期限の最終日に届いた大物",
+      "2013年9月2日、移籍期限の最終日に加入が発表された。それまでのクラブ最高額を大きく上回る移籍金で、補強の少なさに不満を持っていたサポーターを驚かせた。"
+     ],
+     [
+      "19アシストのシーズン",
+      "2015/16シーズンはリーグ戦で19アシスト。ティエリ・アンリが持っていた当時のプレミアリーグ記録（20）にあと1つまで迫った。"
+     ]
+    ],
+    "en": {
+     "bio": "A Germany playmaker who joined from Real Madrid for what was then a club-record fee. His vision and passing ran the attack, and he made 19 Premier League assists in 2015/16. The FA Cup he won in his first season was Arsenal’s first trophy in nine years.",
+     "debut": "14 September 2013 v Sunderland (Premier League, away, won 3–1) — an assist after 11 minutes",
+     "first": "1 October 2013 v Napoli (Champions League, home, won 2–0)",
+     "path": [
+      "15 Oct 1988: born in Gelsenkirchen, Germany",
+      "2006: Bundesliga debut for Schalke",
+      "Jan 2008: joined Werder Bremen (German Cup winner in 2009)",
+      "2010: joined Real Madrid after starring at the World Cup",
+      "2012: La Liga winner with Real Madrid",
+      "Sep 2013: signed for Arsenal for a then club-record fee (reported £42.5m)",
+      "2014: FA Cup winner, then World Cup winner with Germany",
+      "2015/16: 19 Premier League assists",
+      "2017: a third FA Cup",
+      "Jul 2018: retired from international football",
+      "Jan 2021: joined Fenerbahçe",
+      "Mar 2023: retired from playing"
+     ],
+     "story": [
+      [
+       "A deadline-day statement",
+       "His signing was announced on 2 September 2013, the last day of the transfer window. The fee was far above the club’s previous record and surprised supporters who had been unhappy at the lack of signings."
+      ],
+      [
+       "The 19-assist season",
+       "He made 19 league assists in 2015/16, one short of the Premier League record of 20 then held by Thierry Henry."
+      ]
+     ]
+    }
+   }
+  },
+  "Aaron Ramsey": {
+   "nat": "ウェールズ",
+   "rec": [
+    "369試合・64得点",
+    "369 apps · 64 goals"
+   ],
+   "hon": [
+    [
+     "FAカップ 3回（2014・2015・2017）",
+     "FA Cups: 3 (2014・2015・2017)"
+    ]
+   ],
+   "hist": {
+    "bio": "カーディフから17歳で加入したウェールズ代表MF。中盤から前線へ飛び出して点を取るのが持ち味で、2014年と2017年のFAカップ決勝でどちらも決勝ゴールを決めた。在籍は11年に及んだ。",
+    "debut": "2008年8月13日 トゥウェンテ戦（チャンピオンズリーグ予選・アウェー・2-0勝利）",
+    "first": "2008年10月21日 フェネルバフチェ戦（チャンピオンズリーグ・アウェー・5-2勝利）",
+    "path": [
+     "1990年12月26日　ウェールズ・ケアフィリーで誕生",
+     "2007年4月　16歳124日でカーディフの最年少出場記録を作る",
+     "2008年5月　カーディフの一員としてFAカップ決勝に出場",
+     "2008年6月　アーセナルへ移籍",
+     "2008年11月　17歳でウェールズ代表デビュー",
+     "2010年2月　ストーク戦で右足を骨折",
+     "2010/11年　ノッティンガム・フォレストとカーディフへローンで出て実戦に復帰",
+     "2014年　FAカップ決勝で延長に決勝ゴール",
+     "2015年　FAカップ連覇",
+     "2016年　ウェールズ代表としてEUROベスト4",
+     "2017年　FAカップ決勝で再び決勝ゴール",
+     "2019年夏　契約満了で退団し、ユヴェントスへ"
+    ],
+    "story": [
+     [
+      "大ケガからFAカップ決勝のゴールまで",
+      "2010年2月のストーク戦で右足のすねを2か所骨折し、約9か月離脱した。そこから4年後の2014年FAカップ決勝ハル・シティ戦では、延長後半に決勝ゴールを決め、クラブに9年ぶりのタイトルをもたらした。"
+     ],
+     [
+      "もう一度決めた決勝ゴール",
+      "2017年のFAカップ決勝チェルシー戦でも、同点に追いつかれた直後の79分にヘディングで勝ち越し点を決めた。2-1で勝ち、ベンゲル監督にとって7度目、最後のFAカップ優勝になった。"
+     ]
+    ],
+    "en": {
+     "bio": "A Wales midfielder who joined from Cardiff City at 17. Known for late runs from midfield into the box, he scored the winning goal in both the 2014 and 2017 FA Cup finals during 11 years at the club.",
+     "debut": "13 August 2008 v FC Twente (Champions League qualifier, away, won 2–0)",
+     "first": "21 October 2008 v Fenerbahçe (Champions League, away, won 5–2)",
+     "path": [
+      "26 Dec 1990: born in Caerphilly, Wales",
+      "Apr 2007: became Cardiff City’s youngest ever player at 16 years 124 days",
+      "May 2008: played in the FA Cup final for Cardiff",
+      "Jun 2008: signed for Arsenal",
+      "Nov 2008: Wales debut aged 17",
+      "Feb 2010: broke his right leg against Stoke City",
+      "2010/11: loans at Nottingham Forest and Cardiff City on his way back",
+      "2014: scored the extra-time winner in the FA Cup final",
+      "2015: FA Cup winner again",
+      "2016: reached the Euro semi-finals with Wales",
+      "2017: scored the winner in the FA Cup final again",
+      "Summer 2019: left at the end of his contract and joined Juventus"
+     ],
+     "story": [
+      [
+       "From a broken leg to a cup final winner",
+       "He suffered a double fracture of his right leg at Stoke in February 2010 and was out for about nine months. Four years later he scored the extra-time winner against Hull City in the 2014 FA Cup final, Arsenal’s first trophy in nine years."
+      ],
+      [
+       "The winner, again",
+       "In the 2017 FA Cup final against Chelsea he headed Arsenal back in front on 79 minutes, moments after the equaliser. Arsenal won 2–1, Arsène Wenger’s seventh and last FA Cup."
+      ]
+     ]
+    }
+   }
+  },
+  "Dennis Bergkamp": {
+   "nat": "オランダ",
+   "rec": [
+    "423試合・120得点",
+    "423 apps · 120 goals"
+   ],
+   "hon": [
+    [
+     "リーグ優勝 3回（1998・2002・2004）",
+     "League titles: 3 (1998・2002・2004)"
+    ],
+    [
+     "FAカップ 4回（1998・2002・2003・2005）",
+     "FA Cups: 4 (1998・2002・2003・2005)"
+    ]
+   ],
+   "hist": {
+    "bio": "アヤックスで育ち、1995年にインテルから加入したオランダ代表FW。正確なトラップとパスで攻撃を操り、11年間でリーグ優勝3回に貢献した。エミレーツ・スタジアムの外には、ボールをトラップする姿の銅像が立っている。",
+    "debut": "1995年8月20日 ミドルズブラ戦（プレミアリーグ・ホーム・1-1）",
+    "first": "1995年9月23日 サウサンプトン戦（プレミアリーグ・ホーム・4-2勝利）※2得点",
+    "path": [
+     "1969年5月10日　オランダ・アムステルダムで誕生",
+     "1986年　ヨハン・クライフ監督のもと、アヤックスでデビュー",
+     "1992年　アヤックスでUEFAカップ優勝",
+     "1993年　インテルへ移籍（1994年にUEFAカップ優勝）",
+     "1995年6月　アーセナルへ移籍（当時のクラブ最高額の750万ポンド）",
+     "1997/98年　2冠に貢献し、選手協会と記者協会の年間最優秀選手をどちらも受賞",
+     "1998年　フランスW杯でオランダ代表としてベスト4",
+     "2001/02年　2度目の2冠",
+     "2003/04年　無敗優勝",
+     "2006年　現役を引退。引退試合はエミレーツ・スタジアムで最初に行われた試合になった",
+     "2014年　エミレーツ・スタジアムの外に銅像が建つ"
+    ],
+    "story": [
+     [
+      "ニューカッスル戦のターン",
+      "2002年3月2日のニューカッスル戦。ゴールを背にして受けたパスをワンタッチで相手DFの片側へ流し、自分は反対側から回り込んで決めた。プレミアリーグの歴史に残るゴールとして今も語られている。"
+     ],
+     [
+      "飛行機に乗らないオランダ人",
+      "飛行機が苦手で、ヨーロッパのアウェー戦には車や列車で移動するか、遠い場所なら欠場した。「さまよえるオランダ人（Flying Dutchman）」をもじって「Non-Flying Dutchman」と呼ばれた。"
+     ]
+    ],
+    "en": {
+     "bio": "A Netherlands forward raised at Ajax who joined from Inter in 1995. His first touch and passing shaped the attack through 11 years and three league titles. A statue of him controlling the ball stands outside Emirates Stadium.",
+     "debut": "20 August 1995 v Middlesbrough (Premier League, home, 1–1)",
+     "first": "23 September 1995 v Southampton (Premier League, home, won 4–2) — scored twice",
+     "path": [
+      "10 May 1969: born in Amsterdam, Netherlands",
+      "1986: debut for Ajax under Johan Cruyff",
+      "1992: UEFA Cup winner with Ajax",
+      "1993: joined Inter (UEFA Cup winner in 1994)",
+      "Jun 1995: signed for Arsenal for a then club-record £7.5m",
+      "1997/98: won the Double and both Player of the Year awards (PFA and football writers)",
+      "1998: World Cup semi-finalist with the Netherlands",
+      "2001/02: a second Double",
+      "2003/04: the unbeaten title",
+      "2006: retired; his testimonial was the first match played at Emirates Stadium",
+      "2014: statue unveiled outside Emirates Stadium"
+     ],
+     "story": [
+      [
+       "The turn at Newcastle",
+       "On 2 March 2002 at Newcastle he received a pass with his back to goal, flicked the ball one side of the defender with his first touch, ran round the other side and scored. It is still talked about as one of the great Premier League goals."
+      ],
+      [
+       "The Non-Flying Dutchman",
+       "He had a fear of flying. For European away games he travelled by car or train, or missed the match if it was too far. The nickname is a play on “the Flying Dutchman”."
+      ]
+     ]
+    }
+   }
+  },
+  "Sol Campbell": {
+   "nat": "イングランド",
+   "rec": [
+    "211試合・12得点",
+    "211 apps · 12 goals"
+   ],
+   "hon": [
+    [
+     "リーグ優勝 2回（2002・2004）",
+     "League titles: 2 (2002・2004)"
+    ],
+    [
+     "FAカップ 3回（2002・2003・2005）",
+     "FA Cups: 3 (2002・2003・2005)"
+    ]
+   ],
+   "hist": {
+    "bio": "2001年にライバルのトッテナムから移籍金なしで加入したイングランド代表センターバック。1年目に2冠、2003/04シーズンには無敗優勝を守備の中心として支えた。2006年のチャンピオンズリーグ決勝では先制ゴールを決めている。",
+    "debut": "2001年8月18日 ミドルズブラ戦（プレミアリーグ・アウェー・4-0勝利）",
+    "path": [
+     "1974年9月18日　ロンドン東部のプレイストウで誕生",
+     "1992年12月　トッテナムでデビュー",
+     "1996年5月　イングランド代表デビュー",
+     "1999年　トッテナムの主将としてリーグカップ優勝",
+     "2001年7月　契約満了により移籍金なしでアーセナルへ加入",
+     "2001/02年　プレミアリーグとFAカップの2冠",
+     "2003/04年　無敗優勝",
+     "2006年5月　チャンピオンズリーグ決勝のバルセロナ戦で先制ゴール",
+     "2006年夏　ポーツマスへ移籍（2008年に主将としてFAカップ優勝）",
+     "2010年1月　アーセナルに半年間復帰",
+     "2012年5月　現役を引退"
+    ],
+    "story": [
+     [
+      "ライバルからの移籍",
+      "トッテナムの主将だった2001年夏、契約満了を待って同じ北ロンドンのライバルであるアーセナルへ移った。加入会見は別の選手の発表だと思って集まった記者たちを驚かせ、イングランドで最も議論を呼んだ移籍の一つになった。"
+     ],
+     [
+      "チャンピオンズリーグ決勝のゴール",
+      "2006年5月17日、パリでのバルセロナ戦。前半18分にGKレーマンが退場して10人になったが、37分にアンリのFKを頭で合わせて先制した。試合は終盤に逆転されて1-2で敗れた。"
+     ]
+    ],
+    "en": {
+     "bio": "An England centre-back who joined on a free transfer from rivals Tottenham in 2001. He won the Double in his first season and was at the heart of the defence in the unbeaten title of 2003/04. He scored Arsenal’s goal in the 2006 Champions League final.",
+     "debut": "18 August 2001 v Middlesbrough (Premier League, away, won 4–0)",
+     "path": [
+      "18 Sep 1974: born in Plaistow, east London",
+      "Dec 1992: debut for Tottenham Hotspur",
+      "May 1996: England debut",
+      "1999: League Cup winner as Tottenham captain",
+      "Jul 2001: joined Arsenal on a free transfer at the end of his contract",
+      "2001/02: Premier League and FA Cup Double",
+      "2003/04: the unbeaten title",
+      "May 2006: scored the opening goal in the Champions League final against Barcelona",
+      "Summer 2006: joined Portsmouth (FA Cup winner as captain in 2008)",
+      "Jan 2010: returned to Arsenal for half a season",
+      "May 2012: retired from playing"
+     ],
+     "story": [
+      [
+       "Across the divide",
+       "He was Tottenham captain when he let his contract run out in summer 2001 and joined their north London rivals. Reporters at the press conference had expected a different player, and it became one of the most debated transfers in English football."
+      ],
+      [
+       "A goal in the Champions League final",
+       "On 17 May 2006 in Paris, Arsenal were down to ten men after goalkeeper Jens Lehmann was sent off on 18 minutes. Campbell headed in Thierry Henry’s free kick on 37 minutes to put them ahead, but Barcelona scored twice late on to win 2–1."
+      ]
+     ]
+    }
+   }
+  },
+  "Patrick Vieira": {
+   "nat": "フランス",
+   "rec": [
+    "406試合・33得点",
+    "406 apps · 33 goals"
+   ],
+   "hon": [
+    [
+     "リーグ優勝 3回（1998・2002・2004）",
+     "League titles: 3 (1998・2002・2004)"
+    ],
+    [
+     "FAカップ 4回（1998・2002・2003・2005）",
+     "FA Cups: 4 (1998・2002・2003・2005)"
+    ]
+   ],
+   "hist": {
+    "bio": "セネガル生まれのフランス代表MF。長い手足を生かしたボール奪取と前への推進力で中盤を支配し、ベンゲル体制の3回のリーグ優勝すべてで主力だった。2002年からは主将を務め、無敗優勝のチームを率いた。",
+    "debut": "1996年9月16日 シェフィールド・ウェンズデイ戦（プレミアリーグ・ホーム・4-1勝利・途中出場）",
+    "path": [
+     "1976年6月23日　セネガル・ダカールで誕生（8歳でフランスへ）",
+     "1993年　カンヌでプロデビュー（19歳で主将）",
+     "1995年　ACミランへ移籍",
+     "1996年8月　アーセナルへ移籍（ベンゲル監督の就任が決まる直前の加入）",
+     "1997/98年　プレミアリーグとFAカップの2冠",
+     "1998年　フランス代表としてW杯優勝（決勝で3点目をアシスト）",
+     "2000年　フランス代表としてEURO優勝",
+     "2001/02年　2度目の2冠",
+     "2002年　トニー・アダムスの引退を受けて主将に就任",
+     "2003/04年　主将として無敗優勝",
+     "2005年5月　FAカップ優勝",
+     "2005年7月　ユヴェントスへ移籍",
+     "2011年　マンチェスター・シティで現役を引退"
+    ],
+    "story": [
+     [
+      "最後のキックで決めた優勝",
+      "2005年のFAカップ決勝マンチェスター・ユナイテッド戦は0-0のままPK戦へ。5人目のキッカーとして決めて優勝を決定づけ、これがアーセナルでの最後のキックになった。その夏にユヴェントスへ移籍した。"
+     ],
+     [
+      "ベンゲルより先に来た選手",
+      "1996年8月の加入は、ベンゲル監督がまだ日本にいて就任が発表される前だった。獲得を進言したのはベンゲル本人で、デビュー戦から中盤の中心になった。"
+     ]
+    ],
+    "en": {
+     "bio": "A France midfielder born in Senegal. He controlled midfield with his long reach in the tackle and his drive forward, and was a key player in all three of Wenger’s league titles. He was captain from 2002 and led the unbeaten side of 2003/04.",
+     "debut": "16 September 1996 v Sheffield Wednesday (Premier League, home, won 4–1, as a substitute)",
+     "path": [
+      "23 Jun 1976: born in Dakar, Senegal (moved to France aged eight)",
+      "1993: professional debut for Cannes (captain at 19)",
+      "1995: joined AC Milan",
+      "Aug 1996: signed for Arsenal, shortly before Wenger’s appointment was confirmed",
+      "1997/98: Premier League and FA Cup Double",
+      "1998: World Cup winner with France (set up the third goal in the final)",
+      "2000: European Championship winner with France",
+      "2001/02: a second Double",
+      "2002: became captain after Tony Adams retired",
+      "2003/04: captained the unbeaten title side",
+      "May 2005: FA Cup winner",
+      "Jul 2005: joined Juventus",
+      "2011: retired at Manchester City"
+     ],
+     "story": [
+      [
+       "A trophy with his last kick",
+       "The 2005 FA Cup final against Manchester United finished 0–0 and went to penalties. He scored the fifth and decisive kick, which turned out to be his last touch for Arsenal. He joined Juventus that summer."
+      ],
+      [
+       "He arrived before Wenger",
+       "He signed in August 1996, while Wenger was still in Japan and before his appointment had been announced. It was Wenger who recommended him, and he was at the centre of the midfield from his first game."
+      ]
+     ]
+    }
+   }
+  },
+  "Freddie Ljungberg": {
+   "nat": "スウェーデン",
+   "rec": [
+    "328試合・72得点",
+    "328 apps · 72 goals"
+   ],
+   "hon": [
+    [
+     "リーグ優勝 2回（2002・2004）",
+     "League titles: 2 (2002・2004)"
+    ],
+    [
+     "FAカップ 3回（2002・2003・2005）",
+     "FA Cups: 3 (2002・2003・2005)"
+    ]
+   ],
+   "hist": {
+    "bio": "中盤からゴール前へ走り込んで点を取ったスウェーデン代表MF。2001/02シーズンは終盤に得点を重ねて2冠の立役者になり、プレミアリーグの年間最優秀選手に選ばれた。現役の終盤には清水エスパルスでもプレーし、引退後はアーセナルで暫定監督も務めた。",
+    "debut": "1998年9月20日 マンチェスター・ユナイテッド戦（プレミアリーグ・ホーム・3-0勝利・途中出場）※デビュー戦でゴール",
+    "first": "1998年9月20日 マンチェスター・ユナイテッド戦（デビュー戦）",
+    "path": [
+     "1977年4月16日　スウェーデン・ヴィットシェーで誕生",
+     "1994年　ハルムスタッズでデビュー（1997年にスウェーデンリーグ優勝）",
+     "1998年1月　スウェーデン代表デビュー",
+     "1998年9月　アーセナルへ移籍",
+     "2001年　FAカップ決勝リヴァプール戦で先制ゴール（1-2で敗戦）",
+     "2001/02年　2冠。FAカップ決勝チェルシー戦でも得点",
+     "2003/04年　無敗優勝",
+     "2005年　3度目のFAカップ優勝",
+     "2007年7月　ウェストハムへ移籍",
+     "2009〜2011年　アメリカのシアトル、シカゴ、スコットランドのセルティックでプレー",
+     "2011年　清水エスパルスに加入（2012年に退団）",
+     "2019年11〜12月　アーセナルの暫定監督を務める"
+    ],
+    "story": [
+     [
+      "デビュー戦でいきなりゴール",
+      "1998年9月のマンチェスター・ユナイテッド戦で途中出場し、GKシュマイケルの頭上を越えるシュートを決めて3-0の勝利を締めくくった。"
+     ],
+     [
+      "2冠を決めた春",
+      "2001/02シーズンの終盤、ピレスがケガで離脱したなかでリーグ戦の得点を重ね、優勝を引き寄せた。FAカップ決勝チェルシー戦でも2点目を決めている。この時期の赤いモヒカン風の髪型はチャントにも歌われた。"
+     ]
+    ],
+    "en": {
+     "bio": "A Sweden midfielder who scored by running from midfield into the box. His goals in the final weeks of 2001/02 drove Arsenal to the Double and he was named Premier League Player of the Season. Late in his career he played for Shimizu S-Pulse in Japan, and he later served as Arsenal’s interim head coach.",
+     "debut": "20 September 1998 v Manchester United (Premier League, home, won 3–0, as a substitute) — scored on his debut",
+     "first": "20 September 1998 v Manchester United (on his debut)",
+     "path": [
+      "16 Apr 1977: born in Vittsjö, Sweden",
+      "1994: debut for Halmstad (Swedish champions in 1997)",
+      "Jan 1998: Sweden debut",
+      "Sep 1998: signed for Arsenal",
+      "2001: opened the scoring in the FA Cup final against Liverpool (lost 2–1)",
+      "2001/02: the Double; scored in the FA Cup final against Chelsea",
+      "2003/04: the unbeaten title",
+      "2005: a third FA Cup",
+      "Jul 2007: joined West Ham United",
+      "2009–2011: played for Seattle and Chicago in the US and Celtic in Scotland",
+      "2011: joined Shimizu S-Pulse in Japan (left in 2012)",
+      "Nov–Dec 2019: Arsenal interim head coach"
+     ],
+     "story": [
+      [
+       "A goal on his debut",
+       "He came off the bench against Manchester United in September 1998 and lifted the ball over goalkeeper Peter Schmeichel to complete a 3–0 win."
+      ],
+      [
+       "The spring of the Double",
+       "With Robert Pirès injured late in 2001/02, his run of league goals carried Arsenal to the title, and he scored the second goal in the FA Cup final against Chelsea. His red-streaked hair from that time is remembered in a supporters’ chant."
+      ]
+     ]
+    }
+   }
+  },
+  "Robin van Persie": {
+   "nat": "オランダ",
+   "rec": [
+    "278試合・132得点",
+    "278 apps · 132 goals"
+   ],
+   "hon": [
+    [
+     "FAカップ 1回（2005）",
+     "FA Cups: 1 (2005)"
+    ]
+   ],
+   "hist": {
+    "bio": "左足の技術に優れたオランダ代表FW。フェイエノールトから20歳で加入し、ケガに苦しみながらも主力に成長した。主将を務めた2011/12シーズンにはリーグ30得点で得点王になり、選手協会と記者協会の年間最優秀選手をどちらも受賞した。",
+    "debut": "2004年8月8日 マンチェスター・ユナイテッド戦（コミュニティ・シールド・3-1勝利・途中出場）",
+    "first": "2004年10月27日 マンチェスター・シティ戦（リーグカップ・アウェー・2-1勝利）",
+    "path": [
+     "1983年8月6日　オランダ・ロッテルダムで誕生",
+     "2002年　フェイエノールトでUEFAカップ優勝",
+     "2004年5月　アーセナルへ移籍（報道で約275万ポンド）",
+     "2005年　FAカップ優勝（決勝のPK戦でキッカーを務める）",
+     "2005年6月　オランダ代表デビュー",
+     "2010年　オランダ代表としてW杯準優勝",
+     "2011年8月　アーセナルの主将に就任",
+     "2011/12年　リーグ30得点で得点王",
+     "2012年8月　マンチェスター・ユナイテッドへ移籍",
+     "2015年　フェネルバフチェへ移籍",
+     "2018年1月　フェイエノールトに復帰",
+     "2019年5月　現役を引退"
+    ],
+    "story": [
+     [
+      "2011年は1年間でリーグ35得点",
+      "2011年の1月から12月までにプレミアリーグで35得点を挙げた。暦年での記録としては、当時アラン・シアラーの36得点に次ぐ数字だった。"
+     ],
+     [
+      "125周年の日のボレー",
+      "2011年12月10日のエヴァートン戦。クラブ創設125周年を祝う試合で、ソングからの浮き球のパスを左足のダイレクトボレーで決め、1-0の勝利をもたらした。"
+     ]
+    ],
+    "en": {
+     "bio": "A Netherlands forward with an exceptional left foot. He joined from Feyenoord at 20 and grew into a key player despite many injuries. As captain in 2011/12 he scored 30 league goals to win the Golden Boot and both Player of the Year awards.",
+     "debut": "8 August 2004 v Manchester United (Community Shield, won 3–1, as a substitute)",
+     "first": "27 October 2004 v Manchester City (League Cup, away, won 2–1)",
+     "path": [
+      "6 Aug 1983: born in Rotterdam, Netherlands",
+      "2002: UEFA Cup winner with Feyenoord",
+      "May 2004: signed for Arsenal (reported £2.75m)",
+      "2005: FA Cup winner (scored in the shoot-out in the final)",
+      "Jun 2005: Netherlands debut",
+      "2010: World Cup runner-up with the Netherlands",
+      "Aug 2011: named Arsenal captain",
+      "2011/12: Golden Boot winner with 30 league goals",
+      "Aug 2012: joined Manchester United",
+      "2015: joined Fenerbahçe",
+      "Jan 2018: returned to Feyenoord",
+      "May 2019: retired from playing"
+     ],
+     "story": [
+      [
+       "35 league goals in 2011",
+       "From January to December 2011 he scored 35 Premier League goals. At the time only Alan Shearer, with 36, had scored more in a calendar year."
+      ],
+      [
+       "The volley on the 125th anniversary",
+       "On 10 December 2011, in the match marking the club’s 125th anniversary, he met Alex Song’s lofted pass with a first-time left-foot volley to beat Everton 1–0."
+      ]
+     ]
+    }
+   }
+  },
+  "Robert Pirès": {
+   "nat": "フランス",
+   "rec": [
+    "284試合・84得点",
+    "284 apps · 84 goals"
+   ],
+   "hon": [
+    [
+     "リーグ優勝 2回（2002・2004）",
+     "League titles: 2 (2002・2004)"
+    ],
+    [
+     "FAカップ 2回（2003・2005）",
+     "FA Cups: 2 (2003・2005)"
+    ]
+   ],
+   "hist": {
+    "bio": "左サイドから中へ切れ込んで点を取ったフランス代表MF。2001/02シーズンには記者協会の年間最優秀選手に選ばれ、2003/04シーズンの無敗優勝ではリーグ戦14得点を挙げた。フランス代表ではW杯とEUROの両方で優勝している。",
+    "debut": "2000年8月19日 サンダーランド戦（プレミアリーグ・アウェー・0-1敗戦・途中出場）",
+    "path": [
+     "1973年10月29日　フランス・ランスで誕生",
+     "1993年　メスでデビュー",
+     "1998年　フランス代表としてW杯優勝。マルセイユへ移籍",
+     "2000年　EURO決勝で延長の決勝点をアシストして優勝",
+     "2000年7月　アーセナルへ移籍",
+     "2001/02年　記者協会の年間最優秀選手。3月にひざの大ケガで離脱",
+     "2003年　FAカップ決勝サウサンプトン戦で決勝ゴール（1-0）",
+     "2003/04年　無敗優勝",
+     "2005年　FAカップ優勝",
+     "2006年5月　チャンピオンズリーグ決勝に先発。夏にビジャレアルへ移籍",
+     "2010年　アストン・ヴィラへ移籍",
+     "2014年　FCゴア（インド）でプレー"
+    ],
+    "story": [
+     [
+      "トロフィーの前でひざまずいた仲間たち",
+      "2001/02シーズンは年間最優秀選手に選ばれる活躍だったが、3月にひざの十字じん帯を痛めて残り試合を欠場した。優勝セレモニーで彼がトロフィーを受け取るとき、チームメートたちはひざまずいて頭を下げ、敬意を表した。"
+     ],
+     [
+      "18分で終わったチャンピオンズリーグ決勝",
+      "2006年の決勝バルセロナ戦では、GKレーマンが前半18分に退場したため、控えGKを入れるために交代を命じられた。これがアーセナルでの最後の試合になった。"
+     ]
+    ],
+    "en": {
+     "bio": "A France midfielder who cut in from the left to score. He was the football writers’ Player of the Year in 2001/02 and scored 14 league goals in the unbeaten title season of 2003/04. He won both the World Cup and the European Championship with France.",
+     "debut": "19 August 2000 v Sunderland (Premier League, away, lost 1–0, as a substitute)",
+     "path": [
+      "29 Oct 1973: born in Reims, France",
+      "1993: debut for Metz",
+      "1998: World Cup winner with France; joined Marseille",
+      "2000: set up the golden goal in the Euro final as France won",
+      "Jul 2000: signed for Arsenal",
+      "2001/02: football writers’ Player of the Year; out from March with a serious knee injury",
+      "2003: scored the only goal of the FA Cup final against Southampton",
+      "2003/04: the unbeaten title",
+      "2005: FA Cup winner",
+      "May 2006: started the Champions League final, then joined Villarreal that summer",
+      "2010: joined Aston Villa",
+      "2014: played for FC Goa in India"
+     ],
+     "story": [
+      [
+       "Team-mates on their knees",
+       "He was the Player of the Year in 2001/02 but damaged his cruciate knee ligament in March and missed the rest of the season. When he went up to receive the trophy at the title celebrations, his team-mates knelt and bowed to him in tribute."
+      ],
+      [
+       "A Champions League final that lasted 18 minutes",
+       "In the 2006 final against Barcelona, goalkeeper Jens Lehmann was sent off after 18 minutes and Pirès was taken off so the substitute goalkeeper could come on. It was his last game for Arsenal."
+      ]
+     ]
+    }
+   }
+  },
+  "Laurent Koscielny": {
+   "nat": "フランス",
+   "rec": [
+    "353試合・27得点",
+    "353 apps · 27 goals"
+   ],
+   "hon": [
+    [
+     "FAカップ 2回（2014・2015）",
+     "FA Cups: 2 (2014・2015)"
+    ]
+   ],
+   "hist": {
+    "bio": "フランス2部でのプレーから数年でアーセナルの守備の柱になったフランス代表センターバック。素早い寄せと読みが持ち味で、9シーズンにわたって在籍した。大事な試合でのゴールも多く、2018年からは主将を務めた。",
+    "debut": "2010年8月15日 リヴァプール戦（プレミアリーグ・アウェー・1-1）",
+    "path": [
+     "1985年9月10日　フランス・チュールで誕生",
+     "2004年　ギャンガンでプロデビュー",
+     "2007年　当時3部のトゥールへ移籍",
+     "2009年　ロリアンへ移籍し、初めて1部でプレー",
+     "2010年7月　アーセナルへ移籍",
+     "2011年11月　フランス代表デビュー",
+     "2014年　FAカップ決勝で同点ゴールを決めて優勝",
+     "2015年　FAカップ連覇",
+     "2016年　フランス代表としてEURO準優勝",
+     "2018年5月　アキレス腱を断裂し、フランスが優勝したW杯を欠場",
+     "2018年　アーセナルの主将に就任",
+     "2019年8月　ボルドーへ移籍",
+     "2022年3月　現役を引退"
+    ],
+    "story": [
+     [
+      "最終節で決めた2つのゴール",
+      "2012年の最終節ウェスト・ブロムウィッチ戦（3-2）と、2013年の最終節ニューカッスル戦（1-0）。どちらも彼のゴールが決勝点になり、チームはトッテナムを上回ってチャンピオンズリーグ出場圏を守った。"
+     ],
+     [
+      "3部リーグからの5年間",
+      "2007年にはフランス3部のトゥールでプレーしていた。そこから2部、1部のロリアンと1年ごとに階段を上がり、2010年にアーセナルへ加入。翌年にはフランス代表にも選ばれた。"
+     ]
+    ],
+    "en": {
+     "bio": "A France centre-back who went from the French second tier to the heart of Arsenal’s defence in a few years. Quick to close down and a good reader of the game, he spent nine seasons at the club, scored in several decisive matches and was captain from 2018.",
+     "debut": "15 August 2010 v Liverpool (Premier League, away, 1–1)",
+     "path": [
+      "10 Sep 1985: born in Tulle, France",
+      "2004: professional debut for Guingamp",
+      "2007: joined Tours, then in the third tier",
+      "2009: joined Lorient for his first top-flight season",
+      "Jul 2010: signed for Arsenal",
+      "Nov 2011: France debut",
+      "2014: scored the equaliser in the FA Cup final as Arsenal won",
+      "2015: FA Cup winner again",
+      "2016: Euro runner-up with France",
+      "May 2018: ruptured his Achilles tendon and missed the World Cup that France won",
+      "2018: named Arsenal captain",
+      "Aug 2019: joined Bordeaux",
+      "Mar 2022: retired from playing"
+     ],
+     "story": [
+      [
+       "Two final-day winners",
+       "On the last day of 2011/12 at West Bromwich Albion (3–2) and of 2012/13 at Newcastle United (1–0), he scored the winning goal. Both times it kept Arsenal above Tottenham and in the Champions League places."
+      ],
+      [
+       "From the third tier in five years",
+       "In 2007 he was playing for Tours in the French third division. He moved up a level almost every year, reached the top flight with Lorient, joined Arsenal in 2010 and was a France international a year later."
+      ]
+     ]
+    }
+   }
+  },
+  "David Seaman": {
+   "nat": "イングランド",
+   "rec": [
+    "564試合",
+    "564 apps"
+   ],
+   "hon": [
+    [
+     "リーグ優勝 3回（1991・1998・2002）",
+     "League titles: 3 (1991・1998・2002)"
+    ],
+    [
+     "FAカップ 4回（1993・1998・2002・2003）",
+     "FA Cups: 4 (1993・1998・2002・2003)"
+    ],
+    [
+     "リーグカップ 1回（1993）",
+     "League Cups: 1 (1993)"
+    ],
+    [
+     "カップウィナーズカップ（1994）",
+     "European Cup Winners’ Cup (1994)"
+    ]
+   ],
+   "hist": {
+    "bio": "13年間ゴールを守ったイングランド代表GK。加入1年目の1990/91シーズンはリーグ38試合で18失点しか許さずに優勝した。落ち着いた守備とPKストップで知られ、イングランド代表でも75試合に出場した。",
+    "debut": "1990年8月25日 ウィンブルドン戦（1部リーグ・アウェー・3-0勝利）",
+    "path": [
+     "1963年9月19日　イングランド・ロザラムで誕生",
+     "1982年　リーズでトップチームに出場できず、ピーターバラへ移籍",
+     "1984年　バーミンガムへ移籍",
+     "1986年　クイーンズ・パーク・レンジャーズへ移籍",
+     "1988年11月　イングランド代表デビュー",
+     "1990年5月　アーセナルへ移籍（当時のGKとして英国最高額の130万ポンド）",
+     "1990/91年　リーグ18失点で優勝",
+     "1993年　FAカップとリーグカップの2冠",
+     "1994年　カップウィナーズカップ優勝",
+     "1996年　EURO96でイングランド代表のベスト4に貢献",
+     "1997/98年・2001/02年　2度の2冠",
+     "2003年5月　主将としてFAカップを掲げ、アーセナルでの最後の試合を終える",
+     "2004年1月　マンチェスター・シティで現役を引退"
+    ],
+    "story": [
+     [
+      "サンプドリア戦のPKストップ",
+      "1995年のカップウィナーズカップ準決勝サンプドリア戦はPK戦にもつれ込み、3本を止めてチームを2年連続の決勝へ導いた。"
+     ],
+     [
+      "通算1000試合目のビッグセーブ",
+      "2003年のFAカップ準決勝シェフィールド・ユナイテッド戦は、自身のプロ通算1000試合目だった。終盤、至近距離からのヘディングを後ろに倒れ込みながら片手でかき出し、1-0の勝利を守った。"
+     ]
+    ],
+    "en": {
+     "bio": "An England goalkeeper who kept goal for Arsenal for 13 years. In his first season, 1990/91, Arsenal won the league conceding only 18 goals in 38 games. Known for his calm and for saving penalties, he also won 75 England caps.",
+     "debut": "25 August 1990 v Wimbledon (First Division, away, won 3–0)",
+     "path": [
+      "19 Sep 1963: born in Rotherham, England",
+      "1982: left Leeds United without a first-team game and joined Peterborough United",
+      "1984: joined Birmingham City",
+      "1986: joined Queens Park Rangers",
+      "Nov 1988: England debut",
+      "May 1990: signed for Arsenal for £1.3m, then a British record for a goalkeeper",
+      "1990/91: league champions, conceding 18 goals",
+      "1993: FA Cup and League Cup double",
+      "1994: Cup Winners’ Cup winner",
+      "1996: reached the Euro 96 semi-finals with England",
+      "1997/98 and 2001/02: two Doubles",
+      "May 2003: lifted the FA Cup as captain in his last game for Arsenal",
+      "Jan 2004: retired at Manchester City"
+     ],
+     "story": [
+      [
+       "The Sampdoria shoot-out",
+       "The 1995 Cup Winners’ Cup semi-final against Sampdoria went to penalties. He saved three of them to send Arsenal to the final for the second year running."
+      ],
+      [
+       "A great save in his 1,000th game",
+       "The 2003 FA Cup semi-final against Sheffield United was the 1,000th senior game of his career. Late on, falling backwards, he clawed away a close-range header with one hand to protect a 1–0 win."
+      ]
+     ]
+    }
+   }
+  },
+  "Tony Adams": {
+   "nat": "イングランド",
+   "rec": [
+    "669試合・48得点（出場数はクラブ歴代2位）",
+    "669 apps · 48 goals (2nd most appearances)"
+   ],
+   "hon": [
+    [
+     "リーグ優勝 4回（1989・1991・1998・2002）",
+     "League titles: 4 (1989・1991・1998・2002)"
+    ],
+    [
+     "FAカップ 3回（1993・1998・2002）",
+     "FA Cups: 3 (1993・1998・2002)"
+    ],
+    [
+     "リーグカップ 2回（1987・1993）",
+     "League Cups: 2 (1987・1993)"
+    ],
+    [
+     "カップウィナーズカップ（1994）",
+     "European Cup Winners’ Cup (1994)"
+    ]
+   ],
+   "hist": {
+    "bio": "19年間のプロ生活をアーセナルだけで過ごし、「ミスター・アーセナル」と呼ばれるイングランド代表センターバック。21歳で主将になり、14年間にわたってチームを率いて4回のリーグ優勝を果たした。エミレーツ・スタジアムの外に銅像が立っている。",
+    "debut": "1983年11月5日 サンダーランド戦（1部リーグ・ホーム・1-2敗戦）※17歳",
+    "path": [
+     "1966年10月10日　ロンドン東部のロムフォードで誕生",
+     "1980年　14歳でアーセナルに加入",
+     "1983年11月　17歳でトップチームデビュー",
+     "1987年　リーグカップ優勝。イングランド代表デビュー",
+     "1988年　21歳で主将に就任",
+     "1989年5月　最終節のリヴァプール戦に勝ってリーグ優勝",
+     "1990/91年　2度目のリーグ優勝",
+     "1993年　FAカップとリーグカップの2冠",
+     "1994年　カップウィナーズカップ優勝",
+     "1996年　アルコール依存症であることを公表",
+     "1997/98年　プレミアリーグとFAカップの2冠",
+     "2001/02年　2度目の2冠を達成して現役を引退"
+    ],
+    "story": [
+     [
+      "優勝を決めた日のゴール",
+      "1998年5月3日のエヴァートン戦。優勝が決まるこの試合の終盤、同じセンターバックのスティーブ・ボールドからのパスで抜け出し、左足で4点目を決めた。両手を広げて立つ姿は、のちに銅像のポーズになった。"
+     ],
+     [
+      "依存症を乗り越えて",
+      "1990年には飲酒運転で実刑を受け、約2か月服役した。1996年にアルコール依存症を公表して治療を始め、2000年には依存症に苦しむスポーツ選手を支援する「スポーティング・チャンス・クリニック」を設立した。"
+     ]
+    ],
+    "en": {
+     "bio": "An England centre-back who spent his whole 19-year professional career at Arsenal and is known as “Mr Arsenal”. He became captain at 21 and led the side for 14 years and four league titles. He has a statue outside Emirates Stadium.",
+     "debut": "5 November 1983 v Sunderland (First Division, home, lost 2–1) — aged 17",
+     "path": [
+      "10 Oct 1966: born in Romford, east London",
+      "1980: joined Arsenal aged 14",
+      "Nov 1983: first-team debut aged 17",
+      "1987: League Cup winner; England debut",
+      "1988: made captain at 21",
+      "May 1989: won the league by beating Liverpool on the final day",
+      "1990/91: a second league title",
+      "1993: FA Cup and League Cup double",
+      "1994: Cup Winners’ Cup winner",
+      "1996: spoke publicly about his alcoholism",
+      "1997/98: Premier League and FA Cup Double",
+      "2001/02: a second Double, then retired"
+     ],
+     "story": [
+      [
+       "The goal on title day",
+       "On 3 May 1998 against Everton, in the game that sealed the title, he ran on to a pass from fellow centre-back Steve Bould and scored the fourth goal with his left foot. His celebration, standing with arms outstretched, is the pose of his statue."
+      ],
+      [
+       "Overcoming addiction",
+       "In 1990 he was jailed for drink-driving and served about two months. In 1996 he spoke publicly about his alcoholism and began treatment, and in 2000 he founded the Sporting Chance Clinic to help sportspeople with addiction."
+      ]
+     ]
+    }
+   }
+  }
+ }
+}
