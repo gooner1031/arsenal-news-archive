@@ -13,6 +13,8 @@
 - 形式：m['arsenal-2026-27'] = ['2026-11-21-vs-newcastle-united-fc', ...]（クラブ名の後ろの部分だけ・日付順）。
   クラブのシーズンのキーが無い＝取れていない（index.html はシーズンページに飛ばす）。キーがあって試合が無い＝向こうにまだ載っていない（▶ を出さない）。
 - 取れなかったページ、リンクが1つも見つからなくなったページは、前の内容を残す。
+- アーセナルだけは 2000-01 までさかのぼって見る（OLD・シーズン別スカッドのページの「試合結果」タブ用）。向こうにページが無いシーズンはキーを作らない（リンクを出さない）。
+  古いシーズンは、まだ取れていないとき・月曜（日本時間）・--all のときだけ取り直す（向こうに試合ページが増えることがあるため）。
 - .github/workflows/league.yml が毎日の更新のたびに実行する。fa.json は手で編集しない。
 """
 import json, os, re, sys, time, urllib.request, urllib.error
@@ -23,6 +25,7 @@ OUT = os.path.join(ROOT, 'fa.json')
 BASE = 'https://footballarchive.org/t/'
 SEASONS = ['2024-25', '2025-26', '2026-27']     # past.py の SEASONS と同じ範囲。シーズンが替わったらここに足す
 CURRENT = '2026-27'
+OLD = {'arsenal': ['%d-%02d' % (y, (y + 1) % 100) for y in range(2000, 2024)]}     # クラブごとの、SEASONS より前に見るシーズン（アーセナルだけ）
 
 
 def slugs():
@@ -54,10 +57,12 @@ def main():
     except Exception: old = {}
     om = old.get('m') or {}
     new, fails = {}, []
+    monday = datetime.now(timezone(timedelta(hours=9))).weekday() == 0
     for slug in slugs():
-        for se in SEASONS:
+        old = OLD.get(slug, [])
+        for se in old + SEASONS:
             key = slug + '-' + se
-            if se != CURRENT and not full and om.get(key):
+            if se != CURRENT and not full and om.get(key) and not (se in old and monday):
                 new[key] = om[key]; continue
             try:
                 got = matches(get(BASE + key), slug)
