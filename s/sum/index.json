@@ -7,15 +7,15 @@
    "c": "プレミアリーグ",
    "ha": "A",
    "sc": "1-1",
-   "sig": "2332535444",
-   "rsig": "",
-   "rated": false,
-   "mom": 0,
+   "sig": "f74587d9a4",
+   "rsig": "af510ea8",
+   "rated": true,
+   "mom": 1,
    "xg": true,
    "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-19-2026-12-02",
    "text": {
-    "ja": "【試合結果】12/2 ブレントフォード 1-1 アーセナル（プレミアリーグ）\n⚽ エゼ 29'\nxG 1.02 - 3.17\n#アーセナル\nArsenal News Archive",
-    "en": "Full time (2 Dec): Brentford 1-1 Arsenal (Premier League)\n⚽ Eze 29'\nxG 1.02 - 3.17\n#Arsenal\nArsenal News Archive"
+    "ja": "【試合結果】12/2 ブレントフォード 1-1 アーセナル（プレミアリーグ）\n⚽ エゼ 29'\nxG 1.02 - 3.17\nみんなの採点 1位：エゼ 7.1\n#アーセナル\nArsenal News Archive",
+    "en": "Full time (2 Dec): Brentford 1-1 Arsenal (Premier League)\n⚽ Eze 29'\nxG 1.02 - 3.17\nTop fan rating: Eze 7.1\n#Arsenal\nArsenal News Archive"
    },
    "img": {
     "ja-light": "2026-12-02-ja-light.png",
@@ -23,7 +23,7 @@
     "en-light": "2026-12-02-en-light.png",
     "en-dark": "2026-12-02-en-dark.png"
    },
-   "at": "2026-12-03 15:16"
+   "at": "2026-12-03 20:13"
   },
   {
    "d": "2026-11-29",
