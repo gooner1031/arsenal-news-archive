@@ -1362,9 +1362,43 @@
    "hist": {
     "bio": "ドイツのゴールキーパー。ドルトムントを経て2003年にアーセナルへ加入した。2003〜2008年と2011年にアーセナルでプレーし、公式戦通算200試合に出場した。退団後、現役を引退した。",
     "en": {
-     "bio": "German goalkeeper. He joined Arsenal in 2003 from Borussia Dortmund. He played for Arsenal from 2003 to 2008 and in 2011, making 200 appearances. He retired from playing."
-    }
-   }
+     "bio": "German goalkeeper. He joined Arsenal in 2003 from Borussia Dortmund. He played for Arsenal from 2003 to 2008 and in 2011, making 200 appearances. He retired from playing.",
+     "story": [
+      [
+       "Saving in the 2005 FA Cup Final shoot-out",
+       "In the 2005 FA Cup Final against Manchester United he made several important saves to keep the score 0–0 after extra time, then saved Paul Scholes' shot in the penalty shootout, which Arsenal won 5–4."
+      ],
+      [
+       "Champions League clean-sheet record",
+       "In 2005–06 Arsenal broke the Champions League record with ten consecutive clean sheets, part of an 853-minute spell without conceding. In the final against Barcelona he was sent off in the 18th minute, the first and so far only goalkeeper sent off in a Champions League/European Cup final."
+      ]
+     ]
+    },
+    "story": [
+     [
+      "2005年FAカップ決勝でPK戦を制す",
+      "2005年のFAカップ決勝のマンチェスター・ユナイテッド戦で、延長戦終了時点で0対0を保つセーブを重ね、PK戦ではポール・スコールズのシュートを止めた。アーセナルはPK戦を5対4で制した。"
+     ],
+     [
+      "チャンピオンズリーグの連続無失点記録",
+      "2005-06シーズンのチャンピオンズリーグで、アーセナルは10試合連続無失点の大会記録を樹立し、853分間無失点が続いた。決勝のバルセロナ戦では18分に退場し、チャンピオンズリーグ／ヨーロッパカップ決勝で退場となった初の、そして現時点で唯一のGKとなった。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "プレミアリーグ 1回（2003-04）",
+     "Premier League: 1 (2003–04)"
+    ],
+    [
+     "FAカップ 1回（2004-05）",
+     "FA Cup: 1 (2004–05)"
+    ],
+    [
+     "コミュニティ・シールド 1回（2004）",
+     "FA Community Shield: 1 (2004)"
+    ]
+   ]
   },
   "Gaël Clichy": {
    "nat": "フランス",
@@ -1376,9 +1410,43 @@
    "hist": {
     "bio": "フランスの左サイドバック。カンヌを経て2003年にアーセナルへ加入した。2003〜2011年にアーセナルでプレーし、公式戦通算264試合で2得点を挙げた。退団後はマンチェスター・シティ、イスタンブール・バシャクシェヒル、セルヴェットでプレーし、引退後はカーンのヘッドコーチを務めている。",
     "en": {
-     "bio": "French left-back. He joined Arsenal in 2003 from Cannes. He played for Arsenal from 2003 to 2011, making 264 appearances and scoring 2 goals. After leaving Arsenal he played for Manchester City, İstanbul Başakşehir, Servette and is now head coach at Caen."
-    }
-   }
+     "bio": "French left-back. He joined Arsenal in 2003 from Cannes. He played for Arsenal from 2003 to 2011, making 264 appearances and scoring 2 goals. After leaving Arsenal he played for Manchester City, İstanbul Başakşehir, Servette and is now head coach at Caen.",
+     "debut": "28 October 2003, League Cup v Rotherham United (alongside Cesc Fàbregas)",
+     "first": "1 November 2008 v Stoke City (first professional goal, 2–1 defeat)",
+     "story": [
+      [
+       "Youngest Premier League medal winner",
+       "When Arsenal finished the 2003–04 league season unbeaten, Clichy, at 18 years and 10 months, became the youngest player to win a Premier League medal."
+      ],
+      [
+       "Ever-present in 2007–08",
+       "In 2007–08 he made a career-high and team-best 49 appearances and was the only player in the team to appear in all 38 league matches. He was named to the PFA Team of the Year."
+      ]
+     ]
+    },
+    "debut": "2003年10月28日、リーグカップのロザラム・ユナイテッド戦（セスク・ファブレガスと同時にデビュー）",
+    "first": "2008年11月1日、ストーク・シティ戦（プロ初ゴール、2対1で敗戦）",
+    "story": [
+     [
+      "史上最年少のプレミアリーグ優勝メダリスト",
+      "2003-04シーズンにアーセナルが無敗優勝を果たし、クリシーは18歳10か月でプレミアリーグのメダルを獲得した最年少選手となった。"
+     ],
+     [
+      "2007-08シーズンの全38試合出場",
+      "2007-08シーズンは自己最多かつチーム最多の49試合に出場し、チームで唯一リーグ戦全38試合に出場した。この活躍でPFA年間ベストイレブンに選ばれた。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "プレミアリーグ 1回（2003-04）",
+     "Premier League: 1 (2003–04)"
+    ],
+    [
+     "コミュニティ・シールド 1回（2004）",
+     "FA Community Shield: 1 (2004)"
+    ]
+   ]
   },
   "Manuel Almunia": {
    "nat": "スペイン",
@@ -1390,9 +1458,41 @@
    "hist": {
     "bio": "スペインのゴールキーパー。セルタを経て2004年にアーセナルへ加入した。2004〜2011年にアーセナルでプレーし、公式戦通算175試合に出場した。退団後はワトフォードでプレーし、現役を引退した。",
     "en": {
-     "bio": "Spanish goalkeeper. He joined Arsenal in 2004 from Celta. He played for Arsenal from 2004 to 2011, making 175 appearances. After leaving Arsenal he played for Watford and retired from playing."
-    }
-   }
+     "bio": "Spanish goalkeeper. He joined Arsenal in 2004 from Celta. He played for Arsenal from 2004 to 2011, making 175 appearances. After leaving Arsenal he played for Watford and retired from playing.",
+     "debut": "27 October 2004, League Cup at Manchester City (2–1 win)",
+     "story": [
+      [
+       "Emergency appearance in the 2006 Champions League final",
+       "In the 2005–06 Champions League final against Barcelona he replaced Robert Pires in the 20th minute after Lehmann was sent off. Arsenal lost 2–1, with both goals conceded late in the game."
+      ],
+      [
+       "Penalty saves at Sheffield United",
+       "In the FA Cup fifth-round replay at Sheffield United, the game finished 0–0 after extra time. In the penalty shootout he saved Alan Quinn's and Jon Harley's attempts to send his team into the quarter-finals."
+      ]
+     ]
+    },
+    "debut": "2004年10月27日、リーグカップのマンチェスター・シティ戦（2対1で勝利）",
+    "story": [
+     [
+      "2006年CL決勝で緊急出場",
+      "2005-06シーズンのチャンピオンズリーグ決勝のバルセロナ戦で、イェンス・レーマンの退場を受け、20分にロベール・ピレスと交代で出場した。チームは2対1で敗れたが、失点は2点とも終盤だった。"
+     ],
+     [
+      "FAカップ5回戦再試合のPK戦",
+      "2004-05シーズンのFAカップ5回戦、シェフィールド・ユナイテッドとの再試合は延長戦を終えて0対0となりPK戦に入った。アルムニアは2本のPKを止め、アーセナルを準々決勝に導いた。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2004-05）",
+     "FA Cup: 1 (2004–05)"
+    ],
+    [
+     "コミュニティ・シールド 1回（2004）",
+     "FA Community Shield: 1 (2004)"
+    ]
+   ]
   },
   "Mathieu Flamini": {
    "nat": "フランス",
@@ -1404,9 +1504,43 @@
    "hist": {
     "bio": "フランスのMF。マルセイユを経て2004年にアーセナルへ加入した。2004〜2008年と2013〜2016年にアーセナルでプレーし、公式戦通算246試合で13得点を挙げた。退団後はクリスタル・パレス、ヘタフェでプレーし、現役を引退した。",
     "en": {
-     "bio": "French midfielder. He joined Arsenal in 2004 from Marseille. He played for Arsenal from 2004 to 2008 and from 2013 to 2016, making 246 appearances and scoring 13 goals. After leaving Arsenal he played for Crystal Palace, Getafe and retired from playing."
-    }
-   }
+     "bio": "French midfielder. He joined Arsenal in 2004 from Marseille. He played for Arsenal from 2004 to 2008 and from 2013 to 2016, making 246 appearances and scoring 13 goals. After leaving Arsenal he played for Crystal Palace, Getafe and retired from playing.",
+     "debut": "15 August 2004 v Everton (4–1 win)",
+     "first": "11 May 2005 v Everton (7th goal in a 7–0 home win)",
+     "story": [
+      [
+       "Last goal in red and white at Highbury",
+       "On 11 May 2005 Flamini scored the seventh goal in a 7–0 home win against Everton, the team's last-ever goal scored in their traditional red and white kit at Highbury."
+      ],
+      [
+       "Two goals against Tottenham in the League Cup",
+       "On 23 September 2015 Flamini earned his first start of the 2015–16 season in the League Cup third round tie against Tottenham Hotspur. He scored both of Arsenal's goals with a Man of the Match performance."
+      ]
+     ]
+    },
+    "debut": "2004年8月15日、エバートン戦（4対1で勝利）",
+    "first": "2005年5月11日、エバートン戦（ホームで7対0の勝利、7点目）",
+    "story": [
+     [
+      "ハイバリー最後の赤白ユニフォームでのゴール",
+      "2005年5月11日のエバートン戦（7対0）で、フラミニは7点目を決めた。これはアーセナルが伝統の赤と白のユニフォームで挙げた、ハイバリーでの最後のゴールとなった。"
+     ],
+     [
+      "2015年リーグカップのトッテナム戦で2得点",
+      "2015-16シーズンのリーグカップ3回戦のトッテナム戦で、フラミニは同シーズン初先発となり、アーセナルの2得点を挙げてマン・オブ・ザ・マッチに選ばれた。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 3回（2004-05、2013-14、2014-15）",
+     "FA Cup: 3 (2004–05, 2013–14, 2014–15)"
+    ],
+    [
+     "コミュニティ・シールド 1回（2014）",
+     "FA Community Shield: 1 (2014)"
+    ]
+   ]
   },
   "Johan Djourou": {
    "nat": "スイス",
@@ -1418,8 +1552,32 @@
    "hist": {
     "bio": "スイスのセンターバック。2004年にアーセナルでプロとしてのキャリアを始めた。2004〜2012年にアーセナルでプレーし、公式戦通算144試合で1得点を挙げた。退団後はシオン、ヌーシャテル・ザマックス、ノアシェランでプレーし、現役を引退した。",
     "en": {
-     "bio": "Swiss centre-back. He began his professional career at Arsenal in 2004. He played for Arsenal from 2004 to 2012, making 144 appearances and scoring 1 goal. After leaving Arsenal he played for Sion, Neuchâtel Xamax, Nordsjælland and retired from playing."
-    }
+     "bio": "Swiss centre-back. He began his professional career at Arsenal in 2004. He played for Arsenal from 2004 to 2012, making 144 appearances and scoring 1 goal. After leaving Arsenal he played for Sion, Neuchâtel Xamax, Nordsjælland and retired from playing.",
+     "debut": "27 October 2004, League Cup v Manchester City (appeared after 89 minutes)",
+     "first": "5 February, third minute of a 4–4 draw at Newcastle United",
+     "story": [
+      [
+       "Starting the 2011 League Cup final",
+       "On 27 February 2011 he started and played the full 90 minutes alongside Laurent Koscielny in the 2011 Football League Cup Final against Birmingham City at Wembley, which Arsenal lost 2–1."
+      ],
+      [
+       "8–2 defeat at Old Trafford",
+       "On 28 August 2011 he played in the centre of a young Arsenal side weakened by injuries at Old Trafford. Arsenal lost 8–2, their heaviest defeat since 1896, a 115-year record."
+      ]
+     ]
+    },
+    "debut": "2004年10月27日、リーグカップのマンチェスター・シティ戦（89分から出場）",
+    "first": "2月5日、ニューカッスル・ユナイテッド戦（開始3分、4対4の引き分け）",
+    "story": [
+     [
+      "2011年リーグカップ決勝に先発",
+      "2010-11シーズンのリーグカップ決勝（ウェンブリー）のバーミンガム・シティ戦に、ローラン・コシールニーと並んで先発して90分間プレーしたが、チームは1対2で敗れた。"
+     ],
+     [
+      "マンチェスター・ユナイテッドに2対8で敗戦",
+      "2011年8月28日、故障者が相次ぐ若いアーセナルの最終ラインの中央で、オールド・トラッフォードでのマンチェスター・ユナイテッド戦に出場した。試合は2対8で敗れ、1896年以来最大の敗戦となった。"
+     ]
+    ]
    }
   },
   "Emmanuel Eboué": {
@@ -1432,8 +1590,32 @@
    "hist": {
     "bio": "コートジボワールの右サイドバック。ベーフェレンを経て2004年にアーセナルへ加入した。2005〜2011年にアーセナルでプレーし、公式戦通算214試合で10得点を挙げた。退団後はガラタサライ、サンダーランドでプレーし、現役を引退した。",
     "en": {
-     "bio": "Ivorian right-back. He joined Arsenal in 2004 from Beveren. He played for Arsenal from 2005 to 2011, making 214 appearances and scoring 10 goals. After leaving Arsenal he played for Galatasaray, Sunderland and retired from playing."
-    }
+     "bio": "Ivorian right-back. He joined Arsenal in 2004 from Beveren. He played for Arsenal from 2005 to 2011, making 214 appearances and scoring 10 goals. After leaving Arsenal he played for Galatasaray, Sunderland and retired from playing.",
+     "debut": "FA Cup v Stoke City, days after signing (date not given)",
+     "first": "25 October 2005, League Cup third round at Sunderland (3–0 win)",
+     "story": [
+      [
+       "Breakthrough in 2005–06",
+       "In 2005–06 Eboué broke into the Arsenal side, making his first Premiership start at right back at Liverpool, replacing the injured Lauren. He held his place for the rest of the campaign and started the 2006 Champions League Final."
+      ],
+      [
+       "Two goals against Blackburn",
+       "On 14 March he scored two goals, one a penalty, in the Gunners' 4–0 win over Blackburn Rovers."
+      ]
+     ]
+    },
+    "debut": "FAカップのストーク・シティ戦（加入から数日後）",
+    "first": "2005年10月25日、リーグカップ3回戦のサンダーランド戦（3対0で勝利）",
+    "story": [
+     [
+      "2005-06シーズンの飛躍",
+      "2005-06シーズンにトップチームで頭角を現し、負傷したロレンに代わってリヴァプール戦（アンフィールド）でリーグ戦初先発を果たした。ロレンがシーズン終了まで欠場したため、そのまま右サイドバックの座を守った。2006年のチャンピオンズリーグ決勝にも先発した。"
+     ],
+     [
+      "ブラックバーン戦で2得点",
+      "2009年3月14日、アーセナルが4対0で勝ったブラックバーン・ローヴァーズ戦で、PKを含む2得点を挙げた。"
+     ]
+    ]
    }
   },
   "Nicklas Bendtner": {
@@ -1446,8 +1628,32 @@
    "hist": {
     "bio": "デンマークのストライカー。2005年にアーセナルでプロとしてのキャリアを始めた。2005〜2014年にアーセナルでプレーし、公式戦通算171試合で47得点を挙げた。退団後はノッティンガム・フォレスト、ローゼンボリ、コペンハーゲンでプレーし、現役を引退した。",
     "en": {
-     "bio": "Danish striker. He began his professional career at Arsenal in 2005. He played for Arsenal from 2005 to 2014, making 171 appearances and scoring 47 goals. After leaving Arsenal he played for Nottingham Forest, Rosenborg, Copenhagen and retired from playing."
-    }
+     "bio": "Danish striker. He began his professional career at Arsenal in 2005. He played for Arsenal from 2005 to 2014, making 171 appearances and scoring 47 goals. After leaving Arsenal he played for Nottingham Forest, Rosenborg, Copenhagen and retired from playing.",
+     "debut": "25 October 2005, League Cup at Sunderland (late substitute for Quincy Owusu-Abeyie)",
+     "first": "25 September 2007, League Cup v Newcastle United (match-winning goal in a 2–0 win)",
+     "story": [
+      [
+       "Goal 1.8 seconds after coming on",
+       "On 22 December 2007 in the North London derby against Tottenham, he headed in the winning goal from a Cesc Fàbregas corner just 1.8 seconds (official time) after coming on for Eboué, breaking the previous record. Arsenal won 2–1."
+      ],
+      [
+       "FA Cup hat-trick against Leyton Orient",
+       "On 2 March he scored a hat-trick in the FA Cup fifth round replay against League One team Leyton Orient, the first by an Arsenal player in an FA Cup tie since Ian Wright's against Yeovil Town in 1993."
+      ]
+     ]
+    },
+    "debut": "2005年10月25日、リーグカップのサンダーランド戦（終盤に交代出場）",
+    "first": "2007年9月25日、リーグカップのニューカッスル・ユナイテッド戦（決勝点、2対0で勝利）",
+    "story": [
+     [
+      "交代出場から1.8秒でのゴール",
+      "2007年12月22日のトッテナムとのノースロンドン・ダービーで、エマニュエル・エブエに代わって出場し、わずか1.8秒（公式計時）でセスク・ファブレガスのコーナーキックから決勝点をヘディングで決め、従来の記録を更新した。アーセナルが2対1で勝った。"
+     ],
+     [
+      "FAカップ再試合でのハットトリック",
+      "2011年3月2日のFAカップ5回戦再試合、リーグ・ワンのレイトン・オリエント戦でハットトリックを決めた。アーセナルの選手によるFAカップでのハットトリックは、1993年のイアン・ライト以来だった。"
+     ]
+    ]
    }
   },
   "Alex Song": {
@@ -1460,8 +1666,32 @@
    "hist": {
     "bio": "カメルーンのMF。2005年にバスティアから期限付き移籍でアーセナルに加入した。2005〜2012年にアーセナルでプレーし、公式戦通算204試合で10得点を挙げた。退団後はルビン・カザン、シオン、アルタ/ソラール7でプレーし、現役を引退した。",
     "en": {
-     "bio": "Cameroonian midfielder. He joined Arsenal in 2005 from Bastia on loan. He played for Arsenal from 2005 to 2012, making 204 appearances and scoring 10 goals. After leaving Arsenal he played for Rubin Kazan, Sion, Arta/Solar7 and retired from playing."
-    }
+     "bio": "Cameroonian midfielder. He joined Arsenal in 2005 from Bastia on loan. He played for Arsenal from 2005 to 2012, making 204 appearances and scoring 10 goals. After leaving Arsenal he played for Rubin Kazan, Sion, Arta/Solar7 and retired from playing.",
+     "debut": "19 September 2005 v Everton (Premier League debut, as substitute, 2–0 win)",
+     "first": "9 January 2007, League Cup quarter-final at Liverpool (6–3 win at Anfield)",
+     "story": [
+      [
+       "First goal in a 6–3 win at Anfield",
+       "Song scored his first goal for Arsenal in the 6–3 League Cup quarter-final win at Liverpool's Anfield on 9 January 2007."
+      ],
+      [
+       "1,000th Premier League goal under Wenger",
+       "On 11 September 2010 Song scored the 1,000th Arsenal Premier League goal under Arsène Wenger in a 4–1 win against Bolton Wanderers."
+      ]
+     ]
+    },
+    "debut": "2005年9月19日、エバートン戦（途中出場、2対0で勝利。プレミアリーグデビュー）",
+    "first": "2007年1月9日、リーグカップ準々決勝のリヴァプール戦（アンフィールド、6対3で勝利）",
+    "story": [
+     [
+      "アンフィールドでのリーグカップ6対3勝利",
+      "2007年1月9日のリーグカップ準々決勝、アンフィールドでのリヴァプール戦でアーセナルが6対3で勝利し、ソングはこの試合でアーセナルでの初ゴールを決めた。"
+     ],
+     [
+      "ウェンゲル体制のプレミアリーグ通算1,000点目",
+      "2010年9月11日のボルトン・ワンダラーズ戦（4対1で勝利）で、ソングはアーセン・ウェンゲル監督の下でのアーセナル通算プレミアリーグ1,000点目を決めた。"
+     ]
+    ]
    }
   },
   "Abou Diaby": {
@@ -1474,8 +1704,32 @@
    "hist": {
     "bio": "フランスのMF。オセールを経て2006年にアーセナルへ加入した。2006〜2015年にアーセナルでプレーし、公式戦通算180試合で19得点を挙げた。退団後はマルセイユでプレーし、現役を引退した。",
     "en": {
-     "bio": "French midfielder. He joined Arsenal in 2006 from Auxerre. He played for Arsenal from 2006 to 2015, making 180 appearances and scoring 19 goals. After leaving Arsenal he played for Marseille and retired from playing."
-    }
+     "bio": "French midfielder. He joined Arsenal in 2006 from Auxerre. He played for Arsenal from 2006 to 2015, making 180 appearances and scoring 19 goals. After leaving Arsenal he played for Marseille and retired from playing.",
+     "debut": "21 January 2006 v Everton (as substitute, 1–0 defeat)",
+     "first": "1 April 2006 v Aston Villa (5–0 win)",
+     "story": [
+      [
+       "Severe ankle fracture",
+       "He suffered a severe ankle fracture from a tackle by Sunderland defender Dan Smith and missed the 2006 Champions League Final. He underwent three surgeries and was told by doctors the injury could possibly be career-ending."
+      ],
+      [
+       "Torn anterior cruciate ligament",
+       "On 28 March 2013 it was announced that Diaby had torn the anterior cruciate ligament in his left knee and, after surgery, would be out for approximately eight or nine months."
+      ]
+     ]
+    },
+    "debut": "2006年1月21日、エバートン戦（途中出場、0対1で敗戦）",
+    "first": "2006年4月1日、アストン・ヴィラ戦（5対0で勝利）",
+    "story": [
+     [
+      "足首の重傷とCL決勝欠場",
+      "サンダーランド戦でのタックルで足首を骨折する重傷を負い、2006年のチャンピオンズリーグ決勝を欠場した。3度の手術を受け、医師からは選手生命にかかわる可能性があると告げられた。"
+     ],
+     [
+      "前十字靱帯の断裂",
+      "2013年3月28日、左膝の前十字靱帯を断裂したことが発表され、手術後およそ8〜9か月の離脱になると伝えられた。"
+     ]
+    ]
    }
   },
   "Tomáš Rosický": {
@@ -1488,9 +1742,43 @@
    "hist": {
     "bio": "チェコのMF。ドルトムントを経て2006年にアーセナルへ加入した。2006〜2016年にアーセナルでプレーし、公式戦通算246試合で28得点を挙げた。退団後はスパルタ・プラハでプレーし、現役を引退した。",
     "en": {
-     "bio": "Czech midfielder. He joined Arsenal in 2006 from Borussia Dortmund. He played for Arsenal from 2006 to 2016, making 246 appearances and scoring 28 goals. After leaving Arsenal he played for Sparta Prague and retired from playing."
-    }
-   }
+     "bio": "Czech midfielder. He joined Arsenal in 2006 from Borussia Dortmund. He played for Arsenal from 2006 to 2016, making 246 appearances and scoring 28 goals. After leaving Arsenal he played for Sparta Prague and retired from playing.",
+     "debut": "8 August 2006, Champions League qualifier v Dinamo Zagreb (3–0 win)",
+     "first": "13 September 2006, Champions League v Hamburg (2–1 win)",
+     "story": [
+      [
+       "First English trophy in the 2014 FA Cup Final",
+       "He came on for Santi Cazorla for the second half of extra time in the 2014 FA Cup Final as Arsenal beat Hull City 3–2 at Wembley, winning his first trophy in English football."
+      ],
+      [
+       "Two goals at Anfield in the FA Cup",
+       "On 6 January 2007 he scored twice against Liverpool at Anfield in the FA Cup in a 3–1 victory for Arsenal."
+      ]
+     ]
+    },
+    "debut": "2006年8月8日、チャンピオンズリーグ予選のディナモ・ザグレブ戦（3対0で勝利）",
+    "first": "2006年9月13日、チャンピオンズリーグのハンブルガーSV戦（2対1で勝利）",
+    "story": [
+     [
+      "2014年FAカップ決勝でイングランド初タイトル",
+      "2014年のFAカップ決勝で、延長戦後半からサンティ・カソルラに代わって出場した。アーセナルはハル・シティを3対2で破り、ロシツキーはイングランドでの初タイトルを手にした。"
+     ],
+     [
+      "アンフィールドでのFAカップ2得点",
+      "2007年1月6日のFAカップで、リヴァプールのホーム、アンフィールドで2得点を挙げ、アーセナルが3対1で勝利した。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 2回（2013-14、2014-15）",
+     "FA Cup: 2 (2013–14, 2014–15)"
+    ],
+    [
+     "コミュニティ・シールド 1回（2014）",
+     "FA Community Shield: 1 (2014)"
+    ]
+   ]
   },
   "Theo Walcott": {
    "nat": "イングランド",
@@ -1516,8 +1804,32 @@
    "hist": {
     "bio": "フランスのディフェンダー。チェルシーを経て2006年にアーセナルへ加入した。2006〜2010年にアーセナルでプレーし、公式戦通算142試合で17得点を挙げた。退団後はトッテナム、パース・グローリーでプレーし、現役を引退した。",
     "en": {
-     "bio": "French defender. He joined Arsenal in 2006 from Chelsea. He played for Arsenal from 2006 to 2010, making 142 appearances and scoring 17 goals. After leaving Arsenal he played for Tottenham Hotspur, Perth Glory and retired from playing."
-    }
+     "bio": "French defender. He joined Arsenal in 2006 from Chelsea. He played for Arsenal from 2006 to 2010, making 142 appearances and scoring 17 goals. After leaving Arsenal he played for Tottenham Hotspur, Perth Glory and retired from playing.",
+     "debut": "9 September 2006 v Middlesbrough at Emirates Stadium (1–1 draw; full debut at left-back)",
+     "first": "23 September 2006 v Sheffield United",
+     "story": [
+      [
+       "Appointed Arsenal captain",
+       "Gallas was confirmed as Arsenal captain on 9 August 2007, with Kolo Touré as vice-captain. His first competitive game as captain was on 12 August 2007 against Fulham, which Arsenal won 2–1."
+      ],
+      [
+       "Six Champions League goals in 2008–09",
+       "In the 2008–09 season he scored six goals in Arsenal's Champions League campaign, including two against Twente and an equaliser against Dynamo Kyiv."
+      ]
+     ]
+    },
+    "debut": "2006年9月9日、ミドルズブラ戦（ホームで1対1の引き分け、左サイドバックでフル出場デビュー）",
+    "first": "2006年9月23日、シェフィールド・ユナイテッド戦",
+    "story": [
+     [
+      "クラブのキャプテンに就任",
+      "2007年8月9日にアーセナルのキャプテンに就任し、コロ・トゥーレが副キャプテンを務めた。キャプテンとしての最初の公式戦は8月12日のフルアム戦で、アーセナルが2対1で勝利した。"
+     ],
+     [
+      "2008-09シーズンのCLで6得点",
+      "2008-09シーズンのチャンピオンズリーグでは、アーセナルのキャンペーンで6得点を挙げた。この中にはトゥウェンテ戦での2得点とディナモ・キエフ戦での同点ゴールが含まれる。"
+     ]
+    ]
    }
   },
   "Bacary Sagna": {
@@ -1530,9 +1842,37 @@
    "hist": {
     "bio": "フランスの右サイドバック。オセールを経て2007年にアーセナルへ加入した。2007〜2014年にアーセナルでプレーし、公式戦通算284試合で5得点を挙げた。退団後はマンチェスター・シティ、ベネヴェント、モントリオール・インパクトでプレーし、引退後はBanaat FCのヘッドコーチを務めている。",
     "en": {
-     "bio": "French right-back. He joined Arsenal in 2007 from Auxerre. He played for Arsenal from 2007 to 2014, making 284 appearances and scoring 5 goals. After leaving Arsenal he played for Manchester City, Benevento, Montreal Impact and is now head coach at Banaat FC."
-    }
-   }
+     "bio": "French right-back. He joined Arsenal in 2007 from Auxerre. He played for Arsenal from 2007 to 2014, making 284 appearances and scoring 5 goals. After leaving Arsenal he played for Manchester City, Benevento, Montreal Impact and is now head coach at Banaat FC.",
+     "first": "23 March, Premier League first goal at Chelsea (Stamford Bridge)",
+     "story": [
+      [
+       "First trophy at the club",
+       "On 17 May 2014 Sagna started in the FA Cup Final as Arsenal beat Hull City 3–2 at Wembley Stadium, his first trophy at the club."
+      ],
+      [
+       "PFA Team of the Year",
+       "He was named in the PFA Team of the Year for 2007–08 and 2010–11."
+      ]
+     ]
+    },
+    "first": "3月23日、プレミアリーグのチェルシー戦（スタンフォード・ブリッジ、プレミアリーグ初ゴール）",
+    "story": [
+     [
+      "2014年FAカップ決勝でクラブ初タイトル",
+      "2014年5月17日のFAカップ決勝に先発出場し、アーセナルはハル・シティを3対2で破った。これがサニャにとってクラブでの初タイトルとなった。"
+     ],
+     [
+      "PFA年間ベストイレブンに2度選出",
+      "2007-08シーズンと2010-11シーズンのPFA年間ベストイレブンに選ばれた。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2013-14）",
+     "FA Cup: 1 (2013–14)"
+    ]
+   ]
   },
   "Kieran Gibbs": {
    "nat": "イングランド",
@@ -1544,9 +1884,43 @@
    "hist": {
     "bio": "イングランドの左サイドバック。2007年にアーセナルでプロとしてのキャリアを始めた。2007〜2017年にアーセナルでプレーし、公式戦通算230試合で6得点を挙げた。退団後はウェスト・ブロム、インテル・マイアミでプレーし、現役を引退した。",
     "en": {
-     "bio": "English left-back. He began his professional career at Arsenal in 2007. He played for Arsenal from 2007 to 2017, making 230 appearances and scoring 6 goals. After leaving Arsenal he played for West Bromwich Albion, Inter Miami and retired from playing."
-    }
-   }
+     "bio": "English left-back. He began his professional career at Arsenal in 2007. He played for Arsenal from 2007 to 2017, making 230 appearances and scoring 6 goals. After leaving Arsenal he played for West Bromwich Albion, Inter Miami and retired from playing.",
+     "debut": "31 October 2007, League Cup v Sheffield United (started)",
+     "first": "20 September 2011, League Cup v Shrewsbury Town (33rd minute)",
+     "story": [
+      [
+       "The 24,000th Premier League goal",
+       "On 8 November 2015 he scored an equaliser in the 77th minute against Tottenham. The strike was the 24,000th goal of the Premier League era, putting him into the record books."
+      ],
+      [
+       "First time as captain",
+       "In 2016–17 Gibbs captained Arsenal for the first time in an EFL Cup match against Nottingham Forest at the City Ground, which Arsenal won 4–0."
+      ]
+     ]
+    },
+    "debut": "2007年10月31日、リーグカップのシェフィールド・ユナイテッド戦（先発）",
+    "first": "2011年9月20日、リーグカップのシュルーズベリー・タウン戦（33分）",
+    "story": [
+     [
+      "プレミアリーグ通算2万4000点目",
+      "2015年11月8日、トッテナム戦の77分に同点ゴールを決めた。このゴールはプレミアリーグ時代の通算2万4000点目で、記録にも名を残した。"
+     ],
+     [
+      "初のキャプテンマーク",
+      "2016-17シーズン、ノッティンガム・フォレストとのEFLカップ戦（4対0で勝利）で、初めてアーセナルのキャプテンを務めた。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 3回（2013-14、2014-15、2016-17）",
+     "FA Cup: 3 (2013–14, 2014–15, 2016–17)"
+    ],
+    [
+     "コミュニティ・シールド 2回（2014、2015）",
+     "FA Community Shield: 2 (2014, 2015)"
+    ]
+   ]
   },
   "Samir Nasri": {
    "nat": "フランス",
@@ -1558,8 +1932,32 @@
    "hist": {
     "bio": "フランスの攻撃的MF。マルセイユを経て2008年にアーセナルへ加入した。2008〜2011年にアーセナルでプレーし、公式戦通算125試合で27得点を挙げた。退団後はアンタルヤスポル、ウェストハム、アンデルレヒトでプレーし、現役を引退した。",
     "en": {
-     "bio": "French attacking midfielder. He joined Arsenal in 2008 from Marseille. He played for Arsenal from 2008 to 2011, making 125 appearances and scoring 27 goals. After leaving Arsenal he played for Antalyaspor, West Ham United, Anderlecht and retired from playing."
-    }
+     "bio": "French attacking midfielder. He joined Arsenal in 2008 from Marseille. He played for Arsenal from 2008 to 2011, making 125 appearances and scoring 27 goals. After leaving Arsenal he played for Antalyaspor, West Ham United, Anderlecht and retired from playing.",
+     "debut": "16 August 2008 v West Bromwich Albion (Premier League opening match)",
+     "first": "16 August 2008 v West Bromwich Albion (4th minute, 1–0 win; scored on Premier League debut)",
+     "story": [
+      [
+       "Scored on Premier League debut",
+       "On his Premier League debut against West Bromwich Albion on 16 August 2008 he scored after four minutes in a 1–0 victory, becoming the 83rd player in Premier League history to score on his league debut and the 22nd Arsenal player."
+      ],
+      [
+       "French Player of the Year 2010",
+       "For his performances during 2010 he was named the France Football French Player of the Year, the first Arsenal player to achieve the honour since Thierry Henry in 2006."
+      ]
+     ]
+    },
+    "debut": "2008年8月16日、ウェスト・ブロムウィッチ・アルビオン戦（プレミアリーグ開幕戦）",
+    "first": "2008年8月16日、ウェスト・ブロムウィッチ・アルビオン戦（開始4分、1対0で勝利）",
+    "story": [
+     [
+      "プレミアリーグデビュー戦で得点",
+      "2008年8月16日のウェスト・ブロムウィッチ・アルビオン戦で、プレミアリーグデビュー戦に4分でゴールを決め、1対0の勝利に貢献した。プレミアリーグ史上83人目、アーセナルの選手としては22人目のデビュー戦得点者となった。"
+     ],
+     [
+      "2010年のフランス年間最優秀選手",
+      "2010年の活躍により、フランス・フットボール誌の年間最優秀フランス人選手に選ばれた。アーセナルの選手の受賞は2006年のティエリ・アンリ以来だった。"
+     ]
+    ]
    }
   },
   "Francis Coquelin": {
@@ -1572,9 +1970,41 @@
    "hist": {
     "bio": "フランスの守備的MF。2008年にアーセナルでプロとしてのキャリアを始めた。2008〜2017年にアーセナルでプレーし、公式戦通算160試合に出場した。退団後はバレンシア、ビジャレアル、ナントでプレーし、現在はラヴァルに所属している。",
     "en": {
-     "bio": "French defensive midfielder. He began his professional career at Arsenal in 2008. He played for Arsenal from 2008 to 2017, making 160 appearances. After leaving Arsenal he played for Valencia, Villarreal, Nantes and is now with Laval."
-    }
-   }
+     "bio": "French defensive midfielder. He began his professional career at Arsenal in 2008. He played for Arsenal from 2008 to 2017, making 160 appearances. After leaving Arsenal he played for Valencia, Villarreal, Nantes and is now with Laval.",
+     "debut": "23 September 2008 v Sheffield United (6–0 win; substitute for Fran Mérida at right back)",
+     "story": [
+      [
+       "Establishing himself after recall from Charlton",
+       "Recalled from loan at Charlton in December 2014, he started a Premier League match for the first time in 23 months against West Ham United on 28 December and retained his place, leading the league in defensive interceptions."
+      ],
+      [
+       "Starting the 2015 FA Cup Final",
+       "On 30 May 2015 he was selected to start the FA Cup Final, playing the full 90 minutes in a 4–0 victory over Aston Villa at Wembley Stadium."
+      ]
+     ]
+    },
+    "debut": "2008年9月23日、シェフィールド・ユナイテッド戦（6対0で勝利、フラン・メリダに代わって右サイドバックで途中出場）",
+    "story": [
+     [
+      "チャールトンからの復帰で定位置を獲得",
+      "2014年12月にチャールトンへのローンから呼び戻され、12月28日のウェストハム戦でプレミアリーグでは23か月ぶりに先発した。その後も先発の座を保ち、守備的な指標で高い評価を受けた。"
+     ],
+     [
+      "2015年FAカップ決勝に先発",
+      "2015年5月30日のFAカップ決勝のアストン・ヴィラ戦に先発し、90分間プレーしてアーセナルの4対0の勝利に貢献した。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 2回（2014-15、2016-17）",
+     "FA Cup: 2 (2014–15, 2016–17)"
+    ],
+    [
+     "コミュニティ・シールド 1回（2015）",
+     "FA Community Shield: 1 (2015)"
+    ]
+   ]
   },
   "Andrey Arshavin": {
    "nat": "ロシア",
@@ -1586,8 +2016,32 @@
    "hist": {
     "bio": "ロシアのウイング。ゼニトを経て2009年にアーセナルへ加入した。2009〜2013年にアーセナルでプレーし、公式戦通算144試合で31得点を挙げた。退団後はゼニト、クバン・クラスノダール、カイラトでプレーし、現役を引退した。",
     "en": {
-     "bio": "Russian winger. He joined Arsenal in 2009 from Zenit Saint Petersburg. He played for Arsenal from 2009 to 2013, making 144 appearances and scoring 31 goals. After leaving Arsenal he played for Zenit Saint Petersburg, Kuban Krasnodar, Kairat and retired from playing."
-    }
+     "bio": "Russian winger. He joined Arsenal in 2009 from Zenit Saint Petersburg. He played for Arsenal from 2009 to 2013, making 144 appearances and scoring 31 goals. After leaving Arsenal he played for Zenit Saint Petersburg, Kuban Krasnodar, Kairat and retired from playing.",
+     "debut": "21 February 2009 v Sunderland (Premier League, 0–0 draw)",
+     "first": "14 March 2009 v Blackburn Rovers (65th minute, 4–0 win)",
+     "story": [
+      [
+       "Four goals at Anfield",
+       "On 21 April 2009 he scored all four Arsenal goals in a 4–4 draw at Anfield and was named Man of the Match. He was the first Arsenal player to score four goals in any match since Júlio Baptista in 2007."
+      ],
+      [
+       "First win over Barcelona",
+       "On 16 February 2011 he scored as Arsenal beat Barcelona for the first time in their history, 2–1 in the Champions League round of 16. In his celebration he lifted his jersey to reveal a t-shirt with an image of himself."
+      ]
+     ]
+    },
+    "debut": "2009年2月21日、サンダーランド戦（プレミアリーグ、0対0の引き分け）",
+    "first": "2009年3月14日、ブラックバーン・ローヴァーズ戦（65分、4対0で勝利）",
+    "story": [
+     [
+      "アンフィールドで1試合4得点",
+      "2009年4月21日のリヴァプール戦（アンフィールド、4対4）でアーセナルの4点すべてを決め、マン・オブ・ザ・マッチに選ばれた。アーセナルの選手による1試合4得点は、2007年のジュリオ・バプティスタ以来だった。"
+     ],
+     [
+      "バルセロナに初勝利",
+      "2011年2月16日のチャンピオンズリーグ決勝トーナメント1回戦で、アーセナルが2対1でバルセロナにクラブ史上初めて勝利した試合でゴールを決めた。決勝点を挙げたあとには、自分の姿が描かれたTシャツを見せる祝福を行った。"
+     ]
+    ]
    }
   },
   "Thomas Vermaelen": {
@@ -1600,9 +2054,39 @@
    "hist": {
     "bio": "ベルギーのセンターバック。アヤックスを経て2009年にアーセナルへ加入した。2009〜2014年にアーセナルでプレーし、公式戦通算150試合で15得点を挙げた。退団後はバルセロナ、ヴィッセル神戸でプレーし、現役を引退した。",
     "en": {
-     "bio": "Belgian centre-back. He joined Arsenal in 2009 from Ajax. He played for Arsenal from 2009 to 2014, making 150 appearances and scoring 15 goals. After leaving Arsenal he played for Barcelona, Vissel Kobe and retired from playing."
-    }
-   }
+     "bio": "Belgian centre-back. He joined Arsenal in 2009 from Ajax. He played for Arsenal from 2009 to 2014, making 150 appearances and scoring 15 goals. After leaving Arsenal he played for Barcelona, Vissel Kobe and retired from playing.",
+     "debut": "15 August 2009, Premier League, away at Everton",
+     "first": "15 August 2009, Premier League, away at Everton (scored on debut)",
+     "story": [
+      [
+       "Scored on his debut",
+       "He made his Premier League debut on 15 August 2009 against Everton and scored in the 37th minute. He became the 84th Arsenal player to score on debut."
+      ],
+      [
+       "His only trophy with Arsenal",
+       "On 17 May 2014 he was an unused substitute in the 3–2 win over Hull City in the 2014 FA Cup Final, his only trophy with Arsenal."
+      ]
+     ]
+    },
+    "debut": "2009年8月15日、プレミアリーグのエバートン戦（アウェー）",
+    "first": "2009年8月15日、プレミアリーグのエバートン戦（デビュー戦で得点）",
+    "story": [
+     [
+      "デビュー戦でゴール",
+      "2009年8月15日のプレミアリーグ、エバートン戦でデビューし、前半37分に得点した。アーセナルでデビュー戦に得点した84人目の選手となった。"
+     ],
+     [
+      "アーセナルでの唯一のタイトル",
+      "2014年5月17日、ハル・シティに3-2で勝利した2014年FAカップ決勝でベンチ入りし、出場しなかった。これがアーセナルで獲得した唯一のタイトルとなった。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2013–14）",
+     "FA Cup: 1 (2013–14)"
+    ]
+   ]
   },
   "Wojciech Szczęsny": {
    "nat": "ポーランド",
@@ -1614,9 +2098,41 @@
    "hist": {
     "bio": "ポーランドのゴールキーパー。2009年にアーセナルでプロとしてのキャリアを始めた。2009〜2015年にアーセナルでプレーし、公式戦通算181試合に出場した。退団後はユヴェントスでプレーし、現在はバルセロナに所属している。",
     "en": {
-     "bio": "Polish goalkeeper. He began his professional career at Arsenal in 2009. He played for Arsenal from 2009 to 2015, making 181 appearances. After leaving Arsenal he played for Juventus and is now with Barcelona."
-    }
-   }
+     "bio": "Polish goalkeeper. He began his professional career at Arsenal in 2009. He played for Arsenal from 2009 to 2015, making 181 appearances. After leaving Arsenal he played for Juventus and is now with Barcelona.",
+     "debut": "22 September 2009, League Cup third round, home to West Bromwich Albion (2–0 win)",
+     "story": [
+      [
+       "Premier League Golden Glove",
+       "At the end of the 2013–14 season he was jointly awarded the Premier League Golden Glove with Petr Čech of Chelsea, both keeping 16 clean sheets."
+      ],
+      [
+       "Clean sheet in the 2015 FA Cup Final",
+       "He was selected to start in the 2015 FA Cup Final, keeping a clean sheet in a 4–0 victory over Aston Villa at Wembley Stadium."
+      ]
+     ]
+    },
+    "debut": "2009年9月22日、リーグカップ3回戦のウェスト・ブロムウィッチ戦（ホーム、2-0で勝利）",
+    "story": [
+     [
+      "プレミアリーグのゴールデングラブ賞",
+      "2013–14シーズンの終わりに、チェルシーのペトル・チェフとともにプレミアリーグのゴールデングラブ賞を共同受賞した。両者ともクリーンシートは16試合だった。"
+     ],
+     [
+      "2015年FAカップ決勝で無失点",
+      "2015年FAカップ決勝に先発し、ウェンブリー・スタジアムでのアストン・ヴィラ戦を4-0の勝利、無失点で終えた。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 2回（2013–14、2014–15）",
+     "FA Cup: 2 (2013–14, 2014–15)"
+    ],
+    [
+     "コミュニティ・シールド 1回（2014）",
+     "FA Community Shield: 1 (2014)"
+    ]
+   ]
   },
   "Alex Oxlade-Chamberlain": {
    "nat": "イングランド",
@@ -1628,9 +2144,43 @@
    "hist": {
     "bio": "イングランドのMF。サウサンプトンを経て2011年にアーセナルへ加入した。2011〜2017年にアーセナルでプレーし、公式戦通算198試合で20得点を挙げた。退団後はリヴァプール、ベシクタシュでプレーし、現在はセルティックに所属している。",
     "en": {
-     "bio": "English midfielder. He joined Arsenal in 2011 from Southampton. He played for Arsenal from 2011 to 2017, making 198 appearances and scoring 20 goals. After leaving Arsenal he played for Liverpool, Beşiktaş and is now with Celtic."
-    }
-   }
+     "bio": "English midfielder. He joined Arsenal in 2011 from Southampton. He played for Arsenal from 2011 to 2017, making 198 appearances and scoring 20 goals. After leaving Arsenal he played for Liverpool, Beşiktaş and is now with Celtic.",
+     "debut": "28 August 2011, Premier League, away at Manchester United (8–2 defeat), as a substitute",
+     "first": "20 September 2011, League Cup, against Shrewsbury Town",
+     "story": [
+      [
+       "Scored on Champions League debut",
+       "On 28 September 2011 he scored the opening goal in the eighth minute of his UEFA Champions League debut against Olympiacos, becoming the youngest Englishman to score in the Champions League."
+      ],
+      [
+       "Winner in the 2015 Community Shield",
+       "On 2 August 2015 he scored the only goal in a 1–0 victory over Chelsea in the Community Shield."
+      ]
+     ]
+    },
+    "debut": "2011年8月28日、プレミアリーグのマンチェスター・ユナイテッド戦（アウェー、8-2で敗戦）に途中出場",
+    "first": "2011年9月20日、リーグカップのシュルーズベリー・タウン戦",
+    "story": [
+     [
+      "チャンピオンズリーグ初出場で得点",
+      "2011年9月28日のオリンピアコス戦でチャンピオンズリーグ初出場を果たし、開始8分に先制点を挙げた。この得点でチャンピオンズリーグで得点した最年少のイングランド人選手となった。"
+     ],
+     [
+      "2015年コミュニティ・シールドの決勝点",
+      "2015年8月2日、チェルシーとのコミュニティ・シールドで唯一の得点を挙げ、1-0の勝利に貢献した。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 3回（2013–14、2014–15、2016–17）",
+     "FA Cup: 3 (2013–14, 2014–15, 2016–17)"
+    ],
+    [
+     "コミュニティ・シールド 3回（2014、2015、2017）",
+     "FA Community Shield: 3 (2014, 2015, 2017)"
+    ]
+   ]
   },
   "Olivier Giroud": {
    "nat": "フランス",
@@ -1656,9 +2206,43 @@
    "hist": {
     "bio": "スペインのディフェンダー。マラガを経て2013年にアーセナルへ加入した。2013〜2019年にアーセナルでプレーし、公式戦通算251試合で10得点を挙げた。退団後はレアル・ソシエダでプレーし、現役を引退した。",
     "en": {
-     "bio": "Spanish defender. He joined Arsenal in 2013 from Málaga. He played for Arsenal from 2013 to 2019, making 251 appearances and scoring 10 goals. After leaving Arsenal he played for Real Sociedad and retired from playing."
-    }
-   }
+     "bio": "Spanish defender. He joined Arsenal in 2013 from Málaga. He played for Arsenal from 2013 to 2019, making 251 appearances and scoring 10 goals. After leaving Arsenal he played for Real Sociedad and retired from playing.",
+     "debut": "Premier League, home to Stoke City (1–0 win), two days after joining on 31 January 2013",
+     "first": "16 March 2013, opening the scoring in a 2–0 win at Swansea City",
+     "story": [
+      [
+       "Opening goal at Old Trafford in the FA Cup",
+       "On 9 March 2015 he scored the opening goal in a 2–1 win over Manchester United at Old Trafford that put Arsenal through to the FA Cup semi-finals."
+      ],
+      [
+       "Equaliser in the 2017 FA Cup semi-final",
+       "On 23 April 2017 he scored the equaliser as Arsenal came from behind to defeat Manchester City in the FA Cup semi-final at Wembley."
+      ]
+     ]
+    },
+    "debut": "加入2日後のプレミアリーグ、ストーク・シティ戦（ホーム、1-0で勝利）",
+    "first": "2013年3月16日、スウォンジー・シティ戦（アウェー、2-0で勝利）の先制点",
+    "story": [
+     [
+      "2015年FAカップ準々決勝でユナイテッドを破る先制点",
+      "2015年3月9日、オールド・トラッフォードでのマンチェスター・ユナイテッド戦で先制点を挙げ、2-1の勝利でFAカップ準決勝進出を決めた。"
+     ],
+     [
+      "2017年FAカップ準決勝の同点ゴール",
+      "2017年4月23日、ウェンブリーでのFAカップ準決勝で、リードされた状況から同点ゴールを決め、マンチェスター・シティを破った。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 3回（2013–14、2014–15、2016–17）",
+     "FA Cup: 3 (2013–14, 2014–15, 2016–17)"
+    ],
+    [
+     "コミュニティ・シールド 3回（2014、2015、2017）",
+     "FA Community Shield: 3 (2014, 2015, 2017)"
+    ]
+   ]
   },
   "Héctor Bellerín": {
    "nat": "スペイン",
@@ -1712,9 +2296,43 @@
    "hist": {
     "bio": "イングランドのフォワード。マンチェスター・ユナイテッドを経て2014年にアーセナルへ加入した。2014〜2019年にアーセナルでプレーし、公式戦通算126試合で32得点を挙げた。退団後はワトフォード、ブライトンでプレーし、現在はチェルシーに所属している。",
     "en": {
-     "bio": "English forward. He joined Arsenal in 2014 from Manchester United. He played for Arsenal from 2014 to 2019, making 126 appearances and scoring 32 goals. After leaving Arsenal he played for Watford, Brighton & Hove Albion and is now with Chelsea."
-    }
-   }
+     "bio": "English forward. He joined Arsenal in 2014 from Manchester United. He played for Arsenal from 2014 to 2019, making 126 appearances and scoring 32 goals. After leaving Arsenal he played for Watford, Brighton & Hove Albion and is now with Chelsea.",
+     "debut": "13 September 2014, home to Manchester City (2–2 draw)",
+     "first": "20 September 2014, against Aston Villa (3–0 win)",
+     "story": [
+      [
+       "Champions League hat-trick",
+       "On 1 October he scored a UEFA Champions League hat-trick, the first of his professional career, against Galatasaray in a 4–1 victory."
+      ],
+      [
+       "Winner against former club Manchester United",
+       "On 9 March 2015 he scored the winning goal to knock out his former team, Manchester United, in the FA Cup quarter-finals at Old Trafford."
+      ]
+     ]
+    },
+    "debut": "2014年9月13日、マンチェスター・シティ戦（ホーム、2-2の引き分け）",
+    "first": "2014年9月20日、アストン・ヴィラ戦（3-0で勝利）",
+    "story": [
+     [
+      "チャンピオンズリーグでハットトリック",
+      "ガラタサライ戦（4-1で勝利）の10月1日、チャンピオンズリーグでハットトリックを達成した。プロキャリアで初めての3得点だった。"
+     ],
+     [
+      "古巣ユナイテッドを破る決勝点",
+      "2015年3月9日、FAカップ準々決勝のオールド・トラッフォードで、古巣マンチェスター・ユナイテッドを退ける決勝点を挙げた。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 2回（2014–15、2016–17）",
+     "FA Cup: 2 (2014–15, 2016–17)"
+    ],
+    [
+     "コミュニティ・シールド 1回（2017）",
+     "FA Community Shield: 1 (2017)"
+    ]
+   ]
   },
   "Ainsley Maitland-Niles": {
    "nat": "イングランド",
@@ -1740,9 +2358,41 @@
    "hist": {
     "bio": "チェコのゴールキーパー。チェルシーを経て2015年にアーセナルへ加入した。2015〜2019年にアーセナルでプレーし、公式戦通算139試合に出場した。退団後、現役を引退した。",
     "en": {
-     "bio": "Czech goalkeeper. He joined Arsenal in 2015 from Chelsea. He played for Arsenal from 2015 to 2019, making 139 appearances. He retired from playing."
-    }
-   }
+     "bio": "Czech goalkeeper. He joined Arsenal in 2015 from Chelsea. He played for Arsenal from 2015 to 2019, making 139 appearances. He retired from playing.",
+     "debut": "August 2015, Premier League, home to West Ham (2–0 defeat)",
+     "story": [
+      [
+       "First Premier League keeper with 200 clean sheets",
+       "On 11 March 2018 he became the first Premier League goalkeeper to keep 200 league clean sheets, after a match against Watford in which he saved a penalty from Troy Deeney."
+      ],
+      [
+       "Final match of his career",
+       "On 29 May 2019 he made the final appearance of his career in Arsenal's 4–1 defeat to Chelsea in the Europa League final. Several media outlets described him as Arsenal's Man of the Match."
+      ]
+     ]
+    },
+    "debut": "2015年8月、プレミアリーグのウェスト・ハム戦（ホーム、0-2で敗戦）",
+    "story": [
+     [
+      "リーグ初のクリーンシート200試合",
+      "2018年3月11日、ワトフォード戦の後、プレミアリーグのゴールキーパーとして初めてリーグ戦200試合のクリーンシートを達成した。この試合ではトロイ・ディーニーのPKを止めた。"
+     ],
+     [
+      "キャリア最後の試合",
+      "2019年5月29日、チェルシーに1-4で敗れたUEFAヨーロッパリーグ決勝が現役最後の試合となった。複数のメディアは彼をアーセナルの最優秀選手と評した。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2016–17）",
+     "FA Cup: 1 (2016–17)"
+    ],
+    [
+     "コミュニティ・シールド 2回（2015、2017）",
+     "FA Community Shield: 2 (2015, 2017)"
+    ]
+   ]
   },
   "Alex Iwobi": {
    "nat": "ナイジェリア",
@@ -1754,9 +2404,41 @@
    "hist": {
     "bio": "ナイジェリアのMF。2015年にアーセナルでプロとしてのキャリアを始めた。2015〜2019年にアーセナルでプレーし、公式戦通算149試合で15得点を挙げた。退団後はエヴァートンでプレーし、現在はフラムに所属している。",
     "en": {
-     "bio": "Nigerian midfielder. He began his professional career at Arsenal in 2015. He played for Arsenal from 2015 to 2019, making 149 appearances and scoring 15 goals. After leaving Arsenal he played for Everton and is now with Fulham."
-    }
-   }
+     "bio": "Nigerian midfielder. He began his professional career at Arsenal in 2015. He played for Arsenal from 2015 to 2019, making 149 appearances and scoring 15 goals. After leaving Arsenal he played for Everton and is now with Fulham.",
+     "debut": "27 October 2015, League Cup Round of 16, starting in a 3–0 defeat to Sheffield Wednesday",
+     "story": [
+      [
+       "Scored in his first two Premier League starts",
+       "After his first Champions League start, he scored two goals in his first two Premier League starts, in wins against Everton and Watford respectively."
+      ],
+      [
+       "Goal in the 2019 Europa League final",
+       "In May 2019 he scored Arsenal's only goal in the UEFA Europa League Final, a 4–1 defeat to Chelsea."
+      ]
+     ]
+    },
+    "debut": "2015年10月27日、リーグカップ4回戦のシェフィールド・ウェンズデイ戦（0-3で敗戦）に先発",
+    "story": [
+     [
+      "プレミアリーグ初先発から2試合連続ゴール",
+      "チャンピオンズリーグ初先発の後、プレミアリーグでの最初の2試合の先発でそれぞれエバートン戦、ワトフォード戦に勝利し、いずれの試合でも得点した。"
+     ],
+     [
+      "2019年ヨーロッパリーグ決勝でのゴール",
+      "2019年5月、UEFAヨーロッパリーグ決勝でアーセナル唯一のゴールを挙げた。試合はチェルシーに1-4で敗れた。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2016–17）",
+     "FA Cup: 1 (2016–17)"
+    ],
+    [
+     "コミュニティ・シールド 2回（2015、2017）",
+     "FA Community Shield: 2 (2015, 2017)"
+    ]
+   ]
   },
   "Mohamed Elneny": {
    "nat": "エジプト",
@@ -1824,9 +2506,43 @@
    "hist": {
     "bio": "ボスニア・ヘルツェゴビナのセンターバック。シャルケを経て2017年にアーセナルへ加入した。2017〜2022年にアーセナルでプレーし、公式戦通算118試合で5得点を挙げた。退団後はマルセイユでプレーし、現在はアタランタに所属している。",
     "en": {
-     "bio": "Bosnian centre-back. He joined Arsenal in 2017 from Schalke 04. He played for Arsenal from 2017 to 2022, making 118 appearances and scoring 5 goals. After leaving Arsenal he played for Marseille and is now with Atalanta."
-    }
-   }
+     "bio": "Bosnian centre-back. He joined Arsenal in 2017 from Schalke 04. He played for Arsenal from 2017 to 2022, making 118 appearances and scoring 5 goals. After leaving Arsenal he played for Marseille and is now with Atalanta.",
+     "debut": "6 August 2017, FA Community Shield against Chelsea",
+     "first": "6 August 2017, FA Community Shield against Chelsea (scored on debut)",
+     "story": [
+      [
+       "Goal on debut and first trophy",
+       "He made his official debut for the club in the 2017 FA Community Shield match against Chelsea on 6 August, scored a goal and won his first trophy."
+      ],
+      [
+       "FA Cup winner",
+       "On 1 August he won his first major piece of silverware with Arsenal by beating Chelsea in the FA Cup final."
+      ]
+     ]
+    },
+    "debut": "2017年8月6日、コミュニティ・シールドのチェルシー戦",
+    "first": "2017年8月6日、コミュニティ・シールドのチェルシー戦（デビュー戦で得点）",
+    "story": [
+     [
+      "デビュー戦でゴールと初タイトル",
+      "2017年8月6日のコミュニティ・シールド、チェルシー戦でクラブ公式戦デビューを飾り、ゴールを決めて初のタイトルを獲得した。"
+     ],
+     [
+      "FAカップ優勝",
+      "2020年8月1日、FAカップ決勝でチェルシーを破り、アーセナルで初の主要タイトルを獲得した。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2019–20）",
+     "FA Cup: 1 (2019–20)"
+    ],
+    [
+     "コミュニティ・シールド 2回（2017、2020）",
+     "FA Community Shield: 2 (2017, 2020)"
+    ]
+   ]
   },
   "Alexandre Lacazette": {
    "nat": "フランス",
@@ -1992,8 +2708,30 @@
    "hist": {
     "bio": "セネガルの左サイドバック。2006年にアーセナルでプロとしてのキャリアを始めた。2006〜2011年にアーセナルでプレーし、公式戦通算32試合に出場した。退団後はノッティンガム・フォレスト、チャイクル・リゼスポル、カーディフでプレーし、現役を引退した。",
     "en": {
-     "bio": "Senegalese left back. He began his professional career at Arsenal in 2006. He played for Arsenal from 2006 to 2011, making 32 appearances. After leaving Arsenal he played for Nottingham Forest, Çaykur Rizespor, Cardiff City and retired from playing."
-    }
+     "bio": "Senegalese left back. He began his professional career at Arsenal in 2006. He played for Arsenal from 2006 to 2011, making 32 appearances. After leaving Arsenal he played for Nottingham Forest, Çaykur Rizespor, Cardiff City and retired from playing.",
+     "debut": "24 October 2006, League Cup third round against West Bromwich Albion, as a 24th-minute substitute for Emmanuel Adebayor",
+     "story": [
+      [
+       "2006–07 League Cup run",
+       "In the 2006–07 League Cup he started against Everton and played away to Liverpool in the quarter-final. He started both semi-final legs against Tottenham Hotspur and played in the final, which Arsenal lost 2–1 to Chelsea."
+      ],
+      [
+       "Premier League debut",
+       "He received his Premier League debut on 5 April 2008 against Liverpool, as the match ended 1–1."
+      ]
+     ]
+    },
+    "debut": "2006年10月24日、リーグカップ3回戦のウェスト・ブロムウィッチ戦に途中出場",
+    "story": [
+     [
+      "2006–07シーズンのリーグカップ",
+      "2006–07シーズンのリーグカップでエバートン戦に先発し、リヴァプールとの準々決勝にも出場した。トッテナムとの準決勝は2試合とも先発し、決勝でチェルシーに1-2で敗れた試合にも出場した。"
+     ],
+     [
+      "プレミアリーグデビュー",
+      "2008年4月5日、リヴァプール戦（1-1の引き分け）でプレミアリーグ初出場を果たした。"
+     ]
+    ]
    }
   },
   "Łukasz Fabiański": {
@@ -2006,9 +2744,37 @@
    "hist": {
     "bio": "ポーランドのゴールキーパー。レギア・ワルシャワを経て2007年にアーセナルへ加入した。2007〜2014年にアーセナルでプレーし、公式戦通算78試合に出場した。退団後はスウォンジー、ウェストハムでプレーし、現役を引退した。",
     "en": {
-     "bio": "Polish goalkeeper. He joined Arsenal in 2007 from Legia Warsaw. He played for Arsenal from 2007 to 2014, making 78 appearances. After leaving Arsenal he played for Swansea City, West Ham United and retired from playing."
-    }
-   }
+     "bio": "Polish goalkeeper. He joined Arsenal in 2007 from Legia Warsaw. He played for Arsenal from 2007 to 2014, making 78 appearances. After leaving Arsenal he played for Swansea City, West Ham United and retired from playing.",
+     "debut": "25 September 2007, League Cup against Newcastle United (2–0 win)",
+     "story": [
+      [
+       "Clean sheet against Bayern Munich",
+       "In March 2013, after Szczęsny was dropped, Fabiański started the second leg of the Champions League tie against Bayern Munich and kept a clean sheet as Arsenal won 2–0."
+      ],
+      [
+       "Penalty save against Bayern Munich",
+       "On 19 February 2014 he came on as a substitute after Szczęsny was sent off, and in the second leg he started and saved a late penalty from Thomas Müller."
+      ]
+     ]
+    },
+    "debut": "2007年9月25日、リーグカップのニューカッスル戦（2-0で勝利）",
+    "story": [
+     [
+      "バイエルン戦でクリーンシート",
+      "2013年3月、シュチェスニーが外れたことでチャンピオンズリーグのバイエルン・ミュンヘンとの第2戦に先発し、2-0の勝利で無失点に抑えた。"
+     ],
+     [
+      "バイエルン戦でPKストップ",
+      "2014年2月19日、シュチェスニーが退場となった後に途中出場し、続く第2戦では先発してトーマス・ミュラーのPKを止めた。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2013–14）",
+     "FA Cup: 1 (2013–14)"
+    ]
+   ]
   },
   "Carlos Vela": {
    "nat": "メキシコ",
@@ -2020,8 +2786,30 @@
    "hist": {
     "bio": "メキシコのフォワード。グアダラハラを経て2005年にアーセナルへ加入した。2008〜2011年にアーセナルでプレーし、公式戦通算62試合で11得点を挙げた。退団後はレアル・ソシエダ、ロサンゼルスFCでプレーし、現役を引退した。",
     "en": {
-     "bio": "Mexican forward. He joined Arsenal in 2005 from Guadalajara. He played for Arsenal from 2008 to 2011, making 62 appearances and scoring 11 goals. After leaving Arsenal he played for Real Sociedad, Los Angeles FC and retired from playing."
-    }
+     "bio": "Mexican forward. He joined Arsenal in 2005 from Guadalajara. He played for Arsenal from 2008 to 2011, making 62 appearances and scoring 11 goals. After leaving Arsenal he played for Real Sociedad, Los Angeles FC and retired from playing.",
+     "debut": "30 August 2008, Premier League against Newcastle United (3–0 win), as a substitute for Robin van Persie",
+     "story": [
+      [
+       "League Cup hat-trick",
+       "In his full debut on 23 September 2008 against Sheffield United in the League Cup, he scored a hat-trick in a 6–0 win. His second goal was voted one of Arsenal's Greatest 50 Goals."
+      ],
+      [
+       "First Premier League goal",
+       "He scored his first goal in the Premier League for Arsenal away to Portsmouth on 2 May 2009, making him the second Mexican player to score in the Premier League."
+      ]
+     ]
+    },
+    "debut": "2008年8月30日、プレミアリーグのニューカッスル戦（3-0で勝利）に途中出場",
+    "story": [
+     [
+      "リーグカップでハットトリック",
+      "2008年9月23日、リーグカップのシェフィールド・ユナイテッド戦に初先発し、ハットトリックを達成して6-0の勝利に貢献した。2点目はアーセナルの偉大な50ゴールの1つに選ばれた。"
+     ],
+     [
+      "プレミアリーグ初ゴール",
+      "2009年5月2日、ポーツマス戦でアーセナル加入後初のプレミアリーグ得点を挙げ、プレミアリーグで得点した2人目のメキシコ人選手となった。"
+     ]
+    ]
    }
   },
   "Mikaël Silvestre": {
@@ -2034,8 +2822,32 @@
    "hist": {
     "bio": "フランスのディフェンダー。マンチェスター・ユナイテッドを経て2008年にアーセナルへ加入した。2008〜2010年にアーセナルでプレーし、公式戦通算43試合で3得点を挙げた。退団後はヴェルダー・ブレーメン、ポートランド・ティンバーズ、チェンナイインでプレーし、現役を引退した。",
     "en": {
-     "bio": "French defender. He joined Arsenal in 2008 from Manchester United. He played for Arsenal from 2008 to 2010, making 43 appearances and scoring 3 goals. After leaving Arsenal he played for Werder Bremen, Portland Timbers, Chennaiyin and retired from playing."
-    }
+     "bio": "French defender. He joined Arsenal in 2008 from Manchester United. He played for Arsenal from 2008 to 2010, making 43 appearances and scoring 3 goals. After leaving Arsenal he played for Werder Bremen, Portland Timbers, Chennaiyin and retired from playing.",
+     "debut": "18 October 2008, against Everton (3–1 win)",
+     "first": "29 October 2008, against Tottenham Hotspur (4–4 draw), first Premiership goal",
+     "story": [
+      [
+       "Direct move from Manchester United",
+       "His transfer, completed on 20 August 2008, made him the first player to transfer directly between Manchester United and Arsenal since Viv Anderson, who moved in the opposite direction in 1987."
+      ],
+      [
+       "First goal against Tottenham",
+       "His first Premiership goal for Arsenal came against Tottenham Hotspur on 29 October 2008 in a 4–4 draw."
+      ]
+     ]
+    },
+    "debut": "2008年10月18日、エバートン戦（3-1で勝利）",
+    "first": "2008年10月29日、トッテナム戦（4-4の引き分け）、プレミアリーグ初ゴール",
+    "story": [
+     [
+      "ユナイテッドからの直接移籍",
+      "2008年8月20日の移籍により、1987年のヴィヴ・アンダーソン以来、マンチェスター・ユナイテッドとアーセナルの間を直接移籍した初の選手となった。"
+     ],
+     [
+      "トッテナム戦での初ゴール",
+      "2008年10月29日、トッテナム戦（4-4の引き分け）でプレミアリーグ初ゴールを記録した。"
+     ]
+    ]
    }
   },
   "Marouane Chamakh": {
@@ -2048,8 +2860,32 @@
    "hist": {
     "bio": "モロッコのフォワード。ボルドーを経て2010年にアーセナルへ加入した。2010〜2012年にアーセナルでプレーし、公式戦通算67試合で14得点を挙げた。退団後はクリスタル・パレス、カーディフでプレーし、現役を引退した。",
     "en": {
-     "bio": "Moroccan forward. He joined Arsenal in 2010 from Bordeaux. He played for Arsenal from 2010 to 2012, making 67 appearances and scoring 14 goals. After leaving Arsenal he played for Crystal Palace, Cardiff City and retired from playing."
-    }
+     "bio": "Moroccan forward. He joined Arsenal in 2010 from Bordeaux. He played for Arsenal from 2010 to 2012, making 67 appearances and scoring 14 goals. After leaving Arsenal he played for Crystal Palace, Cardiff City and retired from playing.",
+     "debut": "15 August 2010, Premier League against Liverpool (1–1 draw)",
+     "first": "21 August 2010, Premier League against Blackpool (6–0 win)",
+     "story": [
+      [
+       "Fastest league goal in club history",
+       "On 10 November he scored both goals against Wolverhampton Wanderers. His opener came 37 seconds into the match, the fastest league goal in the club's history."
+      ],
+      [
+       "Two goals against Reading in the League Cup",
+       "On 30 October 2012 he scored two goals as Arsenal recovered from 4–0 down to beat Reading 7–5 in extra time and reach the League Cup quarter-finals."
+      ]
+     ]
+    },
+    "debut": "2010年8月15日、プレミアリーグのリヴァプール戦（1-1の引き分け）",
+    "first": "2010年8月21日、プレミアリーグのブラックプール戦（6-0で勝利）",
+    "story": [
+     [
+      "クラブ史上最速のリーグ戦ゴール",
+      "2010年11月10日のウォルヴァーハンプトン戦で2得点を挙げた。開始37秒の先制点は、クラブ史上最速のリーグ戦ゴールだった。"
+     ],
+     [
+      "リーグカップのレディング戦で2得点",
+      "2012年10月30日、リーグカップのレディング戦で2得点を挙げ、0-4の劣勢から追いついて延長戦の末に7-5で勝利し、準々決勝進出に貢献した。"
+     ]
+    ]
    }
   },
   "Sébastien Squillaci": {
@@ -2062,8 +2898,22 @@
    "hist": {
     "bio": "フランスのセンターバック。セビージャを経て2010年にアーセナルへ加入した。2010〜2012年にアーセナルでプレーし、公式戦通算39試合で2得点を挙げた。退団後はバスティアでプレーし、現役を引退した。",
     "en": {
-     "bio": "French centre-back. He joined Arsenal in 2010 from Sevilla. He played for Arsenal from 2010 to 2012, making 39 appearances and scoring 2 goals. After leaving Arsenal he played for Bastia and retired from playing."
-    }
+     "bio": "French centre-back. He joined Arsenal in 2010 from Sevilla. He played for Arsenal from 2010 to 2012, making 39 appearances and scoring 2 goals. After leaving Arsenal he played for Bastia and retired from playing.",
+     "first": "UEFA Champions League group stage against Partizan (date not stated)",
+     "story": [
+      [
+       "First Premier League goal",
+       "His first Premier League goal came against Stoke City on 23 February 2011 from a Nicklas Bendtner cross."
+      ]
+     ]
+    },
+    "first": "日付不明、チャンピオンズリーグのグループステージ、パルチザン戦",
+    "story": [
+     [
+      "プレミアリーグ初ゴール",
+      "2011年2月23日、ストーク・シティ戦でニクラス・ベントナーのクロスからプレミアリーグ初ゴールを挙げた。"
+     ]
+    ]
    }
   },
   "Carl Jenkinson": {
@@ -2076,9 +2926,39 @@
    "hist": {
     "bio": "イングランドの右サイドバック。チャールトンを経て2011年にアーセナルへ加入した。2011〜2019年にアーセナルでプレーし、公式戦通算70試合で1得点を挙げた。退団後はノッティンガム・フォレスト、ニューカッスル・ジェッツ、ブロムリーでプレーし、現役を引退した。",
     "en": {
-     "bio": "English right-back. He joined Arsenal in 2011 from Charlton Athletic. He played for Arsenal from 2011 to 2019, making 70 appearances and scoring 1 goal. After leaving Arsenal he played for Nottingham Forest, Newcastle Jets, Bromley and retired from playing."
-    }
-   }
+     "bio": "English right-back. He joined Arsenal in 2011 from Charlton Athletic. He played for Arsenal from 2011 to 2019, making 70 appearances and scoring 1 goal. After leaving Arsenal he played for Nottingham Forest, Newcastle Jets, Bromley and retired from playing.",
+     "debut": "16 August 2011, UEFA Champions League final qualifying round against Udinese, as a 55th-minute substitute",
+     "first": "11 May 2014, against Norwich City (2–0 win)",
+     "story": [
+      [
+       "First senior goal",
+       "On 11 May 2014, on the last day of the 2013–14 season, he scored his first senior goal for Arsenal in a 2–0 victory over Norwich City."
+      ],
+      [
+       "Full match at the Allianz Arena",
+       "On 13 March he played the full 90 minutes as Arsenal beat Bayern Munich at the Allianz Arena."
+      ]
+     ]
+    },
+    "debut": "2011年8月16日、チャンピオンズリーグ予選最終ラウンドのウディネーゼ戦に途中出場",
+    "first": "2014年5月11日、ノリッジ・シティ戦（2-0で勝利）",
+    "story": [
+     [
+      "初のトップチームでのゴール",
+      "2013–14シーズン最終節の2014年5月11日、ノリッジ・シティ戦（2-0で勝利）でアーセナルでの初ゴールを決めた。"
+     ],
+     [
+      "アリアンツ・アレーナでのバイエルン戦",
+      "2013年3月13日、アリアンツ・アレーナでのバイエルン・ミュンヘン戦にフル出場し、アーセナルの勝利に貢献した。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2013–14）",
+     "FA Cup: 1 (2013–14)"
+    ]
+   ]
   },
   "Yossi Benayoun": {
    "nat": "イスラエル",
@@ -2090,8 +2970,32 @@
    "hist": {
     "bio": "イスラエルのMF。2011年にチェルシーから期限付き移籍でアーセナルに加入した。2011〜2012年にアーセナルでプレーし、公式戦通算25試合で5得点を挙げた。退団後はマッカビ・テルアビブ、ベイタル・エルサレム、マッカビ・ペタフ・ティクヴァでプレーし、現役を引退した。",
     "en": {
-     "bio": "Israeli midfielder. He joined Arsenal in 2011 from Chelsea on loan. He played for Arsenal from 2011 to 2012, making 25 appearances and scoring 5 goals. After leaving Arsenal he played for Maccabi Tel Aviv, Beitar Jerusalem, Maccabi Petah Tikva and retired from playing."
-    }
+     "bio": "Israeli midfielder. He joined Arsenal in 2011 from Chelsea on loan. He played for Arsenal from 2011 to 2012, making 25 appearances and scoring 5 goals. After leaving Arsenal he played for Maccabi Tel Aviv, Beitar Jerusalem, Maccabi Petah Tikva and retired from playing.",
+     "debut": "10 September 2011, against Swansea City, as a second-half substitute for Andrei Arshavin",
+     "first": "20 September 2011, League Cup against Shrewsbury Town",
+     "story": [
+      [
+       "First Premier League goal",
+       "He scored his first Premier League goal for Arsenal against Aston Villa, an 87th-minute header in a 2–1 victory on 21 December 2011."
+      ],
+      [
+       "Captain in the League Cup",
+       "He captained Arsenal in their 1–0 League Cup defeat to Manchester City."
+      ]
+     ]
+    },
+    "debut": "2011年9月10日、スウォンジー・シティ戦に途中出場",
+    "first": "2011年9月20日、リーグカップのシュルーズベリー・タウン戦",
+    "story": [
+     [
+      "プレミアリーグ初ゴール",
+      "2011年12月21日、アストン・ヴィラ戦で87分にヘディングシュートを決め、2-1の勝利をもたらした。これがアーセナルでのプレミアリーグ初ゴールだった。"
+     ],
+     [
+      "リーグカップでキャプテンを務める",
+      "マンチェスター・シティに0-1で敗れたリーグカップの試合で、アーセナルのキャプテンを務めた。"
+     ]
+    ]
    }
   },
   "André Santos": {
@@ -2104,8 +3008,32 @@
    "hist": {
     "bio": "ブラジルの左サイドバック。フェネルバフチェを経て2011年にアーセナルへ加入した。2011〜2013年にアーセナルでプレーし、公式戦通算33試合で3得点を挙げた。退団後はボルスポル、フィゲイレンセ、ソコル・セリツォでプレーし、現役を引退した。",
     "en": {
-     "bio": "Brazilian left-back. He joined Arsenal in 2011 from Fenerbahçe. He played for Arsenal from 2011 to 2013, making 33 appearances and scoring 3 goals. After leaving Arsenal he played for Boluspor, Figueirense, FC Sokol Seltso and retired from playing."
-    }
+     "bio": "Brazilian left-back. He joined Arsenal in 2011 from Fenerbahçe. He played for Arsenal from 2011 to 2013, making 33 appearances and scoring 3 goals. After leaving Arsenal he played for Boluspor, Figueirense, FC Sokol Seltso and retired from playing.",
+     "debut": "13 September 2011, UEFA Champions League, away to Borussia Dortmund (86th-minute substitute)",
+     "first": "28 September 2011, UEFA Champions League vs Olympiacos (2-1 win)",
+     "story": [
+      [
+       "Signing for Arsenal",
+       "André Santos signed for Arsenal on a long-term contract on 31 August 2011. Fenerbahçe announced the fee as €7 million."
+      ],
+      [
+       "Equaliser against West Bromwich Albion",
+       "On 13 May, Santos scored the equalising goal against West Bromwich Albion to make it 2-2. Arsenal went on to win 3-2 thanks to a Laurent Koscielny winner."
+      ]
+     ]
+    },
+    "debut": "2011年9月13日、UEFAチャンピオンズリーグのボルシア・ドルトムント戦（アウェー、86分に途中出場）",
+    "first": "2011年9月28日、UEFAチャンピオンズリーグのオリンピアコス戦（2-1の勝利）",
+    "story": [
+     [
+      "アーセナル加入",
+      "2011年8月31日、アンドレ・サントスは長期契約でアーセナルに加入した。フェネルバフチェは移籍金を700万ユーロと発表した。"
+     ],
+     [
+      "ウェスト・ブロムウィッチ戦の同点ゴール",
+      "5月13日のウェスト・ブロムウィッチ・アルビオン戦で、サントスは2-2に追いつく同点ゴールを決めた。試合は、ラウレン・コシールニーの決勝点によりアーセナルが3-2で勝った。"
+     ]
+    ]
    }
   },
   "Emiliano Martínez": {
@@ -2118,9 +3046,41 @@
    "hist": {
     "bio": "アルゼンチンのゴールキーパー。2012年にアーセナルでプロとしてのキャリアを始めた。2012〜2020年にアーセナルでプレーし、公式戦通算38試合に出場した。退団後はアストン・ヴィラでプレーし、現在はチェルシーに所属している。",
     "en": {
-     "bio": "Argentine goalkeeper. He began his professional career at Arsenal in 2012. He played for Arsenal from 2012 to 2020, making 38 appearances. After leaving Arsenal he played for Aston Villa and is now with Chelsea."
-    }
-   }
+     "bio": "Argentine goalkeeper. He began his professional career at Arsenal in 2012. He played for Arsenal from 2012 to 2020, making 38 appearances. After leaving Arsenal he played for Aston Villa and is now with Chelsea.",
+     "debut": "26 September 2012, League Cup third round, home to Coventry City (6-1 win)",
+     "story": [
+      [
+       "Coming on against Brighton in June 2020",
+       "With Bernd Leno taken off injured in the first half of the defeat to Brighton & Hove Albion on 20 June 2020, Martínez came off the bench for his first Premier League appearance since 2016-17. He then saw out the season as first-choice goalkeeper."
+      ],
+      [
+       "2020 FA Cup Final",
+       "On 1 August 2020 Martínez started the FA Cup Final against Chelsea, making crucial saves to help Arsenal win their 14th FA Cup. After lifting the trophy he was visibly emotional and reduced to tears."
+      ]
+     ]
+    },
+    "debut": "2012年9月26日、リーグカップ3回戦のコヴェントリー・シティ戦（ホーム、6-1の勝利）",
+    "story": [
+     [
+      "2020年6月、ブライトン戦で出場",
+      "2020年6月20日のブライトン戦で、前半にベルント・レノが負傷交代したためマルティネスはベンチから出場し、2016–17シーズン以来のプレミアリーグ出場となった。この出場をきっかけに、そのシーズンの終了まで正GKを務めた。"
+     ],
+     [
+      "2020年FAカップ決勝",
+      "2020年8月1日のFAカップ決勝のチェルシー戦に先発し、重要なセーブでアーセナルの14度目のFAカップ優勝に貢献した。優勝トロフィーを掲げた後は感極まり、涙を流した。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2019–20）",
+     "FA Cup: 1 (2019–20)"
+    ],
+    [
+     "FAコミュニティ・シールド 3回（2014、2015、2020）",
+     "FA Community Shield: 3 (2014, 2015, 2020)"
+    ]
+   ]
   },
   "Lukas Podolski": {
    "nat": "ドイツ",
@@ -2132,9 +3092,39 @@
    "hist": {
     "bio": "ドイツのストライカー。ケルンを経て2012年にアーセナルへ加入した。2012〜2014年にアーセナルでプレーし、公式戦通算82試合で31得点を挙げた。退団後はヴィッセル神戸、アンタルヤスポル、グールニク・ザブジェでプレーし、現役を引退した。",
     "en": {
-     "bio": "German striker. He joined Arsenal in 2012 from 1. FC Köln. He played for Arsenal from 2012 to 2014, making 82 appearances and scoring 31 goals. After leaving Arsenal he played for Vissel Kobe, Antalyaspor, Górnik Zabrze and retired from playing."
-    }
-   }
+     "bio": "German striker. He joined Arsenal in 2012 from 1. FC Köln. He played for Arsenal from 2012 to 2014, making 82 appearances and scoring 31 goals. After leaving Arsenal he played for Vissel Kobe, Antalyaspor, Górnik Zabrze and retired from playing.",
+     "debut": "18 August 2012, Premier League opening day vs Sunderland (0-0, substituted after 63 minutes)",
+     "first": "2 September 2012, away to Liverpool at Anfield (2-0 win)",
+     "story": [
+      [
+       "16 goals and 11 assists in his first season",
+       "Podolski ended his first season at Arsenal with a total of 16 goals and 11 assists."
+      ],
+      [
+       "2014 FA Cup Final",
+       "Podolski started the 2014 FA Cup Final against Hull City and was replaced by Yaya Sanogo after 61 minutes. Arsenal won 3-2 after extra time, ending the club's nine-year trophy drought."
+      ]
+     ]
+    },
+    "debut": "2012年8月18日、プレミアリーグ開幕戦のサンダーランド戦（0-0、63分に交代）",
+    "first": "2012年9月2日、リヴァプール戦（アンフィールド、2-0の勝利）",
+    "story": [
+     [
+      "初年度は16得点11アシスト",
+      "ポドルスキはアーセナルでの1年目を、合計16得点11アシストで終えた。"
+     ],
+     [
+      "2014年FAカップ決勝",
+      "ポドルスキは2014年FAカップ決勝のハル・シティ戦に先発し、61分にヤヤ・サノゴと交代した。アーセナルは延長の末に3-2で勝ち、クラブの9年間のタイトル無しに終止符を打った。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2013–14）",
+     "FA Cup: 1 (2013–14)"
+    ]
+   ]
   },
   "Mathieu Debuchy": {
    "nat": "フランス",
@@ -2146,9 +3136,39 @@
    "hist": {
     "bio": "フランスの右サイドバック。ニューカッスルを経て2014年にアーセナルへ加入した。2014〜2018年にアーセナルでプレーし、公式戦通算30試合で2得点を挙げた。退団後はサンテティエンヌ、ヴァランシエンヌでプレーし、現役を引退した。",
     "en": {
-     "bio": "French right-back. He joined Arsenal in 2014 from Newcastle United. He played for Arsenal from 2014 to 2018, making 30 appearances and scoring 2 goals. After leaving Arsenal he played for Saint-Étienne, Valenciennes and retired from playing."
-    }
-   }
+     "bio": "French right-back. He joined Arsenal in 2014 from Newcastle United. He played for Arsenal from 2014 to 2018, making 30 appearances and scoring 2 goals. After leaving Arsenal he played for Saint-Étienne, Valenciennes and retired from playing.",
+     "debut": "10 August 2014, FA Community Shield vs Manchester City at Wembley (3-0 win)",
+     "first": "December 2014, away to Liverpool at Anfield (equaliser in a 2-2 draw)",
+     "story": [
+      [
+       "Ankle injury in September 2014",
+       "On 13 September 2014, Debuchy damaged his ankle ligaments near the end of the 2-2 draw against Manchester City and was taken off on a stretcher. After surgery he was ruled out for about three months."
+      ],
+      [
+       "The 2015 FA Cup",
+       "On 18 April 2015 Debuchy returned from injury and played the full 120 minutes in the FA Cup semi-final against Reading. He did not make the substitutes bench for the final against Aston Villa."
+      ]
+     ]
+    },
+    "debut": "2014年8月10日、FAコミュニティ・シールドのマンチェスター・シティ戦（ウェンブリー、3-0の勝利）",
+    "first": "2014年12月、リヴァプール戦（アンフィールド、2-2の引き分けで同点ゴール）",
+    "story": [
+     [
+      "2014年9月の足首負傷",
+      "2014年9月13日、マンチェスター・シティ戦の終盤にドゥビュシーは足首の靭帯を痛め、担架でピッチを後にした。手術を受け、約3か月の離脱となった。"
+     ],
+     [
+      "2015年のFAカップ",
+      "2015年4月18日、ドゥビュシーは負傷から復帰し、FAカップ準決勝のレディング戦に120分フル出場した。決勝のアストン・ヴィラ戦はベンチ入りメンバーに入らなかった。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAコミュニティ・シールド 2回（2014、2015）",
+     "FA Community Shield: 2 (2014, 2015)"
+    ]
+   ]
   },
   "Joel Campbell": {
    "nat": "コスタリカ",
@@ -2160,9 +3180,37 @@
    "hist": {
     "bio": "コスタリカのウイング。サプリサを経て2011年にアーセナルへ加入した。2014〜2016年にアーセナルでプレーし、公式戦通算40試合で4得点を挙げた。退団後はフロジノーネ、レオン、アラフエレンセでプレーし、現在はインテル・デ・サンカルロスに所属している。",
     "en": {
-     "bio": "Costa Rican winger. He joined Arsenal in 2011 from Saprissa. He played for Arsenal from 2014 to 2016, making 40 appearances and scoring 4 goals. After leaving Arsenal he played for Frosinone, León, Alajuelense and is now with Inter de San Carlos."
-    }
-   }
+     "bio": "Costa Rican winger. He joined Arsenal in 2011 from Saprissa. He played for Arsenal from 2014 to 2016, making 40 appearances and scoring 4 goals. After leaving Arsenal he played for Frosinone, León, Alajuelense and is now with Inter de San Carlos.",
+     "first": "31 October 2015, Premier League away to Swansea City (3-0 win)",
+     "story": [
+      [
+       "Work permit issue",
+       "Arsenal confirmed the signing of Campbell on 19 August 2011, but eight days later it was reported that he had failed to obtain a work permit. He finally received the permit in July 2013."
+      ],
+      [
+       "First league start and first goal",
+       "On 31 October 2015, due to injuries to Theo Walcott and Alex Oxlade-Chamberlain, Campbell made his first Premier League start against Swansea City, scoring his first competitive goal in a 3-0 win."
+      ]
+     ]
+    },
+    "first": "2015年10月31日、プレミアリーグのスウォンジー戦（アウェー、3-0の勝利）",
+    "story": [
+     [
+      "労働許可証の問題",
+      "アーセナルは2011年8月19日にキャンベルとの契約を確認したが、その8日後には労働許可証が取得できなかったと報じられた。許可証が下りたのは2013年7月だった。"
+     ],
+     [
+      "プレミアリーグ初先発で初ゴール",
+      "2015年10月31日、シオ・ウォルコットとアレックス・オックスレイド＝チェンバレンの負傷により、キャンベルはスウォンジー戦でプレミアリーグ初先発を果たし、公式戦初ゴールを決めた。試合は3-0の勝利だった。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAコミュニティ・シールド 1回（2014）",
+     "FA Community Shield: 1 (2014)"
+    ]
+   ]
   },
   "David Ospina": {
    "nat": "コロンビア",
@@ -2174,9 +3222,41 @@
    "hist": {
     "bio": "コロンビアのゴールキーパー。ニースを経て2014年にアーセナルへ加入した。2014〜2019年にアーセナルでプレーし、公式戦通算70試合に出場した。退団後はアル・ナスル、アトレティコ・ナシオナル、アトランテでプレーし、現役を引退した。",
     "en": {
-     "bio": "Colombian goalkeeper. He joined Arsenal in 2014 from Nice. He played for Arsenal from 2014 to 2019, making 70 appearances. After leaving Arsenal he played for Al Nassr, Atlético Nacional, Atlante and retired from playing."
-    }
-   }
+     "bio": "Colombian goalkeeper. He joined Arsenal in 2014 from Nice. He played for Arsenal from 2014 to 2019, making 70 appearances. After leaving Arsenal he played for Al Nassr, Atlético Nacional, Atlante and retired from playing.",
+     "debut": "23 September 2014, League Cup vs Southampton at the Emirates Stadium (2-1 defeat)",
+     "story": [
+      [
+       "Champions League debut",
+       "Ospina made his UEFA Champions League debut on 1 October 2014, replacing the red-carded Wojciech Szczęsny against Galatasaray, as Danny Welbeck completed a hat-trick in a 4-1 victory."
+      ],
+      [
+       "2016-17 FA Cup final",
+       "Ospina started all of Arsenal's matches in their 2016-17 FA Cup run. In the final at Wembley, Arsenal beat Chelsea 2-1, with Ospina starting in goal after Petr Čech was ruled out through injury."
+      ]
+     ]
+    },
+    "debut": "2014年9月23日、リーグカップのサウサンプトン戦（ホーム、1-2の敗戦）",
+    "story": [
+     [
+      "チャンピオンズリーグ初出場",
+      "2014年10月1日のガラタサライ戦で、退場となったヴォイチェフ・シュチェスニーに代わってチャンピオンズリーグ初出場を果たした。この試合はダニー・ウェルベックがハットトリックを決め、4-1の勝利となった。"
+     ],
+     [
+      "2016–17シーズンのFAカップ決勝",
+      "オスピナは2016–17シーズンのFAカップで全試合に先発した。ウェンブリーでの決勝ではペトル・チェフが負傷で欠場したためゴールを守り、アーセナルはチェルシーを2-1で破った。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 2回（2014–15、2016–17）",
+     "FA Cup: 2 (2014–15, 2016–17)"
+    ],
+    [
+     "FAコミュニティ・シールド 1回（2017）",
+     "FA Community Shield: 1 (2017)"
+    ]
+   ]
   },
   "Gabriel Paulista": {
    "nat": "ブラジル",
@@ -2188,9 +3268,41 @@
    "hist": {
     "bio": "ブラジルのセンターバック。ビジャレアルを経て2015年にアーセナルへ加入した。2015〜2017年にアーセナルでプレーし、公式戦通算64試合で1得点を挙げた。退団後はバレンシア、アトレティコ・マドリード、ベシクタシュでプレーし、現在はコリンチャンスに所属している。",
     "en": {
-     "bio": "Brazilian centre-back. He joined Arsenal in 2015 from Villarreal. He played for Arsenal from 2015 to 2017, making 64 appearances and scoring 1 goal. After leaving Arsenal he played for Valencia, Atlético Madrid, Beşiktaş and is now with Corinthians."
-    }
-   }
+     "bio": "Brazilian centre-back. He joined Arsenal in 2015 from Villarreal. He played for Arsenal from 2015 to 2017, making 64 appearances and scoring 1 goal. After leaving Arsenal he played for Valencia, Atlético Madrid, Beşiktaş and is now with Corinthians.",
+     "debut": "15 February 2015, FA Cup fifth round vs Middlesbrough at home (2-0 win, played the full match)",
+     "story": [
+      [
+       "Sent off against Chelsea",
+       "On 19 September 2015, Gabriel Paulista was sent off against Chelsea for a tussle with Diego Costa. Santi Cazorla was later dismissed and nine-man Arsenal lost 2-0."
+      ],
+      [
+       "Header against Bournemouth",
+       "On 28 December 2015, Gabriel headed in Mesut Özil's corner kick to open a 2-0 win against Bournemouth, which put the Gunners top of the Premier League."
+      ]
+     ]
+    },
+    "debut": "2015年2月15日、FAカップ5回戦のミドルスブラ戦（ホーム、2-0の勝利、フル出場）",
+    "story": [
+     [
+      "チェルシー戦での退場",
+      "2015年9月19日のチェルシー戦で、ガブリエウ・パウリスタはディエゴ・コスタとの揉み合いで退場となった。その後サンティ・カソルラも退場し、9人になったアーセナルは0-2で敗れた。"
+     ],
+     [
+      "ボーンマス戦でのヘディングゴール",
+      "2015年12月28日、ガブリエウ・パウリスタはメスト・エジルのコーナーキックをヘディングで決め、ボーンマス戦の先制点を挙げた。アーセナルは2-0で勝ち、プレミアリーグ首位に立った。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 2回（2014–15、2016–17）",
+     "FA Cup: 2 (2014–15, 2016–17)"
+    ],
+    [
+     "FAコミュニティ・シールド 1回（2015）",
+     "FA Community Shield: 1 (2015)"
+    ]
+   ]
   },
   "Reiss Nelson": {
    "nat": "イングランド",
@@ -2230,8 +3342,28 @@
    "hist": {
     "bio": "アルメニアのセントラルMF。マンチェスター・ユナイテッドを経て2018年にアーセナルへ加入した。2018〜2020年にアーセナルでプレーし、公式戦通算59試合で9得点を挙げた。退団後はローマでプレーし、現在はインテルに所属している。",
     "en": {
-     "bio": "Armenian central midfielder. He joined Arsenal in 2018 from Manchester United. He played for Arsenal from 2018 to 2020, making 59 appearances and scoring 9 goals. After leaving Arsenal he played for Roma and is now with Inter Milan."
-    }
+     "bio": "Armenian central midfielder. He joined Arsenal in 2018 from Manchester United. He played for Arsenal from 2018 to 2020, making 59 appearances and scoring 9 goals. After leaving Arsenal he played for Roma and is now with Inter Milan.",
+     "story": [
+      [
+       "Arrival in a swap deal with Sánchez",
+       "On 22 January 2018 Arsenal announced the signing of Mkhitaryan from Manchester United in a swap deal with Alexis Sánchez going the other way. On 3 February he made his first start, a 5-1 home win over Everton, claiming three assists."
+      ],
+      [
+       "Absence from the 2019 Europa League final",
+       "Armenia and Azerbaijan do not have international relations and people of Armenian descent are forbidden entry to Azerbaijan without prior formal authorisation. Since he was not promised guarantees of security, Mkhitaryan did not travel to the 2019 Europa League final in Baku against Chelsea."
+      ]
+     ]
+    },
+    "story": [
+     [
+      "サンチェスとの交換でアーセナルへ",
+      "2018年1月22日、アーセナルはマンチェスター・ユナイテッドからのムヒタリアン獲得を発表した。アレクシス・サンチェスが逆方向に移る交換トレードだった。2月3日にエヴァートン戦で初先発し、3アシストを記録して5-1の勝利に貢献した。"
+     ],
+     [
+      "2019年ヨーロッパリーグ決勝と遠征問題",
+      "アルメニアとアゼルバイジャンには国交がなく、アルメニア系の人々は事前の正式な許可なしにアゼルバイジャンへ入国できない。ムヒタリアンは安全の保証を得られなかったため、バクーで行われた2019年ヨーロッパリーグ決勝のチェルシー戦には帯同しなかった。"
+     ]
+    ]
    }
   },
   "Sokratis Papastathopoulos": {
@@ -2244,9 +3376,39 @@
    "hist": {
     "bio": "ギリシャのセンターバック。ドルトムントを経て2018年にアーセナルへ加入した。2018〜2021年にアーセナルでプレーし、公式戦通算69試合で6得点を挙げた。退団後はオリンピアコス、レアル・ベティスでプレーし、現役を引退した。",
     "en": {
-     "bio": "Greek centre-back. He joined Arsenal in 2018 from Borussia Dortmund. He played for Arsenal from 2018 to 2021, making 69 appearances and scoring 6 goals. After leaving Arsenal he played for Olympiacos, Real Betis and retired from playing."
-    }
-   }
+     "bio": "Greek centre-back. He joined Arsenal in 2018 from Borussia Dortmund. He played for Arsenal from 2018 to 2021, making 69 appearances and scoring 6 goals. After leaving Arsenal he played for Olympiacos, Real Betis and retired from playing.",
+     "debut": "12 August 2018, Premier League vs Manchester City at the Emirates Stadium (2-0 defeat, started)",
+     "first": "4 October 2018, Europa League group stage away to Qarabag in Baku (3-0 win)",
+     "story": [
+      [
+       "First goal against Qarabag",
+       "On 4 October 2018, Papastathopoulos scored his first goal for the club in the Europa League against Qarabag, deflecting the ball home after four minutes in Baku. Arsenal won 3-0."
+      ],
+      [
+       "Arteta's first win",
+       "On 1 January 2020, Papastathopoulos scored a close-range finish to seal a 2-0 win over Manchester United, securing Mikel Arteta his first victory in charge of the Gunners."
+      ]
+     ]
+    },
+    "debut": "2018年8月12日、プレミアリーグのマンチェスター・シティ戦（ホーム、0-2の敗戦、先発）",
+    "first": "2018年10月4日、ヨーロッパリーグ・グループステージのカラバフ戦（バクー、3-0の勝利）",
+    "story": [
+     [
+      "カラバフ戦での初ゴール",
+      "2018年10月4日、ヨーロッパリーグのカラバフ戦で、パパスタソプーロスは開始4分にペナルティエリア内でフリーになり、こぼれ球を押し込んで先制点を挙げた。アーセナルは3-0で快勝した。"
+     ],
+     [
+      "アルテタ監督の初勝利",
+      "2020年1月1日、パパスタソプーロスはマンチェスター・ユナイテッド戦で近距離から決めて2-0の勝利を決定づけ、ミケル・アルテタ監督に就任後初勝利をもたらした。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2019–20）",
+     "FA Cup: 1 (2019–20)"
+    ]
+   ]
   },
   "Matteo Guendouzi": {
    "nat": "フランス",
@@ -2286,9 +3448,37 @@
    "hist": {
     "bio": "スペインのセントラルMF。2019年にレアル・マドリードから期限付き移籍でアーセナルに加入した。2019〜2021年にアーセナルでプレーし、公式戦通算77試合で2得点を挙げた。退団後、現在はレアル・ベティスに所属している。",
     "en": {
-     "bio": "Spanish central midfielder. He joined Arsenal in 2019 from Real Madrid on loan. He played for Arsenal from 2019 to 2021, making 77 appearances and scoring 2 goals. He is now with Betis."
-    }
-   }
+     "bio": "Spanish central midfielder. He joined Arsenal in 2019 from Real Madrid on loan. He played for Arsenal from 2019 to 2021, making 77 appearances and scoring 2 goals. He is now with Betis.",
+     "first": "3 October 2019, UEFA Europa League group stage vs Standard Liège at home (4-0 win)",
+     "story": [
+      [
+       "Stoppage-time winner against Sheffield United",
+       "On 28 June 2020, Ceballos scored his second Arsenal goal in stoppage time against Sheffield United to secure a win in the 2019-20 FA Cup quarter-final."
+      ],
+      [
+       "2019-20 FA Cup win",
+       "Ceballos played the full 90 minutes in the final, in which Arsenal beat Chelsea 2-1 at Wembley Stadium."
+      ]
+     ]
+    },
+    "first": "2019年10月3日、UEFAヨーロッパリーグ・グループステージのスタンダール・リエージュ戦（ホーム、4-0の勝利）",
+    "story": [
+     [
+      "シェフィールド・ユナイテッド戦の決勝点",
+      "2020年6月28日、2019–20シーズンのFAカップ準々決勝のシェフィールド・ユナイテッド戦で、セバージョスはアディショナルタイムにアーセナルでの2点目を決め、2-1の勝利を決めた。"
+     ],
+     [
+      "2019–20シーズンのFAカップ優勝",
+      "セバージョスは決勝のチェルシー戦に90分フル出場し、アーセナルはウェンブリーで2-1で勝利した。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2019–20）",
+     "FA Cup: 1 (2019–20)"
+    ]
+   ]
   },
   "David Luiz": {
    "nat": "ブラジル",
@@ -2468,8 +3658,30 @@
    "hist": {
     "bio": "スペインのセントラルMF。2007年にアーセナルでプロとしてのキャリアを始めた。2007〜2010年にアーセナルでプレーし、公式戦通算16試合で2得点を挙げた。退団後はエスパニョール、天津津門虎、ルーゴでプレーし、現役を引退した。",
     "en": {
-     "bio": "Spanish central midfielder. He began his professional career at Arsenal in 2007. He played for Arsenal from 2007 to 2010, making 16 appearances and scoring 2 goals. After leaving Arsenal he played for Espanyol, Tianjin Jinmen Tiger, Lugo and retired from playing."
-    }
+     "bio": "Spanish central midfielder. He began his professional career at Arsenal in 2007. He played for Arsenal from 2007 to 2010, making 16 appearances and scoring 2 goals. After leaving Arsenal he played for Espanyol, Tianjin Jinmen Tiger, Lugo and retired from playing.",
+     "debut": "25 September 2007, League Cup third round vs Newcastle United (2-0 win, added-time substitute)",
+     "story": [
+      [
+       "Goal against Liverpool in the League Cup",
+       "On 28 October 2009 in the League Cup, Mérida scored from the edge of the area with the ball hitting the post on its way in, in a 2-1 home win over Liverpool."
+      ],
+      [
+       "First Premier League goal",
+       "Mérida scored his first Premier League goal against Bolton Wanderers on 17 January 2010 in a 2-0 victory."
+      ]
+     ]
+    },
+    "debut": "2007年9月25日、リーグカップ3回戦のニューカッスル・ユナイテッド戦（2-0の勝利、アディショナルタイムに途中出場）",
+    "story": [
+     [
+      "リーグカップのリヴァプール戦でゴール",
+      "2009年10月28日のリーグカップで、メリダはペナルティエリアの端から決め、ボールはポストに当たってゴールに入った。アーセナルはリヴァプールに2-1で勝った。"
+     ],
+     [
+      "プレミアリーグ初ゴール",
+      "2010年1月17日のボルトン戦で、メリダはプレミアリーグ初ゴールを挙げ、アーセナルは2-0で勝利した。"
+     ]
+    ]
    }
   },
   "Henri Lansbury": {
@@ -2482,8 +3694,32 @@
    "hist": {
     "bio": "イングランドのMF。2007年にアーセナルでプロとしてのキャリアを始めた。2007〜2011年にアーセナルでプレーし、公式戦通算8試合で1得点を挙げた。退団後はアストン・ヴィラ、ブリストル・シティ、ルートン・タウンでプレーし、現役を引退した。",
     "en": {
-     "bio": "English midfielder. He began his professional career at Arsenal in 2007. He played for Arsenal from 2007 to 2011, making 8 appearances and scoring 1 goal. After leaving Arsenal he played for Aston Villa, Bristol City, Luton Town and retired from playing."
-    }
+     "bio": "English midfielder. He began his professional career at Arsenal in 2007. He played for Arsenal from 2007 to 2011, making 8 appearances and scoring 1 goal. After leaving Arsenal he played for Aston Villa, Bristol City, Luton Town and retired from playing.",
+     "debut": "31 October 2007, League Cup vs Sheffield United (3-0 win, replaced Theo Walcott in the 83rd minute)",
+     "first": "21 September 2010, League Cup third round vs Tottenham Hotspur (4-1 win after extra time)",
+     "story": [
+      [
+       "First goal against Tottenham",
+       "Lansbury's first goal for the club came against Tottenham Hotspur in the League Cup third round on 21 September 2010. The Gunners ran out 4-1 winners after extra time, and he said the goal was like a dream."
+      ],
+      [
+       "Premier League debut",
+       "Lansbury made his Premier League debut for Arsenal on 9 May 2010 against Fulham on the last day of the season. Arsenal won 4-0."
+      ]
+     ]
+    },
+    "debut": "2007年10月31日、リーグカップのシェフィールド・ユナイテッド戦（3-0の勝利、83分にシオ・ウォルコットと交代して出場）",
+    "first": "2010年9月21日、リーグカップ3回戦のトッテナム戦（延長の末4-1の勝利）",
+    "story": [
+     [
+      "リーグカップのトッテナム戦で初ゴール",
+      "ランズベリーは2010年9月21日のリーグカップ3回戦のトッテナム戦でクラブ初ゴールを決めた。試合は延長戦までもつれ、アーセナルが4-1で勝った。本人はこのゴールを夢のようだったと語っている。"
+     ],
+     [
+      "プレミアリーグ初出場",
+      "ランズベリーは2010年5月9日のシーズン最終節のフラム戦でプレミアリーグ初出場を果たした。アーセナルは4-0で勝利した。"
+     ]
+    ]
    }
   },
   "Vito Mannone": {
@@ -2496,8 +3732,30 @@
    "hist": {
     "bio": "イタリアのゴールキーパー。2006年にアーセナルでプロとしてのキャリアを始めた。2009〜2012年にアーセナルでプレーし、公式戦通算23試合に出場した。退団後はモナコ、ロリアン、リールでプレーし、現在はクローリー・タウンに所属している。",
     "en": {
-     "bio": "Italian goalkeeper. He began his professional career at Arsenal in 2006. He played for Arsenal from 2009 to 2012, making 23 appearances. After leaving Arsenal he played for Monaco, Lorient, Lille and is now with Crawley Town."
-    }
+     "bio": "Italian goalkeeper. He began his professional career at Arsenal in 2006. He played for Arsenal from 2009 to 2012, making 23 appearances. After leaving Arsenal he played for Monaco, Lorient, Lille and is now with Crawley Town.",
+     "debut": "24 May 2009, Premier League at home to Stoke City (4-1 win, final match of 2008-09)",
+     "story": [
+      [
+       "First Champions League start",
+       "On 16 September 2009 against Standard Liège in the first group stage match, Mannone made his first UEFA Champions League start. He conceded twice within the first five minutes, but Arsenal recovered to win 3-2."
+      ],
+      [
+       "Clean sheet at Fulham",
+       "On 26 September 2009 Mannone kept a clean sheet in a 1-0 win at Fulham's Craven Cottage, pulling off many good saves. He said the game was the highlight of his career."
+      ]
+     ]
+    },
+    "debut": "2009年5月24日、プレミアリーグのストーク・シティ戦（ホーム、4-1の勝利、2008–09シーズン最終戦）",
+    "story": [
+     [
+      "チャンピオンズリーグ初先発",
+      "2009年9月16日、グループステージ初戦のスタンダール・リエージュ戦で、マンノーネはチャンピオンズリーグ初先発を果たした。開始5分以内に2失点したが、アーセナルは3-2で逆転勝ちした。"
+     ],
+     [
+      "フラム戦での好守",
+      "2009年9月26日のフラム戦（クレイヴン・コテージ）で、マンノーネは1-0の勝利でクリーンシートを達成し、何度も好セーブを見せた。本人はこの試合をキャリアのハイライトと語っている。"
+     ]
+    ]
    }
   },
   "Craig Eastmond": {
@@ -2510,8 +3768,30 @@
    "hist": {
     "bio": "イングランドのMF。2009年にアーセナルでプロとしてのキャリアを始めた。2009〜2010年にアーセナルでプレーし、公式戦通算10試合に出場した。退団後はヨーヴィル・タウン、サットン・ユナイテッド、ウィールドストーンでプレーし、現在はイーストボーン・ボロに所属している。",
     "en": {
-     "bio": "English midfielder. He began his professional career at Arsenal in 2009. He played for Arsenal from 2009 to 2010, making 10 appearances. After leaving Arsenal he played for Yeovil Town, Sutton United, Wealdstone and is now with Eastbourne Borough."
-    }
+     "bio": "English midfielder. He began his professional career at Arsenal in 2009. He played for Arsenal from 2009 to 2010, making 10 appearances. After leaving Arsenal he played for Yeovil Town, Sutton United, Wealdstone and is now with Eastbourne Borough.",
+     "debut": "28 October 2009, League Cup vs Liverpool (2-1 win)",
+     "story": [
+      [
+       "First-team debut in the League Cup",
+       "Eastmond made his first-team debut on 28 October 2009 in the League Cup against Liverpool, helping set up Arsenal's first goal in a 2-1 victory."
+      ],
+      [
+       "European debut and an own goal",
+       "On 3 November 2010, Eastmond made his European debut away to Shakhtar Donetsk, scoring an own goal in the first half before being replaced by Carlos Vela after 59 minutes in a 2-1 defeat."
+      ]
+     ]
+    },
+    "debut": "2009年10月28日、リーグカップのリヴァプール戦（2-1の勝利）",
+    "story": [
+     [
+      "リーグカップでのトップチームデビュー",
+      "イーストモンドは2009年10月28日のリヴァプール戦でトップチームデビューを果たし、アーセナルの先制点につながるプレーをした。試合は2-1の勝利だった。"
+     ],
+     [
+      "ヨーロッパデビューでのオウンゴール",
+      "2010年11月3日、イーストモンドはシャフタール・ドネツク戦でヨーロッパデビューを果たしたが、前半にオウンゴールを記録し、59分にカルロス・ベラと交代した。試合は1-2の敗戦だった。"
+     ]
+    ]
    }
   },
   "Jay Emmanuel-Thomas": {
@@ -2524,8 +3804,30 @@
    "hist": {
     "bio": "イングランドのストライカー。2008年にアーセナルでプロとしてのキャリアを始めた。2010年にアーセナルでプレーし、公式戦通算5試合に出場した。退団後はグリーノック・モートン、AFCトットン、ブレインツリー・タウンでプレーし、現在はホワイトホークに所属している。",
     "en": {
-     "bio": "English striker. He began his professional career at Arsenal in 2008. He played for Arsenal in 2010, making 5 appearances. After leaving Arsenal he played for Greenock Morton, AFC Totton, Braintree Town and is now with Whitehawk."
-    }
+     "bio": "English striker. He began his professional career at Arsenal in 2008. He played for Arsenal in 2010, making 5 appearances. After leaving Arsenal he played for Greenock Morton, AFC Totton, Braintree Town and is now with Whitehawk.",
+     "debut": "24 January 2010, FA Cup fourth round vs Stoke City (started, substituted after 66 minutes)",
+     "story": [
+      [
+       "FA Youth Cup with the youth team",
+       "Emmanuel-Thomas captained the side in the 2008-09 FA Youth Cup, scoring in every round. Arsenal beat Liverpool 6-2 on aggregate in the final, and he also scored in the 4-1 first leg win."
+      ],
+      [
+       "First league appearance",
+       "On 3 October he made his first league appearance for the senior team against Chelsea, coming on for Jack Wilshere in the 81st minute."
+      ]
+     ]
+    },
+    "debut": "2010年1月24日、FAカップ4回戦のストーク・シティ戦（先発、66分に交代）",
+    "story": [
+     [
+      "ユース時代のFAユースカップ優勝",
+      "エマニュエル＝トーマスは2008–09シーズンのFAユースカップでキャプテンを務め、全ラウンドで得点した。決勝でアーセナルはリヴァプールに通算6-2で勝利し、本人も第1戦の4-1の勝利で得点した。"
+     ],
+     [
+      "プレミアリーグ初出場",
+      "2010年10月3日のチェルシー戦で、エマニュエル＝トーマスは81分にジャック・ウィルシャーと交代して出場し、トップチームのリーグ戦に初めて出場した。"
+     ]
+    ]
    }
   },
   "Ignasi Miquel": {
@@ -2538,8 +3840,32 @@
    "hist": {
     "bio": "スペインのディフェンダー。2010年にアーセナルでプロとしてのキャリアを始めた。2011〜2013年にアーセナルでプレーし、公式戦通算14試合で1得点を挙げた。退団後はヘタフェ、グラナダ、レバンテでプレーし、現在はレガネスに所属している。",
     "en": {
-     "bio": "Spanish defender. He began his professional career at Arsenal in 2010. He played for Arsenal from 2011 to 2013, making 14 appearances and scoring 1 goal. After leaving Arsenal he played for Getafe, Granada, Levante and is now with Leganés."
-    }
+     "bio": "Spanish defender. He began his professional career at Arsenal in 2010. He played for Arsenal from 2011 to 2013, making 14 appearances and scoring 1 goal. After leaving Arsenal he played for Getafe, Granada, Levante and is now with Leganés.",
+     "debut": "20 February 2011, FA Cup fifth round vs Leyton Orient (started and played the full 90 minutes, 1-1 draw)",
+     "first": "2012-13 League Cup vs Coventry City (6-1 win; date not stated)",
+     "story": [
+      [
+       "First competitive start",
+       "On 20 February 2011, it was announced that Miquel would start his first competitive match for the club, the FA Cup fifth-round tie against Leyton Orient. He played the full 90 minutes in a 1-1 draw."
+      ],
+      [
+       "First career goal against Coventry City",
+       "In the 2012-13 season, Miquel started in the League Cup 6-1 victory over Coventry City and scored his first career goal, heading home an Andrei Arshavin cross from close range."
+      ]
+     ]
+    },
+    "debut": "2011年2月20日、FAカップ5回戦のレイトン・オリエント戦（先発、90分フル出場、1-1の引き分け）",
+    "first": "2012–13シーズンのリーグカップ、コヴェントリー・シティ戦（6-1の勝利、日付は記載なし）",
+    "story": [
+     [
+      "初の公式戦先発",
+      "2011年2月20日、ミケルはFAカップ5回戦のレイトン・オリエント戦で、クラブでの初の公式戦先発を果たした。90分間プレーし、試合は1-1の引き分けだった。"
+     ],
+     [
+      "コヴェントリー戦での初ゴール",
+      "2012–13シーズン、ミケルはリーグカップのコヴェントリー・シティ戦に先発し、アンドレイ・アルシャヴィンのクロスを近距離からヘディングで決めて、プロ初ゴールを挙げた。試合は6-1の勝利だった。"
+     ]
+    ]
    }
   },
   "Conor Henderson": {
@@ -2552,8 +3878,30 @@
    "hist": {
     "bio": "アイルランドのMF。2010年にアーセナルでプロとしてのキャリアを始めた。2011年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はイーストボーン・ボロ、ピリン・ブラゴエヴグラト、ドゥナレア・カラシでプレーし、現在は所属クラブがない。",
     "en": {
-     "bio": "Irish midfielder. He began his professional career at Arsenal in 2010. He played for Arsenal in 2011, making 1 appearance. After leaving Arsenal he played for Eastbourne Borough, Pirin Blagoevgrad, Dunărea Călărași and is currently a free agent."
-    }
+     "bio": "Irish midfielder. He began his professional career at Arsenal in 2010. He played for Arsenal in 2011, making 1 appearance. After leaving Arsenal he played for Eastbourne Borough, Pirin Blagoevgrad, Dunărea Călărași and is currently a free agent.",
+     "debut": "FA Cup replay vs Leyton Orient (played the full 90 minutes)",
+     "story": [
+      [
+       "Debut in an FA Cup replay",
+       "He made his debut in an FA Cup replay against Leyton Orient, playing the full 90 minutes in a 5-0 Arsenal win. Arsène Wenger later said he expected Henderson to be a future first-team player."
+      ],
+      [
+       "Knee ligament injury",
+       "During pre-season he damaged his knee ligaments, and Wenger said he would be out for a minimum of six months."
+      ]
+     ]
+    },
+    "debut": "FAカップ再試合 レイトン・オリエント戦（フル出場）",
+    "story": [
+     [
+      "FAカップ再試合でデビュー",
+      "トップチームのデビューはFAカップ再試合のレイトン・オリエント戦で、90分間フル出場し、アーセナルは5-0で勝利した。試合後、ヴェンゲル監督は将来トップチームの選手になることを期待していると語った。"
+     ],
+     [
+      "膝の靭帯を損傷",
+      "プレシーズン中に膝の靭帯を痛め、ヴェンゲル監督は最低6カ月は離脱すると述べた。"
+     ]
+    ]
    }
   },
   "Emmanuel Frimpong": {
@@ -2566,8 +3914,30 @@
    "hist": {
     "bio": "ガーナのMF。2011年にアーセナルでプロとしてのキャリアを始めた。2011〜2012年にアーセナルでプレーし、公式戦通算16試合に出場した。退団後はアルセナル・トゥーラ、AFCエスキルストゥーナ、エルミス・アラディッポウでプレーし、現役を引退した。",
     "en": {
-     "bio": "Ghanaian midfielder. He began his professional career at Arsenal in 2011. He played for Arsenal from 2011 to 2012, making 16 appearances. After leaving Arsenal he played for Arsenal Tula, AFC Eskilstuna, Ermis Aradippou and retired from playing."
-    }
+     "bio": "Ghanaian midfielder. He began his professional career at Arsenal in 2011. He played for Arsenal from 2011 to 2012, making 16 appearances. After leaving Arsenal he played for Arsenal Tula, AFC Eskilstuna, Ermis Aradippou and retired from playing.",
+     "debut": "13 August 2011, Premier League vs Newcastle United (second-half substitute)",
+     "story": [
+      [
+       "Anterior cruciate ligament injury",
+       "On 19 August 2010 he injured an anterior cruciate ligament in training and was out for nine months."
+      ],
+      [
+       "Sent off on first league start",
+       "He made his first Premier League start against Liverpool on 20 August 2011 but was sent off in the 69th minute after a second yellow card."
+      ]
+     ]
+    },
+    "debut": "2011年8月13日 プレミアリーグ ニューカッスル・ユナイテッド戦（後半途中出場）",
+    "story": [
+     [
+      "前十字靭帯の負傷",
+      "2010年8月19日、練習中に前十字靭帯を負傷し、9カ月間離脱した。"
+     ],
+     [
+      "プレミアリーグ初先発で退場",
+      "2011年8月20日のリヴァプール戦でプレミアリーグ初先発を果たしたが、69分に2枚目のイエローカードを受けて退場となった。"
+     ]
+    ]
    }
   },
   "Chuks Aneke": {
@@ -2580,8 +3950,10 @@
    "hist": {
     "bio": "イングランドのストライカー。2010年にアーセナルでプロとしてのキャリアを始めた。2011年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はチャールトン、バーミンガム・シティ、シュルーズベリー・タウンでプレーし、現役を引退した。",
     "en": {
-     "bio": "English striker. He began his professional career at Arsenal in 2010. He played for Arsenal in 2011, making 1 appearance. After leaving Arsenal he played for Charlton Athletic, Birmingham City, Shrewsbury Town and retired from playing."
-    }
+     "bio": "English striker. He began his professional career at Arsenal in 2010. He played for Arsenal in 2011, making 1 appearance. After leaving Arsenal he played for Charlton Athletic, Birmingham City, Shrewsbury Town and retired from playing.",
+     "debut": "20 September 2011, League Cup vs Shrewsbury Town (90th-minute substitute)"
+    },
+    "debut": "2011年9月20日 リーグカップ シュルーズベリー・タウン戦（90分に途中出場）"
    }
   },
   "Ryo Miyaichi": {
@@ -2594,9 +3966,39 @@
    "hist": {
     "bio": "日本のウイング。2011年にアーセナルでプロとしてのキャリアを始めた。2011〜2013年にアーセナルでプレーし、公式戦通算7試合に出場した。退団後はザンクト・パウリでプレーし、現在は横浜F・マリノスに所属している。",
     "en": {
-     "bio": "Japanese winger. He began his professional career at Arsenal in 2011. He played for Arsenal from 2011 to 2013, making 7 appearances. After leaving Arsenal he played for FC St. Pauli and is now with Yokohama F. Marinos."
-    }
-   }
+     "bio": "Japanese winger. He began his professional career at Arsenal in 2011. He played for Arsenal from 2011 to 2013, making 7 appearances. After leaving Arsenal he played for FC St. Pauli and is now with Yokohama F. Marinos.",
+     "debut": "20 September 2011, League Cup third round vs Shrewsbury Town (71st-minute substitute)",
+     "first": "22 July 2013, pre-season friendly vs Nagoya Grampus (penalty)",
+     "story": [
+      [
+       "Work permit granted",
+       "On 9 August 2011 he was granted a work permit to play for Arsenal as an \"exceptional talent\", based on evidence supplied by Wenger and the Japan Football Association."
+      ],
+      [
+       "Champions League debut",
+       "He made his UEFA Champions League debut on 28 August 2013 in a 2-0 win over Fenerbahçe."
+      ]
+     ]
+    },
+    "debut": "2011年9月20日 リーグカップ3回戦 シュルーズベリー・タウン戦（71分に途中出場）",
+    "first": "2013年7月22日 プレシーズン親善試合 名古屋グランパス戦（PK）",
+    "story": [
+     [
+      "就労許可の取得",
+      "2011年8月9日、「並外れた才能」を理由にアーセナルでプレーするための労働許可が下りた。ヴェンゲル監督と日本サッカー協会が提出した資料が根拠とされた。"
+     ],
+     [
+      "チャンピオンズリーグ初出場",
+      "2013年8月28日のフェネルバフチェ戦（2-0で勝利）でUEFAチャンピオンズリーグ初出場を果たした。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2013–14）",
+     "FA Cup: 1 (2013–14)"
+    ]
+   ]
   },
   "Oğuzhan Özyakup": {
    "nat": "トルコ",
@@ -2608,8 +4010,30 @@
    "hist": {
     "bio": "トルコのMF。2011年にアーセナルでプロとしてのキャリアを始めた。2011年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はベシクタシュ、フォルトゥナ・シッタートでプレーし、現役を引退した。",
     "en": {
-     "bio": "Turkish midfielder. He began his professional career at Arsenal in 2011. He played for Arsenal in 2011, making 2 appearances. After leaving Arsenal he played for Beşiktaş, Fortuna Sittard and retired from playing."
-    }
+     "bio": "Turkish midfielder. He began his professional career at Arsenal in 2011. He played for Arsenal in 2011, making 2 appearances. After leaving Arsenal he played for Beşiktaş, Fortuna Sittard and retired from playing.",
+     "debut": "September 2011, League Cup vs Shrewsbury Town",
+     "story": [
+      [
+       "Assist on debut",
+       "He made his competitive first-team debut in September 2011 in a League Cup match against Shrewsbury Town, supplying the assist for Yossi Benayoun in a 3-1 win."
+      ],
+      [
+       "On the bench in the 8-2 defeat",
+       "On 28 August 2011 he was named a substitute for the Premier League match against Manchester United, in which Arsenal lost 8-2."
+      ]
+     ]
+    },
+    "debut": "2011年9月 リーグカップ シュルーズベリー・タウン戦",
+    "story": [
+     [
+      "デビュー戦でアシスト",
+      "2011年9月のリーグカップ、シュルーズベリー・タウン戦でトップチームの公式戦デビューを果たし、ヨッシ・ベナユンの得点をアシストして3-1での勝利に貢献した。"
+     ],
+     [
+      "マンチェスター・ユナイテッド戦での大敗",
+      "2011年8月28日、2-8で大敗したマンチェスター・ユナイテッド戦でベンチ入りした。"
+     ]
+    ]
    }
   },
   "Daniel Boateng": {
@@ -2622,8 +4046,10 @@
    "hist": {
     "bio": "イングランドのディフェンダー。2010年にアーセナルでプロとしてのキャリアを始めた。2011年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はアエロスタル・バカウ、ウェリング・ユナイテッド、ハリンゲイ・バラでプレーし、現役を引退した。",
     "en": {
-     "bio": "English defender. He began his professional career at Arsenal in 2010. He played for Arsenal in 2011, making 1 appearance. After leaving Arsenal he played for Aerostar Bacău, Welling United, Haringey Borough and retired from playing."
-    }
+     "bio": "English defender. He began his professional career at Arsenal in 2010. He played for Arsenal in 2011, making 1 appearance. After leaving Arsenal he played for Aerostar Bacău, Welling United, Haringey Borough and retired from playing.",
+     "debut": "25 October 2011, League Cup vs Bolton Wanderers"
+    },
+    "debut": "2011年10月25日 リーグカップ ボルトン・ワンダラーズ戦"
    }
   },
   "Nico Yennaris": {
@@ -2636,8 +4062,22 @@
    "hist": {
     "bio": "中国の守備的MF。2011年にアーセナルでプロとしてのキャリアを始めた。2011〜2012年にアーセナルでプレーし、公式戦通算4試合に出場した。退団後はブレントフォード、北京国安でプレーし、現在は上海申花に所属している。",
     "en": {
-     "bio": "Chinese defensive midfielder. He began his professional career at Arsenal in 2011. He played for Arsenal from 2011 to 2012, making 4 appearances. After leaving Arsenal he played for Brentford, Beijing Guoan and is now with Shanghai Shenhua."
-    }
+     "bio": "Chinese defensive midfielder. He began his professional career at Arsenal in 2011. He played for Arsenal from 2011 to 2012, making 4 appearances. After leaving Arsenal he played for Brentford, Beijing Guoan and is now with Shanghai Shenhua.",
+     "debut": "League Cup fourth round vs Bolton Wanderers (played the full 90 minutes)",
+     "story": [
+      [
+       "Debut against Bolton",
+       "After being an unused substitute against Shrewsbury Town on 29 September 2011, he made his debut in the next round against Bolton Wanderers, playing the full 90 minutes of a 2-1 win."
+      ]
+     ]
+    },
+    "debut": "リーグカップ4回戦 ボルトン・ワンダラーズ戦（フル出場）",
+    "story": [
+     [
+      "ボルトン戦でフル出場してデビュー",
+      "2011年9月29日のシュルーズベリー・タウン戦でベンチ入りした後、次のラウンドのボルトン・ワンダラーズ戦でトップチームデビューを果たし、90分間フル出場して2-1の勝利に貢献した。"
+     ]
+    ]
    }
   },
   "Martin Angha": {
@@ -2650,8 +4090,22 @@
    "hist": {
     "bio": "スイスのセンターバック。2012年にアーセナルでプロとしてのキャリアを始めた。2012年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はアル・アダラ、ヴェーエン・ヴィースバーデン、オツェルル・ガラツィでプレーし、現在はウタイターニーに所属している。",
     "en": {
-     "bio": "Swiss centre-back. He began his professional career at Arsenal in 2012. He played for Arsenal in 2012, making 2 appearances. After leaving Arsenal he played for Al-Adalah, SV Wehen Wiesbaden, Oțelul Galați and is now with Uthai Thani."
-    }
+     "bio": "Swiss centre-back. He began his professional career at Arsenal in 2012. He played for Arsenal in 2012, making 2 appearances. After leaving Arsenal he played for Al-Adalah, SV Wehen Wiesbaden, Oțelul Galați and is now with Uthai Thani.",
+     "debut": "26 September 2012, League Cup vs Coventry City",
+     "story": [
+      [
+       "Champions League substitute appearance",
+       "On 4 December 2012 he came on as a substitute in the 83rd minute of the Champions League match against Olympiacos."
+      ]
+     ]
+    },
+    "debut": "2012年9月26日 リーグカップ コヴェントリー・シティ戦",
+    "story": [
+     [
+      "チャンピオンズリーグに途中出場",
+      "2012年12月4日のオリンピアコス戦で、83分に途中出場してUEFAチャンピオンズリーグの試合に出場した。"
+     ]
+    ]
    }
   },
   "Serge Gnabry": {
@@ -2664,9 +4118,39 @@
    "hist": {
     "bio": "ドイツのフォワード。2012年にアーセナルでプロとしてのキャリアを始めた。2012〜2016年にアーセナルでプレーし、公式戦通算18試合で1得点を挙げた。退団後はヴェルダー・ブレーメンでプレーし、現在はバイエルン・ミュンヘンに所属している。",
     "en": {
-     "bio": "German forward. He began his professional career at Arsenal in 2012. He played for Arsenal from 2012 to 2016, making 18 appearances and scoring 1 goal. After leaving Arsenal he played for Werder Bremen and is now with Bayern Munich."
-    }
-   }
+     "bio": "German forward. He began his professional career at Arsenal in 2012. He played for Arsenal from 2012 to 2016, making 18 appearances and scoring 1 goal. After leaving Arsenal he played for Werder Bremen and is now with Bayern Munich.",
+     "debut": "26 September 2012, League Cup vs Coventry City (72nd-minute substitute)",
+     "first": "Premier League vs Swansea City (2-1 win)",
+     "story": [
+      [
+       "Second-youngest league player in club history",
+       "He made his Premier League debut on 20 October 2012 against Norwich City. At 17 years and 98 days he became Arsenal's second-youngest player in the league's history after Jack Wilshere."
+      ],
+      [
+       "First professional goal against Swansea",
+       "In 2013-14 he scored his first professional goal against Swansea City, in a 2-1 win that left Arsenal top of the Premier League table."
+      ]
+     ]
+    },
+    "debut": "2012年9月26日 リーグカップ コヴェントリー・シティ戦（72分に途中出場）",
+    "first": "プレミアリーグ スウォンジー・シティ戦（2-1で勝利）",
+    "story": [
+     [
+      "クラブ史上2番目の若さでリーグ戦出場",
+      "2012年10月20日にノリッジ・シティ戦でプレミアリーグデビュー。17歳98日で、ジャック・ウィルシャーに次ぐクラブ史上2番目の若さでのリーグ戦出場となった。"
+     ],
+     [
+      "スウォンジー戦でプロ初ゴール",
+      "2013–14シーズン、スウォンジー・シティ戦でプロ初ゴールを挙げ、2-1の勝利でアーセナルはプレミアリーグ首位に立った。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2013–14）",
+     "FA Cup: 1 (2013–14)"
+    ]
+   ]
   },
   "Thomas Eisfeld": {
    "nat": "ドイツ",
@@ -2678,8 +4162,32 @@
    "hist": {
     "bio": "ドイツの攻撃的MF。2012年にアーセナルでプロとしてのキャリアを始めた。2012〜2013年にアーセナルでプレーし、公式戦通算2試合で1得点を挙げた。退団後はフラム、ボーフム、ロートヴァイス・エッセンでプレーし、現在は所属クラブがない。",
     "en": {
-     "bio": "German attacking midfielder. He began his professional career at Arsenal in 2012. He played for Arsenal from 2012 to 2013, making 2 appearances and scoring 1 goal. After leaving Arsenal he played for Fulham, VfL Bochum, Rot-Weiss Essen and is currently a free agent."
-    }
+     "bio": "German attacking midfielder. He began his professional career at Arsenal in 2012. He played for Arsenal from 2012 to 2013, making 2 appearances and scoring 1 goal. After leaving Arsenal he played for Fulham, VfL Bochum, Rot-Weiss Essen and is currently a free agent.",
+     "debut": "30 October 2012, League Cup vs Reading (58th-minute substitute)",
+     "first": "League Cup vs West Bromwich Albion (opening goal)",
+     "story": [
+      [
+       "Debut in a 7-5 win over Reading",
+       "He made his debut on 30 October 2012 as a substitute in a League Cup game against Reading. Arsenal won 7-5 in extra time after being 4-0 down in the first half."
+      ],
+      [
+       "First senior goal against West Bromwich Albion",
+       "He started the League Cup tie against West Bromwich Albion and scored the opening goal. Arsenal won on penalties (4-3), and Wenger compared his performance to Robert Pires."
+      ]
+     ]
+    },
+    "debut": "2012年10月30日 リーグカップ レディング戦（58分に途中出場）",
+    "first": "リーグカップ ウェストブロムウィッチ・アルビオン戦（先制点）",
+    "story": [
+     [
+      "レディング戦の7-5での勝利でデビュー",
+      "2012年10月30日のリーグカップ、レディング戦で途中出場してデビュー。前半に0-4とリードされた試合は、延長戦の末アーセナルが7-5で勝利した。"
+     ],
+     [
+      "ウェストブロム戦でトップチーム初ゴール",
+      "リーグカップのウェストブロムウィッチ・アルビオン戦に先発し、チームの先制点を挙げた。試合はPK戦4-3でアーセナルが勝利し、ヴェンゲル監督は彼のプレーをロベール・ピレスに例えた。"
+     ]
+    ]
    }
   },
   "Jernade Meade": {
@@ -2692,8 +4200,22 @@
    "hist": {
     "bio": "イングランドの左サイドバック。2012年にアーセナルでプロとしてのキャリアを始めた。2012年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はヘメル・ヘムステッド・タウン、トンブリッジ・エンジェルス、セント・アイヴス・タウンでプレーし、現在はロイストン・タウンに所属している。",
     "en": {
-     "bio": "English left-back. He began his professional career at Arsenal in 2012. He played for Arsenal in 2012, making 2 appearances. After leaving Arsenal he played for Hemel Hempstead Town, Tonbridge Angels, St Ives Town and is now with Royston Town."
-    }
+     "bio": "English left-back. He began his professional career at Arsenal in 2012. He played for Arsenal in 2012, making 2 appearances. After leaving Arsenal he played for Hemel Hempstead Town, Tonbridge Angels, St Ives Town and is now with Royston Town.",
+     "debut": "League Cup fourth round vs Reading (105th-minute substitute)",
+     "story": [
+      [
+       "Debut in a 7-5 win over Reading",
+       "He made his debut in the League Cup fourth round against Reading, a 7-5 extra-time win, replacing the injured Ignasi Miquel in the 105th minute. He became the 811th player to have played for Arsenal."
+      ]
+     ]
+    },
+    "debut": "リーグカップ4回戦 レディング戦（延長105分に途中出場）",
+    "story": [
+     [
+      "レディング戦の7-5での勝利でデビュー",
+      "リーグカップ4回戦のレディング戦（7-5、延長戦）で、負傷したイグナシ・ミケルに代わって105分に出場してデビュー。アーセナルでプレーした811人目の選手となった。"
+     ]
+    ]
    }
   },
   "Yaya Sanogo": {
@@ -2706,9 +4228,43 @@
    "hist": {
     "bio": "フランスのストライカー。オセールを経て2013年にアーセナルへ加入した。2013〜2014年にアーセナルでプレーし、公式戦通算20試合で1得点を挙げた。退団後はウラルトゥ、青島レッドライオンズ、アマゾナスでプレーし、現役を引退した。",
     "en": {
-     "bio": "French striker. He joined Arsenal in 2013 from Auxerre. He played for Arsenal from 2013 to 2014, making 20 appearances and scoring 1 goal. After leaving Arsenal he played for Urartu, Qingdao Red Lions, Amazonas and retired from playing."
-    }
-   }
+     "bio": "French striker. He joined Arsenal in 2013 from Auxerre. He played for Arsenal from 2013 to 2014, making 20 appearances and scoring 1 goal. After leaving Arsenal he played for Urartu, Qingdao Red Lions, Amazonas and retired from playing.",
+     "debut": "24 August 2013, away at Fulham (81st-minute substitute)",
+     "first": "26 November, vs Borussia Dortmund (opening goal in the 2nd minute)",
+     "story": [
+      [
+       "2014 FA Cup Final",
+       "On 17 May he came on as a substitute for Lukas Podolski in the 2014 FA Cup Final against Hull City, as Arsenal won the trophy for the first time since 2005."
+      ],
+      [
+       "Only competitive goal for Arsenal",
+       "On 26 November he scored his only competitive goal for Arsenal, opening a 2-0 home win over Borussia Dortmund in the second minute and putting the team into the knockout stage."
+      ]
+     ]
+    },
+    "debut": "2013年8月24日 フルアム戦（81分に途中出場）",
+    "first": "11月26日 ボルシア・ドルトムント戦（開始2分に先制点）",
+    "story": [
+     [
+      "2014年のFAカップ決勝",
+      "2014年5月17日のFAカップ決勝ハル・シティ戦でルーカス・ポドルスキに代わって途中出場し、アーセナルは2005年以来のFAカップ優勝を果たした。"
+     ],
+     [
+      "ドルトムント戦で唯一の公式戦ゴール",
+      "11月26日のボルシア・ドルトムント戦で、開始2分に先制点を挙げた。これがアーセナルでの唯一の公式戦ゴールで、チームは2-0で勝利しノックアウトステージ進出を決めた。"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2013–14）",
+     "FA Cup: 1 (2013–14)"
+    ],
+    [
+     "FAコミュニティ・シールド 1回（2014）",
+     "FA Community Shield: 1 (2014)"
+    ]
+   ]
   },
   "Chuba Akpom": {
    "nat": "イングランド",
@@ -2720,8 +4276,30 @@
    "hist": {
     "bio": "イングランドのフォワード。2013年にアーセナルでプロとしてのキャリアを始めた。2013〜2018年にアーセナルでプレーし、公式戦通算12試合に出場した。退団後はPAOK、ミドルズブラ、アヤックスでプレーし、現在はイプスウィッチ・タウンに所属している。",
     "en": {
-     "bio": "English forward. He began his professional career at Arsenal in 2013. He played for Arsenal from 2013 to 2018, making 12 appearances. After leaving Arsenal he played for PAOK, Middlesbrough, Ajax and is now with Ipswich Town."
-    }
+     "bio": "English forward. He began his professional career at Arsenal in 2013. He played for Arsenal from 2013 to 2018, making 12 appearances. After leaving Arsenal he played for PAOK, Middlesbrough, Ajax and is now with Ipswich Town.",
+     "debut": "14 September 2013, Premier League vs Sunderland (replaced Olivier Giroud in the third minute of injury time)",
+     "story": [
+      [
+       "Penalty in the League Cup shootout",
+       "He came on as a substitute in the League Cup third round tie at West Bromwich Albion on 25 September, played the full extra time and scored Arsenal's third penalty in the shootout."
+      ],
+      [
+       "Won a penalty against Aston Villa",
+       "In a 5-0 home win over Aston Villa he came on as a second-half substitute and won a penalty, his first assist for the club."
+      ]
+     ]
+    },
+    "debut": "2013年9月14日 プレミアリーグ サンダーランド戦（アディショナルタイム3分にオリヴィエ・ジルーに代わって出場）",
+    "story": [
+     [
+      "リーグカップのPK戦でキッカーを務める",
+      "2013年9月25日のリーグカップ3回戦、ウェストブロムウィッチ・アルビオン戦に途中出場し、延長戦を戦い抜いた後、PK戦でアーセナル3人目のキッカーとして成功させた。"
+     ],
+     [
+      "アストン・ヴィラ戦でPKを獲得",
+      "アストン・ヴィラに5-0で勝利した試合で後半に途中出場してPKを獲得し、これがクラブでの初アシストとなった。"
+     ]
+    ]
    }
   },
   "Isaac Hayden": {
@@ -2734,8 +4312,22 @@
    "hist": {
     "bio": "ジャマイカの守備的MF。2013年にアーセナルでプロとしてのキャリアを始めた。2013〜2014年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はニューカッスル、クイーンズ・パーク・レンジャーズでプレーし、現在はレイトン・オリエントに所属している。",
     "en": {
-     "bio": "Jamaican defensive midfielder. He began his professional career at Arsenal in 2013. He played for Arsenal from 2013 to 2014, making 2 appearances. After leaving Arsenal he played for Newcastle United, Queens Park Rangers and is now with Leyton Orient."
-    }
+     "bio": "Jamaican defensive midfielder. He began his professional career at Arsenal in 2013. He played for Arsenal from 2013 to 2014, making 2 appearances. After leaving Arsenal he played for Newcastle United, Queens Park Rangers and is now with Leyton Orient.",
+     "debut": "September 2013, League Cup third round vs West Bromwich Albion (started)",
+     "story": [
+      [
+       "League Cup debut",
+       "He started in midfield in the League Cup third round away at West Bromwich Albion in September 2013 and was substituted after 84 minutes. Arsenal won on penalties."
+      ]
+     ]
+    },
+    "debut": "2013年9月 リーグカップ3回戦 ウェストブロムウィッチ・アルビオン戦（先発）",
+    "story": [
+     [
+      "リーグカップでデビュー",
+      "2013年9月のリーグカップ3回戦、ウェストブロムウィッチ・アルビオン戦に中盤で先発し、84分に交代した。試合はPK戦の末にアーセナルが勝利した。"
+     ]
+    ]
    }
   },
   "Kristoffer Olsson": {
@@ -2748,8 +4340,24 @@
    "hist": {
     "bio": "スウェーデンのMF。2013年にアーセナルでプロとしてのキャリアを始めた。2013年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はAIK、クラスノダール、アンデルレヒトでプレーし、現在はIKスレイプネルに所属している。",
     "en": {
-     "bio": "Swedish midfielder. He began his professional career at Arsenal in 2013. He played for Arsenal in 2013, making 1 appearance. After leaving Arsenal he played for AIK, Krasnodar, Anderlecht and is now with IK Sleipner."
-    }
+     "bio": "Swedish midfielder. He began his professional career at Arsenal in 2013. He played for Arsenal in 2013, making 1 appearance. After leaving Arsenal he played for AIK, Krasnodar, Anderlecht and is now with IK Sleipner.",
+     "debut": "25 September 2013, League Cup vs West Bromwich Albion (84th-minute substitute for Isaac Hayden)",
+     "first": "2013 pre-season Far East tour, friendly vs Indonesia national team",
+     "story": [
+      [
+       "Penalty scored on debut",
+       "He came on in the 84th minute of the League Cup game against West Bromwich Albion on 25 September 2013 and scored a penalty kick. Arsenal won and went through to the next round."
+      ]
+     ]
+    },
+    "debut": "2013年9月25日 リーグカップ ウェストブロムウィッチ・アルビオン戦（84分にアイザック・ヘイデンに代わって出場）",
+    "first": "2013年プレシーズンのアジアツアー インドネシア代表戦（親善試合）",
+    "story": [
+     [
+      "デビュー戦でPKを決める",
+      "2013年9月25日のリーグカップ、ウェストブロムウィッチ・アルビオン戦で84分に途中出場し、PKを決めた。アーセナルは勝利して次のラウンドに進んだ。"
+     ]
+    ]
    }
   },
   "Gedion Zelalem": {
@@ -2762,8 +4370,30 @@
    "hist": {
     "bio": "アメリカのMF。2014年にアーセナルでプロとしてのキャリアを始めた。2014年にアーセナルでプレーし、公式戦通算4試合に出場した。退団後はニューヨーク・シティFC、デン・ボス、ロコモティヴァ・ザグレブでプレーし、現在はニューメキシコ・ユナイテッドに所属している。",
     "en": {
-     "bio": "American midfielder. He began his professional career at Arsenal in 2014. He played for Arsenal in 2014, making 4 appearances. After leaving Arsenal he played for New York City FC, Den Bosch, Lokomotiva and is now with New Mexico United."
-    }
+     "bio": "American midfielder. He began his professional career at Arsenal in 2014. He played for Arsenal in 2014, making 4 appearances. After leaving Arsenal he played for New York City FC, Den Bosch, Lokomotiva and is now with New Mexico United.",
+     "debut": "24 January 2014, FA Cup vs Coventry City (71st-minute substitute for Alex Oxlade-Chamberlain)",
+     "story": [
+      [
+       "Selected for the 2013 Asia tour",
+       "In July 2013 he was included in the 24-man squad for the Asia tour, and strong performances against an Indonesia Dream Team, Vietnam and Nagoya Grampus led to favourable comparisons with Cesc Fàbregas."
+      ],
+      [
+       "Second senior appearance in the Champions League",
+       "On 9 December 2014 he came on at the start of the second half of a 4-1 away win against Galatasaray in the UEFA Champions League, his second senior appearance."
+      ]
+     ]
+    },
+    "debut": "2014年1月24日 FAカップ コヴェントリー・シティ戦（71分にアレックス・オックスレイド=チェンバレンに代わって出場）",
+    "story": [
+     [
+      "アジアツアーの24人に選出",
+      "2013年7月のアジアツアーのメンバー24人に加わり、インドネシア・ドリームチーム、ベトナム代表、名古屋グランパス戦でのプレーが評価され、セスク・ファブレガスと比較された。"
+     ],
+     [
+      "チャンピオンズリーグでの2試合目の出場",
+      "2014年12月9日、ガラタサライとのUEFAチャンピオンズリーグ（4-1の勝利）に後半開始から途中出場し、トップチームでの2試合目の出場となった。"
+     ]
+    ]
    }
   },
   "Kim Källström": {
@@ -2776,9 +4406,29 @@
    "hist": {
     "bio": "スウェーデンのMF。2014年にスパルタク・モスクワから期限付き移籍でアーセナルに加入した。2014年にアーセナルでプレーし、公式戦通算4試合に出場した。退団後はグラスホッパー、ユールゴーデンでプレーし、現役を引退した。",
     "en": {
-     "bio": "Swedish midfielder. He joined Arsenal in 2014 from Spartak Moscow on loan. He played for Arsenal in 2014, making 4 appearances. After leaving Arsenal he played for Grasshoppers, Djurgårdens IF and retired from playing."
-    }
-   }
+     "bio": "Swedish midfielder. He joined Arsenal in 2014 from Spartak Moscow on loan. He played for Arsenal in 2014, making 4 appearances. After leaving Arsenal he played for Grasshoppers, Djurgårdens IF and retired from playing.",
+     "debut": "25 March 2014 vs Swansea City, Premier League (as a substitute)",
+     "story": [
+      [
+       "FAカップ準決勝のウィガン・アスレティック戦で延長戦から途中出場し、PK戦でアーセナルの2本目のキックを決めた。試合はPK戦を4–2で制して決勝進出を決めた。",
+       "He came on as an extra-time substitute in the FA Cup semi-final against Wigan Athletic and scored Arsenal's second spot kick in the shoot-out. Arsenal won the shoot-out 4–2 to reach the final."
+      ]
+     ]
+    },
+    "debut": "2014年3月25日、プレミアリーグのスウォンジー・シティ戦（途中出場）",
+    "story": [
+     [
+      "FAカップ準決勝のPK戦",
+      "FA Cup semi-final penalty shoot-out"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2013–14）",
+     "FA Cup: 2013–14"
+    ]
+   ]
   },
   "Stefan O'Connor": {
    "nat": "イングランド",
@@ -2790,8 +4440,10 @@
    "hist": {
     "bio": "イングランドのディフェンダー。2014年にアーセナルでプロとしてのキャリアを始めた。2014年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はニューカッスルでプレーし、現役を引退した。",
     "en": {
-     "bio": "English defender. He began his professional career at Arsenal in 2014. He played for Arsenal in 2014, making 1 appearance. After leaving Arsenal he played for Newcastle United and retired from playing."
-    }
+     "bio": "English defender. He began his professional career at Arsenal in 2014. He played for Arsenal in 2014, making 1 appearance. After leaving Arsenal he played for Newcastle United and retired from playing.",
+     "debut": "9 December 2014 vs Galatasaray, UEFA Champions League (as a substitute)"
+    },
+    "debut": "2014年12月9日、UEFAチャンピオンズリーグのガラタサライ戦（途中出場）"
    }
   },
   "Ismaël Bennacer": {
@@ -2804,8 +4456,10 @@
    "hist": {
     "bio": "アルジェリアの守備的MF。アルルを経て2015年にアーセナルへ加入した。2015年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はエンポリ、ミランでプレーし、現在はアル・ガラファに所属している。",
     "en": {
-     "bio": "Algerian defensive midfielder. He joined Arsenal in 2015 from Arles. He played for Arsenal in 2015, making 1 appearance. After leaving Arsenal he played for Empoli, AC Milan and is now with Al-Gharafa."
-    }
+     "bio": "Algerian defensive midfielder. He joined Arsenal in 2015 from Arles. He played for Arsenal in 2015, making 1 appearance. After leaving Arsenal he played for Empoli, AC Milan and is now with Al-Gharafa.",
+     "debut": "27 October 2015 vs Sheffield Wednesday, League Cup fourth round (as a substitute)"
+    },
+    "debut": "2015年10月27日、リーグカップ4回戦のシェフィールド・ウェンズデイ戦（途中出場）"
    }
   },
   "Krystian Bielik": {
@@ -2818,8 +4472,10 @@
    "hist": {
     "bio": "ポーランドのセンターバック。レギア・ワルシャワを経て2015年にアーセナルへ加入した。2015〜2016年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はダービー・カウンティ、バーミンガム・シティ、ウェスト・ブロムでプレーし、現在はカーディフに所属している。",
     "en": {
-     "bio": "Polish centre-back. He joined Arsenal in 2015 from Legia Warsaw. He played for Arsenal from 2015 to 2016, making 2 appearances. After leaving Arsenal he played for Derby County, Birmingham City, West Bromwich Albion and is now with Cardiff City."
-    }
+     "bio": "Polish centre-back. He joined Arsenal in 2015 from Legia Warsaw. He played for Arsenal from 2015 to 2016, making 2 appearances. After leaving Arsenal he played for Derby County, Birmingham City, West Bromwich Albion and is now with Cardiff City.",
+     "debut": "27 October 2015 vs Sheffield Wednesday, League Cup fourth round (as a substitute)"
+    },
+    "debut": "2015年10月27日、リーグカップ4回戦のシェフィールド・ウェンズデイ戦（途中出場）"
    }
   },
   "Glen Kamara": {
@@ -2832,8 +4488,10 @@
    "hist": {
     "bio": "フィンランドのセントラルMF。2015年にアーセナルでプロとしてのキャリアを始めた。2015年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はレンジャーズ、リーズ・ユナイテッド、レンヌでプレーし、現在は期限付き移籍中。",
     "en": {
-     "bio": "Finnish central midfielder. He began his professional career at Arsenal in 2015. He played for Arsenal in 2015, making 1 appearance. After leaving Arsenal he played for Rangers, Leeds United, Rennes and is currently out on loan."
-    }
+     "bio": "Finnish central midfielder. He began his professional career at Arsenal in 2015. He played for Arsenal in 2015, making 1 appearance. After leaving Arsenal he played for Rangers, Leeds United, Rennes and is currently out on loan.",
+     "debut": "27 October 2015 vs Sheffield Wednesday, EFL League Cup fourth round (started)"
+    },
+    "debut": "2015年10月27日、リーグカップ4回戦のシェフィールド・ウェンズデイ戦（先発）"
    }
   },
   "Jeff Reine-Adélaïde": {
@@ -2846,9 +4504,17 @@
    "hist": {
     "bio": "フランスのMF。2016〜2018年にアーセナルでプレーし、公式戦通算8試合に出場した。退団後はリヨン、RWDモレンベーク、サレルニターナでプレーし、現在はヘラクレス・アルメロに所属している。",
     "en": {
-     "bio": "French midfielder. He played for Arsenal from 2016 to 2018, making 8 appearances. After leaving Arsenal he played for Lyon, RWD Molenbeek, Salernitana and is now with Heracles Almelo."
-    }
-   }
+     "bio": "French midfielder. He played for Arsenal from 2016 to 2018, making 8 appearances. After leaving Arsenal he played for Lyon, RWD Molenbeek, Salernitana and is now with Heracles Almelo.",
+     "debut": "9 January 2016 vs Sunderland, FA Cup (as a substitute)"
+    },
+    "debut": "2016年1月9日、FAカップのサンダーランド戦（途中出場）"
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2016–17）",
+     "FA Cup: 2016–17"
+    ]
+   ]
   },
   "Lucas Pérez": {
    "nat": "スペイン",
@@ -2860,9 +4526,31 @@
    "hist": {
     "bio": "スペインのフォワード。デポルティボ・ラ・コルーニャを経て2016年にアーセナルへ加入した。2016〜2018年にアーセナルでプレーし、公式戦通算21試合で7得点を挙げた。退団後はカディス、デポルティボ・ラ・コルーニャ、PSVでプレーし、現在は所属クラブがない。",
     "en": {
-     "bio": "Spanish forward. He joined Arsenal in 2016 from Deportivo La Coruña. He played for Arsenal from 2016 to 2018, making 21 appearances and scoring 7 goals. After leaving Arsenal he played for Cádiz, Deportivo La Coruña, PSV and is currently a free agent."
-    }
-   }
+     "bio": "Spanish forward. He joined Arsenal in 2016 from Deportivo La Coruña. He played for Arsenal from 2016 to 2018, making 21 appearances and scoring 7 goals. After leaving Arsenal he played for Cádiz, Deportivo La Coruña, PSV and is currently a free agent.",
+     "debut": "10 September 2016 vs Southampton, Premier League",
+     "first": "20 September 2016 vs Nottingham Forest, EFL Cup third round (two goals)",
+     "story": [
+      [
+       "2016年12月6日、UEFAチャンピオンズリーグのグループステージでバーゼルに4–1で勝利した試合で、39分間に3得点を挙げた。アーセナルはグループを首位で突破した。",
+       "On 6 December 2016 he scored three goals in 39 minutes in a 4–1 away win over Basel in the UEFA Champions League group stage, helping Arsenal win the group."
+      ]
+     ]
+    },
+    "debut": "2016年9月10日、プレミアリーグのサウサンプトン戦",
+    "first": "2016年9月20日、EFLカップ3回戦のノッティンガム・フォレスト戦（2得点）",
+    "story": [
+     [
+      "バーゼル戦での3得点",
+      "Three goals against Basel"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2016–17）",
+     "FA Cup: 2016–17"
+    ]
+   ]
   },
   "Chris Willock": {
    "nat": "イングランド",
@@ -2874,8 +4562,22 @@
    "hist": {
     "bio": "イングランドのウイング。2016年にアーセナルでプロとしてのキャリアを始めた。2016年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はクイーンズ・パーク・レンジャーズでプレーし、現在はカーディフに所属している。",
     "en": {
-     "bio": "English winger. He began his professional career at Arsenal in 2016. He played for Arsenal in 2016, making 2 appearances. After leaving Arsenal he played for Queens Park Rangers and is now with Cardiff City."
-    }
+     "bio": "English winger. He began his professional career at Arsenal in 2016. He played for Arsenal in 2016, making 2 appearances. After leaving Arsenal he played for Queens Park Rangers and is now with Cardiff City.",
+     "debut": "20 September 2016 vs Nottingham Forest, League Cup",
+     "story": [
+      [
+       "2015–16シーズン終盤、エミレーツ・スタジアムで行われたU21プレミアリーグのプレーオフ決勝でアストン・ヴィラに勝利した試合で、1得点2アシストを記録した。",
+       "At the end of the 2015–16 season he scored and provided two assists in a victory over Aston Villa in the U21 Premier League play-off final at the Emirates Stadium."
+      ]
+     ]
+    },
+    "debut": "2016年9月20日、リーグカップのノッティンガム・フォレスト戦",
+    "story": [
+     [
+      "U21プレミアリーグ昇格プレーオフ決勝",
+      "U21 Premier League play-off final"
+     ]
+    ]
    }
   },
   "Josh Dasilva": {
@@ -2916,8 +4618,10 @@
    "hist": {
     "bio": "イングランドの守備的MF。2017年にアーセナルでプロとしてのキャリアを始めた。2017〜2021年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はコヴェントリーでプレーし、現在はレクサムに所属している。",
     "en": {
-     "bio": "English defensive midfielder. He began his professional career at Arsenal in 2017. He played for Arsenal from 2017 to 2021, making 2 appearances. After leaving Arsenal he played for Coventry City and is now with Wrexham."
-    }
+     "bio": "English defensive midfielder. He began his professional career at Arsenal in 2017. He played for Arsenal from 2017 to 2021, making 2 appearances. After leaving Arsenal he played for Coventry City and is now with Wrexham.",
+     "debut": "19 October 2017 vs Red Star Belgrade, UEFA Europa League (as a substitute)"
+    },
+    "debut": "2017年10月19日、UEFAヨーロッパリーグのレッドスター・ベオグラード戦（途中出場）"
    }
   },
   "Matt Macey": {
@@ -2930,9 +4634,29 @@
    "hist": {
     "bio": "イングランドのゴールキーパー。2014年にアーセナルでプロとしてのキャリアを始めた。2017〜2021年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はルートン・タウン、ポーツマス、コルチェスター・ユナイテッドでプレーし、現在はウィコム・ワンダラーズに所属している。",
     "en": {
-     "bio": "English goalkeeper. He began his professional career at Arsenal in 2014. He played for Arsenal from 2017 to 2021, making 2 appearances. After leaving Arsenal he played for Luton Town, Portsmouth, Colchester United and is now with Wycombe Wanderers."
-    }
-   }
+     "bio": "English goalkeeper. He began his professional career at Arsenal in 2014. He played for Arsenal from 2017 to 2021, making 2 appearances. After leaving Arsenal he played for Luton Town, Portsmouth, Colchester United and is now with Wycombe Wanderers.",
+     "debut": "24 October 2017 vs Norwich City, EFL Cup fourth round",
+     "story": [
+      [
+       "2020年8月1日のチェルシーとの決勝で、アーセナルのメンバーに入っていた。これによりFAカップ優勝を手にした。",
+       "He was part of the Arsenal squad for the final against Chelsea on 1 August 2020, and won the FA Cup."
+      ]
+     ]
+    },
+    "debut": "2017年10月24日、EFLカップ4回戦のノリッジ・シティ戦",
+    "story": [
+     [
+      "2019–20シーズンのFAカップ優勝",
+      "FA Cup winner 2019–20"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "FAカップ 1回（2019–20）",
+     "FA Cup: 2019–20"
+    ]
+   ]
   },
   "Konstantinos Mavropanos": {
    "nat": "ギリシャ",
@@ -2944,8 +4668,30 @@
    "hist": {
     "bio": "ギリシャのセンターバック。PASヤニナを経て2018年にアーセナルへ加入した。2018〜2022年にアーセナルでプレーし、公式戦通算8試合に出場した。退団後はシュトゥットガルトでプレーし、現在はウェストハムに所属している。",
     "en": {
-     "bio": "Greek centre-back. He joined Arsenal in 2018 from PAS Giannina. He played for Arsenal from 2018 to 2022, making 8 appearances. After leaving Arsenal he played for VfB Stuttgart and is now with West Ham United."
-    }
+     "bio": "Greek centre-back. He joined Arsenal in 2018 from PAS Giannina. He played for Arsenal from 2018 to 2022, making 8 appearances. After leaving Arsenal he played for VfB Stuttgart and is now with West Ham United.",
+     "debut": "29 April 2018 vs Manchester United at Old Trafford, Premier League",
+     "story": [
+      [
+       "2018年シーズン終盤、ホームデビュー戦となったバーンリー戦に出場し、初のクリーンシートを記録して5–0で勝利した。この試合はアーセン・ベンゲル監督の下での最後のホームゲームだった。",
+       "He made his home debut against Burnley, keeping his first clean sheet as Arsenal won 5–0. It was the final home game under manager Arsène Wenger."
+      ],
+      [
+       "続くレスター・シティとのアウェー戦に出場したが、15分で退場となり、1年目のシーズンを終えた。",
+       "He played in the following away game against Leicester City but was sent off after 15 minutes, concluding his first season at Arsenal."
+      ]
+     ]
+    },
+    "debut": "2018年4月29日、プレミアリーグのマンチェスター・ユナイテッド戦（オールド・トラフォード）",
+    "story": [
+     [
+      "ベンゲル監督最後のホーム戦でクリーンシート",
+      "Clean sheet in Wenger's final home game"
+     ],
+     [
+      "レスター・シティ戦での退場",
+      "Sent off against Leicester City"
+     ]
+    ]
    }
   },
   "Stephan Lichtsteiner": {
@@ -2958,9 +4704,31 @@
    "hist": {
     "bio": "スイスの右サイドバック。ユヴェントスを経て2018年にアーセナルへ加入した。2018〜2019年にアーセナルでプレーし、公式戦通算23試合で1得点を挙げた。退団後はアウクスブルクでプレーし、引退後はバーゼルのヘッドコーチを務めている。",
     "en": {
-     "bio": "Swiss right-back. He joined Arsenal in 2018 from Juventus. He played for Arsenal from 2018 to 2019, making 23 appearances and scoring 1 goal. After leaving Arsenal he played for Augsburg and is now head coach at FC Basel."
-    }
-   }
+     "bio": "Swiss right-back. He joined Arsenal in 2018 from Juventus. He played for Arsenal from 2018 to 2019, making 23 appearances and scoring 1 goal. After leaving Arsenal he played for Augsburg and is now head coach at FC Basel.",
+     "debut": "12 August 2018 vs Manchester City (as a substitute, 2–0 home defeat)",
+     "first": "31 October 2018 vs Blackpool, EFL Cup fourth round",
+     "story": [
+      [
+       "2018年10月31日、2018–19シーズンのEFLカップ4回戦でブラックプールに2–1で勝利した試合の前半に得点した。これがアーセナルでの唯一のゴールとなった。",
+       "On 31 October 2018 he scored in the first half of a 2–1 home win over Blackpool in the fourth round of the 2018–19 EFL Cup. It was his only goal for Arsenal."
+      ]
+     ]
+    },
+    "debut": "2018年8月12日、マンチェスター・シティ戦（途中出場、本拠地で0–2の敗戦）",
+    "first": "2018年10月31日、EFLカップ4回戦のブラックプール戦",
+    "story": [
+     [
+      "アーセナルでの唯一のゴール",
+      "His only Arsenal goal"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "UEFAヨーロッパリーグ 準優勝（2018–19）",
+     "UEFA Europa League runner-up: 2018–19"
+    ]
+   ]
   },
   "Julio Pleguezuelo": {
    "nat": "スペイン",
@@ -2972,9 +4740,29 @@
    "hist": {
     "bio": "スペインのセンターバック。2016年にアーセナルでプロとしてのキャリアを始めた。2018年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はトゥエンテでプレーし、現在はプリマス・アーガイルに所属している。",
     "en": {
-     "bio": "Spanish centre-back. He began his professional career at Arsenal in 2016. He played for Arsenal in 2018, making 1 appearance. After leaving Arsenal he played for Twente and is now with Plymouth Argyle."
-    }
-   }
+     "bio": "Spanish centre-back. He began his professional career at Arsenal in 2016. He played for Arsenal in 2018, making 1 appearance. After leaving Arsenal he played for Twente and is now with Plymouth Argyle.",
+     "debut": "31 October 2018 vs Blackpool, EFL Cup",
+     "story": [
+      [
+       "2015–16シーズンにU21チームのキャプテンを務め、2016年のU21プレミアリーグ2プレーオフ決勝でアストン・ヴィラに3–1で勝利した。",
+       "He became captain of the under-21 side in 2015–16 and led Arsenal to a 3–1 win over Aston Villa in the 2016 U21 Premier League 2 play-off final."
+      ]
+     ]
+    },
+    "debut": "2018年10月31日、EFLカップのブラックプール戦",
+    "story": [
+     [
+      "U21のキャプテンとしてプレーオフ決勝を制覇",
+      "Captained the U21s to play-off final win"
+     ]
+    ]
+   },
+   "hon": [
+    [
+     "U21プレミアリーグ2 昇格プレーオフ（2016）",
+     "U21 Premier League 2 play-offs: 2016"
+    ]
+   ]
   },
   "Zech Medley": {
    "nat": "イングランド",
@@ -2986,8 +4774,10 @@
    "hist": {
     "bio": "イングランドのセンターバック。2018年にアーセナルでプロとしてのキャリアを始めた。2018〜2021年にアーセナルでプレーし、公式戦通算3試合に出場した。退団後はオーステンデ、フリートウッド・タウンでプレーし、現在はヨーク・シティに所属している。",
     "en": {
-     "bio": "English centre-back. He began his professional career at Arsenal in 2018. He played for Arsenal from 2018 to 2021, making 3 appearances. After leaving Arsenal he played for KV Oostende, Fleetwood Town and is now with York City."
-    }
+     "bio": "English centre-back. He began his professional career at Arsenal in 2018. He played for Arsenal from 2018 to 2021, making 3 appearances. After leaving Arsenal he played for KV Oostende, Fleetwood Town and is now with York City.",
+     "debut": "29 November 2018 vs Vorskla Poltava, UEFA Europa League (as a substitute)"
+    },
+    "debut": "2018年11月29日、UEFAヨーロッパリーグのヴォルスクラ・ポルタヴァ戦（途中出場）"
    }
   },
   "Charlie Gilmour": {
@@ -3000,8 +4790,10 @@
    "hist": {
     "bio": "スコットランドの守備的MF。2018年にアーセナルでプロとしてのキャリアを始めた。2018年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はノリッジ、セント・ジョンストン、インヴァネスでプレーし、現在はダンファームリンに所属している。",
     "en": {
-     "bio": "Scottish defensive midfielder. He began his professional career at Arsenal in 2018. He played for Arsenal in 2018, making 2 appearances. After leaving Arsenal he played for Norwich City, St Johnstone, Inverness Caledonian Thistle and is now with Dunfermline Athletic."
-    }
+     "bio": "Scottish defensive midfielder. He began his professional career at Arsenal in 2018. He played for Arsenal in 2018, making 2 appearances. After leaving Arsenal he played for Norwich City, St Johnstone, Inverness Caledonian Thistle and is now with Dunfermline Athletic.",
+     "debut": "29 November 2018, Europa League v Vorskla Poltava"
+    },
+    "debut": "2018年11月29日、ヨーロッパリーグのヴォルスクラ・ポルタヴァ戦"
    }
   },
   "Denis Suárez": {
@@ -3042,8 +4834,10 @@
    "hist": {
     "bio": "イングランドのMF。2020年にアーセナルでプロとしてのキャリアを始めた。2020〜2023年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はムラでプレーし、現在はゼンプリン・ミハロフツェに所属している。",
     "en": {
-     "bio": "English midfielder. He began his professional career at Arsenal in 2020. He played for Arsenal from 2020 to 2023, making 1 appearance. After leaving Arsenal he played for Mura and is now with Zemplín Michalovce."
-    }
+     "bio": "English midfielder. He began his professional career at Arsenal in 2020. He played for Arsenal from 2020 to 2023, making 1 appearance. After leaving Arsenal he played for Mura and is now with Zemplín Michalovce.",
+     "debut": "10 December 2020, Europa League v Dundalk"
+    },
+    "debut": "2020年12月10日、ヨーロッパリーグのダンドーク戦"
    }
   },
   "Miguel Azeez": {
@@ -3056,8 +4850,10 @@
    "hist": {
     "bio": "イングランドのMF。2020年にアーセナルでプロとしてのキャリアを始めた。2020〜2024年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はアトレティコ・バレアレス、PASヤニナ、モアカムでプレーし、現在はカーライル・ユナイテッドに所属している。",
     "en": {
-     "bio": "English midfielder. He began his professional career at Arsenal in 2020. He played for Arsenal from 2020 to 2024, making 1 appearance. After leaving Arsenal he played for Atlético Baleares, PAS Giannina, Morecambe and is now with Carlisle United."
-    }
+     "bio": "English midfielder. He began his professional career at Arsenal in 2020. He played for Arsenal from 2020 to 2024, making 1 appearance. After leaving Arsenal he played for Atlético Baleares, PAS Giannina, Morecambe and is now with Carlisle United.",
+     "debut": "10 December 2020, Europa League v Dundalk"
+    },
+    "debut": "2020年12月10日、ヨーロッパリーグのダンドーク戦"
    }
   },
   "Rúnar Alex Rúnarsson": {
@@ -3070,8 +4866,22 @@
    "hist": {
     "bio": "アイスランドのゴールキーパー。ディジョンを経て2020年にアーセナルへ加入した。2020〜2024年にアーセナルでプレーし、公式戦通算6試合に出場した。退団後、現在はコペンハーゲンに所属している。",
     "en": {
-     "bio": "Icelandic goalkeeper. He joined Arsenal in 2020 from Dijon. He played for Arsenal from 2020 to 2024, making 6 appearances. He is now with Copenhagen."
-    }
+     "bio": "Icelandic goalkeeper. He joined Arsenal in 2020 from Dijon. He played for Arsenal from 2020 to 2024, making 6 appearances. He is now with Copenhagen.",
+     "debut": "29 October 2020, Europa League v Dundalk",
+     "story": [
+      [
+       "Clean sheet on debut",
+       "He made his debut on 29 October 2020, keeping a clean sheet in a 3–0 Europa League win over Dundalk. His Premier League debut came as a substitute for Thomas Partey after Bernd Leno was sent off against Wolverhampton Wanderers on 2 February 2021."
+      ]
+     ]
+    },
+    "debut": "2020年10月29日、ヨーロッパリーグのダンドーク戦",
+    "story": [
+     [
+      "デビュー戦でクリーンシート",
+      "2020年10月29日のヨーロッパリーグ、ダンドーク戦でクラブデビューを果たし、3-0の勝利でクリーンシートを達成した。プレミアリーグ初出場は、ベルント・レノが退場した2021年2月2日のウォルヴァーハンプトン戦で、トーマス・パーティに代わって途中出場した。"
+     ]
+    ]
    }
   },
   "Folarin Balogun": {
@@ -3098,8 +4908,22 @@
    "hist": {
     "bio": "オーストラリアのゴールキーパー。2021年にブライトンから期限付き移籍でアーセナルに加入した。2021年にアーセナルでプレーし、公式戦通算3試合に出場した。退団後はAZ、ローマ、ランスでプレーし、現在はレバンテに所属している。",
     "en": {
-     "bio": "Australian goalkeeper. He joined Arsenal in 2021 from Brighton & Hove Albion on loan. He played for Arsenal in 2021, making 3 appearances. After leaving Arsenal he played for AZ, Roma, Lens and is now with Levante."
-    }
+     "bio": "Australian goalkeeper. He joined Arsenal in 2021 from Brighton & Hove Albion on loan. He played for Arsenal in 2021, making 3 appearances. After leaving Arsenal he played for AZ, Roma, Lens and is now with Levante.",
+     "debut": "6 February 2021, Premier League v Aston Villa (covering for suspended Bernd Leno)",
+     "story": [
+      [
+       "First win and clean sheet at Newcastle",
+       "He joined on loan until the end of the season on 22 January 2021. On 2 May he kept his first clean sheet, in his first win in an Arsenal shirt, a 2–0 away victory at Newcastle United."
+      ]
+     ]
+    },
+    "debut": "2021年2月6日、プレミアリーグのアストン・ヴィラ戦（出場停止のレノの代役）",
+    "story": [
+     [
+      "ニューカッスル戦でアーセナル初の無失点勝利",
+      "2021年1月22日にシーズン終了までのローンで加入した。2021年5月2日のニューカッスル・ユナイテッド戦で、アーセナルでの初勝利と初のクリーンシートを記録した。"
+     ]
+    ]
    }
   },
   "Charlie Patino": {
@@ -3182,8 +5006,22 @@
    "hist": {
     "bio": "アルバニアのディフェンダー。2024年にアーセナルでプロとしてのキャリアを始めた。2024年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後、現在はグリムズビー・タウンに所属している。",
     "en": {
-     "bio": "Albanian defender. He began his professional career at Arsenal in 2024. He played for Arsenal in 2024, making 1 appearance. He is now with Grimsby Town."
-    }
+     "bio": "Albanian defender. He began his professional career at Arsenal in 2024. He played for Arsenal in 2024, making 1 appearance. He is now with Grimsby Town.",
+     "debut": "25 September 2024, EFL Cup v Bolton Wanderers",
+     "story": [
+      [
+       "First Albanian to play for the first team",
+       "He made his senior debut on 25 September 2024 as a substitute for Riccardo Calafiori in a 5–1 EFL Cup win over Bolton Wanderers. He became the first Albanian national to represent Arsenal's first team."
+      ]
+     ]
+    },
+    "debut": "2024年9月25日、EFLカップのボルトン・ワンダラーズ戦",
+    "story": [
+     [
+      "アルバニア出身者として初のトップチーム出場",
+      "2024年9月25日、EFLカップのボルトン・ワンダラーズ戦でリッカルド・カラフィオーリに代わって途中出場し、トップチームデビューを果たした。アルバニア国籍の選手としてアーセナルのトップチームでプレーした初めての選手となった。"
+     ]
+    ]
    }
   },
   "Ayden Heaven": {
@@ -3196,8 +5034,22 @@
    "hist": {
     "bio": "イングランドのセンターバック。2024年にアーセナルでプロとしてのキャリアを始めた。2024〜2025年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後、現在はマンチェスター・ユナイテッドに所属している。",
     "en": {
-     "bio": "English centre-back. He began his professional career at Arsenal in 2024. He played for Arsenal from 2024 to 2025, making 1 appearance. He is now with Manchester United."
-    }
+     "bio": "English centre-back. He began his professional career at Arsenal in 2024. He played for Arsenal from 2024 to 2025, making 1 appearance. He is now with Manchester United.",
+     "debut": "30 October 2024, EFL Cup v Preston North End",
+     "story": [
+      [
+       "Singled out for praise by Arteta",
+       "He was heavily involved in first-team training during the 2024 summer pre-season. In August 2024 he was one of three youngsters, with Myles Lewis-Skelly and Ethan Nwaneri, individually praised by manager Mikel Arteta."
+      ]
+     ]
+    },
+    "debut": "2024年10月30日、EFLカップのプレストン・ノースエンド戦",
+    "story": [
+     [
+      "2024年夏にアルテタ監督が名指しで称賛",
+      "2024年夏のプレシーズンにトップチームの練習に積極的に参加し、2024年8月にはミケル・アルテタ監督から、マイルズ・ルイス＝スケリー、イーサン・ヌワネリとともに個別に称賛された若手3人のうちの1人となった。"
+     ]
+    ]
    }
   },
   "Nathan Butler-Oyedeji": {
@@ -3210,8 +5062,22 @@
    "hist": {
     "bio": "イングランドのストライカー。2022年にアーセナルでプロとしてのキャリアを始めた。2025年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後、現在はローザンヌ・スポルトに所属している。",
     "en": {
-     "bio": "English striker. He began his professional career at Arsenal in 2022. He played for Arsenal in 2025, making 2 appearances. He is now with Lausanne-Sport."
-    }
+     "bio": "English striker. He began his professional career at Arsenal in 2022. He played for Arsenal in 2025, making 2 appearances. He is now with Lausanne-Sport.",
+     "debut": "22 January 2025, Champions League v Dinamo Zagreb",
+     "story": [
+      [
+       "Senior debut in the Champions League",
+       "He made his senior debut on 22 January 2025, replacing Gabriel Martinelli as a late substitute in a 3–0 Champions League win over Dinamo Zagreb. His Premier League debut came on 20 April 2025 away to Ipswich Town."
+      ]
+     ]
+    },
+    "debut": "2025年1月22日、チャンピオンズリーグのディナモ・ザグレブ戦",
+    "story": [
+     [
+      "チャンピオンズリーグでトップチームデビュー",
+      "2025年1月22日のチャンピオンズリーグ、ディナモ・ザグレブ戦でガブリエウ・マルティネッリに代わって途中出場し、トップチームデビューを果たした。プレミアリーグ初出場は2025年4月20日のイプスウィッチ・タウン戦だった。"
+     ]
+    ]
    }
   },
   "Neto": {
@@ -3252,8 +5118,32 @@
    "hist": {
     "bio": "ブラジルのMF。サンパウロを経て2006年にアーセナルへ加入した。2006〜2011年にアーセナルでプレーし、公式戦通算153試合で10得点を挙げた。退団後はボタフォゴSP、スリーマ・ワンダラーズ、ブラジル・デ・ペロタスでプレーし、現役を引退した。",
     "en": {
-     "bio": "Brazilian midfielder. He joined Arsenal in 2006 from São Paulo. He played for Arsenal from 2006 to 2011, making 153 appearances and scoring 10 goals. After leaving Arsenal he played for Botafogo-SP, Sliema Wanderers, Brasil de Pelotas and retired from playing."
-    }
+     "bio": "Brazilian midfielder. He joined Arsenal in 2006 from São Paulo. He played for Arsenal from 2006 to 2011, making 153 appearances and scoring 10 goals. After leaving Arsenal he played for Botafogo-SP, Sliema Wanderers, Brasil de Pelotas and retired from playing.",
+     "debut": "24 October 2006, League Cup third round v West Bromwich Albion",
+     "first": "25 September 2007, League Cup third round v Newcastle United",
+     "story": [
+      [
+       "Long-range strike on the opening day of 2009-10",
+       "He started the 2009-10 season with a powerful strike from 25 yards past Tim Howard, as Arsenal won 6-1 at Goodison Park against Everton."
+      ],
+      [
+       "Penalty in shoot-out against Roma",
+       "On 11 March 2009, he converted his penalty to seal a 7–6 shoot-out victory over Roma in the Champions League Round of 16 second-leg match."
+      ]
+     ]
+    },
+    "debut": "2006年10月24日、リーグカップ3回戦のウェスト・ブロミッジ・アルビオン戦",
+    "first": "2007年9月25日、リーグカップ3回戦のニューカッスル・ユナイテッド戦",
+    "story": [
+     [
+      "2009-10シーズン開幕戦のミドルシュート",
+      "2009-10シーズンの開幕戦、エヴァートン戦で25ヤードの強烈なシュートを決め、アーセナルは敵地グディソン・パークで6-1と勝利した。"
+     ],
+     [
+      "チャンピオンズリーグ、ローマ戦のPK戦",
+      "2009年3月11日、チャンピオンズリーグのラウンド16第2戦のローマ戦で、PKを決めて7-6のPK戦勝利を決めた。"
+     ]
+    ]
    }
   },
   "Eduardo da Silva": {
@@ -3266,8 +5156,32 @@
    "hist": {
     "bio": "クロアチアのストライカー。ディナモ・ザグレブを経て2007年にアーセナルへ加入した。2007〜2010年にアーセナルでプレーし、公式戦通算67試合で22得点を挙げた。退団後はフラメンゴ、アトレチコ・パラナエンセ、レギア・ワルシャワでプレーし、現役を引退した。",
     "en": {
-     "bio": "Croatian striker. He joined Arsenal in 2007 from Dinamo Zagreb. He played for Arsenal from 2007 to 2010, making 67 appearances and scoring 22 goals. After leaving Arsenal he played for Flamengo, Atlético Paranaense, Legia Warsaw and retired from playing."
-    }
+     "bio": "Croatian striker. He joined Arsenal in 2007 from Dinamo Zagreb. He played for Arsenal from 2007 to 2010, making 67 appearances and scoring 22 goals. After leaving Arsenal he played for Flamengo, Atlético Paranaense, Legia Warsaw and retired from playing.",
+     "debut": "19 August 2007, Premier League v Blackburn Rovers (Premier League debut)",
+     "first": "29 August 2007, Champions League qualifier v Sparta Prague",
+     "story": [
+      [
+       "Serious leg injury in February 2008",
+       "On 23 February 2008, he suffered a broken left fibula and an open dislocation of his left ankle against Birmingham City and underwent surgery."
+      ],
+      [
+       "Simulation ban overturned on appeal",
+       "After winning a penalty against Celtic in the Champions League, he was accused of simulation and given a two-match European ban by UEFA, but the ruling was overturned on appeal."
+      ]
+     ]
+    },
+    "debut": "2007年8月19日、プレミアリーグのブラックバーン・ローヴァーズ戦（プレミアリーグデビュー）",
+    "first": "2007年8月29日、チャンピオンズリーグ予選のスパルタ・プラハ戦",
+    "story": [
+     [
+      "2008年2月の脚の重傷",
+      "2008年2月23日のバーミンガム・シティ戦で左腓骨骨折と左足首の開放脱臼の重傷を負い、病院で手術を受けた。"
+     ],
+     [
+      "チャンピオンズリーグでの「シミュレーション」処分が取り消し",
+      "チャンピオンズリーグのセルティック戦でPKを得た場面でシミュレーションを疑われ、UEFAから2試合の欧州大会出場停止処分を受けたが、アーセナルによる控訴で処分は覆された。"
+     ]
+    ]
    }
   },
   "Gervinho": {
@@ -3280,8 +5194,32 @@
    "hist": {
     "bio": "コートジボワールのフォワード。リールを経て2011年にアーセナルへ加入した。2011〜2013年にアーセナルでプレーし、公式戦通算63試合で11得点を挙げた。退団後はパルマ、トラブゾンスポル、アリスでプレーし、現役を引退した。",
     "en": {
-     "bio": "Ivorian forward. He joined Arsenal in 2011 from Lille. He played for Arsenal from 2011 to 2013, making 63 appearances and scoring 11 goals. After leaving Arsenal he played for Parma, Trabzonspor, Aris and retired from playing."
-    }
+     "bio": "Ivorian forward. He joined Arsenal in 2011 from Lille. He played for Arsenal from 2011 to 2013, making 63 appearances and scoring 11 goals. After leaving Arsenal he played for Parma, Trabzonspor, Aris and retired from playing.",
+     "debut": "Premier League v Newcastle United (date not stated)",
+     "first": "Premier League v Blackburn Rovers (4–3 loss; date not stated)",
+     "story": [
+      [
+       "Sent off on Premier League debut",
+       "He was sent off on his Premier League debut against Newcastle United, in a 0–0 draw, for slapping Joey Barton, which resulted in a three-match ban."
+      ],
+      [
+       "Double against Southampton",
+       "On 15 September, he scored a double in the 6–1 home victory over Southampton."
+      ]
+     ]
+    },
+    "debut": "プレミアリーグのニューカッスル・ユナイテッド戦（日付の記載なし）",
+    "first": "プレミアリーグのブラックバーン・ローヴァーズ戦（日付の記載なし）",
+    "story": [
+     [
+      "プレミアリーグデビュー戦で退場",
+      "ニューカッスル・ユナイテッドとの0-0の試合でプレミアリーグデビューを果たしたが、ジョーイ・バートンを平手打ちして退場となり、3試合の出場停止処分を受けた。"
+     ],
+     [
+      "サウサンプトン戦で2得点",
+      "2012-13シーズン、9月15日のホームでのサウサンプトン戦に6-1で勝利した試合で2得点を挙げた。"
+     ]
+    ]
    }
   },
   "Park Chu-young": {
@@ -3294,8 +5232,24 @@
    "hist": {
     "bio": "韓国のフォワード。モナコを経て2011年にアーセナルへ加入した。2011〜2013年にアーセナルでプレーし、公式戦通算7試合で1得点を挙げた。退団後はアル・シャバブ、FCソウル、蔚山HDでプレーし、現役を引退した。",
     "en": {
-     "bio": "South Korean forward. He joined Arsenal in 2011 from Monaco. He played for Arsenal from 2011 to 2013, making 7 appearances and scoring 1 goal. After leaving Arsenal he played for Al-Shabab, FC Seoul, Ulsan HD and retired from playing."
-    }
+     "bio": "South Korean forward. He joined Arsenal in 2011 from Monaco. He played for Arsenal from 2011 to 2013, making 7 appearances and scoring 1 goal. After leaving Arsenal he played for Al-Shabab, FC Seoul, Ulsan HD and retired from playing.",
+     "debut": "20 September 2011, League Cup v Shrewsbury Town",
+     "first": "25 October 2011, League Cup v Bolton Wanderers",
+     "story": [
+      [
+       "Winning goal against Bolton in the League Cup",
+       "On 25 October 2011, he curled Andrey Arshavin's pass into the far corner to score the winning goal in a 2–1 League Cup victory over Bolton Wanderers."
+      ]
+     ]
+    },
+    "debut": "2011年9月20日、リーグカップのシュルーズベリー・タウン戦",
+    "first": "2011年10月25日、リーグカップのボルトン・ワンダラーズ戦",
+    "story": [
+     [
+      "リーグカップのボルトン戦で決勝点",
+      "2011年10月25日のリーグカップ、ボルトン・ワンダラーズ戦で、アンドレイ・アルシャヴィンのパスをカーブをかけて遠いコーナーに決め、2-1の勝利をもたらす決勝点を挙げた。"
+     ]
+    ]
    }
   }
  },
