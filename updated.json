@@ -38,8 +38,8 @@
 "srcEn": "BBC, ESPN, 11v11.com etc. (checked in 2+ sources)"
 },
 "referee": {
-"t": "2026-12-03T07:29+09:00",
-"h": "f9f0b28aa918",
+"t": "2026-12-03T16:27+09:00",
+"h": "3831cd195dcc",
 "f": "season.json",
 "ja": "主審と直近のアーセナル戦",
 "en": "Referee & recent Arsenal matches",
@@ -56,8 +56,8 @@
 "srcEn": "fotmob, BBC, Sky Sports, ESPN etc. (listed per match)"
 },
 "injuries": {
-"t": "2026-12-01T16:06+09:00",
-"h": "202c5d01edd2",
+"t": "2026-12-03T16:27+09:00",
+"h": "82f93afecad0",
 "f": "profiles.json",
 "ja": "負傷者",
 "en": "Injuries",
