@@ -68,7 +68,7 @@ SECTIONS = [
      'アーセナル公式・premierinjuries.com・BBC・Sky Sportsなど', 'arsenal.com, premierinjuries.com, BBC, Sky Sports etc.'),
     ('players', 'profiles.json', pick('players'),
      '選手プロフィール（背番号・契約・経歴）', 'Player profiles (number, contract, history)',
-     'アーセナル公式・footballtransfers.com（契約）・最新報道', 'arsenal.com, footballtransfers.com (contracts), latest reports'),
+     'アーセナル公式・footballtransfers.com（契約）・Capology（週給の推定）・最新報道', 'arsenal.com, footballtransfers.com (contracts), Capology (wage estimates), latest reports'),
     ('birthdays', 'index.html', ('text', bday),
      '生年月日（年齢は毎日自動で計算）', 'Dates of birth (ages are calculated daily)',
      'アーセナル公式・Wikipediaなど', 'arsenal.com, Wikipedia etc.'),
