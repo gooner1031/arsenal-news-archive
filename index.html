@@ -4726,6 +4726,9 @@ Promise.all([FIRSTP,fetch('meta.json').then(r=>r.json()),fetch('season.json').th
 .pv .sqb{width:100%;background:none;border:0;border-top:1px solid var(--line);font:inherit;text-align:left;cursor:pointer}.pv .sqt{font-style:normal;font-size:calc(11.5px*var(--fz,1));color:var(--ink3);margin-left:6px;font-weight:700}
 .pv .sqd{padding:4px 0 10px 70px}.pv .sqd table{width:100%;border-collapse:collapse;font-size:calc(12.5px*var(--fz,1))}.pv .sqd th{font-size:calc(11px*var(--fz,1));color:var(--ink3);text-align:right;font-weight:700;padding:2px 0}.pv .sqd td{padding:3px 0;text-align:right;border-top:1px solid var(--line)}.pv .sqd td:first-child,.pv .sqd th:first-child{text-align:left}.pv .sqd tr.t td{font-weight:900}.pv .sqd small{color:var(--ink3)}.pv .sqd p{margin:6px 0 0;font-size:calc(12px*var(--fz,1))}.pv .sqd p.ck{color:var(--ink3)}.pv .sqd a{display:inline-block;margin-top:6px;font-weight:800;font-size:calc(12.5px*var(--fz,1))}
 .pv .sqw .sqr{border-top:1px solid var(--line)}.pv .sqw{border-top:0}
+.pv .sqmb{display:block;width:100%;margin:8px 0 0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:inherit;font-weight:800;font-size:calc(12.5px*var(--fz,1));cursor:pointer;color:inherit}
+.pv table.sqm{width:100%;border-collapse:collapse;margin-top:8px;font-size:calc(11.5px*var(--fz,1))}.pv table.sqm th{color:var(--ink3);font-weight:700;text-align:left;padding:2px 3px}.pv table.sqm td{padding:3px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}.pv table.sqm td.w{color:#0a7d33;font-weight:800}.pv table.sqm td.l{color:#c01c28;font-weight:800}.pv table.sqm td.d{color:var(--ink3);font-weight:800}
+.pv .sqml{overflow-x:auto;margin-left:-64px}.pv .sqmb{white-space:normal}.pv table.sqm th{white-space:nowrap}
 .pv .pvn{font-size:calc(12px*var(--fz,1));color:var(--ink3);line-height:1.6;margin:0;text-align:center}
 .pv .pvn b{color:var(--ink2)}
 .pv .pverr{color:var(--red-d,#9E0B22);font-weight:800}
@@ -5643,6 +5646,11 @@ function prtPill(RA,e){ const x=RA&&RA[e]; if(!x) return '';
    元データはWikipediaの各シーズンページと選手個人ページ。名前がサイト内の選手と一致すれば、その選手ページへリンクする。 */
 let SQD=null,SQP=null;
 function sqLoad(){ if(!SQP) SQP=fetch('squads.json?'+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ SQD=j; if(/^#squads/.test(location.hash)) route(); }); }
+const SQM={}; function sqmLoad(y){ return SQM[y]||(SQM[y]=fetch('squadm/'+y+'.json?'+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).catch(()=>null)); }
+function sqmHtml(D,n){ const L=D&&D.p&&D.p[n]; if(!L||!L.length) return '<p class="ck">'+SL('この選手の試合ごとの記録は見つかりませんでした。','No match-by-match record found for this player.')+'</p>';
+  const dt=d=>{ const m=/^\d{4}-(\d{2})-(\d{2})$/.exec(d); return m?(+m[1])+'/'+(+m[2]):d; };
+  return '<table class="sqm"><thead><tr><th>'+SL('節','Rd')+'</th><th>'+SL('日付','Date')+'</th><th>'+SL('相手','Opponent')+'</th><th>'+SL('結果','Result')+'</th><th></th><th>'+SL('分','Min')+'</th><th>G</th><th>A</th><th></th></tr></thead><tbody>'+L.map(x=>{ const m=D.m[x[0]], sc=m[4].split('-'), rs=+sc[0]>+sc[1]?'w':+sc[0]<+sc[1]?'l':'d';
+    return '<tr><td>'+m[0]+'</td><td>'+dt(m[1])+'</td><td>'+esc(m[2])+(m[3]==='A'?'<small>（A）</small>':'')+'</td><td class="'+rs+'">'+esc(m[4])+'</td><td>'+(x[1]?SL('先','S'):'<small>'+SL('途','Sub')+'</small>')+'</td><td>'+x[2]+'</td><td>'+(x[3]||'')+'</td><td>'+(x[4]||'')+'</td><td>'+(x[6]?'🟥':x[5]?'🟨':'')+'</td></tr>'; }).join('')+'</tbody></table>'; }
 const SQN=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ø/g,'o').replace(/ł/g,'l').replace(/đ/g,'d').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
 const SQF={ENG:'🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}',SCO:'🏴\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}',WAL:'🏴\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}',NIR:'🇬🇧',FRA:'🇫🇷',ESP:'🇪🇸',BRA:'🇧🇷',NED:'🇳🇱',ITA:'🇮🇹',GER:'🇩🇪',POR:'🇵🇹',BEL:'🇧🇪',SWE:'🇸🇪',DEN:'🇩🇰',NOR:'🇳🇴',SUI:'🇨🇭',IRL:'🇮🇪',IRE:'🇮🇪',POL:'🇵🇱',CZE:'🇨🇿',CRO:'🇭🇷',SRB:'🇷🇸',GRE:'🇬🇷',TUR:'🇹🇷',RUS:'🇷🇺',UKR:'🇺🇦',USA:'🇺🇸',MEX:'🇲🇽',ARG:'🇦🇷',URU:'🇺🇾',COL:'🇨🇴',CHI:'🇨🇱',ECU:'🇪🇨',CRC:'🇨🇷',CIV:'🇨🇮',CMR:'🇨🇲',GHA:'🇬🇭',NGR:'🇳🇬',SEN:'🇸🇳',MAR:'🇲🇦',ALG:'🇩🇿',EGY:'🇪🇬',TOG:'🇹🇬',JPN:'🇯🇵',KOR:'🇰🇷',AUT:'🇦🇹',FIN:'🇫🇮',ISL:'🇮🇸',EST:'🇪🇪',LVA:'🇱🇻',LAT:'🇱🇻',LTU:'🇱🇹',LIT:'🇱🇹',UKR_:'',BLR:'🇧🇾',BIH:'🇧🇦',SVN:'🇸🇮',SVK:'🇸🇰',HUN:'🇭🇺',ROU:'🇷🇴',ISR:'🇮🇱',ARM:'🇦🇲',GAB:'🇬🇦',COD:'🇨🇩',GAM:'🇬🇲',LBR:'🇱🇷',AUS:'🇦🇺',CAN:'🇨🇦',JAM:'🇯🇲',TRI:'🇹🇹',BOL:'🇧🇴',NZL:'🇳🇿',ALB:'🇦🇱',KOS:'🇽🇰'};
 function sqDate(t){ const m=/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})$/.exec(t||''); if(!m) return t||''; const mo='JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[2])/3+1; return SL(m[3]+'年'+mo+'月'+(+m[1])+'日',(+m[1])+' '+m[2]+' '+m[3]); }
@@ -5660,6 +5668,7 @@ function vSquads(y){
     return '<div class="sqd" hidden><table><thead><tr><th></th><th>'+SL('出場（先発＋途中）','Apps (start+sub)')+'</th><th>'+SL('得点','Goals')+'</th></tr></thead><tbody>'+tr+'<tr class="t"><td>'+SL('合計','Total')+'</td><td>'+a+(b?'<small>＋'+b+'</small>':'')+'</td><td>'+g+'</td></tr></tbody></table>'+
       (r.yc!=null||r.rc!=null?'<p>'+SL('警告 '+(r.yc||0)+'・退場 '+(r.rc||0),'Yellow '+(r.yc||0)+' · Red '+(r.rc||0))+'</p>':'')+
       (r.ck?'<p class="ck">'+SL('※元の表で大会別の合計が合っていません。数字は元の表のままです。','Note: the source table\'s totals do not add up; figures shown as in the source.')+'</p>':'')+
+      (r.st&&r.st.PL&&r.st.PL[0]+r.st.PL[1]>0?'<button type="button" class="sqmb" data-n="'+esc(r.n)+'">'+SL('📋 リーグ戦の試合ごとの記録を見る','📋 League match-by-match log')+'</button><div class="sqml" hidden></div>':'')+
       (i!=null?'<a href="#person-'+i+'">'+SL('選手ページへ →','Player page →')+'</a>':'')+'</div>'; };
   const row=r=>{ const i=idx[SQN(r.n)], nm=i!=null?META.people[i].n:r.n, sub=[];
     if(r.lk==='out') sub.push(SL('レンタル：'+r.lc+(r.ld?'（'+sqDate(r.ld)+'）':''),'Loan to '+r.lc+(r.ld?' ('+sqDate(r.ld)+')':'')));
@@ -5676,6 +5685,7 @@ function vSquads(y){
   h+='<p class="pvn">'+SL('出典：Wikipediaの各シーズンページと選手個人ページ（'+esc((SQD.asof||'').replace(/-/g,'/'))+'時点）。背番号・ポジションは分かる範囲のみ。2000年代前半はレンタルの記録が少なく、載っていない選手がいる可能性があります。<a href="#contact-squads">間違いを指摘</a>','Source: Wikipedia season and player pages. Numbers/positions only where known; loan records for the early 2000s may be incomplete.')+'</p></div>';
   V().innerHTML='<div data-noi18n>'+h+'</div>';
   document.querySelectorAll('#view .sqb').forEach(b=>b.onclick=()=>{ const d=b.nextElementSibling, o=d.hidden; d.hidden=!o; b.setAttribute('aria-expanded',o); });
+  document.querySelectorAll('#view .sqmb').forEach(b=>b.onclick=()=>{ const box=b.nextElementSibling; if(!box.hidden){ box.hidden=true; return; } box.hidden=false; if(box.dataset.on) return; box.innerHTML='<p class="ck">'+SL('読み込み中…','Loading…')+'</p>'; sqmLoad(y).then(D=>{ box.dataset.on=1; box.innerHTML=sqmHtml(D,b.dataset.n)+'<p class="ck">'+SL('リーグ戦のみ。出典：PL History Dashboard（元データはプレミアリーグ公式の選手データ）。分は交代・退場の時刻から算出（アディショナルタイムを含まない）。','League only. Source: PL History Dashboard (from the Premier League\'s player data). Minutes are computed from substitution/sending-off times (no stoppage time).')+'</p>'; }); });
   const on=document.querySelector('#sqs a.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'center',block:'nearest'}); }
 
 /* ===== 契約満了の一覧（#contracts） =====
