@@ -4723,6 +4723,9 @@ Promise.all([FIRSTP,fetch('meta.json').then(r=>r.json()),fetch('season.json').th
 .pv .pvgo.gh{background:none;border:1.5px solid var(--line);color:var(--ink)}
 .pv .sqs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:0 -2px}.pv .sqs a{flex:none;padding:6px 10px;border:1px solid var(--line);border-radius:999px;font-size:calc(12px*var(--fz,1));font-weight:800;color:inherit;text-decoration:none;background:var(--card)}.pv .sqs a.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .pv .sqr{display:grid;grid-template-columns:28px 34px minmax(0,1fr);gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}.pv .sqr .no{font-weight:900;text-align:center;color:var(--ink3)}.pv .sqr b{font-size:calc(14px*var(--fz,1))}.pv .sqr small{display:block;color:var(--ink3);font-size:calc(11.5px*var(--fz,1));line-height:1.5}.pv .sqr .pp{font-size:11px;font-weight:900;text-align:center;border-radius:6px;padding:2px 0;background:var(--line)}
+.pv .sqb{width:100%;background:none;border:0;border-top:1px solid var(--line);font:inherit;text-align:left;cursor:pointer}.pv .sqt{font-style:normal;font-size:calc(11.5px*var(--fz,1));color:var(--ink3);margin-left:6px;font-weight:700}
+.pv .sqd{padding:4px 0 10px 70px}.pv .sqd table{width:100%;border-collapse:collapse;font-size:calc(12.5px*var(--fz,1))}.pv .sqd th{font-size:calc(11px*var(--fz,1));color:var(--ink3);text-align:right;font-weight:700;padding:2px 0}.pv .sqd td{padding:3px 0;text-align:right;border-top:1px solid var(--line)}.pv .sqd td:first-child,.pv .sqd th:first-child{text-align:left}.pv .sqd tr.t td{font-weight:900}.pv .sqd small{color:var(--ink3)}.pv .sqd p{margin:6px 0 0;font-size:calc(12px*var(--fz,1))}.pv .sqd p.ck{color:var(--ink3)}.pv .sqd a{display:inline-block;margin-top:6px;font-weight:800;font-size:calc(12.5px*var(--fz,1))}
+.pv .sqw .sqr{border-top:1px solid var(--line)}.pv .sqw{border-top:0}
 .pv .pvn{font-size:calc(12px*var(--fz,1));color:var(--ink3);line-height:1.6;margin:0;text-align:center}
 .pv .pvn b{color:var(--ink2)}
 .pv .pverr{color:var(--red-d,#9E0B22);font-weight:800}
@@ -5651,17 +5654,28 @@ function vSquads(y){
   if(!Y){ V().innerHTML='<div data-noi18n>'+h+'<p class="pvn">'+SL('読み込み中…','Loading…')+'</p></div></div>'; return; }
   h+='<div class="sqs" id="sqs">'+ys.slice().reverse().map(k=>'<a href="#squads-'+k+'"'+(k===y?' class="on"':'')+'>'+lab(k)+'</a>').join('')+'</div>';
   const L=Y[y]||[], idx={}; META.people.forEach((p,i)=>{ idx[SQN(p.e)]=i; });
+  const CN={PL:['プレミアリーグ','Premier League'],FAC:['FAカップ','FA Cup'],LC:['リーグカップ','League Cup'],EU:['欧州の大会','European'],CS:['コミュニティ・シールド','Community Shield']};
+  const detail=(r,i)=>{ const o=['PL','FAC','LC','EU','CS'].filter(c=>r.st&&r.st[c]); let a=0,b=0,g=0;
+    const tr=o.map(c=>{ const v=r.st[c]; a+=v[0]; b+=v[1]; g+=v[2]; return '<tr><td>'+SL(CN[c][0],CN[c][1])+'</td><td>'+v[0]+(v[1]?'<small>＋'+v[1]+'</small>':'')+'</td><td>'+v[2]+'</td></tr>'; }).join('');
+    return '<div class="sqd" hidden><table><thead><tr><th></th><th>'+SL('出場（先発＋途中）','Apps (start+sub)')+'</th><th>'+SL('得点','Goals')+'</th></tr></thead><tbody>'+tr+'<tr class="t"><td>'+SL('合計','Total')+'</td><td>'+a+(b?'<small>＋'+b+'</small>':'')+'</td><td>'+g+'</td></tr></tbody></table>'+
+      (r.yc!=null||r.rc!=null?'<p>'+SL('警告 '+(r.yc||0)+'・退場 '+(r.rc||0),'Yellow '+(r.yc||0)+' · Red '+(r.rc||0))+'</p>':'')+
+      (r.ck?'<p class="ck">'+SL('※元の表で大会別の合計が合っていません。数字は元の表のままです。','Note: the source table\'s totals do not add up; figures shown as in the source.')+'</p>':'')+
+      (i!=null?'<a href="#person-'+i+'">'+SL('選手ページへ →','Player page →')+'</a>':'')+'</div>'; };
   const row=r=>{ const i=idx[SQN(r.n)], nm=i!=null?META.people[i].n:r.n, sub=[];
     if(r.lk==='out') sub.push(SL('レンタル：'+r.lc+(r.ld?'（'+sqDate(r.ld)+'）':''),'Loan to '+r.lc+(r.ld?' ('+sqDate(r.ld)+')':'')));
     if(r.lk==='in') sub.push(SL('レンタル加入：'+r.lc+'から','Loan from '+r.lc));
     if(r.a) sub.push(SL(sqDate(r.a)+'に加入','Joined '+sqDate(r.a)));
     if(r.l) sub.push(SL(sqDate(r.l[0])+'に'+(r.l[1]?r.l[1]+'へ':'')+'退団','Left '+sqDate(r.l[0])+(r.l[1]?' → '+r.l[1]:'')));
-    return '<'+(i!=null?'a href="#person-'+i+'"':'div')+' class="sqr"><span class="no">'+esc(r.no||'')+'</span><span class="pp">'+esc(r.p||'')+'</span><div><b>'+esc(SPEN&&i!=null?META.people[i].e:nm)+'</b> '+(SQF[r.c]||'')+(sub.length?'<small>'+esc(sub.join('｜'))+'</small>':'')+'</div></'+(i!=null?'a':'div')+'>'; };
+    const has=!!(r.st&&Object.keys(r.st).length), tot=has?Object.values(r.st).reduce((x,v)=>[x[0]+v[0]+v[1],x[1]+v[2]],[0,0]):null;
+    const body='<span class="no">'+esc(r.no||'')+'</span><span class="pp"'+(r.p?'':' style="background:none"')+'>'+esc(r.p||'')+'</span><div><b>'+esc(SPEN&&i!=null?META.people[i].e:nm)+'</b> '+(SQF[r.c]||'')+(has?'<em class="sqt">'+SL(tot[0]+'試合 '+tot[1]+'得点',tot[0]+' apps '+tot[1]+' goals')+' ▾</em>':'')+(sub.length?'<small>'+esc(sub.join('｜'))+'</small>':'')+'</div>';
+    if(has) return '<div class="sqw"><button type="button" class="sqr sqb" aria-expanded="false">'+body+'</button>'+detail(r,i)+'</div>';
+    return '<'+(i!=null?'a href="#person-'+i+'"':'div')+' class="sqr">'+body+'</'+(i!=null?'a':'div')+'>'; };
   const sec=(t,sub,g)=>g.length?'<div class="pvc"><p class="pvl">'+t+'<span>'+sub+'</span></p>'+g.map(row).join('')+'</div>':'';
   const F=L.filter(r=>r.s==='f'),Ln=L.filter(r=>r.s==='l'),Yt=L.filter(r=>r.s==='y');
   h+=sec(SL(lab(y)+' トップチーム','First team '+lab(y)),SL(F.length+'人',F.length+' players'),F)+sec(SL('レンタル移籍中','On loan'),SL(Ln.length+'人',String(Ln.length)),Ln)+sec(SL('若手・アカデミー（別枠）','Youth / academy'),SL(Yt.length+'人',String(Yt.length)),Yt);
   h+='<p class="pvn">'+SL('出典：Wikipediaの各シーズンページと選手個人ページ（'+esc((SQD.asof||'').replace(/-/g,'/'))+'時点）。背番号・ポジションは分かる範囲のみ。2000年代前半はレンタルの記録が少なく、載っていない選手がいる可能性があります。<a href="#contact-squads">間違いを指摘</a>','Source: Wikipedia season and player pages. Numbers/positions only where known; loan records for the early 2000s may be incomplete.')+'</p></div>';
   V().innerHTML='<div data-noi18n>'+h+'</div>';
+  document.querySelectorAll('#view .sqb').forEach(b=>b.onclick=()=>{ const d=b.nextElementSibling, o=d.hidden; d.hidden=!o; b.setAttribute('aria-expanded',o); });
   const on=document.querySelector('#sqs a.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'center',block:'nearest'}); }
 
 /* ===== 契約満了の一覧（#contracts） =====
