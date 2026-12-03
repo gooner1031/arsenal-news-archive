@@ -2601,7 +2601,8 @@
    3
   ],
   "p": [
-   0
+   0,
+   319
   ],
   "c": [
    19
@@ -3067,7 +3068,21 @@
   ],
   "img": [],
   "f": 89,
-  "r": 4
+  "r": 4,
+  "k": [
+   3,
+   20
+  ],
+  "p": [
+   0
+  ],
+  "c": [
+   19
+  ],
+  "so": [
+   9
+  ],
+  "rv": 1
  },
  {
   "id": "2128276999076717010",
@@ -3083,7 +3098,26 @@
    "u": "https://www.dailymail.com/sport/football/article-16338647/Brentford-Arsenal-Premier-League-Dango-Ouattara.html?banner=premier-league-2026",
    "img": "https://i.dailymail.com/1s/2026/12/02/22/112867383-0-image-a-27_1796250816366.jpg",
    "t": "Arsenal stunned by late Dango Ouattara strike in 1-1 draw at Brentford"
-  }
+  },
+  "k": [
+   20,
+   2,
+   3
+  ],
+  "p": [
+   0,
+   16,
+   4,
+   5
+  ],
+  "c": [
+   19
+  ],
+  "so": [
+   3,
+   29
+  ],
+  "rv": 1
  },
  {
   "id": "2128277973363216760",
@@ -3099,7 +3133,21 @@
    "u": "https://www.arsenal.com/news/odegaard-reflects-on-frustrating-night-at-brentford-aRdEO3b8yMzB",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/eebe201a79ac-arsenals-norwegian-midfielder-martin-odegaard-runs-with-the-ball-during-the-eng.jpeg",
    "t": "Odegaard reflects on frustrating night at Brentford"
-  }
+  },
+  "k": [
+   3,
+   20
+  ],
+  "p": [
+   4
+  ],
+  "c": [
+   19
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2128278704795291671",
@@ -3118,7 +3166,23 @@
    "u": "https://www.arsenal.com/news/arteta-on-two-lost-points-against-brentford-abgXW9v9zrgP",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/3440f12836eb-brentford-england-mikel-arteta-manager-of-arsenal-looks-on-from-the-stands-as-h.jpeg",
    "t": "Arteta on two lost points against Brentford"
-  }
+  },
+  "k": [
+   3,
+   20,
+   22
+  ],
+  "p": [
+   0,
+   5
+  ],
+  "c": [
+   19
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2128280992725258733",
@@ -3134,7 +3198,26 @@
    "u": "https://www.theguardian.com/football/2026/dec/02/brentford-v-arsenal-premier-league-match-report",
    "img": "https://i.guim.co.uk/img/media/17928f3aa8aa7684bc5a9ac68d7ff45665ae6aec/319_0_3542_2833/master/3542.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=43fdfea16332ef5d06bd75cf8ff0480f",
    "t": "Dango Ouattara’s late Brentford leveller stuns Arsenal and angers Mikel Arteta"
-  }
+  },
+  "k": [
+   20,
+   2,
+   3
+  ],
+  "p": [
+   0,
+   6,
+   5,
+   16,
+   319
+  ],
+  "c": [
+   19
+  ],
+  "so": [
+   18
+  ],
+  "rv": 1
  },
  {
   "id": "2128282463231410198",
@@ -3146,7 +3229,24 @@
   "img": [],
   "f": 19,
   "r": 0,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   20,
+   2
+  ],
+  "p": [
+   0,
+   17,
+   6,
+   5
+  ],
+  "c": [
+   19
+  ],
+  "so": [
+   24
+  ],
+  "rv": 1
  },
  {
   "id": "2128307457986552083",
@@ -3186,6 +3286,27 @@
    "u": "https://www.cbssports.com/soccer/news/arsenals-elite-defense-is-showing-cracks-brentford/",
    "img": "https://sportshub.cbsistatic.com/i/r/2026/12/03/57f5e5b1-5577-43c0-aa69-3226737742b8/thumbnail/1200x675/6483741be7f43d6dd840251690931dc2/arsenal.jpg",
    "t": "Arsenal's elite defense is showing cracks, and it's costing them while the attack misfires"
-  }
+  },
+  "k": [
+   4,
+   10,
+   15
+  ],
+  "p": [
+   5,
+   2,
+   37,
+   17,
+   6,
+   16
+  ],
+  "c": [
+   19
+  ],
+  "so": [
+   53,
+   40
+  ],
+  "rv": 1
  }
 ]
