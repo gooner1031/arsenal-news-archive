@@ -4734,6 +4734,11 @@ Promise.all([FIRSTP,fetch('meta.json').then(r=>r.json()),fetch('season.json').th
 :root[data-theme=dark] .pv .plt,:root[data-theme=dark] .pv .pltb{--c0:#338CED;--c1:#E76624;--c2:#00A888;--c3:#9887EF;--s0:#1757AC;--s1:#2370CD;--s2:#338CED;--s3:#6AABF1;--s4:#9DC8F7;--s5:#CCE3FD;--tc:#0B0B0B;--tsa:#fff;--tsb:#0B0B0B}
 .pv .pltb{--c0:#1F6FD0;--c1:#C2540A;--c2:#0A8F78;--c3:#6A4CE2;--s0:#84B9F3;--s1:#519CED;--s2:#257DE0;--s3:#1B64BE;--s4:#0F4A96;--s5:#0E3D7E}
 .pv .plc .pvl{margin:10px 0 6px}.pv .plc .pvl:first-child{margin-top:0}
+.pv .plax{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:end}
+.pv .plax label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:calc(12px*var(--fz,1));font-weight:900}
+.pv .plax select{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:calc(14px*var(--fz,1));font-weight:800}
+.pv .plax button{min-width:44px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper2);color:var(--ink);font-size:18px;font-weight:800;cursor:pointer}
+.pv .plt .plw{color:var(--ink2);font-weight:800}
 .pv .plt svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;overflow:visible}
 .pv .plt .g{stroke:var(--line);stroke-width:1}.pv .plt .ax{stroke:var(--ink3);stroke-width:1}
 .pv .plt text{font-size:10px;fill:var(--ink3);font-weight:700}.pv .plt text.at{fill:var(--ink2);font-size:10.5px;font-weight:800}
@@ -5484,70 +5489,105 @@ function vContracts(){
   document.querySelectorAll('#cny button').forEach(c=>c.onclick=()=>{ CNY=c.dataset.v; const y=scrollY; vContracts(); scrollTo(0,y); }); }
 
 /* ===== スカッドのグラフ（#plot） =====
-   トップチームの選手を点で並べる散布図。横軸・縦軸（年齢／契約満了／週給／市場価値／ポジション）と色分け（ポジション／契約満了の年／なし）を選べる。
-   値は profiles.json（contract・wage・mv）と BDAY・meta.json の pos。週給は Capology の推定値を手で写したもの（README「選手の週給」）。
-   点の中の数字は背番号。値の無い選手（契約満了が未確認など）は点を出さず、下の表に「—」で出す。色は .plt の CSS 変数（ライト／ダークで別の段）。 */
+   トップチームの選手を点で並べる散布図。横軸・縦軸は PLTD の項目から自由に選び、色分け（ポジション／契約満了の年／利き足／なし）も選べる。
+   値は profiles.json（contract・wage・mv・ht・ft・join）、BDAY、meta.json の pos、今季の試合データ（calcStats）、みんなの採点（prtMap）、careerstats.json（アーセナル通算）。
+   週給は Capology の推定値を手で写したもの（README「選手の週給」）。点の中の数字は背番号。値の無い選手は点を出さず、図の下に名前を出し、表では「—」。
+   項目を足すとき：PLTD に {n:[日本語,English], g:グループ, z:0から始めるか, disc:飛び飛びの値か, tk:目盛りの書き方, f:値の書き方, nt:注記} を足し、pltRows() の v に値を入れる。 */
 let PLT={x:'age',y:'wage',c:'pos',sel:null};
-const PLTD={age:['年齢','Age'],con:['契約満了','Contract end'],wage:['週給（推定）','Weekly wage (est.)'],mv:['市場価値','Market value'],pos:['ポジション','Position']};
-const PLTP=['GK','DF','MF','FW'];
-function pltRows(){ const P=(PROF&&PROF.players)||{}, R=[], t=JST();
-  META.people.forEach((x,i)=>{ if(x.g!=='アーセナル選手') return; const pr=P[x.e]; if(!pr) return; const b=BDAY[x.e], c=conLeft(pr.contract), pi=PLTP.indexOf(x.pos);
+const PLTP=['GK','DF','MF','FW'], PLTF=['R','L','B'];
+const PLTG=[['プロフィール','Profile'],['契約・お金','Contract & money'],['今季の成績','This season'],['アーセナル通算','Arsenal career']];
+const pltInt=v=>Math.round(v).toLocaleString('en-US');
+const PLTD={
+  age:{n:['年齢','Age'],g:0,f:r=>SL(Math.floor(r.v.age)+'歳',String(Math.floor(r.v.age)))},
+  pos:{n:['ポジション','Position'],g:0,disc:1,f:r=>r.x.pos},
+  ht:{n:['身長','Height'],g:0,int:1,f:r=>r.v.ht+'cm',nt:()=>SL('身長はプレミアリーグ公式の選手データから。','Heights are from official Premier League player data.')},
+  join:{n:['加入年','Year joined'],g:0,yr:1,int:1,f:r=>SL(r.v.join+'年',String(r.v.join)),nt:()=>SL('加入年はトップチームに移籍で加入した年。アカデミー出身の選手には値がありません。','Year joined is the year of the transfer to the first team; academy graduates have no value.')},
+  con:{n:['契約満了','Contract end'],g:1,disc:1,f:r=>SL(r.c.y+'年'+r.c.mo+'月',MON3[r.c.mo-1]+' '+r.c.y)},
+  wage:{n:['週給（推定）','Weekly wage (est.)'],g:1,z:1,tk:v=>wgK(v),f:r=>wgGbp(r.v.wage)},
+  mv:{n:['市場価値','Market value'],g:1,z:1,tk:v=>'€'+v+'m',f:r=>mvEur(r.v.mv)},
+  ap:{n:['出場','Appearances'],g:2,z:1,int:1},st:{n:['先発','Starts'],g:2,z:1,int:1},
+  mn:{n:['出場時間','Minutes'],g:2,z:1,tk:pltInt,f:r=>SL(pltInt(r.v.mn)+'分',pltInt(r.v.mn)+' min')},
+  gl:{n:['ゴール','Goals'],g:2,z:1,int:1},as:{n:['アシスト','Assists'],g:2,z:1,int:1},ga:{n:['G+A','G+A'],g:2,z:1,int:1},
+  rt:{n:['みんなの採点','Fan rating'],g:2,f:r=>r.v.rt.toFixed(2),nt:()=>SL('みんなの採点は、このサイトの採点（1〜10点）の今季平均。採点のある選手だけに値があります。','Fan rating is this site’s season average (1–10); only players with ratings have a value.')},
+  aap:{n:['通算出場','Arsenal apps'],g:3,z:1,int:1},aag:{n:['通算ゴール','Arsenal goals'],g:3,z:1,int:1} };
+const pltN=k=>SL(PLTD[k].n[0],PLTD[k].n[1]);
+const pltNG=k=>(PLTD[k].g>=2?SL(PLTG[PLTD[k].g][0]+'：',PLTG[PLTD[k].g][1]+': '):'')+pltN(k);
+/* 今季の試合データ・みんなの採点・通算成績は、その項目を選んだときだけ読む（need＝いま使っている項目）。読み込み前は値なしで描き、届いたら描き直す */
+function pltRows(need,re){ const P=(PROF&&PROF.players)||{}, R=[], t=JST(), has=g=>need.some(k=>PLTD[k].g===g);
+  const ys=has(2)?statSeasons():[], CS=ys.length?calcStats(ys[0]):null, ST={}; if(CS) CS.rows.forEach(x=>{ ST[x.e]=x; });
+  const RA=need.includes('rt')?prtMap(re):null; if(has(3)&&!CAR) CARP.then(j=>{ if(j) re(); });
+  META.people.forEach((x,i)=>{ if(x.g!=='アーセナル選手') return; const pr=P[x.e]; if(!pr) return; const b=BDAY[x.e], c=conLeft(pr.contract), pi=PLTP.indexOf(x.pos), jy=/^(\d{4})\b/.exec(pr.join||''), s=ST[x.e], ra=RA&&RA[x.e], cr=CAR?crRows(x.e).filter(r=>r.club==='Arsenal'):null;
     let age=null; if(b){ const [y,m,d]=b.split('-').map(Number); age=(Date.UTC(t.y,t.m-1,t.d)-Date.UTC(y,m-1,d))/(365.25*864e5); }
-    R.push({i,x,pr,c,no:pr.no||'',nm:SPEN?x.e:x.n,v:{age,con:c?c.y+(c.mo-6)/12:null,wage:pr.wage&&+pr.wage.gbp>0?+pr.wage.gbp:null,mv:pr.mv&&+pr.mv.eur>0?+pr.mv.eur:null,pos:pi>=0?pi:null}}); });
-  return R; }
-function pltFmt(k,r){ if(r.v[k]==null) return '—';
-  return k==='age'?SL(Math.floor(r.v.age)+'歳',String(Math.floor(r.v.age))):k==='con'?SL(r.c.y+'年'+r.c.mo+'月',MON3[r.c.mo-1]+' '+r.c.y):k==='wage'?wgGbp(r.v.wage):k==='mv'?mvEur(r.v.mv):r.x.pos; }
-/* 軸の範囲と目盛り。con・pos は飛び飛びの値なので両端に半目盛りの余白を取り、重なる点はその軸の方向にずらす（disc） */
-function pltAxis(k,vals){ const mn=Math.min(...vals), mx=Math.max(...vals);
+    const v={age,pos:pi>=0?pi:null,ht:+pr.ht>0?+pr.ht:null,join:jy?+jy[1]:null,con:c?c.y+(c.mo-6)/12:null,wage:pr.wage&&+pr.wage.gbp>0?+pr.wage.gbp:null,mv:pr.mv&&+pr.mv.eur>0?+pr.mv.eur:null,
+      rt:ra&&ra.avg!=null?+ra.avg:null,aap:cr&&cr.length?cr.reduce((n,r)=>n+r.tot[0],0):null,aag:cr&&cr.length?cr.reduce((n,r)=>n+r.tot[1],0):null};
+    if(CS){ v.ap=s?s.ap:0; v.st=s?s.st:0; v.mn=s?s.mn:0; v.gl=s?s.g:0; v.as=s?s.a:0; v.ga=s?s.g+s.a:0; }
+    R.push({i,x,pr,c,no:pr.no||'',nm:SPEN?x.e:x.n,v}); });
+  R.sea=ys.length?ys[0]:null; R.n=CS?CS.n:0; return R; }
+function pltFmt(k,r){ if(r.v[k]==null) return '—'; return PLTD[k].f?PLTD[k].f(r):pltInt(r.v[k]); }
+/* 軸の範囲と目盛り。con・pos は飛び飛びの値なので両端に半目盛りの余白を取り、重なる点はその軸の方向にずらす（disc）。ほかは 1・2・5 の刻みで5本前後 */
+function pltAxis(k,vals){ const d=PLTD[k], mn=Math.min(...vals), mx=Math.max(...vals);
   if(k==='pos') return {lo:-.5,hi:3.5,disc:1,ticks:PLTP.map((p,j)=>[j,p])};
   if(k==='con'){ const a=Math.floor(mn+.5), b=Math.max(a,Math.floor(mx+.5)), T=[]; for(let y=a;y<=b;y++) T.push([y,String(y)]); return {lo:a-.5,hi:b+.5,disc:1,ticks:T}; }
-  let st, lo=0; if(k==='age'){ st=mx-mn>14?5:2; lo=Math.floor((mn-.5)/st)*st; } else st=(k==='wage'?[25e3,5e4,1e5,2e5,5e5]:[5,10,20,25,50,100]).find(s=>mx/s<=5.01)||mx;
-  const hi=Math.max(lo+st,Math.ceil((k==='age'?mx+.5:mx)/st)*st), T=[]; for(let v=lo;v<=hi+1e-9;v+=st) T.push([v,k==='age'?String(v):k==='wage'?wgK(v):'€'+v+'m']);
-  return {lo,hi,disc:0,ticks:T}; }
-function pltSvg(R){ const kx=PLT.x, ky=PLT.y, D=R.filter(r=>r.v[kx]!=null&&r.v[ky]!=null); if(!D.length) return ['',D];
-  const W=360,H=330,L=46,Rt=14,T=24,B=36, ax=pltAxis(kx,D.map(r=>r.v[kx])), ay=pltAxis(ky,D.map(r=>r.v[ky]));
+  const base=d.z?0:mn, span=Math.max(mx-base,k==='rt'?1:2), p=Math.pow(10,Math.floor(Math.log10(span/5))), st=Math.max(k==='rt'?.5:1,[1,2,5,10].map(m=>m*p).find(s=>span/s<=5.01)||10*p);
+  const lo=d.z?0:Math.floor((mn-st*.15)/st)*st, hi=Math.max(lo+st,Math.ceil((mx+(d.z?0:st*.15))/st)*st), T=[], tk=d.tk||(v=>d.yr?String(v):pltInt(v)===String(v)?String(v):(+v.toFixed(1)).toLocaleString('en-US'));
+  for(let v=lo;v<=hi+st*1e-6;v+=st) T.push([v,tk(+v.toFixed(6))]);
+  return {lo,hi,disc:0,int:d.int?1:0,ticks:T}; }
+function pltSvg(R,ys){ const kx=PLT.x, ky=PLT.y, D=R.filter(r=>r.v[kx]!=null&&r.v[ky]!=null); if(!D.length) return ['',D];
+  const W=360,H=334,L=46,Rt=14,T=24,B=40, ax=pltAxis(kx,D.map(r=>r.v[kx])), ay=pltAxis(ky,D.map(r=>r.v[ky]));
   const X=v=>L+(v-ax.lo)/(ax.hi-ax.lo)*(W-L-Rt), Y=v=>H-B-(v-ay.lo)/(ay.hi-ay.lo)*(H-T-B);
   let g='';
   ay.ticks.forEach(([v,l])=>{ const y=Y(v).toFixed(1); g+=(ay.disc?'':'<line class="g" x1="'+L+'" x2="'+(W-Rt)+'" y1="'+y+'" y2="'+y+'"/>')+'<text x="'+(L-6)+'" y="'+y+'" text-anchor="end" dominant-baseline="middle">'+esc(l)+'</text>'; });
-  ax.ticks.forEach(([v,l])=>{ const x=X(v).toFixed(1); g+=(ax.disc?'':'<line class="g" x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(H-B)+'"/>')+'<text x="'+x+'" y="'+(H-B+14)+'" text-anchor="middle">'+esc(l)+'</text>'; });
+  ax.ticks.forEach(([v,l])=>{ const x=X(v).toFixed(1); g+=(ax.disc?'':'<line class="g" x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(H-B)+'"/>')+'<text x="'+x+'" y="'+(H-B+18)+'" text-anchor="middle">'+esc(l)+'</text>'; });
   if(ax.disc) for(let j=1;j<ax.ticks.length;j++){ const x=X(ax.ticks[j][0]-.5).toFixed(1); g+='<line class="g" x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(H-B)+'"/>'; }
   if(ay.disc) for(let j=1;j<ay.ticks.length;j++){ const y=Y(ay.ticks[j][0]-.5).toFixed(1); g+='<line class="g" x1="'+L+'" x2="'+(W-Rt)+'" y1="'+y+'" y2="'+y+'"/>'; }
   g+='<line class="ax" x1="'+L+'" x2="'+(W-Rt)+'" y1="'+(H-B)+'" y2="'+(H-B)+'"/><line class="ax" x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(H-B)+'"/>'+
-    '<text class="at" x="4" y="11">↑ '+esc(SL(PLTD[ky][0],PLTD[ky][1]))+'</text><text class="at" x="'+(W-Rt)+'" y="'+(H-5)+'" text-anchor="end">'+esc(SL(PLTD[kx][0],PLTD[kx][1]))+' →</text>';
-  /* 重なりをずらす：飛び飛びの軸があるときだけ、その軸の方向へ（両方とも飛び飛びなら段も変える）。連続の軸どうしは位置を動かさない */
-  const S=19, cand=[[0,0]], dx=ax.disc||!ay.disc, both=ax.disc&&ay.disc, bw=dx?(W-L-Rt)/(ax.hi-ax.lo):(H-T-B)/(ay.hi-ay.lo), st=Math.max(4,Math.min(S*.6,(bw/2-10)/3));
-  if(ax.disc||ay.disc){ (both?[0,1,-1]:[0]).forEach(r=>{ for(let k=(r?0:1);k<=3;k++) (k?[k,-k]:[0]).forEach(s=>cand.push(dx?[s*st,r*S*.9]:[r*S*.9,s*st])); }); }
+    '<text class="at" x="4" y="11">↑ '+esc(pltNG(ky))+'</text><text class="at" x="'+(W-Rt)+'" y="'+(H-5)+'" text-anchor="end">'+esc(pltNG(kx))+' →</text>';
+  /* 重なりをずらす：飛び飛びの軸（契約満了・ポジション）か整数の軸（ゴール・加入年など）があるときだけ、その軸の方向へ1目盛りの幅の中で。両方ともそうなら上にも段を足す。年齢・週給のような連続の軸は位置を動かさない */
+  const S=19, cand=[[0,0]], sx=ax.disc||ax.int, sy=ay.disc||ay.int, dx=ax.disc||(!ay.disc&&(ax.int||!ay.int)), both=sx&&sy, ux=(W-L-Rt)/(ax.hi-ax.lo), uy=(H-T-B)/(ay.hi-ay.lo), bw=dx?ux:uy, st=Math.min(S*.6,Math.max(0,bw/2-(ax.disc||ay.disc?10:1))/3), rh=Math.min(S*.9,(dx?uy:ux)*.4);
+  if((sx||sy)&&st>=1.5){ (both&&rh>=6?[0,1,2]:[0]).forEach(r=>{ for(let k=(r?0:1);k<=3;k++) (k?[k,-k]:[0]).forEach(s=>cand.push(dx?[s*st,-r*rh]:[r*rh,s*st])); }); }
   const done=[]; D.slice().sort((a,b)=>(b.v[ky]-a.v[ky])||(a.v[kx]-b.v[kx])||((+a.no||99)-(+b.no||99))).forEach(r=>{ const x0=X(r.v[kx]), y0=Y(r.v[ky]); let p=null;
     let best=-1; for(const c of cand){ const x=x0+c[0], y=y0+c[1], d=done.reduce((m,q)=>Math.min(m,Math.hypot(q.x-x,q.y-y)),1e9); if(d>=S-1){ p={x,y}; break; } if(d>best){ best=d; p={x,y}; } } p.r=r; done.push(p); });
-  const ys=[...new Set(R.filter(r=>r.c).map(r=>r.c.y))].sort();
-  done.sort((a,b)=>(a.r.i===PLT.sel)-(b.r.i===PLT.sel)).forEach(p=>{ const r=p.r, on=r.i===PLT.sel, lab=r.nm+SL('：','： ')+SL(PLTD[kx][0],PLTD[kx][1])+' '+pltFmt(kx,r)+SL('、',', ')+SL(PLTD[ky][0],PLTD[ky][1])+' '+pltFmt(ky,r);
+  done.sort((a,b)=>(a.r.i===PLT.sel)-(b.r.i===PLT.sel)).forEach(p=>{ const r=p.r, on=r.i===PLT.sel, lab=r.nm+SL('：','： ')+pltN(kx)+' '+pltFmt(kx,r)+SL('、',', ')+pltN(ky)+' '+pltFmt(ky,r);
     g+='<g class="pt '+pltCls(r,ys)+(on?' on':'')+'" data-i="'+r.i+'" tabindex="0" role="button" aria-pressed="'+on+'" aria-label="'+esc(lab)+'"><title>'+esc(lab)+'</title><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="14" fill="transparent"/><circle class="d" cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="9"/><text x="'+p.x.toFixed(1)+'" y="'+(p.y+.5).toFixed(1)+'" text-anchor="middle" dominant-baseline="central">'+esc(r.no)+'</text></g>'; });
   return ['<svg viewBox="0 0 '+W+' '+H+'" role="group" aria-label="'+esc(SL('選手の散布図（値は下の表にもあります）','Scatter plot of players (values are also in the table below)'))+'">'+g+'</svg>',D]; }
-/* 色の段：ポジション＝kc0〜3、契約満了の年＝ks0〜5（年の数に合わせて等間隔に取る）、なし＝kn */
-function pltCls(r,ys){ if(PLT.c==='pos') return r.v.pos!=null?'kc'+r.v.pos:'kn'; if(PLT.c==='con'){ const j=r.c?ys.indexOf(r.c.y):-1, n=ys.length; return j<0?'kn':'ks'+(n<2?3:n>6?Math.min(5,j):Math.round(j*5/(n-1))); } return 'kn'; }
-function vPlot(){ const R=pltRows(), kx=PLT.x, ky=PLT.y, ws=(PROF&&PROF.wageSrc)||{}, wd=/^(\d{4})-(\d{2})-(\d{2})/.exec(ws.asof||''), ys=[...new Set(R.filter(r=>r.c).map(r=>r.c.y))].sort();
-  const [svgH,D]=pltSvg(R), out=R.filter(r=>!D.includes(r));
+/* 色の段：ポジション・利き足＝kc0〜3、契約満了の年＝ks0〜5（年の数に合わせて等間隔に取る）、なし・値なし＝kn */
+function pltCls(r,ys){ if(PLT.c==='pos') return r.v.pos!=null?'kc'+r.v.pos:'kn'; if(PLT.c==='ft'){ const j=PLTF.indexOf(r.pr.ft); return j<0?'kn':'kc'+j; }
+  if(PLT.c==='con'){ const j=r.c?ys.indexOf(r.c.y):-1, n=ys.length; return j<0?'kn':'ks'+(n<2?3:n>6?Math.min(5,j):Math.round(j*5/(n-1))); } return 'kn'; }
+function vPlot(){ if(!PLTD[PLT.x]) PLT.x='age'; if(!PLTD[PLT.y]||PLT.y===PLT.x) PLT.y=PLT.x==='wage'?'age':'wage';
+  const kx=PLT.x, ky=PLT.y, H0=location.hash, re=()=>{ if(location.hash!==H0) return; const y=scrollY; vPlot(); scrollTo(0,y); }, R=pltRows([kx,ky],re);
+  const ws=(PROF&&PROF.wageSrc)||{}, wd=/^(\d{4})-(\d{2})-(\d{2})/.exec(ws.asof||''), ys=[...new Set(R.filter(r=>r.c).map(r=>r.c.y))].sort();
+  const [svgH,D]=pltSvg(R,ys), out=R.filter(r=>!D.includes(r));
+  const sel=(id,cur)=>'<select id="'+id+'" aria-label="'+esc(SL(id==='plx'?'横軸':'縦軸',id==='plx'?'X axis':'Y axis'))+'">'+PLTG.map((G,gi)=>'<optgroup label="'+esc(SL(G[0],G[1]))+'">'+Object.keys(PLTD).filter(k=>PLTD[k].g===gi).map(k=>'<option value="'+k+'"'+(k===cur?' selected':'')+'>'+esc(pltN(k))+'</option>').join('')+'</optgroup>').join('')+'</select>';
   const chips=(id,cur,opts)=>'<div class="pvchips" id="'+id+'">'+opts.map(([k,l])=>'<button type="button" class="pvchip" aria-pressed="'+(k===cur)+'" data-v="'+k+'">'+l+'</button>').join('')+'</div>';
-  const dims=Object.keys(PLTD).map(k=>[k,SL(PLTD[k][0],PLTD[k][1])]);
-  let h='<div class="dhead"><div class="grp">SQUAD CHART</div><h1>'+SL('スカッドのグラフ','Squad chart')+'</h1><div class="al">'+SL('トップチーム'+R.length+'人｜週給・契約満了・年齢・ポジション','First team: '+R.length+' players · wages, contracts, ages, positions')+'</div></div><div class="pv">';
-  h+='<div class="pvc plc"><p class="pvl">'+SL('横軸','X axis')+'</p>'+chips('plx',kx,dims)+'<p class="pvl">'+SL('縦軸','Y axis')+'</p>'+chips('ply',ky,dims)+'<p class="pvl">'+SL('色分け','Colour')+'</p>'+chips('plc',PLT.c,[['pos',SL('ポジション','Position')],['con',SL('契約満了の年','Contract end year')],['none',SL('なし','None')]])+'</div>';
+  let h='<div class="dhead"><div class="grp">SQUAD CHART</div><h1>'+SL('スカッドのグラフ','Squad chart')+'</h1><div class="al">'+SL('トップチーム'+R.length+'人｜横軸・縦軸を自由に選べます','First team: '+R.length+' players · pick any two measures')+'</div></div><div class="pv">';
+  h+='<div class="pvc plc"><div class="plax"><label><span>'+SL('横軸 →','X axis →')+'</span>'+sel('plx',kx)+'</label><button type="button" id="plsw" aria-label="'+esc(SL('横軸と縦軸を入れ替える','Swap axes'))+'" title="'+esc(SL('横軸と縦軸を入れ替える','Swap axes'))+'">⇄</button><label><span>'+SL('縦軸 ↑','Y axis ↑')+'</span>'+sel('ply',ky)+'</label></div>'+
+    '<p class="pvl">'+SL('色分け','Colour')+'</p>'+chips('plc',PLT.c,[['pos',SL('ポジション','Position')],['con',SL('契約満了の年','Contract end year')],['ft',SL('利き足','Preferred foot')],['none',SL('なし','None')]])+
+    '<p class="pvl">'+SL('よく見る組み合わせ','Quick picks')+'</p><div class="pvchips" id="plq">'+[['age','wage','年齢×週給','Age × wage'],['con','wage','契約満了×週給','Contract × wage'],['wage','ga','週給×G+A','Wage × G+A'],['age','mn','年齢×出場時間','Age × minutes'],['mv','wage','市場価値×週給','Value × wage'],['con','age','契約満了×年齢','Contract × age']].map(q=>'<button type="button" class="pvchip" aria-pressed="'+(q[0]===kx&&q[1]===ky)+'" data-x="'+q[0]+'" data-y="'+q[1]+'">'+SL(q[2],q[3])+'</button>').join('')+'</div></div>';
   let lg=''; if(PLT.c==='pos') lg=PLTP.map((p,j)=>'<span><i class="kc'+j+'"></i>'+p+' <small>'+R.filter(r=>r.v.pos===j).length+'</small></span>').join('');
+  else if(PLT.c==='ft') lg=PLTF.map((f,j)=>[f,j,R.filter(r=>r.pr.ft===f).length]).filter(a=>a[2]).map(a=>'<span><i class="kc'+a[1]+'"></i>'+SL(a[0]==='B'?'両利き':FOOTJ[a[0]][0]+'利き',FOOTJ[a[0]][1]+'-footed')+' <small>'+a[2]+'</small></span>').join('');
   else if(PLT.c==='con') lg=ys.map(y=>'<span><i class="'+pltCls({c:{y}},ys)+'"></i>'+y+SL('年','')+'</span>').join('')+(R.some(r=>!r.c)?'<span><i class="kn"></i>'+SL('未確認','Unconfirmed')+'</span>':'');
-  const s=R.find(r=>r.i===PLT.sel);
-  h+='<div class="pvc plt"><p class="pvl">'+SL(PLTD[kx][0]+' × '+PLTD[ky][0],PLTD[kx][1]+' × '+PLTD[ky][1])+'<span>'+SL('点の数字＝背番号','Number in dot = shirt number')+'</span></p>'+(svgH||'<p class="pvn">'+SL('この組み合わせで出せる選手がいません。','No players have both values.')+'</p>')+(lg?'<div class="pllg">'+lg+'</div>':'')+
-    (s?'<div class="plsel"><b>'+(s.no?'<i>'+esc(s.no)+'</i>':'')+esc(s.nm)+'</b><small>'+['pos','age','con','wage','mv'].filter(k=>s.v[k]!=null).map(k=>(k==='pos'||k==='age'?'':SL(PLTD[k][0],PLTD[k][1])+' ')+pltFmt(k,s)).join(SL('｜',' · '))+'</small><a href="#person-'+s.i+'">'+SL('選手ページを見る →','Player page →')+'</a></div>':'<p class="pvn">'+SL('点をタップすると、その選手の詳細が出ます。','Tap a dot to see that player.')+'</p>')+
+  const s=R.find(r=>r.i===PLT.sel), info=[...new Set(['pos','age','con','wage','mv',kx,ky])];
+  const part=[kx,ky].filter(k=>R.some(r=>r.v[k]==null)&&R.some(r=>r.v[k]!=null)).map(k=>SL('「'+pltN(k)+'」は'+R.length+'人中'+R.filter(r=>r.v[k]!=null).length+'人分だけ','“'+pltN(k)+'” is available for '+R.filter(r=>r.v[k]!=null).length+' of '+R.length+' players'));
+  h+='<div class="pvc plt"><p class="pvl">'+esc(pltNG(kx)+' × '+pltNG(ky))+'<span>'+SL('点の数字＝背番号','Number in dot = shirt number')+'</span></p>'+(svgH||'<p class="pvn">'+SL('この組み合わせで出せる選手がいません（データを読み込み中か、値がありません）。','No players to plot for this pair (still loading, or no values).')+'</p>')+(lg?'<div class="pllg">'+lg+'</div>':'')+
+    (s?'<div class="plsel"><b>'+(s.no?'<i>'+esc(s.no)+'</i>':'')+esc(s.nm)+'</b><small>'+info.filter(k=>s.v[k]!=null).map(k=>(k==='pos'||k==='age'?'':pltN(k)+' ')+pltFmt(k,s)).join(SL('｜',' · '))+'</small><a href="#person-'+s.i+'">'+SL('選手ページを見る →','Player page →')+'</a></div>':'<p class="pvn">'+SL('点をタップすると、その選手の詳細が出ます。','Tap a dot to see that player.')+'</p>')+
+    (part.length&&svgH?'<p class="pvn plw">⚠ '+part.join(SL('、','; '))+SL('のデータです。',' only.')+'</p>':'')+
     (out.length&&svgH?'<p class="pvn">'+SL('値が無いため点を出していない選手：','Not plotted (missing value): ')+out.map(r=>esc(r.nm)).join(SL('、',', '))+'</p>':'')+'</div>';
   const srt=R.slice().sort((a,b)=>((b.v[ky]==null?-1e18:b.v[ky])-(a.v[ky]==null?-1e18:a.v[ky]))||((+a.no||99)-(+b.no||99)));
-  h+='<div class="pvc"><p class="pvl">'+SL('表で見る','Table')+'<span>'+SL(PLTD[ky][0]+'の大きい順',PLTD[ky][1]+', high to low')+'</span></p><div class="pltb"><div class="plr hd"><span></span><span>'+SL('選手','Player')+'</span><span>'+SL(PLTD[kx][0],PLTD[kx][1])+'</span><span>'+SL(PLTD[ky][0],PLTD[ky][1])+'</span></div>'+
+  h+='<div class="pvc"><p class="pvl">'+SL('表で見る','Table')+'<span>'+SL(pltN(ky)+'の大きい順',pltN(ky)+', high to low')+'</span></p><div class="pltb"><div class="plr hd"><span></span><span>'+SL('選手','Player')+'</span><span>'+pltN(kx)+'</span><span>'+pltN(ky)+'</span></div>'+
     srt.map(r=>'<a class="plr" href="#person-'+r.i+'"><span class="no">'+esc(r.no)+'</span><span class="nm"><i class="'+pltCls(r,ys)+'"></i>'+esc(r.nm)+'</span><span>'+pltFmt(kx,r)+'</span><span>'+pltFmt(ky,r)+'</span></a>').join('')+'</div></div>';
-  h+='<p class="pvn">'+SL('<b>週給は推定値です。</b>クラブは選手の給与を公表していません。'+esc(ws.name||'Capology')+'の推定（'+(ws.via?esc(ws.via)+'掲載、':'')+(wd?wd[1]+'年'+(+wd[2])+'月'+(+wd[3])+'日時点':'')+'）を手で写したもので、ボーナスは含まず、実際の額とは違うことがあります。<br>市場価値はTransfermarktの推定、契約満了は報道をもとにした目安（延長オプションは含みません）。年齢は今日時点です。',
+  const use=g=>[kx,ky].some(k=>PLTD[k].g===g), nts=[kx,ky].map(k=>PLTD[k].nt?PLTD[k].nt():'').filter(Boolean);
+  if(use(2)&&[kx,ky].some(k=>PLTD[k].g===2&&k!=='rt')) nts.push(SL('今季の成績は'+(R.sea?sLbl(R.sea)+'シーズンの':'')+'試合データ（全大会・'+R.n+'試合）から自動集計。出場のない選手は0です。出場時間は目安（追加時間は含みません）。','This season’s numbers are computed from '+(R.sea?sLbl(R.sea)+' ':'')+'match data (all competitions, '+R.n+' matches). Players yet to appear show 0. Minutes are approximate (no stoppage time).'));
+  if(use(3)) nts.push(SL('アーセナル通算は英語版Wikipediaの通算成績表（トップチームの公式戦）から。選手ごとに集計した時点が違い、直近の試合が入っていないことがあります。','Arsenal career totals are from English Wikipedia career tables (first-team competitive matches). The cut-off date differs by player and recent matches may be missing.'));
+  h+='<p class="pvn">'+(nts.length?nts.join('<br>')+'<br>':'')+SL('<b>週給は推定値です。</b>クラブは選手の給与を公表していません。'+esc(ws.name||'Capology')+'の推定（'+(ws.via?esc(ws.via)+'掲載、':'')+(wd?wd[1]+'年'+(+wd[2])+'月'+(+wd[3])+'日時点':'')+'）を手で写したもので、ボーナスは含まず、実際の額とは違うことがあります。<br>市場価値はTransfermarktの推定、契約満了は報道をもとにした目安（延長オプションは含みません）。年齢は今日時点です。',
     '<b>Weekly wages are estimates.</b> The club does not publish player pay. Figures are '+esc(ws.name||'Capology')+' estimates ('+(ws.via?'as listed by '+esc(ws.via)+', ':'')+(wd?(+wd[3])+' '+MON3[+wd[2]-1]+' '+wd[1]:'')+'), entered by hand, exclude bonuses and may differ from actual pay.<br>Market values are Transfermarkt estimates; contract ends are based on reports and exclude option years. Ages are as of today.')+
     (ws.u||ws.viaU?'<br>'+SL('出典：','Sources: ')+[[ws.name||'Capology',ws.u],[ws.via,ws.viaU]].filter(a=>a[0]&&a[1]).map(a=>'<a href="'+esc(a[1])+'" target="_blank" rel="noopener">'+esc(a[0])+' ↗</a>').join(SL('・',', ')):'')+'</p>';
-  h+='<a class="rtgo" href="#contracts">'+SL('📝 契約満了の一覧を見る →','📝 Contract expiry list →')+'</a></div>'+dsrc('players');
+  h+='<a class="rtgo" href="#contracts">'+SL('📝 契約満了の一覧を見る →','📝 Contract expiry list →')+'</a><a class="rtgo" href="#stats">'+SL('📊 今季の選手スタッツを見る →','📊 Player stats this season →')+'</a></div>'+dsrc('players');
   V().innerHTML='<div data-noi18n>'+h+'</div>';
-  const re=()=>{ const y=scrollY; vPlot(); scrollTo(0,y); };
-  [['plx','x','y'],['ply','y','x']].forEach(([id,a,b])=>document.querySelectorAll('#'+id+' button').forEach(c=>c.onclick=()=>{ const v=c.dataset.v; if(v===PLT[b]) PLT[b]=PLT[a]; PLT[a]=v; re(); }));
+  const set=(a,v)=>{ const b=a==='x'?'y':'x'; if(v===PLT[b]) PLT[b]=PLT[a]; PLT[a]=v; re(); };
+  const $x=document.getElementById('plx'), $y=document.getElementById('ply'); if($x) $x.onchange=()=>set('x',$x.value); if($y) $y.onchange=()=>set('y',$y.value);
+  const sw=document.getElementById('plsw'); if(sw) sw.onclick=()=>{ const t=PLT.x; PLT.x=PLT.y; PLT.y=t; re(); };
   document.querySelectorAll('#plc button').forEach(c=>c.onclick=()=>{ PLT.c=c.dataset.v; re(); });
+  document.querySelectorAll('#plq button').forEach(c=>c.onclick=()=>{ PLT.x=c.dataset.x; PLT.y=c.dataset.y; re(); });
   const pick=g=>{ const i=+g.dataset.i; PLT.sel=PLT.sel===i?null:i; re(); const n=document.querySelector('.plt .pt[data-i="'+i+'"]'); if(n&&n.focus) n.focus({preventScroll:true}); };
   document.querySelectorAll('.plt .pt').forEach(g=>{ g.onclick=()=>pick(g); g.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(g); } }; }); }
 
