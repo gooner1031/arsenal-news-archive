@@ -1,0 +1,64 @@
+name: match-summary
+# 試合後のまとめ画像（s/sum/。スコア・得点者・xG・スタッツ・MOM・みんなの採点を1枚に）を作る。tools/match_summary.py
+# ・試合後の更新（postmatch）が終わると、そこから起動される
+# ・matchstats.json が main に入ったとき（xG・公式MOM をあとから足したとき）
+# ・30分ごと：採点の受付が終わった（試合終了の12時間後）あとに、採点入りへ描き直すため。描くものが無ければ数秒で終わる
+# 自動投稿はしない。できた画像と投稿文は drafts.html に出る。
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'matchstats.json'
+      - 'index.html'
+      - 'tools/match_summary.py'
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+    inputs:
+      day:
+        description: '試合日（YYYY-MM-DD）。空なら直近の試合'
+        required: false
+      force:
+        description: '中身が同じでも描き直す（true）'
+        required: false
+        default: 'false'
+permissions:
+  contents: write
+concurrency:
+  group: match-summary
+  cancel-in-progress: false
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 描くものがあるか
+        id: due
+        env:
+          DAY: ${{ github.event.inputs.day }}
+          FORCE: ${{ github.event.inputs.force }}
+        run: |
+          args=""
+          [ -n "$DAY" ] && args="$args --day $DAY"
+          [ "$FORCE" = "true" ] && args="$args --force"
+          echo "args=$args" >> "$GITHUB_OUTPUT"
+          python3 tools/match_summary.py --due $args
+      - name: Setup
+        if: steps.due.outputs.due == '1'
+        run: |
+          pip install -q playwright pillow
+          python3 -m playwright install --with-deps chromium
+      - name: Draw
+        if: steps.due.outputs.due == '1'
+        run: python3 tools/match_summary.py ${{ steps.due.outputs.args }}
+      - name: Commit
+        if: steps.due.outputs.due == '1'
+        run: |
+          git config user.name "arsenal-archive-bot"
+          git config user.email "gooner1031@users.noreply.github.com"
+          git add -A s/sum
+          git diff --cached --quiet && exit 0
+          git commit -m "試合後のまとめ画像を自動更新"
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*5)); done
+          exit 1
