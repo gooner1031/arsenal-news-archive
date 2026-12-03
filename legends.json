@@ -1,6 +1,18 @@
 {
- "note": "OB・レジェンドの経歴とエピソード。手で書くファイル（書き方は README の「レジェンドの経歴・エピソード」）。事実はアーセナル公式サイトと英語版 Wikipedia で確認する",
+ "note": "レジェンド・OB・過去の所属選手の経歴とエピソード。手で書くファイル（書き方は README の「レジェンド・OB・過去の所属選手」）。事実はアーセナル公式サイトと英語版 Wikipedia で確認する",
  "asof": "2026-12-02",
+ "legends": [
+  "Arsène Wenger",
+  "Thierry Henry",
+  "Dennis Bergkamp",
+  "Tony Adams",
+  "Patrick Vieira",
+  "Ian Wright",
+  "David Seaman",
+  "Robert Pirès",
+  "Freddie Ljungberg",
+  "Sol Campbell"
+ ],
  "players": {
   "Arsène Wenger": {
    "nat": "フランス",
@@ -154,7 +166,8 @@
       ]
      ]
     }
-   }
+   },
+   "yrs": "1999–2007, 2012"
   },
   "Cesc Fàbregas": {
    "nat": "スペイン",
@@ -229,7 +242,8 @@
       ]
      ]
     }
-   }
+   },
+   "yrs": "2003–2011"
   },
   "Jack Wilshere": {
    "nat": "イングランド",
@@ -294,7 +308,8 @@
       ]
      ]
     }
-   }
+   },
+   "yrs": "2008–2018"
   },
   "Ian Wright": {
    "nat": "イングランド",
@@ -448,7 +463,8 @@
       ]
      ]
     }
-   }
+   },
+   "yrs": "2012–2018"
   },
   "Per Mertesacker": {
    "nat": "ドイツ",
@@ -513,7 +529,8 @@
       ]
      ]
     }
-   }
+   },
+   "yrs": "2011–2018"
   },
   "Mesut Özil": {
    "nat": "ドイツ",
@@ -584,7 +601,8 @@
       ]
      ]
     }
-   }
+   },
+   "yrs": "2013–2020"
   },
   "Aaron Ramsey": {
    "nat": "ウェールズ",
@@ -655,7 +673,8 @@
       ]
      ]
     }
-   }
+   },
+   "yrs": "2008–2019"
   },
   "Dennis Bergkamp": {
    "nat": "オランダ",
@@ -799,7 +818,8 @@
       ]
      ]
     }
-   }
+   },
+   "yrs": "2001–2006, 2010"
   },
   "Patrick Vieira": {
    "nat": "フランス",
@@ -1020,7 +1040,8 @@
       ]
      ]
     }
-   }
+   },
+   "yrs": "2004–2012"
   },
   "Robert Pirès": {
    "nat": "フランス",
@@ -1164,7 +1185,8 @@
       ]
      ]
     }
-   }
+   },
+   "yrs": "2010–2019"
   },
   "David Seaman": {
    "nat": "イングランド",
@@ -1329,6 +1351,1954 @@
      ]
     }
    }
+  },
+  "Jens Lehmann": {
+   "nat": "ドイツ",
+   "yrs": "2003–2008, 2011",
+   "rec": [
+    "200試合",
+    "200 apps"
+   ],
+   "hist": {
+    "bio": "ドイツのゴールキーパー。ドルトムントを経て2003年にアーセナルへ加入した。2003〜2008年と2011年にアーセナルでプレーし、公式戦通算200試合に出場した。退団後、現役を引退した。",
+    "en": {
+     "bio": "German goalkeeper. He joined Arsenal in 2003 from Borussia Dortmund. He played for Arsenal from 2003 to 2008 and in 2011, making 200 appearances. He retired from playing."
+    }
+   }
+  },
+  "Gaël Clichy": {
+   "nat": "フランス",
+   "yrs": "2003–2011",
+   "rec": [
+    "264試合・2得点",
+    "264 apps · 2 goals"
+   ],
+   "hist": {
+    "bio": "フランスの左サイドバック。カンヌを経て2003年にアーセナルへ加入した。2003〜2011年にアーセナルでプレーし、公式戦通算264試合で2得点を挙げた。退団後はマンチェスター・シティ、イスタンブール・バシャクシェヒル、セルヴェットでプレーし、引退後はカーンのヘッドコーチを務めている。",
+    "en": {
+     "bio": "French left-back. He joined Arsenal in 2003 from Cannes. He played for Arsenal from 2003 to 2011, making 264 appearances and scoring 2 goals. After leaving Arsenal he played for Manchester City, İstanbul Başakşehir, Servette and is now head coach at Caen."
+    }
+   }
+  },
+  "Manuel Almunia": {
+   "nat": "スペイン",
+   "yrs": "2004–2011",
+   "rec": [
+    "175試合",
+    "175 apps"
+   ],
+   "hist": {
+    "bio": "スペインのゴールキーパー。セルタを経て2004年にアーセナルへ加入した。2004〜2011年にアーセナルでプレーし、公式戦通算175試合に出場した。退団後はワトフォードでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Spanish goalkeeper. He joined Arsenal in 2004 from Celta. He played for Arsenal from 2004 to 2011, making 175 appearances. After leaving Arsenal he played for Watford and retired from playing."
+    }
+   }
+  },
+  "Mathieu Flamini": {
+   "nat": "フランス",
+   "yrs": "2004–2008, 2013–2016",
+   "rec": [
+    "246試合・13得点",
+    "246 apps · 13 goals"
+   ],
+   "hist": {
+    "bio": "フランスのMF。マルセイユを経て2004年にアーセナルへ加入した。2004〜2008年と2013〜2016年にアーセナルでプレーし、公式戦通算246試合で13得点を挙げた。退団後はクリスタル・パレス、ヘタフェでプレーし、現役を引退した。",
+    "en": {
+     "bio": "French midfielder. He joined Arsenal in 2004 from Marseille. He played for Arsenal from 2004 to 2008 and from 2013 to 2016, making 246 appearances and scoring 13 goals. After leaving Arsenal he played for Crystal Palace, Getafe and retired from playing."
+    }
+   }
+  },
+  "Johan Djourou": {
+   "nat": "スイス",
+   "yrs": "2004–2012",
+   "rec": [
+    "144試合・1得点",
+    "144 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "スイスのセンターバック。2004年にアーセナルでプロとしてのキャリアを始めた。2004〜2012年にアーセナルでプレーし、公式戦通算144試合で1得点を挙げた。退団後はシオン、ヌーシャテル・ザマックス、ノアシェランでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Swiss centre-back. He began his professional career at Arsenal in 2004. He played for Arsenal from 2004 to 2012, making 144 appearances and scoring 1 goal. After leaving Arsenal he played for Sion, Neuchâtel Xamax, Nordsjælland and retired from playing."
+    }
+   }
+  },
+  "Emmanuel Eboué": {
+   "nat": "コートジボワール",
+   "yrs": "2005–2011",
+   "rec": [
+    "214試合・10得点",
+    "214 apps · 10 goals"
+   ],
+   "hist": {
+    "bio": "コートジボワールの右サイドバック。ベーフェレンを経て2004年にアーセナルへ加入した。2005〜2011年にアーセナルでプレーし、公式戦通算214試合で10得点を挙げた。退団後はガラタサライ、サンダーランドでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Ivorian right-back. He joined Arsenal in 2004 from Beveren. He played for Arsenal from 2005 to 2011, making 214 appearances and scoring 10 goals. After leaving Arsenal he played for Galatasaray, Sunderland and retired from playing."
+    }
+   }
+  },
+  "Nicklas Bendtner": {
+   "nat": "デンマーク",
+   "yrs": "2005–2014",
+   "rec": [
+    "171試合・47得点",
+    "171 apps · 47 goals"
+   ],
+   "hist": {
+    "bio": "デンマークのストライカー。2005年にアーセナルでプロとしてのキャリアを始めた。2005〜2014年にアーセナルでプレーし、公式戦通算171試合で47得点を挙げた。退団後はノッティンガム・フォレスト、ローゼンボリ、コペンハーゲンでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Danish striker. He began his professional career at Arsenal in 2005. He played for Arsenal from 2005 to 2014, making 171 appearances and scoring 47 goals. After leaving Arsenal he played for Nottingham Forest, Rosenborg, Copenhagen and retired from playing."
+    }
+   }
+  },
+  "Alex Song": {
+   "nat": "カメルーン",
+   "yrs": "2005–2012",
+   "rec": [
+    "204試合・10得点",
+    "204 apps · 10 goals"
+   ],
+   "hist": {
+    "bio": "カメルーンのMF。2005年にバスティアから期限付き移籍でアーセナルに加入した。2005〜2012年にアーセナルでプレーし、公式戦通算204試合で10得点を挙げた。退団後はルビン・カザン、シオン、アルタ/ソラール7でプレーし、現役を引退した。",
+    "en": {
+     "bio": "Cameroonian midfielder. He joined Arsenal in 2005 from Bastia on loan. He played for Arsenal from 2005 to 2012, making 204 appearances and scoring 10 goals. After leaving Arsenal he played for Rubin Kazan, Sion, Arta/Solar7 and retired from playing."
+    }
+   }
+  },
+  "Abou Diaby": {
+   "nat": "フランス",
+   "yrs": "2006–2015",
+   "rec": [
+    "180試合・19得点",
+    "180 apps · 19 goals"
+   ],
+   "hist": {
+    "bio": "フランスのMF。オセールを経て2006年にアーセナルへ加入した。2006〜2015年にアーセナルでプレーし、公式戦通算180試合で19得点を挙げた。退団後はマルセイユでプレーし、現役を引退した。",
+    "en": {
+     "bio": "French midfielder. He joined Arsenal in 2006 from Auxerre. He played for Arsenal from 2006 to 2015, making 180 appearances and scoring 19 goals. After leaving Arsenal he played for Marseille and retired from playing."
+    }
+   }
+  },
+  "Tomáš Rosický": {
+   "nat": "チェコ",
+   "yrs": "2006–2016",
+   "rec": [
+    "246試合・28得点",
+    "246 apps · 28 goals"
+   ],
+   "hist": {
+    "bio": "チェコのMF。ドルトムントを経て2006年にアーセナルへ加入した。2006〜2016年にアーセナルでプレーし、公式戦通算246試合で28得点を挙げた。退団後はスパルタ・プラハでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Czech midfielder. He joined Arsenal in 2006 from Borussia Dortmund. He played for Arsenal from 2006 to 2016, making 246 appearances and scoring 28 goals. After leaving Arsenal he played for Sparta Prague and retired from playing."
+    }
+   }
+  },
+  "Theo Walcott": {
+   "nat": "イングランド",
+   "yrs": "2006–2018",
+   "rec": [
+    "397試合・108得点",
+    "397 apps · 108 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのFW。2006〜2018年にアーセナルでプレーし、公式戦通算397試合で108得点を挙げた。",
+    "en": {
+     "bio": "England forward who played for Arsenal from 2006 to 2018, making 397 appearances and scoring 108 goals."
+    }
+   }
+  },
+  "William Gallas": {
+   "nat": "フランス",
+   "yrs": "2006–2010",
+   "rec": [
+    "142試合・17得点",
+    "142 apps · 17 goals"
+   ],
+   "hist": {
+    "bio": "フランスのディフェンダー。チェルシーを経て2006年にアーセナルへ加入した。2006〜2010年にアーセナルでプレーし、公式戦通算142試合で17得点を挙げた。退団後はトッテナム、パース・グローリーでプレーし、現役を引退した。",
+    "en": {
+     "bio": "French defender. He joined Arsenal in 2006 from Chelsea. He played for Arsenal from 2006 to 2010, making 142 appearances and scoring 17 goals. After leaving Arsenal he played for Tottenham Hotspur, Perth Glory and retired from playing."
+    }
+   }
+  },
+  "Bacary Sagna": {
+   "nat": "フランス",
+   "yrs": "2007–2014",
+   "rec": [
+    "284試合・5得点",
+    "284 apps · 5 goals"
+   ],
+   "hist": {
+    "bio": "フランスの右サイドバック。オセールを経て2007年にアーセナルへ加入した。2007〜2014年にアーセナルでプレーし、公式戦通算284試合で5得点を挙げた。退団後はマンチェスター・シティ、ベネヴェント、モントリオール・インパクトでプレーし、引退後はBanaat FCのヘッドコーチを務めている。",
+    "en": {
+     "bio": "French right-back. He joined Arsenal in 2007 from Auxerre. He played for Arsenal from 2007 to 2014, making 284 appearances and scoring 5 goals. After leaving Arsenal he played for Manchester City, Benevento, Montreal Impact and is now head coach at Banaat FC."
+    }
+   }
+  },
+  "Kieran Gibbs": {
+   "nat": "イングランド",
+   "yrs": "2007–2017",
+   "rec": [
+    "230試合・6得点",
+    "230 apps · 6 goals"
+   ],
+   "hist": {
+    "bio": "イングランドの左サイドバック。2007年にアーセナルでプロとしてのキャリアを始めた。2007〜2017年にアーセナルでプレーし、公式戦通算230試合で6得点を挙げた。退団後はウェスト・ブロム、インテル・マイアミでプレーし、現役を引退した。",
+    "en": {
+     "bio": "English left-back. He began his professional career at Arsenal in 2007. He played for Arsenal from 2007 to 2017, making 230 appearances and scoring 6 goals. After leaving Arsenal he played for West Bromwich Albion, Inter Miami and retired from playing."
+    }
+   }
+  },
+  "Samir Nasri": {
+   "nat": "フランス",
+   "yrs": "2008–2011",
+   "rec": [
+    "125試合・27得点",
+    "125 apps · 27 goals"
+   ],
+   "hist": {
+    "bio": "フランスの攻撃的MF。マルセイユを経て2008年にアーセナルへ加入した。2008〜2011年にアーセナルでプレーし、公式戦通算125試合で27得点を挙げた。退団後はアンタルヤスポル、ウェストハム、アンデルレヒトでプレーし、現役を引退した。",
+    "en": {
+     "bio": "French attacking midfielder. He joined Arsenal in 2008 from Marseille. He played for Arsenal from 2008 to 2011, making 125 appearances and scoring 27 goals. After leaving Arsenal he played for Antalyaspor, West Ham United, Anderlecht and retired from playing."
+    }
+   }
+  },
+  "Francis Coquelin": {
+   "nat": "フランス",
+   "yrs": "2008–2017",
+   "rec": [
+    "160試合・0得点",
+    "160 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "フランスの守備的MF。2008年にアーセナルでプロとしてのキャリアを始めた。2008〜2017年にアーセナルでプレーし、公式戦通算160試合に出場した。退団後はバレンシア、ビジャレアル、ナントでプレーし、現在はラヴァルに所属している。",
+    "en": {
+     "bio": "French defensive midfielder. He began his professional career at Arsenal in 2008. He played for Arsenal from 2008 to 2017, making 160 appearances. After leaving Arsenal he played for Valencia, Villarreal, Nantes and is now with Laval."
+    }
+   }
+  },
+  "Andrey Arshavin": {
+   "nat": "ロシア",
+   "yrs": "2009–2013",
+   "rec": [
+    "144試合・31得点",
+    "144 apps · 31 goals"
+   ],
+   "hist": {
+    "bio": "ロシアのウイング。ゼニトを経て2009年にアーセナルへ加入した。2009〜2013年にアーセナルでプレーし、公式戦通算144試合で31得点を挙げた。退団後はゼニト、クバン・クラスノダール、カイラトでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Russian winger. He joined Arsenal in 2009 from Zenit Saint Petersburg. He played for Arsenal from 2009 to 2013, making 144 appearances and scoring 31 goals. After leaving Arsenal he played for Zenit Saint Petersburg, Kuban Krasnodar, Kairat and retired from playing."
+    }
+   }
+  },
+  "Thomas Vermaelen": {
+   "nat": "ベルギー",
+   "yrs": "2009–2014",
+   "rec": [
+    "150試合・15得点",
+    "150 apps · 15 goals"
+   ],
+   "hist": {
+    "bio": "ベルギーのセンターバック。アヤックスを経て2009年にアーセナルへ加入した。2009〜2014年にアーセナルでプレーし、公式戦通算150試合で15得点を挙げた。退団後はバルセロナ、ヴィッセル神戸でプレーし、現役を引退した。",
+    "en": {
+     "bio": "Belgian centre-back. He joined Arsenal in 2009 from Ajax. He played for Arsenal from 2009 to 2014, making 150 appearances and scoring 15 goals. After leaving Arsenal he played for Barcelona, Vissel Kobe and retired from playing."
+    }
+   }
+  },
+  "Wojciech Szczęsny": {
+   "nat": "ポーランド",
+   "yrs": "2009–2015",
+   "rec": [
+    "181試合",
+    "181 apps"
+   ],
+   "hist": {
+    "bio": "ポーランドのゴールキーパー。2009年にアーセナルでプロとしてのキャリアを始めた。2009〜2015年にアーセナルでプレーし、公式戦通算181試合に出場した。退団後はユヴェントスでプレーし、現在はバルセロナに所属している。",
+    "en": {
+     "bio": "Polish goalkeeper. He began his professional career at Arsenal in 2009. He played for Arsenal from 2009 to 2015, making 181 appearances. After leaving Arsenal he played for Juventus and is now with Barcelona."
+    }
+   }
+  },
+  "Alex Oxlade-Chamberlain": {
+   "nat": "イングランド",
+   "yrs": "2011–2017",
+   "rec": [
+    "198試合・20得点",
+    "198 apps · 20 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのMF。サウサンプトンを経て2011年にアーセナルへ加入した。2011〜2017年にアーセナルでプレーし、公式戦通算198試合で20得点を挙げた。退団後はリヴァプール、ベシクタシュでプレーし、現在はセルティックに所属している。",
+    "en": {
+     "bio": "English midfielder. He joined Arsenal in 2011 from Southampton. He played for Arsenal from 2011 to 2017, making 198 appearances and scoring 20 goals. After leaving Arsenal he played for Liverpool, Beşiktaş and is now with Celtic."
+    }
+   }
+  },
+  "Olivier Giroud": {
+   "nat": "フランス",
+   "yrs": "2012–2018",
+   "rec": [
+    "253試合・105得点",
+    "253 apps · 105 goals"
+   ],
+   "hist": {
+    "bio": "フランスのFW。2012〜2018年にアーセナルでプレーし、公式戦通算253試合で105得点を挙げた。",
+    "en": {
+     "bio": "France forward who played for Arsenal from 2012 to 2018, making 253 appearances and scoring 105 goals."
+    }
+   }
+  },
+  "Nacho Monreal": {
+   "nat": "スペイン",
+   "yrs": "2013–2019",
+   "rec": [
+    "251試合・10得点",
+    "251 apps · 10 goals"
+   ],
+   "hist": {
+    "bio": "スペインのディフェンダー。マラガを経て2013年にアーセナルへ加入した。2013〜2019年にアーセナルでプレーし、公式戦通算251試合で10得点を挙げた。退団後はレアル・ソシエダでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Spanish defender. He joined Arsenal in 2013 from Málaga. He played for Arsenal from 2013 to 2019, making 251 appearances and scoring 10 goals. After leaving Arsenal he played for Real Sociedad and retired from playing."
+    }
+   }
+  },
+  "Héctor Bellerín": {
+   "nat": "スペイン",
+   "yrs": "2013–2021",
+   "rec": [
+    "239試合・9得点",
+    "239 apps · 9 goals"
+   ],
+   "hist": {
+    "bio": "スペインのDF。2013〜2021年にアーセナルでプレーし、公式戦通算239試合で9得点を挙げた。",
+    "en": {
+     "bio": "Spain defender who played for Arsenal from 2013 to 2021, making 239 appearances and scoring 9 goals."
+    }
+   }
+  },
+  "Alexis Sánchez": {
+   "nat": "チリ",
+   "yrs": "2014–2018",
+   "rec": [
+    "166試合・80得点",
+    "166 apps · 80 goals"
+   ],
+   "hist": {
+    "bio": "チリのFW。2014〜2018年にアーセナルでプレーし、公式戦通算166試合で80得点を挙げた。",
+    "en": {
+     "bio": "Chile forward who played for Arsenal from 2014 to 2018, making 166 appearances and scoring 80 goals."
+    }
+   }
+  },
+  "Calum Chambers": {
+   "nat": "イングランド",
+   "yrs": "2014–2022",
+   "rec": [
+    "122試合・5得点",
+    "122 apps · 5 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのDF。2014〜2022年にアーセナルでプレーし、公式戦通算122試合で5得点を挙げた。",
+    "en": {
+     "bio": "England defender who played for Arsenal from 2014 to 2022, making 122 appearances and scoring 5 goals."
+    }
+   }
+  },
+  "Danny Welbeck": {
+   "nat": "イングランド",
+   "yrs": "2014–2019",
+   "rec": [
+    "126試合・32得点",
+    "126 apps · 32 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのフォワード。マンチェスター・ユナイテッドを経て2014年にアーセナルへ加入した。2014〜2019年にアーセナルでプレーし、公式戦通算126試合で32得点を挙げた。退団後はワトフォード、ブライトンでプレーし、現在はチェルシーに所属している。",
+    "en": {
+     "bio": "English forward. He joined Arsenal in 2014 from Manchester United. He played for Arsenal from 2014 to 2019, making 126 appearances and scoring 32 goals. After leaving Arsenal he played for Watford, Brighton & Hove Albion and is now with Chelsea."
+    }
+   }
+  },
+  "Ainsley Maitland-Niles": {
+   "nat": "イングランド",
+   "yrs": "2014–2021",
+   "rec": [
+    "132試合・3得点",
+    "132 apps · 3 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのMF。2014〜2021年にアーセナルでプレーし、公式戦通算132試合で3得点を挙げた。",
+    "en": {
+     "bio": "England midfielder who played for Arsenal from 2014 to 2021, making 132 appearances and scoring 3 goals."
+    }
+   }
+  },
+  "Petr Čech": {
+   "nat": "チェコ",
+   "yrs": "2015–2019",
+   "rec": [
+    "139試合",
+    "139 apps"
+   ],
+   "hist": {
+    "bio": "チェコのゴールキーパー。チェルシーを経て2015年にアーセナルへ加入した。2015〜2019年にアーセナルでプレーし、公式戦通算139試合に出場した。退団後、現役を引退した。",
+    "en": {
+     "bio": "Czech goalkeeper. He joined Arsenal in 2015 from Chelsea. He played for Arsenal from 2015 to 2019, making 139 appearances. He retired from playing."
+    }
+   }
+  },
+  "Alex Iwobi": {
+   "nat": "ナイジェリア",
+   "yrs": "2015–2019",
+   "rec": [
+    "149試合・15得点",
+    "149 apps · 15 goals"
+   ],
+   "hist": {
+    "bio": "ナイジェリアのMF。2015年にアーセナルでプロとしてのキャリアを始めた。2015〜2019年にアーセナルでプレーし、公式戦通算149試合で15得点を挙げた。退団後はエヴァートンでプレーし、現在はフラムに所属している。",
+    "en": {
+     "bio": "Nigerian midfielder. He began his professional career at Arsenal in 2015. He played for Arsenal from 2015 to 2019, making 149 appearances and scoring 15 goals. After leaving Arsenal he played for Everton and is now with Fulham."
+    }
+   }
+  },
+  "Mohamed Elneny": {
+   "nat": "エジプト",
+   "yrs": "2016–2024",
+   "rec": [
+    "161試合・6得点",
+    "161 apps · 6 goals"
+   ],
+   "hist": {
+    "bio": "エジプトのMF。2016〜2024年にアーセナルでプレーし、公式戦通算161試合で6得点を挙げた。",
+    "en": {
+     "bio": "Egypt midfielder who played for Arsenal from 2016 to 2024, making 161 appearances and scoring 6 goals."
+    }
+   }
+  },
+  "Rob Holding": {
+   "nat": "イングランド",
+   "yrs": "2016–2023",
+   "rec": [
+    "162試合・5得点",
+    "162 apps · 5 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのDF。2016〜2023年にアーセナルでプレーし、公式戦通算162試合で5得点を挙げた。",
+    "en": {
+     "bio": "England defender who played for Arsenal from 2016 to 2023, making 162 appearances and scoring 5 goals."
+    }
+   }
+  },
+  "Granit Xhaka": {
+   "nat": "スイス",
+   "yrs": "2016–2023",
+   "rec": [
+    "297試合・23得点",
+    "297 apps · 23 goals"
+   ],
+   "hist": {
+    "bio": "スイスのMF。2016〜2023年にアーセナルでプレーし、公式戦通算297試合で23得点を挙げた。",
+    "en": {
+     "bio": "Switzerland midfielder who played for Arsenal from 2016 to 2023, making 297 appearances and scoring 23 goals."
+    }
+   }
+  },
+  "Shkodran Mustafi": {
+   "nat": "ドイツ",
+   "yrs": "2016–2020",
+   "rec": [
+    "151試合・9得点",
+    "151 apps · 9 goals"
+   ],
+   "hist": {
+    "bio": "ドイツのDF。2016〜2020年にアーセナルでプレーし、公式戦通算151試合で9得点を挙げた。",
+    "en": {
+     "bio": "Germany defender who played for Arsenal from 2016 to 2020, making 151 appearances and scoring 9 goals."
+    }
+   }
+  },
+  "Sead Kolašinac": {
+   "nat": "ボスニア・ヘルツェゴビナ",
+   "yrs": "2017–2022",
+   "rec": [
+    "118試合・5得点",
+    "118 apps · 5 goals"
+   ],
+   "hist": {
+    "bio": "ボスニア・ヘルツェゴビナのセンターバック。シャルケを経て2017年にアーセナルへ加入した。2017〜2022年にアーセナルでプレーし、公式戦通算118試合で5得点を挙げた。退団後はマルセイユでプレーし、現在はアタランタに所属している。",
+    "en": {
+     "bio": "Bosnian centre-back. He joined Arsenal in 2017 from Schalke 04. He played for Arsenal from 2017 to 2022, making 118 appearances and scoring 5 goals. After leaving Arsenal he played for Marseille and is now with Atalanta."
+    }
+   }
+  },
+  "Alexandre Lacazette": {
+   "nat": "フランス",
+   "yrs": "2017–2022",
+   "rec": [
+    "206試合・71得点",
+    "206 apps · 71 goals"
+   ],
+   "hist": {
+    "bio": "フランスのFW。2017〜2022年にアーセナルでプレーし、公式戦通算206試合で71得点を挙げた。",
+    "en": {
+     "bio": "France forward who played for Arsenal from 2017 to 2022, making 206 appearances and scoring 71 goals."
+    }
+   }
+  },
+  "Eddie Nketiah": {
+   "nat": "イングランド",
+   "yrs": "2017–2024",
+   "rec": [
+    "168試合・38得点",
+    "168 apps · 38 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのFW。2017〜2024年にアーセナルでプレーし、公式戦通算168試合で38得点を挙げた。",
+    "en": {
+     "bio": "England forward who played for Arsenal from 2017 to 2024, making 168 appearances and scoring 38 goals."
+    }
+   }
+  },
+  "Pierre-Emerick Aubameyang": {
+   "nat": "ガボン",
+   "yrs": "2018–2021",
+   "rec": [
+    "163試合・92得点",
+    "163 apps · 92 goals"
+   ],
+   "hist": {
+    "bio": "ガボンのFW。2018〜2021年にアーセナルでプレーし、公式戦通算163試合で92得点を挙げた。",
+    "en": {
+     "bio": "Gabon forward who played for Arsenal from 2018 to 2021, making 163 appearances and scoring 92 goals."
+    }
+   }
+  },
+  "Bernd Leno": {
+   "nat": "ドイツ",
+   "yrs": "2018–2022",
+   "rec": [
+    "125試合",
+    "125 apps"
+   ],
+   "hist": {
+    "bio": "ドイツのGK。2018〜2022年にアーセナルでプレーし、公式戦通算125試合に出場した。",
+    "en": {
+     "bio": "Germany goalkeeper who played for Arsenal from 2018 to 2022, making 125 appearances."
+    }
+   }
+  },
+  "Emile Smith Rowe": {
+   "nat": "イングランド",
+   "yrs": "2018–2024",
+   "rec": [
+    "115試合・18得点",
+    "115 apps · 18 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのMF。2018〜2024年にアーセナルでプレーし、公式戦通算115試合で18得点を挙げた。",
+    "en": {
+     "bio": "England midfielder who played for Arsenal from 2018 to 2024, making 115 appearances and scoring 18 goals."
+    }
+   }
+  },
+  "Nicolas Pépé": {
+   "nat": "コートジボワール",
+   "yrs": "2019–2022",
+   "rec": [
+    "112試合・27得点",
+    "112 apps · 27 goals"
+   ],
+   "hist": {
+    "bio": "コートジボワールのFW。2019〜2022年にアーセナルでプレーし、公式戦通算112試合で27得点を挙げた。",
+    "en": {
+     "bio": "Ivory Coast forward who played for Arsenal from 2019 to 2022, making 112 appearances and scoring 27 goals."
+    }
+   }
+  },
+  "Gabriel Martinelli": {
+   "nat": "ブラジル",
+   "yrs": "2019–2026",
+   "rec": [
+    "278試合・62得点",
+    "278 apps · 62 goals"
+   ],
+   "hist": {
+    "bio": "ブラジルのFW。2019〜2026年にアーセナルでプレーし、公式戦通算278試合で62得点を挙げた。",
+    "en": {
+     "bio": "Brazil forward who played for Arsenal from 2019 to 2026, making 278 appearances and scoring 62 goals."
+    }
+   }
+  },
+  "Kieran Tierney": {
+   "nat": "スコットランド",
+   "yrs": "2019–2025",
+   "rec": [
+    "144試合・6得点",
+    "144 apps · 6 goals"
+   ],
+   "hist": {
+    "bio": "スコットランドのDF。2019〜2025年にアーセナルでプレーし、公式戦通算144試合で6得点を挙げた。",
+    "en": {
+     "bio": "Scotland defender who played for Arsenal from 2019 to 2025, making 144 appearances and scoring 6 goals."
+    }
+   }
+  },
+  "Thomas Partey": {
+   "nat": "ガーナ",
+   "yrs": "2020–2025",
+   "rec": [
+    "167試合・9得点",
+    "167 apps · 9 goals"
+   ],
+   "hist": {
+    "bio": "ガーナのMF。2020〜2025年にアーセナルでプレーし、公式戦通算167試合で9得点を挙げた。",
+    "en": {
+     "bio": "Ghana midfielder who played for Arsenal from 2020 to 2025, making 167 appearances and scoring 9 goals."
+    }
+   }
+  },
+  "Gabriel Jesus": {
+   "nat": "ブラジル",
+   "yrs": "2022–2026",
+   "rec": [
+    "123試合・32得点",
+    "123 apps · 32 goals"
+   ],
+   "hist": {
+    "bio": "ブラジルのFW。2022〜2026年にアーセナルでプレーし、公式戦通算123試合で32得点を挙げた。",
+    "en": {
+     "bio": "Brazil forward who played for Arsenal from 2022 to 2026, making 123 appearances and scoring 32 goals."
+    }
+   }
+  },
+  "Leandro Trossard": {
+   "nat": "ベルギー",
+   "yrs": "2023–2026",
+   "rec": [
+    "174試合・36得点",
+    "174 apps · 36 goals"
+   ],
+   "hist": {
+    "bio": "ベルギーのFW。2023〜2026年にアーセナルでプレーし、公式戦通算174試合で36得点を挙げた。",
+    "en": {
+     "bio": "Belgium forward who played for Arsenal from 2023 to 2026, making 174 appearances and scoring 36 goals."
+    }
+   }
+  },
+  "Armand Traoré": {
+   "nat": "セネガル",
+   "yrs": "2006–2011",
+   "rec": [
+    "32試合・0得点",
+    "32 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "セネガルの左サイドバック。2006年にアーセナルでプロとしてのキャリアを始めた。2006〜2011年にアーセナルでプレーし、公式戦通算32試合に出場した。退団後はノッティンガム・フォレスト、チャイクル・リゼスポル、カーディフでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Senegalese left back. He began his professional career at Arsenal in 2006. He played for Arsenal from 2006 to 2011, making 32 appearances. After leaving Arsenal he played for Nottingham Forest, Çaykur Rizespor, Cardiff City and retired from playing."
+    }
+   }
+  },
+  "Łukasz Fabiański": {
+   "nat": "ポーランド",
+   "yrs": "2007–2014",
+   "rec": [
+    "78試合",
+    "78 apps"
+   ],
+   "hist": {
+    "bio": "ポーランドのゴールキーパー。レギア・ワルシャワを経て2007年にアーセナルへ加入した。2007〜2014年にアーセナルでプレーし、公式戦通算78試合に出場した。退団後はスウォンジー、ウェストハムでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Polish goalkeeper. He joined Arsenal in 2007 from Legia Warsaw. He played for Arsenal from 2007 to 2014, making 78 appearances. After leaving Arsenal he played for Swansea City, West Ham United and retired from playing."
+    }
+   }
+  },
+  "Carlos Vela": {
+   "nat": "メキシコ",
+   "yrs": "2008–2011",
+   "rec": [
+    "62試合・11得点",
+    "62 apps · 11 goals"
+   ],
+   "hist": {
+    "bio": "メキシコのフォワード。グアダラハラを経て2005年にアーセナルへ加入した。2008〜2011年にアーセナルでプレーし、公式戦通算62試合で11得点を挙げた。退団後はレアル・ソシエダ、ロサンゼルスFCでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Mexican forward. He joined Arsenal in 2005 from Guadalajara. He played for Arsenal from 2008 to 2011, making 62 appearances and scoring 11 goals. After leaving Arsenal he played for Real Sociedad, Los Angeles FC and retired from playing."
+    }
+   }
+  },
+  "Mikaël Silvestre": {
+   "nat": "フランス",
+   "yrs": "2008–2010",
+   "rec": [
+    "43試合・3得点",
+    "43 apps · 3 goals"
+   ],
+   "hist": {
+    "bio": "フランスのディフェンダー。マンチェスター・ユナイテッドを経て2008年にアーセナルへ加入した。2008〜2010年にアーセナルでプレーし、公式戦通算43試合で3得点を挙げた。退団後はヴェルダー・ブレーメン、ポートランド・ティンバーズ、チェンナイインでプレーし、現役を引退した。",
+    "en": {
+     "bio": "French defender. He joined Arsenal in 2008 from Manchester United. He played for Arsenal from 2008 to 2010, making 43 appearances and scoring 3 goals. After leaving Arsenal he played for Werder Bremen, Portland Timbers, Chennaiyin and retired from playing."
+    }
+   }
+  },
+  "Marouane Chamakh": {
+   "nat": "モロッコ",
+   "yrs": "2010–2012",
+   "rec": [
+    "67試合・14得点",
+    "67 apps · 14 goals"
+   ],
+   "hist": {
+    "bio": "モロッコのフォワード。ボルドーを経て2010年にアーセナルへ加入した。2010〜2012年にアーセナルでプレーし、公式戦通算67試合で14得点を挙げた。退団後はクリスタル・パレス、カーディフでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Moroccan forward. He joined Arsenal in 2010 from Bordeaux. He played for Arsenal from 2010 to 2012, making 67 appearances and scoring 14 goals. After leaving Arsenal he played for Crystal Palace, Cardiff City and retired from playing."
+    }
+   }
+  },
+  "Sébastien Squillaci": {
+   "nat": "フランス",
+   "yrs": "2010–2012",
+   "rec": [
+    "39試合・2得点",
+    "39 apps · 2 goals"
+   ],
+   "hist": {
+    "bio": "フランスのセンターバック。セビージャを経て2010年にアーセナルへ加入した。2010〜2012年にアーセナルでプレーし、公式戦通算39試合で2得点を挙げた。退団後はバスティアでプレーし、現役を引退した。",
+    "en": {
+     "bio": "French centre-back. He joined Arsenal in 2010 from Sevilla. He played for Arsenal from 2010 to 2012, making 39 appearances and scoring 2 goals. After leaving Arsenal he played for Bastia and retired from playing."
+    }
+   }
+  },
+  "Carl Jenkinson": {
+   "nat": "イングランド",
+   "yrs": "2011–2019",
+   "rec": [
+    "70試合・1得点",
+    "70 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "イングランドの右サイドバック。チャールトンを経て2011年にアーセナルへ加入した。2011〜2019年にアーセナルでプレーし、公式戦通算70試合で1得点を挙げた。退団後はノッティンガム・フォレスト、ニューカッスル・ジェッツ、ブロムリーでプレーし、現役を引退した。",
+    "en": {
+     "bio": "English right-back. He joined Arsenal in 2011 from Charlton Athletic. He played for Arsenal from 2011 to 2019, making 70 appearances and scoring 1 goal. After leaving Arsenal he played for Nottingham Forest, Newcastle Jets, Bromley and retired from playing."
+    }
+   }
+  },
+  "Yossi Benayoun": {
+   "nat": "イスラエル",
+   "yrs": "2011–2012",
+   "rec": [
+    "25試合・5得点",
+    "25 apps · 5 goals"
+   ],
+   "hist": {
+    "bio": "イスラエルのMF。2011年にチェルシーから期限付き移籍でアーセナルに加入した。2011〜2012年にアーセナルでプレーし、公式戦通算25試合で5得点を挙げた。退団後はマッカビ・テルアビブ、ベイタル・エルサレム、マッカビ・ペタフ・ティクヴァでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Israeli midfielder. He joined Arsenal in 2011 from Chelsea on loan. He played for Arsenal from 2011 to 2012, making 25 appearances and scoring 5 goals. After leaving Arsenal he played for Maccabi Tel Aviv, Beitar Jerusalem, Maccabi Petah Tikva and retired from playing."
+    }
+   }
+  },
+  "André Santos": {
+   "nat": "ブラジル",
+   "yrs": "2011–2013",
+   "rec": [
+    "33試合・3得点",
+    "33 apps · 3 goals"
+   ],
+   "hist": {
+    "bio": "ブラジルの左サイドバック。フェネルバフチェを経て2011年にアーセナルへ加入した。2011〜2013年にアーセナルでプレーし、公式戦通算33試合で3得点を挙げた。退団後はボルスポル、フィゲイレンセ、ソコル・セリツォでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Brazilian left-back. He joined Arsenal in 2011 from Fenerbahçe. He played for Arsenal from 2011 to 2013, making 33 appearances and scoring 3 goals. After leaving Arsenal he played for Boluspor, Figueirense, FC Sokol Seltso and retired from playing."
+    }
+   }
+  },
+  "Emiliano Martínez": {
+   "nat": "アルゼンチン",
+   "yrs": "2012–2020",
+   "rec": [
+    "38試合",
+    "38 apps"
+   ],
+   "hist": {
+    "bio": "アルゼンチンのゴールキーパー。2012年にアーセナルでプロとしてのキャリアを始めた。2012〜2020年にアーセナルでプレーし、公式戦通算38試合に出場した。退団後はアストン・ヴィラでプレーし、現在はチェルシーに所属している。",
+    "en": {
+     "bio": "Argentine goalkeeper. He began his professional career at Arsenal in 2012. He played for Arsenal from 2012 to 2020, making 38 appearances. After leaving Arsenal he played for Aston Villa and is now with Chelsea."
+    }
+   }
+  },
+  "Lukas Podolski": {
+   "nat": "ドイツ",
+   "yrs": "2012–2014",
+   "rec": [
+    "82試合・31得点",
+    "82 apps · 31 goals"
+   ],
+   "hist": {
+    "bio": "ドイツのストライカー。ケルンを経て2012年にアーセナルへ加入した。2012〜2014年にアーセナルでプレーし、公式戦通算82試合で31得点を挙げた。退団後はヴィッセル神戸、アンタルヤスポル、グールニク・ザブジェでプレーし、現役を引退した。",
+    "en": {
+     "bio": "German striker. He joined Arsenal in 2012 from 1. FC Köln. He played for Arsenal from 2012 to 2014, making 82 appearances and scoring 31 goals. After leaving Arsenal he played for Vissel Kobe, Antalyaspor, Górnik Zabrze and retired from playing."
+    }
+   }
+  },
+  "Mathieu Debuchy": {
+   "nat": "フランス",
+   "yrs": "2014–2018",
+   "rec": [
+    "30試合・2得点",
+    "30 apps · 2 goals"
+   ],
+   "hist": {
+    "bio": "フランスの右サイドバック。ニューカッスルを経て2014年にアーセナルへ加入した。2014〜2018年にアーセナルでプレーし、公式戦通算30試合で2得点を挙げた。退団後はサンテティエンヌ、ヴァランシエンヌでプレーし、現役を引退した。",
+    "en": {
+     "bio": "French right-back. He joined Arsenal in 2014 from Newcastle United. He played for Arsenal from 2014 to 2018, making 30 appearances and scoring 2 goals. After leaving Arsenal he played for Saint-Étienne, Valenciennes and retired from playing."
+    }
+   }
+  },
+  "Joel Campbell": {
+   "nat": "コスタリカ",
+   "yrs": "2014–2016",
+   "rec": [
+    "40試合・4得点",
+    "40 apps · 4 goals"
+   ],
+   "hist": {
+    "bio": "コスタリカのウイング。サプリサを経て2011年にアーセナルへ加入した。2014〜2016年にアーセナルでプレーし、公式戦通算40試合で4得点を挙げた。退団後はフロジノーネ、レオン、アラフエレンセでプレーし、現在はインテル・デ・サンカルロスに所属している。",
+    "en": {
+     "bio": "Costa Rican winger. He joined Arsenal in 2011 from Saprissa. He played for Arsenal from 2014 to 2016, making 40 appearances and scoring 4 goals. After leaving Arsenal he played for Frosinone, León, Alajuelense and is now with Inter de San Carlos."
+    }
+   }
+  },
+  "David Ospina": {
+   "nat": "コロンビア",
+   "yrs": "2014–2019",
+   "rec": [
+    "70試合",
+    "70 apps"
+   ],
+   "hist": {
+    "bio": "コロンビアのゴールキーパー。ニースを経て2014年にアーセナルへ加入した。2014〜2019年にアーセナルでプレーし、公式戦通算70試合に出場した。退団後はアル・ナスル、アトレティコ・ナシオナル、アトランテでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Colombian goalkeeper. He joined Arsenal in 2014 from Nice. He played for Arsenal from 2014 to 2019, making 70 appearances. After leaving Arsenal he played for Al Nassr, Atlético Nacional, Atlante and retired from playing."
+    }
+   }
+  },
+  "Gabriel Paulista": {
+   "nat": "ブラジル",
+   "yrs": "2015–2017",
+   "rec": [
+    "64試合・1得点",
+    "64 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "ブラジルのセンターバック。ビジャレアルを経て2015年にアーセナルへ加入した。2015〜2017年にアーセナルでプレーし、公式戦通算64試合で1得点を挙げた。退団後はバレンシア、アトレティコ・マドリード、ベシクタシュでプレーし、現在はコリンチャンスに所属している。",
+    "en": {
+     "bio": "Brazilian centre-back. He joined Arsenal in 2015 from Villarreal. He played for Arsenal from 2015 to 2017, making 64 appearances and scoring 1 goal. After leaving Arsenal he played for Valencia, Atlético Madrid, Beşiktaş and is now with Corinthians."
+    }
+   }
+  },
+  "Reiss Nelson": {
+   "nat": "イングランド",
+   "yrs": "2017–2024",
+   "rec": [
+    "90試合・8得点",
+    "90 apps · 8 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのFW。2017〜2024年にアーセナルでプレーし、公式戦通算90試合で8得点を挙げた。",
+    "en": {
+     "bio": "England forward who played for Arsenal from 2017 to 2024, making 90 appearances and scoring 8 goals."
+    }
+   }
+  },
+  "Joe Willock": {
+   "nat": "イングランド",
+   "yrs": "2017–2021",
+   "rec": [
+    "78試合・11得点",
+    "78 apps · 11 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのMF。2017〜2021年にアーセナルでプレーし、公式戦通算78試合で11得点を挙げた。",
+    "en": {
+     "bio": "England midfielder who played for Arsenal from 2017 to 2021, making 78 appearances and scoring 11 goals."
+    }
+   }
+  },
+  "Henrikh Mkhitaryan": {
+   "nat": "アルメニア",
+   "yrs": "2018–2020",
+   "rec": [
+    "59試合・9得点",
+    "59 apps · 9 goals"
+   ],
+   "hist": {
+    "bio": "アルメニアのセントラルMF。マンチェスター・ユナイテッドを経て2018年にアーセナルへ加入した。2018〜2020年にアーセナルでプレーし、公式戦通算59試合で9得点を挙げた。退団後はローマでプレーし、現在はインテルに所属している。",
+    "en": {
+     "bio": "Armenian central midfielder. He joined Arsenal in 2018 from Manchester United. He played for Arsenal from 2018 to 2020, making 59 appearances and scoring 9 goals. After leaving Arsenal he played for Roma and is now with Inter Milan."
+    }
+   }
+  },
+  "Sokratis Papastathopoulos": {
+   "nat": "ギリシャ",
+   "yrs": "2018–2021",
+   "rec": [
+    "69試合・6得点",
+    "69 apps · 6 goals"
+   ],
+   "hist": {
+    "bio": "ギリシャのセンターバック。ドルトムントを経て2018年にアーセナルへ加入した。2018〜2021年にアーセナルでプレーし、公式戦通算69試合で6得点を挙げた。退団後はオリンピアコス、レアル・ベティスでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Greek centre-back. He joined Arsenal in 2018 from Borussia Dortmund. He played for Arsenal from 2018 to 2021, making 69 appearances and scoring 6 goals. After leaving Arsenal he played for Olympiacos, Real Betis and retired from playing."
+    }
+   }
+  },
+  "Matteo Guendouzi": {
+   "nat": "フランス",
+   "yrs": "2018–2022",
+   "rec": [
+    "82試合・1得点",
+    "82 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "フランスのMF。2018〜2022年にアーセナルでプレーし、公式戦通算82試合で1得点を挙げた。",
+    "en": {
+     "bio": "France midfielder who played for Arsenal from 2018 to 2022, making 82 appearances and scoring 1 goal."
+    }
+   }
+  },
+  "Lucas Torreira": {
+   "nat": "ウルグアイ",
+   "yrs": "2018–2022",
+   "rec": [
+    "89試合・4得点",
+    "89 apps · 4 goals"
+   ],
+   "hist": {
+    "bio": "ウルグアイのMF。2018〜2022年にアーセナルでプレーし、公式戦通算89試合で4得点を挙げた。",
+    "en": {
+     "bio": "Uruguay midfielder who played for Arsenal from 2018 to 2022, making 89 appearances and scoring 4 goals."
+    }
+   }
+  },
+  "Dani Ceballos": {
+   "nat": "スペイン",
+   "yrs": "2019–2021",
+   "rec": [
+    "77試合・2得点",
+    "77 apps · 2 goals"
+   ],
+   "hist": {
+    "bio": "スペインのセントラルMF。2019年にレアル・マドリードから期限付き移籍でアーセナルに加入した。2019〜2021年にアーセナルでプレーし、公式戦通算77試合で2得点を挙げた。退団後、現在はレアル・ベティスに所属している。",
+    "en": {
+     "bio": "Spanish central midfielder. He joined Arsenal in 2019 from Real Madrid on loan. He played for Arsenal from 2019 to 2021, making 77 appearances and scoring 2 goals. He is now with Betis."
+    }
+   }
+  },
+  "David Luiz": {
+   "nat": "ブラジル",
+   "yrs": "2019–2021",
+   "rec": [
+    "73試合・4得点",
+    "73 apps · 4 goals"
+   ],
+   "hist": {
+    "bio": "ブラジルのDF。2019〜2021年にアーセナルでプレーし、公式戦通算73試合で4得点を挙げた。",
+    "en": {
+     "bio": "Brazil defender who played for Arsenal from 2019 to 2021, making 73 appearances and scoring 4 goals."
+    }
+   }
+  },
+  "Cédric Soares": {
+   "nat": "ポルトガル",
+   "yrs": "2020–2024",
+   "rec": [
+    "64試合・2得点",
+    "64 apps · 2 goals"
+   ],
+   "hist": {
+    "bio": "ポルトガルのDF。2020〜2024年にアーセナルでプレーし、公式戦通算64試合で2得点を挙げた。",
+    "en": {
+     "bio": "Portugal defender who played for Arsenal from 2020 to 2024, making 64 appearances and scoring 2 goals."
+    }
+   }
+  },
+  "Willian": {
+   "nat": "ブラジル",
+   "yrs": "2020–2021",
+   "rec": [
+    "37試合・1得点",
+    "37 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "ブラジルのFW。2020〜2021年にアーセナルでプレーし、公式戦通算37試合で1得点を挙げた。",
+    "en": {
+     "bio": "Brazil forward who played for Arsenal from 2020 to 2021, making 37 appearances and scoring 1 goal."
+    }
+   }
+  },
+  "Aaron Ramsdale": {
+   "nat": "イングランド",
+   "yrs": "2021–2024",
+   "rec": [
+    "89試合",
+    "89 apps"
+   ],
+   "hist": {
+    "bio": "イングランドのGK。2021〜2024年にアーセナルでプレーし、公式戦通算89試合に出場した。",
+    "en": {
+     "bio": "England goalkeeper who played for Arsenal from 2021 to 2024, making 89 appearances."
+    }
+   }
+  },
+  "Nuno Tavares": {
+   "nat": "ポルトガル",
+   "yrs": "2021–2025",
+   "rec": [
+    "28試合・1得点",
+    "28 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "ポルトガルのDF。2021〜2025年にアーセナルでプレーし、公式戦通算28試合で1得点を挙げた。",
+    "en": {
+     "bio": "Portugal defender who played for Arsenal from 2021 to 2025, making 28 appearances and scoring 1 goal."
+    }
+   }
+  },
+  "Sambi Lokonga": {
+   "nat": "ベルギー",
+   "yrs": "2021–2025",
+   "rec": [
+    "39試合・0得点",
+    "39 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "ベルギーのMF。2021〜2025年にアーセナルでプレーし、公式戦通算39試合に出場した。",
+    "en": {
+     "bio": "Belgium midfielder who played for Arsenal from 2021 to 2025, making 39 appearances."
+    }
+   }
+  },
+  "Takehiro Tomiyasu": {
+   "nat": "日本",
+   "yrs": "2021–2025",
+   "rec": [
+    "84試合・2得点",
+    "84 apps · 2 goals"
+   ],
+   "hist": {
+    "bio": "日本のDF。2021〜2025年にアーセナルでプレーし、公式戦通算84試合で2得点を挙げた。",
+    "en": {
+     "bio": "Japan defender who played for Arsenal from 2021 to 2025, making 84 appearances and scoring 2 goals."
+    }
+   }
+  },
+  "Oleksandr Zinchenko": {
+   "nat": "ウクライナ",
+   "yrs": "2022–2025",
+   "rec": [
+    "91試合・3得点",
+    "91 apps · 3 goals"
+   ],
+   "hist": {
+    "bio": "ウクライナのDF。2022〜2025年にアーセナルでプレーし、公式戦通算91試合で3得点を挙げた。",
+    "en": {
+     "bio": "Ukraine defender who played for Arsenal from 2022 to 2025, making 91 appearances and scoring 3 goals."
+    }
+   }
+  },
+  "Fábio Vieira": {
+   "nat": "ポルトガル",
+   "yrs": "2022–2024",
+   "rec": [
+    "49試合・3得点",
+    "49 apps · 3 goals"
+   ],
+   "hist": {
+    "bio": "ポルトガルのMF。2022〜2024年にアーセナルでプレーし、公式戦通算49試合で3得点を挙げた。",
+    "en": {
+     "bio": "Portugal midfielder who played for Arsenal from 2022 to 2024, making 49 appearances and scoring 3 goals."
+    }
+   }
+  },
+  "Jorginho": {
+   "nat": "イタリア",
+   "yrs": "2023–2025",
+   "rec": [
+    "79試合・2得点",
+    "79 apps · 2 goals"
+   ],
+   "hist": {
+    "bio": "イタリアのMF。2023〜2025年にアーセナルでプレーし、公式戦通算79試合で2得点を挙げた。",
+    "en": {
+     "bio": "Italy midfielder who played for Arsenal from 2023 to 2025, making 79 appearances and scoring 2 goals."
+    }
+   }
+  },
+  "Jakub Kiwior": {
+   "nat": "ポーランド",
+   "yrs": "2023–2025",
+   "rec": [
+    "68試合・3得点",
+    "68 apps · 3 goals"
+   ],
+   "hist": {
+    "bio": "ポーランドのDF。2023〜2025年にアーセナルでプレーし、公式戦通算68試合で3得点を挙げた。",
+    "en": {
+     "bio": "Poland defender who played for Arsenal from 2023 to 2025, making 68 appearances and scoring 3 goals."
+    }
+   }
+  },
+  "Raheem Sterling": {
+   "nat": "イングランド",
+   "yrs": "2024–2025",
+   "rec": [
+    "28試合・1得点",
+    "28 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "イングランドのFW。2024〜2025年にアーセナルでプレーし、公式戦通算28試合で1得点を挙げた。",
+    "en": {
+     "bio": "England forward who played for Arsenal from 2024 to 2025, making 28 appearances and scoring 1 goal."
+    }
+   }
+  },
+  "Fran Mérida": {
+   "nat": "スペイン",
+   "yrs": "2007–2010",
+   "rec": [
+    "16試合・2得点",
+    "16 apps · 2 goals"
+   ],
+   "hist": {
+    "bio": "スペインのセントラルMF。2007年にアーセナルでプロとしてのキャリアを始めた。2007〜2010年にアーセナルでプレーし、公式戦通算16試合で2得点を挙げた。退団後はエスパニョール、天津津門虎、ルーゴでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Spanish central midfielder. He began his professional career at Arsenal in 2007. He played for Arsenal from 2007 to 2010, making 16 appearances and scoring 2 goals. After leaving Arsenal he played for Espanyol, Tianjin Jinmen Tiger, Lugo and retired from playing."
+    }
+   }
+  },
+  "Henri Lansbury": {
+   "nat": "イングランド",
+   "yrs": "2007–2011",
+   "rec": [
+    "8試合・1得点",
+    "8 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "イングランドのMF。2007年にアーセナルでプロとしてのキャリアを始めた。2007〜2011年にアーセナルでプレーし、公式戦通算8試合で1得点を挙げた。退団後はアストン・ヴィラ、ブリストル・シティ、ルートン・タウンでプレーし、現役を引退した。",
+    "en": {
+     "bio": "English midfielder. He began his professional career at Arsenal in 2007. He played for Arsenal from 2007 to 2011, making 8 appearances and scoring 1 goal. After leaving Arsenal he played for Aston Villa, Bristol City, Luton Town and retired from playing."
+    }
+   }
+  },
+  "Vito Mannone": {
+   "nat": "イタリア",
+   "yrs": "2009–2012",
+   "rec": [
+    "23試合",
+    "23 apps"
+   ],
+   "hist": {
+    "bio": "イタリアのゴールキーパー。2006年にアーセナルでプロとしてのキャリアを始めた。2009〜2012年にアーセナルでプレーし、公式戦通算23試合に出場した。退団後はモナコ、ロリアン、リールでプレーし、現在はクローリー・タウンに所属している。",
+    "en": {
+     "bio": "Italian goalkeeper. He began his professional career at Arsenal in 2006. He played for Arsenal from 2009 to 2012, making 23 appearances. After leaving Arsenal he played for Monaco, Lorient, Lille and is now with Crawley Town."
+    }
+   }
+  },
+  "Craig Eastmond": {
+   "nat": "イングランド",
+   "yrs": "2009–2010",
+   "rec": [
+    "10試合・0得点",
+    "10 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのMF。2009年にアーセナルでプロとしてのキャリアを始めた。2009〜2010年にアーセナルでプレーし、公式戦通算10試合に出場した。退団後はヨーヴィル・タウン、サットン・ユナイテッド、ウィールドストーンでプレーし、現在はイーストボーン・ボロに所属している。",
+    "en": {
+     "bio": "English midfielder. He began his professional career at Arsenal in 2009. He played for Arsenal from 2009 to 2010, making 10 appearances. After leaving Arsenal he played for Yeovil Town, Sutton United, Wealdstone and is now with Eastbourne Borough."
+    }
+   }
+  },
+  "Jay Emmanuel-Thomas": {
+   "nat": "イングランド",
+   "yrs": "2010",
+   "rec": [
+    "5試合・0得点",
+    "5 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのストライカー。2008年にアーセナルでプロとしてのキャリアを始めた。2010年にアーセナルでプレーし、公式戦通算5試合に出場した。退団後はグリーノック・モートン、AFCトットン、ブレインツリー・タウンでプレーし、現在はホワイトホークに所属している。",
+    "en": {
+     "bio": "English striker. He began his professional career at Arsenal in 2008. He played for Arsenal in 2010, making 5 appearances. After leaving Arsenal he played for Greenock Morton, AFC Totton, Braintree Town and is now with Whitehawk."
+    }
+   }
+  },
+  "Ignasi Miquel": {
+   "nat": "スペイン",
+   "yrs": "2011–2013",
+   "rec": [
+    "14試合・1得点",
+    "14 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "スペインのディフェンダー。2010年にアーセナルでプロとしてのキャリアを始めた。2011〜2013年にアーセナルでプレーし、公式戦通算14試合で1得点を挙げた。退団後はヘタフェ、グラナダ、レバンテでプレーし、現在はレガネスに所属している。",
+    "en": {
+     "bio": "Spanish defender. He began his professional career at Arsenal in 2010. He played for Arsenal from 2011 to 2013, making 14 appearances and scoring 1 goal. After leaving Arsenal he played for Getafe, Granada, Levante and is now with Leganés."
+    }
+   }
+  },
+  "Conor Henderson": {
+   "nat": "アイルランド",
+   "yrs": "2011",
+   "rec": [
+    "1試合・0得点",
+    "1 app · 0 goals"
+   ],
+   "hist": {
+    "bio": "アイルランドのMF。2010年にアーセナルでプロとしてのキャリアを始めた。2011年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はイーストボーン・ボロ、ピリン・ブラゴエヴグラト、ドゥナレア・カラシでプレーし、現在は所属クラブがない。",
+    "en": {
+     "bio": "Irish midfielder. He began his professional career at Arsenal in 2010. He played for Arsenal in 2011, making 1 appearance. After leaving Arsenal he played for Eastbourne Borough, Pirin Blagoevgrad, Dunărea Călărași and is currently a free agent."
+    }
+   }
+  },
+  "Emmanuel Frimpong": {
+   "nat": "ガーナ",
+   "yrs": "2011–2012",
+   "rec": [
+    "16試合・0得点",
+    "16 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "ガーナのMF。2011年にアーセナルでプロとしてのキャリアを始めた。2011〜2012年にアーセナルでプレーし、公式戦通算16試合に出場した。退団後はアルセナル・トゥーラ、AFCエスキルストゥーナ、エルミス・アラディッポウでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Ghanaian midfielder. He began his professional career at Arsenal in 2011. He played for Arsenal from 2011 to 2012, making 16 appearances. After leaving Arsenal he played for Arsenal Tula, AFC Eskilstuna, Ermis Aradippou and retired from playing."
+    }
+   }
+  },
+  "Chuks Aneke": {
+   "nat": "イングランド",
+   "yrs": "2011",
+   "rec": [
+    "1試合・0得点",
+    "1 app · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのストライカー。2010年にアーセナルでプロとしてのキャリアを始めた。2011年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はチャールトン、バーミンガム・シティ、シュルーズベリー・タウンでプレーし、現役を引退した。",
+    "en": {
+     "bio": "English striker. He began his professional career at Arsenal in 2010. He played for Arsenal in 2011, making 1 appearance. After leaving Arsenal he played for Charlton Athletic, Birmingham City, Shrewsbury Town and retired from playing."
+    }
+   }
+  },
+  "Ryo Miyaichi": {
+   "nat": "日本",
+   "yrs": "2011–2013",
+   "rec": [
+    "7試合・0得点",
+    "7 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "日本のウイング。2011年にアーセナルでプロとしてのキャリアを始めた。2011〜2013年にアーセナルでプレーし、公式戦通算7試合に出場した。退団後はザンクト・パウリでプレーし、現在は横浜F・マリノスに所属している。",
+    "en": {
+     "bio": "Japanese winger. He began his professional career at Arsenal in 2011. He played for Arsenal from 2011 to 2013, making 7 appearances. After leaving Arsenal he played for FC St. Pauli and is now with Yokohama F. Marinos."
+    }
+   }
+  },
+  "Oğuzhan Özyakup": {
+   "nat": "トルコ",
+   "yrs": "2011",
+   "rec": [
+    "2試合・0得点",
+    "2 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "トルコのMF。2011年にアーセナルでプロとしてのキャリアを始めた。2011年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はベシクタシュ、フォルトゥナ・シッタートでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Turkish midfielder. He began his professional career at Arsenal in 2011. He played for Arsenal in 2011, making 2 appearances. After leaving Arsenal he played for Beşiktaş, Fortuna Sittard and retired from playing."
+    }
+   }
+  },
+  "Daniel Boateng": {
+   "nat": "イングランド",
+   "yrs": "2011",
+   "rec": [
+    "1試合・0得点",
+    "1 app · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのディフェンダー。2010年にアーセナルでプロとしてのキャリアを始めた。2011年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はアエロスタル・バカウ、ウェリング・ユナイテッド、ハリンゲイ・バラでプレーし、現役を引退した。",
+    "en": {
+     "bio": "English defender. He began his professional career at Arsenal in 2010. He played for Arsenal in 2011, making 1 appearance. After leaving Arsenal he played for Aerostar Bacău, Welling United, Haringey Borough and retired from playing."
+    }
+   }
+  },
+  "Nico Yennaris": {
+   "nat": "中国",
+   "yrs": "2011–2012",
+   "rec": [
+    "4試合・0得点",
+    "4 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "中国の守備的MF。2011年にアーセナルでプロとしてのキャリアを始めた。2011〜2012年にアーセナルでプレーし、公式戦通算4試合に出場した。退団後はブレントフォード、北京国安でプレーし、現在は上海申花に所属している。",
+    "en": {
+     "bio": "Chinese defensive midfielder. He began his professional career at Arsenal in 2011. He played for Arsenal from 2011 to 2012, making 4 appearances. After leaving Arsenal he played for Brentford, Beijing Guoan and is now with Shanghai Shenhua."
+    }
+   }
+  },
+  "Martin Angha": {
+   "nat": "スイス",
+   "yrs": "2012",
+   "rec": [
+    "2試合・0得点",
+    "2 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "スイスのセンターバック。2012年にアーセナルでプロとしてのキャリアを始めた。2012年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はアル・アダラ、ヴェーエン・ヴィースバーデン、オツェルル・ガラツィでプレーし、現在はウタイターニーに所属している。",
+    "en": {
+     "bio": "Swiss centre-back. He began his professional career at Arsenal in 2012. He played for Arsenal in 2012, making 2 appearances. After leaving Arsenal he played for Al-Adalah, SV Wehen Wiesbaden, Oțelul Galați and is now with Uthai Thani."
+    }
+   }
+  },
+  "Serge Gnabry": {
+   "nat": "ドイツ",
+   "yrs": "2012–2016",
+   "rec": [
+    "18試合・1得点",
+    "18 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "ドイツのフォワード。2012年にアーセナルでプロとしてのキャリアを始めた。2012〜2016年にアーセナルでプレーし、公式戦通算18試合で1得点を挙げた。退団後はヴェルダー・ブレーメンでプレーし、現在はバイエルン・ミュンヘンに所属している。",
+    "en": {
+     "bio": "German forward. He began his professional career at Arsenal in 2012. He played for Arsenal from 2012 to 2016, making 18 appearances and scoring 1 goal. After leaving Arsenal he played for Werder Bremen and is now with Bayern Munich."
+    }
+   }
+  },
+  "Thomas Eisfeld": {
+   "nat": "ドイツ",
+   "yrs": "2012–2013",
+   "rec": [
+    "2試合・1得点",
+    "2 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "ドイツの攻撃的MF。2012年にアーセナルでプロとしてのキャリアを始めた。2012〜2013年にアーセナルでプレーし、公式戦通算2試合で1得点を挙げた。退団後はフラム、ボーフム、ロートヴァイス・エッセンでプレーし、現在は所属クラブがない。",
+    "en": {
+     "bio": "German attacking midfielder. He began his professional career at Arsenal in 2012. He played for Arsenal from 2012 to 2013, making 2 appearances and scoring 1 goal. After leaving Arsenal he played for Fulham, VfL Bochum, Rot-Weiss Essen and is currently a free agent."
+    }
+   }
+  },
+  "Jernade Meade": {
+   "nat": "イングランド",
+   "yrs": "2012",
+   "rec": [
+    "2試合・0得点",
+    "2 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドの左サイドバック。2012年にアーセナルでプロとしてのキャリアを始めた。2012年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はヘメル・ヘムステッド・タウン、トンブリッジ・エンジェルス、セント・アイヴス・タウンでプレーし、現在はロイストン・タウンに所属している。",
+    "en": {
+     "bio": "English left-back. He began his professional career at Arsenal in 2012. He played for Arsenal in 2012, making 2 appearances. After leaving Arsenal he played for Hemel Hempstead Town, Tonbridge Angels, St Ives Town and is now with Royston Town."
+    }
+   }
+  },
+  "Yaya Sanogo": {
+   "nat": "フランス",
+   "yrs": "2013–2014",
+   "rec": [
+    "20試合・1得点",
+    "20 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "フランスのストライカー。オセールを経て2013年にアーセナルへ加入した。2013〜2014年にアーセナルでプレーし、公式戦通算20試合で1得点を挙げた。退団後はウラルトゥ、青島レッドライオンズ、アマゾナスでプレーし、現役を引退した。",
+    "en": {
+     "bio": "French striker. He joined Arsenal in 2013 from Auxerre. He played for Arsenal from 2013 to 2014, making 20 appearances and scoring 1 goal. After leaving Arsenal he played for Urartu, Qingdao Red Lions, Amazonas and retired from playing."
+    }
+   }
+  },
+  "Chuba Akpom": {
+   "nat": "イングランド",
+   "yrs": "2013–2018",
+   "rec": [
+    "12試合・0得点",
+    "12 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのフォワード。2013年にアーセナルでプロとしてのキャリアを始めた。2013〜2018年にアーセナルでプレーし、公式戦通算12試合に出場した。退団後はPAOK、ミドルズブラ、アヤックスでプレーし、現在はイプスウィッチ・タウンに所属している。",
+    "en": {
+     "bio": "English forward. He began his professional career at Arsenal in 2013. He played for Arsenal from 2013 to 2018, making 12 appearances. After leaving Arsenal he played for PAOK, Middlesbrough, Ajax and is now with Ipswich Town."
+    }
+   }
+  },
+  "Isaac Hayden": {
+   "nat": "ジャマイカ",
+   "yrs": "2013–2014",
+   "rec": [
+    "2試合・0得点",
+    "2 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "ジャマイカの守備的MF。2013年にアーセナルでプロとしてのキャリアを始めた。2013〜2014年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はニューカッスル、クイーンズ・パーク・レンジャーズでプレーし、現在はレイトン・オリエントに所属している。",
+    "en": {
+     "bio": "Jamaican defensive midfielder. He began his professional career at Arsenal in 2013. He played for Arsenal from 2013 to 2014, making 2 appearances. After leaving Arsenal he played for Newcastle United, Queens Park Rangers and is now with Leyton Orient."
+    }
+   }
+  },
+  "Kristoffer Olsson": {
+   "nat": "スウェーデン",
+   "yrs": "2013",
+   "rec": [
+    "1試合・0得点",
+    "1 app · 0 goals"
+   ],
+   "hist": {
+    "bio": "スウェーデンのMF。2013年にアーセナルでプロとしてのキャリアを始めた。2013年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はAIK、クラスノダール、アンデルレヒトでプレーし、現在はIKスレイプネルに所属している。",
+    "en": {
+     "bio": "Swedish midfielder. He began his professional career at Arsenal in 2013. He played for Arsenal in 2013, making 1 appearance. After leaving Arsenal he played for AIK, Krasnodar, Anderlecht and is now with IK Sleipner."
+    }
+   }
+  },
+  "Gedion Zelalem": {
+   "nat": "アメリカ",
+   "yrs": "2014",
+   "rec": [
+    "4試合・0得点",
+    "4 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "アメリカのMF。2014年にアーセナルでプロとしてのキャリアを始めた。2014年にアーセナルでプレーし、公式戦通算4試合に出場した。退団後はニューヨーク・シティFC、デン・ボス、ロコモティヴァ・ザグレブでプレーし、現在はニューメキシコ・ユナイテッドに所属している。",
+    "en": {
+     "bio": "American midfielder. He began his professional career at Arsenal in 2014. He played for Arsenal in 2014, making 4 appearances. After leaving Arsenal he played for New York City FC, Den Bosch, Lokomotiva and is now with New Mexico United."
+    }
+   }
+  },
+  "Kim Källström": {
+   "nat": "スウェーデン",
+   "yrs": "2014",
+   "rec": [
+    "4試合・0得点",
+    "4 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "スウェーデンのMF。2014年にスパルタク・モスクワから期限付き移籍でアーセナルに加入した。2014年にアーセナルでプレーし、公式戦通算4試合に出場した。退団後はグラスホッパー、ユールゴーデンでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Swedish midfielder. He joined Arsenal in 2014 from Spartak Moscow on loan. He played for Arsenal in 2014, making 4 appearances. After leaving Arsenal he played for Grasshoppers, Djurgårdens IF and retired from playing."
+    }
+   }
+  },
+  "Stefan O'Connor": {
+   "nat": "イングランド",
+   "yrs": "2014",
+   "rec": [
+    "1試合・0得点",
+    "1 app · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのディフェンダー。2014年にアーセナルでプロとしてのキャリアを始めた。2014年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はニューカッスルでプレーし、現役を引退した。",
+    "en": {
+     "bio": "English defender. He began his professional career at Arsenal in 2014. He played for Arsenal in 2014, making 1 appearance. After leaving Arsenal he played for Newcastle United and retired from playing."
+    }
+   }
+  },
+  "Ismaël Bennacer": {
+   "nat": "アルジェリア",
+   "yrs": "2015",
+   "rec": [
+    "1試合・0得点",
+    "1 app · 0 goals"
+   ],
+   "hist": {
+    "bio": "アルジェリアの守備的MF。アルルを経て2015年にアーセナルへ加入した。2015年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はエンポリ、ミランでプレーし、現在はアル・ガラファに所属している。",
+    "en": {
+     "bio": "Algerian defensive midfielder. He joined Arsenal in 2015 from Arles. He played for Arsenal in 2015, making 1 appearance. After leaving Arsenal he played for Empoli, AC Milan and is now with Al-Gharafa."
+    }
+   }
+  },
+  "Krystian Bielik": {
+   "nat": "ポーランド",
+   "yrs": "2015–2016",
+   "rec": [
+    "2試合・0得点",
+    "2 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "ポーランドのセンターバック。レギア・ワルシャワを経て2015年にアーセナルへ加入した。2015〜2016年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はダービー・カウンティ、バーミンガム・シティ、ウェスト・ブロムでプレーし、現在はカーディフに所属している。",
+    "en": {
+     "bio": "Polish centre-back. He joined Arsenal in 2015 from Legia Warsaw. He played for Arsenal from 2015 to 2016, making 2 appearances. After leaving Arsenal he played for Derby County, Birmingham City, West Bromwich Albion and is now with Cardiff City."
+    }
+   }
+  },
+  "Glen Kamara": {
+   "nat": "フィンランド",
+   "yrs": "2015",
+   "rec": [
+    "1試合・0得点",
+    "1 app · 0 goals"
+   ],
+   "hist": {
+    "bio": "フィンランドのセントラルMF。2015年にアーセナルでプロとしてのキャリアを始めた。2015年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はレンジャーズ、リーズ・ユナイテッド、レンヌでプレーし、現在は期限付き移籍中。",
+    "en": {
+     "bio": "Finnish central midfielder. He began his professional career at Arsenal in 2015. He played for Arsenal in 2015, making 1 appearance. After leaving Arsenal he played for Rangers, Leeds United, Rennes and is currently out on loan."
+    }
+   }
+  },
+  "Jeff Reine-Adélaïde": {
+   "nat": "フランス",
+   "yrs": "2016–2018",
+   "rec": [
+    "8試合・0得点",
+    "8 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "フランスのMF。2016〜2018年にアーセナルでプレーし、公式戦通算8試合に出場した。退団後はリヨン、RWDモレンベーク、サレルニターナでプレーし、現在はヘラクレス・アルメロに所属している。",
+    "en": {
+     "bio": "French midfielder. He played for Arsenal from 2016 to 2018, making 8 appearances. After leaving Arsenal he played for Lyon, RWD Molenbeek, Salernitana and is now with Heracles Almelo."
+    }
+   }
+  },
+  "Lucas Pérez": {
+   "nat": "スペイン",
+   "yrs": "2016–2018",
+   "rec": [
+    "21試合・7得点",
+    "21 apps · 7 goals"
+   ],
+   "hist": {
+    "bio": "スペインのフォワード。デポルティボ・ラ・コルーニャを経て2016年にアーセナルへ加入した。2016〜2018年にアーセナルでプレーし、公式戦通算21試合で7得点を挙げた。退団後はカディス、デポルティボ・ラ・コルーニャ、PSVでプレーし、現在は所属クラブがない。",
+    "en": {
+     "bio": "Spanish forward. He joined Arsenal in 2016 from Deportivo La Coruña. He played for Arsenal from 2016 to 2018, making 21 appearances and scoring 7 goals. After leaving Arsenal he played for Cádiz, Deportivo La Coruña, PSV and is currently a free agent."
+    }
+   }
+  },
+  "Chris Willock": {
+   "nat": "イングランド",
+   "yrs": "2016",
+   "rec": [
+    "2試合・0得点",
+    "2 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのウイング。2016年にアーセナルでプロとしてのキャリアを始めた。2016年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はクイーンズ・パーク・レンジャーズでプレーし、現在はカーディフに所属している。",
+    "en": {
+     "bio": "English winger. He began his professional career at Arsenal in 2016. He played for Arsenal in 2016, making 2 appearances. After leaving Arsenal he played for Queens Park Rangers and is now with Cardiff City."
+    }
+   }
+  },
+  "Josh Dasilva": {
+   "nat": "イングランド",
+   "yrs": "2017–2018",
+   "rec": [
+    "3試合・0得点",
+    "3 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのMF。2015年にアーセナルでプロとしてのキャリアを始めた。2017〜2018年にアーセナルでプレーし、公式戦通算3試合に出場した。退団後、現在はブレントフォードに所属している。",
+    "en": {
+     "bio": "English midfielder. He began his professional career at Arsenal in 2015. He played for Arsenal from 2017 to 2018, making 3 appearances. He is now with Brentford."
+    }
+   }
+  },
+  "Marcus McGuane": {
+   "nat": "イングランド",
+   "yrs": "2017",
+   "rec": [
+    "2試合・0得点",
+    "2 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのセントラルMF。2017年にアーセナルでプロとしてのキャリアを始めた。2017年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はノッティンガム・フォレスト、オックスフォード・ユナイテッド、ブリストル・シティでプレーし、現在はハダースフィールド・タウンに所属している。",
+    "en": {
+     "bio": "English central midfielder. He began his professional career at Arsenal in 2017. He played for Arsenal in 2017, making 2 appearances. After leaving Arsenal he played for Nottingham Forest, Oxford United, Bristol City and is now with Huddersfield Town."
+    }
+   }
+  },
+  "Ben Sheaf": {
+   "nat": "イングランド",
+   "yrs": "2017–2021",
+   "rec": [
+    "2試合・0得点",
+    "2 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドの守備的MF。2017年にアーセナルでプロとしてのキャリアを始めた。2017〜2021年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はコヴェントリーでプレーし、現在はレクサムに所属している。",
+    "en": {
+     "bio": "English defensive midfielder. He began his professional career at Arsenal in 2017. He played for Arsenal from 2017 to 2021, making 2 appearances. After leaving Arsenal he played for Coventry City and is now with Wrexham."
+    }
+   }
+  },
+  "Matt Macey": {
+   "nat": "イングランド",
+   "yrs": "2017–2021",
+   "rec": [
+    "2試合",
+    "2 apps"
+   ],
+   "hist": {
+    "bio": "イングランドのゴールキーパー。2014年にアーセナルでプロとしてのキャリアを始めた。2017〜2021年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はルートン・タウン、ポーツマス、コルチェスター・ユナイテッドでプレーし、現在はウィコム・ワンダラーズに所属している。",
+    "en": {
+     "bio": "English goalkeeper. He began his professional career at Arsenal in 2014. He played for Arsenal from 2017 to 2021, making 2 appearances. After leaving Arsenal he played for Luton Town, Portsmouth, Colchester United and is now with Wycombe Wanderers."
+    }
+   }
+  },
+  "Konstantinos Mavropanos": {
+   "nat": "ギリシャ",
+   "yrs": "2018–2022",
+   "rec": [
+    "8試合・0得点",
+    "8 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "ギリシャのセンターバック。PASヤニナを経て2018年にアーセナルへ加入した。2018〜2022年にアーセナルでプレーし、公式戦通算8試合に出場した。退団後はシュトゥットガルトでプレーし、現在はウェストハムに所属している。",
+    "en": {
+     "bio": "Greek centre-back. He joined Arsenal in 2018 from PAS Giannina. He played for Arsenal from 2018 to 2022, making 8 appearances. After leaving Arsenal he played for VfB Stuttgart and is now with West Ham United."
+    }
+   }
+  },
+  "Stephan Lichtsteiner": {
+   "nat": "スイス",
+   "yrs": "2018–2019",
+   "rec": [
+    "23試合・1得点",
+    "23 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "スイスの右サイドバック。ユヴェントスを経て2018年にアーセナルへ加入した。2018〜2019年にアーセナルでプレーし、公式戦通算23試合で1得点を挙げた。退団後はアウクスブルクでプレーし、引退後はバーゼルのヘッドコーチを務めている。",
+    "en": {
+     "bio": "Swiss right-back. He joined Arsenal in 2018 from Juventus. He played for Arsenal from 2018 to 2019, making 23 appearances and scoring 1 goal. After leaving Arsenal he played for Augsburg and is now head coach at FC Basel."
+    }
+   }
+  },
+  "Julio Pleguezuelo": {
+   "nat": "スペイン",
+   "yrs": "2018",
+   "rec": [
+    "1試合・0得点",
+    "1 app · 0 goals"
+   ],
+   "hist": {
+    "bio": "スペインのセンターバック。2016年にアーセナルでプロとしてのキャリアを始めた。2018年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はトゥエンテでプレーし、現在はプリマス・アーガイルに所属している。",
+    "en": {
+     "bio": "Spanish centre-back. He began his professional career at Arsenal in 2016. He played for Arsenal in 2018, making 1 appearance. After leaving Arsenal he played for Twente and is now with Plymouth Argyle."
+    }
+   }
+  },
+  "Zech Medley": {
+   "nat": "イングランド",
+   "yrs": "2018–2021",
+   "rec": [
+    "3試合・0得点",
+    "3 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのセンターバック。2018年にアーセナルでプロとしてのキャリアを始めた。2018〜2021年にアーセナルでプレーし、公式戦通算3試合に出場した。退団後はオーステンデ、フリートウッド・タウンでプレーし、現在はヨーク・シティに所属している。",
+    "en": {
+     "bio": "English centre-back. He began his professional career at Arsenal in 2018. He played for Arsenal from 2018 to 2021, making 3 appearances. After leaving Arsenal he played for KV Oostende, Fleetwood Town and is now with York City."
+    }
+   }
+  },
+  "Charlie Gilmour": {
+   "nat": "スコットランド",
+   "yrs": "2018",
+   "rec": [
+    "2試合・0得点",
+    "2 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "スコットランドの守備的MF。2018年にアーセナルでプロとしてのキャリアを始めた。2018年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後はノリッジ、セント・ジョンストン、インヴァネスでプレーし、現在はダンファームリンに所属している。",
+    "en": {
+     "bio": "Scottish defensive midfielder. He began his professional career at Arsenal in 2018. He played for Arsenal in 2018, making 2 appearances. After leaving Arsenal he played for Norwich City, St Johnstone, Inverness Caledonian Thistle and is now with Dunfermline Athletic."
+    }
+   }
+  },
+  "Denis Suárez": {
+   "nat": "スペイン",
+   "yrs": "2018",
+   "rec": [
+    "6試合・0得点",
+    "6 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "スペインのMF。2019年にバルセロナから期限付き移籍でアーセナルに加入した。2018年にアーセナルでプレーし、公式戦通算6試合に出場した。退団後はセルタ、ビジャレアルでプレーし、現在はアラベスに所属している。",
+    "en": {
+     "bio": "Spanish midfielder. He joined Arsenal in 2019 from Barcelona on loan. He played for Arsenal in 2018, making 6 appearances. After leaving Arsenal he played for Celta, Villarreal and is now with Alavés."
+    }
+   }
+  },
+  "Pablo Marí": {
+   "nat": "スペイン",
+   "yrs": "2020–2023",
+   "rec": [
+    "22試合・1得点",
+    "22 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "スペインのDF。2020〜2023年にアーセナルでプレーし、公式戦通算22試合で1得点を挙げた。",
+    "en": {
+     "bio": "Spain defender who played for Arsenal from 2020 to 2023, making 22 appearances and scoring 1 goal."
+    }
+   }
+  },
+  "Ben Cottrell": {
+   "nat": "イングランド",
+   "yrs": "2020–2023",
+   "rec": [
+    "1試合・0得点",
+    "1 app · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのMF。2020年にアーセナルでプロとしてのキャリアを始めた。2020〜2023年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はムラでプレーし、現在はゼンプリン・ミハロフツェに所属している。",
+    "en": {
+     "bio": "English midfielder. He began his professional career at Arsenal in 2020. He played for Arsenal from 2020 to 2023, making 1 appearance. After leaving Arsenal he played for Mura and is now with Zemplín Michalovce."
+    }
+   }
+  },
+  "Miguel Azeez": {
+   "nat": "イングランド",
+   "yrs": "2020–2024",
+   "rec": [
+    "1試合・0得点",
+    "1 app · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのMF。2020年にアーセナルでプロとしてのキャリアを始めた。2020〜2024年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後はアトレティコ・バレアレス、PASヤニナ、モアカムでプレーし、現在はカーライル・ユナイテッドに所属している。",
+    "en": {
+     "bio": "English midfielder. He began his professional career at Arsenal in 2020. He played for Arsenal from 2020 to 2024, making 1 appearance. After leaving Arsenal he played for Atlético Baleares, PAS Giannina, Morecambe and is now with Carlisle United."
+    }
+   }
+  },
+  "Rúnar Alex Rúnarsson": {
+   "nat": "アイスランド",
+   "yrs": "2020–2024",
+   "rec": [
+    "6試合",
+    "6 apps"
+   ],
+   "hist": {
+    "bio": "アイスランドのゴールキーパー。ディジョンを経て2020年にアーセナルへ加入した。2020〜2024年にアーセナルでプレーし、公式戦通算6試合に出場した。退団後、現在はコペンハーゲンに所属している。",
+    "en": {
+     "bio": "Icelandic goalkeeper. He joined Arsenal in 2020 from Dijon. He played for Arsenal from 2020 to 2024, making 6 appearances. He is now with Copenhagen."
+    }
+   }
+  },
+  "Folarin Balogun": {
+   "nat": "アメリカ",
+   "yrs": "2020–2023",
+   "rec": [
+    "10試合・2得点",
+    "10 apps · 2 goals"
+   ],
+   "hist": {
+    "bio": "アメリカのFW。2020〜2023年にアーセナルでプレーし、公式戦通算10試合で2得点を挙げた。",
+    "en": {
+     "bio": "United States forward who played for Arsenal from 2020 to 2023, making 10 appearances and scoring 2 goals."
+    }
+   }
+  },
+  "Mathew Ryan": {
+   "nat": "オーストラリア",
+   "yrs": "2021",
+   "rec": [
+    "3試合",
+    "3 apps"
+   ],
+   "hist": {
+    "bio": "オーストラリアのゴールキーパー。2021年にブライトンから期限付き移籍でアーセナルに加入した。2021年にアーセナルでプレーし、公式戦通算3試合に出場した。退団後はAZ、ローマ、ランスでプレーし、現在はレバンテに所属している。",
+    "en": {
+     "bio": "Australian goalkeeper. He joined Arsenal in 2021 from Brighton & Hove Albion on loan. He played for Arsenal in 2021, making 3 appearances. After leaving Arsenal he played for AZ, Roma, Lens and is now with Levante."
+    }
+   }
+  },
+  "Charlie Patino": {
+   "nat": "イングランド",
+   "yrs": "2021–2024",
+   "rec": [
+    "2試合・1得点",
+    "2 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "イングランドのMF。2021〜2024年にアーセナルでプレーし、公式戦通算2試合で1得点を挙げた。",
+    "en": {
+     "bio": "England midfielder who played for Arsenal from 2021 to 2024, making 2 appearances and scoring 1 goal."
+    }
+   }
+  },
+  "Marquinhos": {
+   "nat": "ブラジル",
+   "yrs": "2022–2025",
+   "rec": [
+    "6試合・1得点",
+    "6 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "ブラジルのFW。2022〜2025年にアーセナルでプレーし、公式戦通算6試合で1得点を挙げた。",
+    "en": {
+     "bio": "Brazil forward who played for Arsenal from 2022 to 2025, making 6 appearances and scoring 1 goal."
+    }
+   }
+  },
+  "Matt Turner": {
+   "nat": "アメリカ",
+   "yrs": "2022–2023",
+   "rec": [
+    "7試合",
+    "7 apps"
+   ],
+   "hist": {
+    "bio": "アメリカのGK。2022〜2023年にアーセナルでプレーし、公式戦通算7試合に出場した。",
+    "en": {
+     "bio": "United States goalkeeper who played for Arsenal from 2022 to 2023, making 7 appearances."
+    }
+   }
+  },
+  "Karl Hein": {
+   "nat": "エストニア",
+   "yrs": "2022",
+   "rec": [
+    "1試合",
+    "1 app"
+   ],
+   "hist": {
+    "bio": "エストニアのGK。2022年にアーセナルでプレーし、公式戦通算1試合に出場した。",
+    "en": {
+     "bio": "Estonia goalkeeper who played for Arsenal in 2022, making 1 appearance."
+    }
+   }
+  },
+  "Josh Nichols": {
+   "nat": "イングランド",
+   "yrs": "2024",
+   "rec": [
+    "1試合・0得点",
+    "1 app · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのDF。2024年にアーセナルでプレーし、公式戦通算1試合に出場した。",
+    "en": {
+     "bio": "England defender who played for Arsenal in 2024, making 1 appearance."
+    }
+   }
+  },
+  "Maldini Kacurri": {
+   "nat": "アルバニア",
+   "yrs": "2024",
+   "rec": [
+    "1試合・0得点",
+    "1 app · 0 goals"
+   ],
+   "hist": {
+    "bio": "アルバニアのディフェンダー。2024年にアーセナルでプロとしてのキャリアを始めた。2024年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後、現在はグリムズビー・タウンに所属している。",
+    "en": {
+     "bio": "Albanian defender. He began his professional career at Arsenal in 2024. He played for Arsenal in 2024, making 1 appearance. He is now with Grimsby Town."
+    }
+   }
+  },
+  "Ayden Heaven": {
+   "nat": "イングランド",
+   "yrs": "2024–2025",
+   "rec": [
+    "1試合・0得点",
+    "1 app · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのセンターバック。2024年にアーセナルでプロとしてのキャリアを始めた。2024〜2025年にアーセナルでプレーし、公式戦通算1試合に出場した。退団後、現在はマンチェスター・ユナイテッドに所属している。",
+    "en": {
+     "bio": "English centre-back. He began his professional career at Arsenal in 2024. He played for Arsenal from 2024 to 2025, making 1 appearance. He is now with Manchester United."
+    }
+   }
+  },
+  "Nathan Butler-Oyedeji": {
+   "nat": "イングランド",
+   "yrs": "2025",
+   "rec": [
+    "2試合・0得点",
+    "2 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "イングランドのストライカー。2022年にアーセナルでプロとしてのキャリアを始めた。2025年にアーセナルでプレーし、公式戦通算2試合に出場した。退団後、現在はローザンヌ・スポルトに所属している。",
+    "en": {
+     "bio": "English striker. He began his professional career at Arsenal in 2022. He played for Arsenal in 2025, making 2 appearances. He is now with Lausanne-Sport."
+    }
+   }
+  },
+  "Neto": {
+   "nat": "ブラジル",
+   "yrs": "2025",
+   "rec": [
+    "1試合",
+    "1 app"
+   ],
+   "hist": {
+    "bio": "ブラジルのGK。2025年にアーセナルでプレーし、公式戦通算1試合に出場した。",
+    "en": {
+     "bio": "Brazil goalkeeper who played for Arsenal in 2025, making 1 appearance."
+    }
+   }
+  },
+  "Christian Nørgaard": {
+   "nat": "デンマーク",
+   "yrs": "2025–2026",
+   "rec": [
+    "20試合・0得点",
+    "20 apps · 0 goals"
+   ],
+   "hist": {
+    "bio": "デンマークのMF。2025〜2026年にアーセナルでプレーし、公式戦通算20試合に出場した。",
+    "en": {
+     "bio": "Denmark midfielder who played for Arsenal from 2025 to 2026, making 20 appearances."
+    }
+   }
+  },
+  "Denílson": {
+   "nat": "ブラジル",
+   "yrs": "2006–2011",
+   "rec": [
+    "153試合・10得点",
+    "153 apps · 10 goals"
+   ],
+   "hist": {
+    "bio": "ブラジルのMF。サンパウロを経て2006年にアーセナルへ加入した。2006〜2011年にアーセナルでプレーし、公式戦通算153試合で10得点を挙げた。退団後はボタフォゴSP、スリーマ・ワンダラーズ、ブラジル・デ・ペロタスでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Brazilian midfielder. He joined Arsenal in 2006 from São Paulo. He played for Arsenal from 2006 to 2011, making 153 appearances and scoring 10 goals. After leaving Arsenal he played for Botafogo-SP, Sliema Wanderers, Brasil de Pelotas and retired from playing."
+    }
+   }
+  },
+  "Eduardo da Silva": {
+   "nat": "クロアチア",
+   "yrs": "2007–2010",
+   "rec": [
+    "67試合・22得点",
+    "67 apps · 22 goals"
+   ],
+   "hist": {
+    "bio": "クロアチアのストライカー。ディナモ・ザグレブを経て2007年にアーセナルへ加入した。2007〜2010年にアーセナルでプレーし、公式戦通算67試合で22得点を挙げた。退団後はフラメンゴ、アトレチコ・パラナエンセ、レギア・ワルシャワでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Croatian striker. He joined Arsenal in 2007 from Dinamo Zagreb. He played for Arsenal from 2007 to 2010, making 67 appearances and scoring 22 goals. After leaving Arsenal he played for Flamengo, Atlético Paranaense, Legia Warsaw and retired from playing."
+    }
+   }
+  },
+  "Gervinho": {
+   "nat": "コートジボワール",
+   "yrs": "2011–2013",
+   "rec": [
+    "63試合・11得点",
+    "63 apps · 11 goals"
+   ],
+   "hist": {
+    "bio": "コートジボワールのフォワード。リールを経て2011年にアーセナルへ加入した。2011〜2013年にアーセナルでプレーし、公式戦通算63試合で11得点を挙げた。退団後はパルマ、トラブゾンスポル、アリスでプレーし、現役を引退した。",
+    "en": {
+     "bio": "Ivorian forward. He joined Arsenal in 2011 from Lille. He played for Arsenal from 2011 to 2013, making 63 appearances and scoring 11 goals. After leaving Arsenal he played for Parma, Trabzonspor, Aris and retired from playing."
+    }
+   }
+  },
+  "Park Chu-young": {
+   "nat": "韓国",
+   "yrs": "2011–2013",
+   "rec": [
+    "7試合・1得点",
+    "7 apps · 1 goal"
+   ],
+   "hist": {
+    "bio": "韓国のフォワード。モナコを経て2011年にアーセナルへ加入した。2011〜2013年にアーセナルでプレーし、公式戦通算7試合で1得点を挙げた。退団後はアル・シャバブ、FCソウル、蔚山HDでプレーし、現役を引退した。",
+    "en": {
+     "bio": "South Korean forward. He joined Arsenal in 2011 from Monaco. He played for Arsenal from 2011 to 2013, making 7 appearances and scoring 1 goal. After leaving Arsenal he played for Al-Shabab, FC Seoul, Ulsan HD and retired from playing."
+    }
+   }
   }
- }
+ },
+ "rosterSrc": "Wikipedia (en) “List of Arsenal F.C. players”, CC BY-SA 4.0",
+ "rosterAsof": "2026-12-02"
 }
