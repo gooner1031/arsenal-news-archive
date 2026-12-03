@@ -2792,14 +2792,15 @@ function bdayTxt(b){ const [y,m,d]=b.split('-').map(Number), a=ageFrom(b); retur
 function pCard(rows,h,off,src){ h=h||{}; if(SPEN&&h.en) h=Object.assign({},h,h.en); rows=rows.filter(r=>r&&r[2]);
   const story=(h.story||[]).length?'<div class="hstory"><div class="hh">STORY'+(SPEN?'':' <small>エピソード</small>')+'</div>'+h.story.map(x=>'<div class="hsi"><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p>'+(x[2]?'<small class="hss" data-noi18n>'+(x[3]?'<a href="'+esc(x[3])+'" target="_blank" rel="noopener">'+esc(x[2])+' ↗</a>':esc(x[2]))+'</small>':'')+'</div>').join('')+'</div>':'';
   const car=h.career?'<div class="hcar"><div class="hh">CAREER NOW'+(SPEN?'':' <small>現在のキャリア</small>')+'</div><p>'+esc(h.career)+'</p>'+(h.careerSrc?'<small class="hss" data-noi18n>'+(h.careerSrc[1]?'<a href="'+esc(h.careerSrc[1])+'" target="_blank" rel="noopener">'+esc(h.careerSrc[0])+' ↗</a>':esc(h.careerSrc[0]))+'</small>':'')+'</div>':'';
+  const trv=(h.trivia||[]).length?'<div class="hstory htriv"><div class="hh">TRIVIA'+(SPEN?'':' <small>小ネタ</small>')+'</div>'+h.trivia.map(x=>'<div class="hsi"><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p>'+(x[2]?'<small class="hss" data-noi18n>'+(x[3]?'<a href="'+esc(x[3])+'" target="_blank" rel="noopener">'+esc(x[2])+' ↗</a>':esc(x[2]))+'</small>':'')+'</div>').join('')+'</div>':'';
   const hr=[]; if(h.debut) hr.push(['Debut｜デビュー',esc(h.debut)]); if(h.first) hr.push(['First goal｜初ゴール',esc(h.first)]);
   const path=(h.path||[]).length?'<div class="hr"><span>Career｜経歴</span><div class="hpath">'+h.path.map(x=>'<div><i></i>'+esc(x)+'</div>').join('')+'</div></div>':'';
-  if(!rows.length&&!hr.length&&!path&&!h.bio&&!story&&!car) return '';
+  if(!rows.length&&!hr.length&&!path&&!h.bio&&!story&&!car&&!trv) return '';
   const more=hr.map(r=>'<div class="hr"><span>'+r[0]+'</span><p>'+r[1]+'</p></div>').join('')+path;
   return '<div class="hist"><div class="hh">PROFILE'+(SPEN?'':' <small>プロフィール</small>')+'</div>'+(h.bio?'<p class="hbio">'+esc(h.bio)+'</p>':'')+
     rows.map(r=>'<div class="prw"><span data-noi18n>'+SL(r[0],r[1])+'</span><p>'+r[2]+'</p></div>').join('')+
-    car+story+(more?'<details class="hmore"><summary data-noi18n>'+SL('デビュー・経歴を見る','Debut & career')+'</summary>'+more+'</details>':'')+
-    ((h.bio||more||story||car)?(src||'<div class="hsrc">出典：アーセナル公式サイトほか'+(off?'｜<a href="'+esc(off)+'" target="_blank" rel="noopener">公式プロフィール ↗</a>':'')+'</div>'):'')+'</div>'; }
+    car+story+trv+(more?'<details class="hmore"><summary data-noi18n>'+SL('デビュー・経歴を見る','Debut & career')+'</summary>'+more+'</details>':'')+
+    ((h.bio||more||story||car||trv)?(src||'<div class="hsrc">出典：アーセナル公式サイトほか'+(off?'｜<a href="'+esc(off)+'" target="_blank" rel="noopener">公式プロフィール ↗</a>':'')+'</div>'):'')+'</div>'; }
 /* 市場価値（profiles.json の mv＝{eur:百万ユーロ, asof:"YYYY-MM-DD"か"YYYY-MM", u:出典ページ}）。Transfermarkt の推定値を手で入れる。
    ポンドと円の目安は profiles.json 直下の mvGbp（1ユーロ＝何ポンド）・mvJpy（1ユーロ＝何円）があるときだけ出す（入力時点のレート）。mv が無い選手は行ごと出さない。 */
 function mvEur(v){ return v>=1?'€'+(+v.toFixed(1))+'m':'€'+Math.round(v*1000)+'k'; }
