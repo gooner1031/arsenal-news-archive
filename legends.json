@@ -1266,8 +1266,18 @@
        "Wikipedia – 2004–05 season",
        "https://en.wikipedia.org/wiki/Robin_van_Persie#2004%E2%80%9305_season"
       ]
+     ],
+     "career": "He became head coach of Heerenveen in May 2024 and of Feyenoord in February 2025. Feyenoord finished second and qualified for the Champions League, but he was dismissed in June 2026 after 16 months.",
+     "careerSrc": [
+      "Wikipedia – Managerial career",
+      "https://en.wikipedia.org/wiki/Robin_van_Persie#Managerial_career"
      ]
-    }
+    },
+    "career": "2024年5月にヘーレンフェーン、2025年2月にフェイエノールトの監督に就任した。フェイエノールトではシーズンを2位で終えてCL出場権を得たが、2026年6月に16か月で解任された。",
+    "careerSrc": [
+     "Wikipedia – Managerial career",
+     "https://en.wikipedia.org/wiki/Robin_van_Persie#Managerial_career"
+    ]
    },
    "yrs": "2004–2012"
   },
@@ -3727,6 +3737,11 @@
        "Wikipedia – Return to Arsenal",
        "https://en.wikipedia.org/wiki/Carlos_Vela#Return_to_Arsenal"
       ]
+     ],
+     "career": "He announced his retirement on 27 May 2025, stayed with LAFC as its first Black & Gold Ambassador, and later joined the club’s ownership group.",
+     "careerSrc": [
+      "LAFC公式",
+      "https://www.lafc.com/news/carlos-vela-announces-retirement-from-professional-football"
      ]
     },
     "debut": "2008年8月30日、プレミアリーグのニューカッスル戦（3-0で勝利）に途中出場",
@@ -3749,6 +3764,11 @@
       "Wikipedia – Return to Arsenal",
       "https://en.wikipedia.org/wiki/Carlos_Vela#Return_to_Arsenal"
      ]
+    ],
+    "career": "2025年5月27日に現役引退を発表。LAFC初の「Black & Gold Ambassador」としてクラブに残り、その後LAFCのオーナーグループに加わった。",
+    "careerSrc": [
+     "LAFC公式",
+     "https://www.lafc.com/news/carlos-vela-announces-retirement-from-professional-football"
     ]
    }
   },
@@ -5230,10 +5250,10 @@
        "https://en.wikipedia.org/wiki/Chuks_Aneke#Arsenal"
       ]
      ],
-     "career": "On 30 January 2026 it was confirmed that he had taken a scouting and analytical role at Shrewsbury Town.",
+     "career": "He retired on 28 October 2026 after playing for Shrewsbury Town (414 appearances, 94 goals, per the EFL). Wikipedia says he took a scouting and analysis role at Shrewsbury on 30 January 2026.",
      "careerSrc": [
-      "Wikipedia – Post–playing career",
-      "https://en.wikipedia.org/wiki/Chuks_Aneke#Post%E2%80%93playing_career"
+      "EFL公式（2026年10月28日）",
+      "https://eflchampionship.co.uk/club-news/chuks-aneke-retires-after-414-game-career"
      ]
     },
     "debut": "2011年9月20日 リーグカップ シュルーズベリー・タウン戦（90分に途中出場）",
@@ -5257,10 +5277,10 @@
       "https://en.wikipedia.org/wiki/Chuks_Aneke#Arsenal"
      ]
     ],
-    "career": "2026年1月30日、シュルーズベリー・タウンでスカウト兼分析担当の役割に就いたことが確認された。",
+    "career": "2026年10月28日、シュルーズベリーでのプレーを最後に現役を引退した（通算414試合94得点、EFL発表）。Wikipediaは、2026年1月30日にシュルーズベリーでスカウト・分析の役割に就いたと記している。",
     "careerSrc": [
-     "Wikipedia – Post–playing career",
-     "https://en.wikipedia.org/wiki/Chuks_Aneke#Post%E2%80%93playing_career"
+     "EFL公式（2026年10月28日）",
+     "https://eflchampionship.co.uk/club-news/chuks-aneke-retires-after-414-game-career"
     ]
    }
   },
