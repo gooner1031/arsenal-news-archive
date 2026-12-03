@@ -4591,6 +4591,47 @@ function vCount(){ const off=cntOff(), E=SPEN;   // リンクは置かない（�
 })();
 
 
+// 新着の人物の簡易タグ。長い名前から順に当て、当たった部分は伏せてから短い名前を探す（「ルイス＝スケリー」の「ルイス」を別人に当てない）。
+// 姓だけで当てるのは、登録（アカデミー以外）の中でその姓が1人だけのとき（ルイス・キャンベル・ネトなどはフルネームだけ）。
+// 別の名前や単語の一部（ギブス＝ホワイト、ポール・ティアニー、サポーター）には当てない。アカデミー選手はフルネームだけ
+let QPK=null;
+const QOWN={'スロット':'Arne Slot'}; // 同じ姓が2人以上いても、姓だけの表記をこの人に当てる
+function quickPeople(M,t,lo){
+  if(!QPK||QPK.n!==M.people.length){
+    const lastOf=q=>q.n.split('・').pop()||'', elOf=q=>(q.e||'').split(' ').pop().toLowerCase(), cn={}, ce={};
+    M.people.forEach(q=>{ if(q.g==='アカデミー') return; const l=lastOf(q), e=elOf(q); cn[l]=(cn[l]||0)+1; ce[e]=(ce[e]||0)+1; });
+    const keys=[], en=[];
+    const add=(a,i,full,first)=>{ const v=a.includes('＝')?[a,a.replace(/＝/g,'='),a.replace(/＝/g,'・'),a.replace(/＝/g,'')]:[a]; v.forEach(z=>keys.push({a:z,i,full,first})); };
+    M.people.forEach((q,i)=>{
+      const multi=q.n.includes('・'), l=lastOf(q), first=multi?q.n.split('・')[0]:'';
+      if(multi) add(q.n,i,true,first);
+      if(q.g==='アカデミー'){ if(!multi) add(q.n,i,true,first); if(q.e) en.push({re:new RegExp('(^|[^a-z-])'+q.e.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z-])'),i}); return; }
+      if((!multi||l.length>=3)&&l!=='ライト'&&(cn[l]===1||QOWN[l]===q.e)) add(l,i,false,first);
+      const e=elOf(q); if(e.length>=5&&ce[e]===1) en.push({re:new RegExp('(^|[^a-z-])'+e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z-])'),i});
+    });
+    keys.sort((x,y)=>y.a.length-x.a.length);
+    QPK={n:M.people.length,keys,en};
+  }
+  const KT=/[ァ-ヴー]/, hit=new Set(); let w=t;
+  QPK.keys.forEach(k=>{
+    let i=w.indexOf(k.a);
+    while(i>=0){
+      const j=i+k.a.length; let ok=true;
+      if(!k.full){
+        const pv=t[i-1]||'', nx=t[j]||'';
+        const k0=KT.test(k.a[0]), k1=KT.test(k.a[k.a.length-1]); // 漢字の名前（冨安健洋サイド）は前後のカタカナを気にしない
+        if(k0&&KT.test(pv)) ok=false; // サポーター、ギブスホワイト
+        else if(pv==='・'||pv==='＝'||pv==='='){ const m=t.slice(0,i-1).match(/[ァ-ヴー]+$/); if(m&&(!k.first||m[0][0]!==k.first[0])) ok=false; } // ポール・ティアニー、ザイール＝エメリ（マーティン・ウーデゴールのような表記ゆれは通す）
+        if((nx==='＝'||nx==='=')&&KT.test(t[j+1]||'')) ok=false; // ルイス＝スケリー
+        else if(k1&&KT.test(nx)&&!t.startsWith('アーセナル',j)) ok=false; // サリバン、イサクセン
+      }
+      if(ok){ hit.add(k.i); w=w.slice(0,i)+'\0'.repeat(k.a.length)+w.slice(j); }
+      i=w.indexOf(k.a,j);
+    }
+  });
+  QPK.en.forEach(k=>{ if(k.re.test(lo)) hit.add(k.i); });
+  return [...hit].sort((a,b)=>a-b).slice(0,4);
+}
 // X API から自動取得した新着（incoming.json）を簡易タグ付けして先頭に追加。正式な分類は後でまとめて行う
 function mergeIncoming(P,M,inc){
   const have=new Set(P.map(x=>String(x.id))), out=[];
@@ -4599,14 +4640,13 @@ function mergeIncoming(P,M,inc){
     if(have.has(String(x.id))) return;
     const full=x.t||'', t=full.replace(/^【[^】]*】(\s*[（(][^）)]*[）)])?\s*/,'').replace(/[\u200b\ufeff]/g,'').slice(0,110), lo=t.toLowerCase(), dt=x.d, y=+dt.slice(0,4), mo=+dt.slice(5,7);
     const y0=mo>=8?y:y-1, sea=String(y0).slice(2)+'/'+String(y0+1).slice(2);
-    const ppl=[]; M.people.forEach((q,i)=>{ if(ppl.length>=4) return;
-      if(q.g==='アカデミー'){ if(t.includes(q.n)||(q.e&&lo.includes(q.e.toLowerCase()))) ppl.push(i); return; } // アカデミー選手はフルネームだけ（姓だけだと「サポーター」等に当たる）
-      const last=(q.n.split('・').pop()||''), el=(q.e||'').split(' ').pop().toLowerCase();
-      if(t.includes(q.n)||(last.length>=3&&last!=='ライト'&&t.includes(last))||(el.length>=5&&lo.includes(el))) ppl.push(i); });
+    const ppl=quickPeople(M,t,lo);
     const clb=[]; M.clubs.forEach((c,i)=>{ if(clb.length<3&&t.includes(c)) clb.push(i); });
     const so=[]; const h=t.match(/^【([^】]+)】/);
     const h2=full.match(/^【([^】]+)】/); const hh=h2&&(h2[1]==='Arsenal'?['Arsenal (official)']:[h2[1]]);
     if(h2) M.sources.forEach((n,i)=>{ if(!so.length&&hh.some(z=>z.toLowerCase()===(M.sen[i]||'').toLowerCase()||z===n)) so.push(i); });
+    { const ft=full.replace(/[​﻿]/g,''); // 本文の（@記者ID）が既知の出典（記者・媒体）なら、【媒体】の見出しが無くてもその出典を付ける
+      for(const mm of ft.matchAll(/[（(]\s*@([A-Za-z0-9_]+)\s*[）)]/g)){ const lo=mm[1].toLowerCase(); const kn=Object.keys(SRCH).find(k=>SRCH[k].toLowerCase()===lo); if(kn){ const i=M.sen.indexOf(kn); if(i>=0&&!so.includes(i)) so.push(i); } } }
     if(!so.length){ // 初出の出典は Tier4 として自動登録（pending_sources.json に記録され、管理人に確認する）
       let nm=null,hd='';
       if(h2){ const m2=full.match(/^【([^】]+)】\s*(?:\(@([A-Za-z0-9_]+)\s*\))?/); nm=hh[0]; hd=(m2&&m2[2])||''; }
