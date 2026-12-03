@@ -14,6 +14,7 @@ on:
       - 'tools/cl_stats.py'
       - 'tools/past.py'              # 過去の試合結果（24/25〜）
       - 'tools/past_names.json'
+      - 'tools/fa_matches.py'        # Football Archive にある試合ページの一覧（▶ のリンク先）
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,7 +24,7 @@ concurrency:
 jobs:
   league:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - name: Premier League
@@ -38,17 +39,22 @@ jobs:
         id: past
         continue-on-error: true
         run: python3 tools/past.py
+      - name: Football Archive match pages
+        id: fa
+        continue-on-error: true
+        run: python3 tools/fa_matches.py
       - name: Commit
         run: |
           git config user.name "arsenal-archive-bot"
           git config user.email "gooner1031@users.noreply.github.com"
+          [ -f fa.json ] && git add fa.json
           git add league.json cl.json past.json tools/cl_days.json tools/pl_days.json tools/pl_roles.json
           git diff --cached --quiet && exit 0
           git commit -m "プレミアリーグ・CLの全試合とスタッツを自動更新"
           for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*5)); done
           exit 1
       - name: Report failures
-        if: steps.pl.outcome == 'failure' || steps.cl.outcome == 'failure' || steps.past.outcome == 'failure'
+        if: steps.pl.outcome == 'failure' || steps.cl.outcome == 'failure' || steps.past.outcome == 'failure' || steps.fa.outcome == 'failure'
         run: |
-          echo "PL: ${{ steps.pl.outcome }} / CL: ${{ steps.cl.outcome }} / Past: ${{ steps.past.outcome }}"
+          echo "PL: ${{ steps.pl.outcome }} / CL: ${{ steps.cl.outcome }} / Past: ${{ steps.past.outcome }} / FA: ${{ steps.fa.outcome }}"
           exit 1

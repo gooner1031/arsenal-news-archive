@@ -283,3 +283,17 @@ export function bKeyEq(a, b) {
   for (let i = 0; i < Math.max(a.length, b.length); i++) d |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
   return d === 0;
 }
+
+// スタメン取り込み（GitHub Actions の lineup）を起動すべきか。
+// GitHub の定期起動（cron）は混雑で間引かれ、数時間あくことがあるため、サーバーのタイマーから起動する。
+// 次の試合がキックオフ85分前〜キックオフ20分後にあり、その試合のスタメンがまだ lineup.json に入っていないときだけ true。
+export const LU_BEFORE = 85 * 60e3, LU_AFTER = 20 * 60e3;
+export function lineupDue(next, lineup, now) {
+  const ms = ((next || {}).matches || []).filter(x => x && x.ko && Number.isFinite(Date.parse(x.ko)));
+  const m = ms.find(x => Date.parse(x.ko) + LU_AFTER > now);
+  if (!m) return false;
+  const t = Date.parse(m.ko) - now;
+  if (t > LU_BEFORE) return false;
+  const cur = lineup || {};
+  return !(cur.d === m.d && cur.o === m.o && Array.isArray(cur.xi) && cur.xi.length === 11);
+}

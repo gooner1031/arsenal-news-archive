@@ -2,8 +2,8 @@
 "note": "tools/stamp.py が自動で作るファイル。手で編集しない",
 "sections": {
 "table": {
-"t": "2026-12-02T07:23+09:00",
-"h": "b44541a19512",
+"t": "2026-12-03T07:29+09:00",
+"h": "67f72b9cd20c",
 "f": "season.json",
 "ja": "プレミアリーグ順位表",
 "en": "Premier League table",
@@ -20,8 +20,8 @@
 "srcEn": "NBC Sports, Wikipedia etc. (checked in 2+ sources)"
 },
 "fixtures": {
-"t": "2026-11-30T03:47+09:00",
-"h": "731c01c61351",
+"t": "2026-12-03T07:29+09:00",
+"h": "cbf252817b0a",
 "f": "season.json",
 "ja": "日程・結果",
 "en": "Fixtures & results",
@@ -29,8 +29,8 @@
 "srcEn": "Sky Sports, BBC, Wikipedia etc. (checked in 2+ sources)"
 },
 "nextmatch": {
-"t": "2026-12-01T16:07+09:00",
-"h": "da909c20f0a9",
+"t": "2026-12-03T07:29+09:00",
+"h": "eb02619828b9",
 "f": "season.json",
 "ja": "次の試合（会場・相手の直近成績・過去の対戦）",
 "en": "Next match (venue, opponent form, head-to-head)",
@@ -38,8 +38,8 @@
 "srcEn": "BBC, ESPN, 11v11.com etc. (checked in 2+ sources)"
 },
 "referee": {
-"t": "2026-12-01T16:23+09:00",
-"h": "8c8814a07116",
+"t": "2026-12-03T07:29+09:00",
+"h": "f9f0b28aa918",
 "f": "season.json",
 "ja": "主審と直近のアーセナル戦",
 "en": "Referee & recent Arsenal matches",
@@ -47,8 +47,8 @@
 "srcEn": "Premier League (appointments), transfermarkt, worldfootball.net etc."
 },
 "matchstats": {
-"t": "2026-12-01T16:08+09:00",
-"h": "de281f9e2084",
+"t": "2026-12-03T07:30+09:00",
+"h": "645498fe7c13",
 "f": "matchstats.json",
 "ja": "試合スタッツ・今季の選手スタッツ",
 "en": "Match stats & season player stats",
@@ -65,13 +65,13 @@
 "srcEn": "arsenal.com, premierinjuries.com, BBC, Sky Sports etc."
 },
 "players": {
-"t": "2026-11-29T20:10+09:00",
-"h": "e78cbcb2d914",
+"t": "2026-12-03T11:51+09:00",
+"h": "ce0272a29fca",
 "f": "profiles.json",
 "ja": "選手プロフィール（背番号・契約・経歴）",
 "en": "Player profiles (number, contract, history)",
-"src": "アーセナル公式・footballtransfers.com（契約）・最新報道",
-"srcEn": "arsenal.com, footballtransfers.com (contracts), latest reports"
+"src": "アーセナル公式・footballtransfers.com（契約）・Capology（週給の推定）・最新報道",
+"srcEn": "arsenal.com, footballtransfers.com (contracts), Capology (wage estimates), latest reports"
 },
 "birthdays": {
 "t": "2026-11-23T13:08+09:00",
@@ -92,8 +92,8 @@
 "srcEn": "arsenal.com, Wikipedia, BBC, Sky Sports etc."
 },
 "milestones": {
-"t": "2026-12-01T16:07+09:00",
-"h": "217ec4f9771e",
+"t": "2026-12-03T07:29+09:00",
+"h": "c50651072e82",
 "f": "milestones.json",
 "ja": "記念試合（プレミアリーグ出場数）",
 "en": "Milestones (Premier League appearances)",
@@ -717,6 +717,10 @@
 "ms:2026-11-29": {
 "t": "2026-12-01T16:08+09:00",
 "h": "e526a9797396"
+},
+"ms:2026-12-02": {
+"t": "2026-12-03T07:30+09:00",
+"h": "669481a30d35"
 }
 }
 }

@@ -2,6 +2,13 @@
  "asof": "2026-11-20",
  "mvJpy": 175,
  "mvGbp": 0.835,
+ "wageSrc": {
+  "name": "Capology",
+  "u": "https://www.capology.com/club/arsenal/salaries/",
+  "via": "GiveMeSport",
+  "viaU": "https://www.givemesport.com/arsenal-player-wages-football-soccer/",
+  "asof": "2026-11-17"
+ },
  "players": {
   "David Raya": {
    "no": 1,
@@ -42,7 +49,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "R",
-   "ht": 183
+   "ht": 183,
+   "wage": {
+    "gbp": 100000
+   }
   },
   "Kepa Arrizabalaga": {
    "no": 13,
@@ -84,7 +94,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "R",
-   "ht": 189
+   "ht": 189,
+   "wage": {
+    "gbp": 60000
+   }
   },
   "Illan Meslier": {
    "no": 30,
@@ -123,7 +136,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "L",
-   "ht": 197
+   "ht": 197,
+   "wage": {
+    "gbp": 45000
+   }
   },
   "William Saliba": {
    "no": 2,
@@ -162,7 +178,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "R",
-   "ht": 192
+   "ht": 192,
+   "wage": {
+    "gbp": 270000
+   }
   },
   "Gabriel Magalhães": {
    "no": 6,
@@ -201,7 +220,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "L",
-   "ht": 190
+   "ht": 190,
+   "wage": {
+    "gbp": 180000
+   }
   },
   "Ben White": {
    "no": 4,
@@ -243,7 +265,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "R",
-   "ht": 186
+   "ht": 186,
+   "wage": {
+    "gbp": 150000
+   }
   },
   "Jurriën Timber": {
    "no": 12,
@@ -283,7 +308,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "R",
-   "ht": 179
+   "ht": 179,
+   "wage": {
+    "gbp": 120000
+   }
   },
   "Riccardo Calafiori": {
    "no": 33,
@@ -323,7 +351,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "L",
-   "ht": 188
+   "ht": 188,
+   "wage": {
+    "gbp": 140000
+   }
   },
   "Piero Hincapié": {
    "no": 5,
@@ -364,7 +395,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "L",
-   "ht": 183
+   "ht": 183,
+   "wage": {
+    "gbp": 120000
+   }
   },
   "Cristhian Mosquera": {
    "no": 3,
@@ -402,7 +436,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "R",
-   "ht": 191
+   "ht": 191,
+   "wage": {
+    "gbp": 70000
+   }
   },
   "Myles Lewis-Skelly": {
    "no": 49,
@@ -435,7 +472,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "L",
-   "ht": 178
+   "ht": 178,
+   "wage": {
+    "gbp": 50000
+   }
   },
   "Ezri Konsa": {
    "no": 15,
@@ -473,7 +513,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "R",
-   "ht": 183
+   "ht": 183,
+   "wage": {
+    "gbp": 180000
+   }
   },
   "Declan Rice": {
    "no": 41,
@@ -517,7 +560,14 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "R",
-   "ht": 188
+   "ht": 188,
+   "wage": {
+    "gbp": 260000,
+    "nt": [
+     "現在の契約の額。報じられている新契約（BBC：週給35万ポンド）は反映していません",
+     "Current deal. The reported new contract (BBC: £350,000 a week) is not reflected"
+    ]
+   }
   },
   "Martín Zubimendi": {
    "no": 36,
@@ -560,7 +610,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "R",
-   "ht": 181
+   "ht": 181,
+   "wage": {
+    "gbp": 90000
+   }
   },
   "Mikel Merino": {
    "no": 23,
@@ -605,7 +658,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "L",
-   "ht": 189
+   "ht": 189,
+   "wage": {
+    "gbp": 140000
+   }
   },
   "Bruno Guimarães": {
    "no": 39,
@@ -648,7 +704,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "R",
-   "ht": 182
+   "ht": 182,
+   "wage": {
+    "gbp": 250000
+   }
   },
   "Martin Ødegaard": {
    "no": 8,
@@ -693,7 +752,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "L",
-   "ht": 178
+   "ht": 178,
+   "wage": {
+    "gbp": 260000
+   }
   },
   "Eberechi Eze": {
    "no": 10,
@@ -738,7 +800,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "R",
-   "ht": 178
+   "ht": 178,
+   "wage": {
+    "gbp": 200000
+   }
   },
   "Bukayo Saka": {
    "no": 7,
@@ -777,7 +842,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "L",
-   "ht": 178
+   "ht": 178,
+   "wage": {
+    "gbp": 300000
+   }
   },
   "Noni Madueke": {
    "no": 20,
@@ -818,7 +886,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "L",
-   "ht": 183
+   "ht": 183,
+   "wage": {
+    "gbp": 160000
+   }
   },
   "Christos Tzolis": {
    "no": 17,
@@ -859,7 +930,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "R",
-   "ht": 179
+   "ht": 179,
+   "wage": {
+    "gbp": 90000
+   }
   },
   "Max Dowman": {
    "no": 56,
@@ -890,7 +964,14 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "L",
-   "ht": 183
+   "ht": 183,
+   "wage": {
+    "gbp": 350,
+    "nt": [
+     "スカラー（育成）契約の手当。プロ契約後は週給3万5000ポンドと報じられています",
+     "Scholarship allowance. Reported to rise to £35,000 a week on a professional deal"
+    ]
+   }
   },
   "Kai Havertz": {
    "no": 29,
@@ -930,6 +1011,9 @@
     "t": "Welcome to The Arsenal, Kai Havertz! #shorts",
     "d": "2023-06-28",
     "k": "welcome"
+   },
+   "wage": {
+    "gbp": 280000
    }
   },
   "Viktor Gyökeres": {
@@ -968,7 +1052,10 @@
     "u": "https://www.transfermarkt.jp/fc-arsenal/kader/verein/11/saison_id/2026"
    },
    "ft": "R",
-   "ht": 189
+   "ht": 189,
+   "wage": {
+    "gbp": 220000
+   }
   }
  },
  "inj": {

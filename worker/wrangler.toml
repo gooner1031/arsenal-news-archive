@@ -8,6 +8,11 @@ workers_dev = true
 [vars]
 SITE = "https://gooner1031.github.io/arsenal-news-archive/"
 ORIGINS = "https://gooner1031.github.io"
+GH_REPO = "gooner1031/arsenal-news-archive"
+
+# スタメン取り込みの起動（GitHub の定期起動が間引かれても取り逃さないため）。GH_TOKEN が無ければ何もしない
+[triggers]
+crons = ["*/5 * * * *"]
 
 [[d1_databases]]
 binding = "DB"
