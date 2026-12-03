@@ -44,6 +44,11 @@ chk(not K('ありがとうございます！', ['https://x.com/a/status/1'], rep
 chk(not K('今日は仕事が忙しかった…', me=ME), 'URL・画像・引用なしの私的な一言は載せない')
 chk(not K('眠い', reply_to=ME, me=ME, parent_kept=False), '載っていないポストへの自分の返信で目印なしは載せない')
 chk(not K('毎日更新しています。サイト内のCONTACTから送れます', quoted=True), '宣伝ポストは引用RPでも載せない')
+# 2026-12-03 にニュースに載ってしまった、情報のない引用RP 2件
+chk(not K('❤ https://twitter.com/Arsenal/status/2128204938715226305', ['https://twitter.com/Arsenal/status/2128204938715226305'], quoted=True), '絵文字だけの引用RPは載せない(2128216317065093315)')
+chk(not K('スタメンが一気に代わりましたね。これをいい刺激にして頑張って欲しい💪🔴  https://twitter.com/Arsenal/status/2128202602269880646', ['https://twitter.com/Arsenal/status/2128202602269880646'], media=1, quoted=True, pid='2128217920799166498'), 'skip_ids.txt の ID は引用RP・画像付きでも載せない(2128217920799166498)')
+chk(K('🔥🔥🔥', media=1), '絵文字だけでも画像・動画付きは載せる')
+chk(K('2-0 https://x.com/Arsenal/status/1', ['https://x.com/Arsenal/status/1'], quoted=True), '数字や言葉が少しでもある引用RPは載せる')
 # 実データ: 過去のポストで目印に当たるものがない（誤検知ゼロ）
 P = []
 for f in ('posts.json', 'posts-old.json', 'incoming.json'):
@@ -51,4 +56,6 @@ for f in ('posts.json', 'posts-old.json', 'incoming.json'):
     except FileNotFoundError: pass
 hit = [x['id'] for x in P if promo.is_promo(x.get('t'), x.get('u'), x['id'])]
 chk(not hit, 'アーカイブ内に宣伝ポストが残っていない（%d 件中 %s）' % (len(P), hit or 0))
+hit = [x['id'] for x in P if str(x['id']) in post_rule.skip_ids()]
+chk(not hit, '手で除外したポスト（skip_ids.txt）がアーカイブ内に残っていない（%s）' % (hit or 0))
 sys.exit(1 if fails else 0)
