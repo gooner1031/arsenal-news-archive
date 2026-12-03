@@ -3480,7 +3480,7 @@ const LGC={
   cl:{file:'cl.json',comp:'チャンピオンズリーグ',idp:'cx',ja:'チャンピオンズリーグ',en:'Champions League',cols:11,groups:CLPG,tstats:CLTS,d:null,p:null,st:{tab:'table',w:'',k:'g',t:'gf',all:false},
     src:['出典：ESPNの公開データ（毎日の更新時に自動で取得）','Source: ESPN public data (fetched automatically with each daily update)']}};
 let LX=LGC.pl; /* いま表示しているリーグ */
-function lgLoad(X){ if(X.p) return; X.p=fetch(X.file+'?'+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ X.d=j&&j.weeks&&j.clubs&&j.players&&j.teams&&(j.teams[0]||[]).length>=X.cols?j:null; X.done=1; cmpEmbInit(); if(X===LGC.pl) qLate(); if(/^#(team|past)-/.test(location.hash)){ const y=window.scrollY; route(); window.scrollTo(0,y); } else if(X.d&&/^#table(-cl)?$/.test(location.hash)) vTable(); }); }
+function lgLoad(X){ faLoad(); if(X.p) return; X.p=fetch(X.file+'?'+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ X.d=j&&j.weeks&&j.clubs&&j.players&&j.teams&&(j.teams[0]||[]).length>=X.cols?j:null; X.done=1; cmpEmbInit(); if(X===LGC.pl) qLate(); if(/^#(team|past)-/.test(location.hash)){ const y=window.scrollY; route(); window.scrollTo(0,y); } else if(X.d&&/^#table(-cl)?$/.test(location.hash)) vTable(); }); }
 const LGSHORT={'マンチェスター・シティ':'マンチェスター・C','マンチェスター・ユナイテッド':'マンチェスター・U','ノッティンガム・フォレスト':'ノッティンガム・F','アトレティコ・マドリード':'アトレティコ','スロヴァン・ブラチスラヴァ':'S・ブラチスラヴァ','シャフタール・ドネツク':'シャフタール'};
 function lgClub(n){ return esc(SPEN?n:(LGSHORT[n]||n)); }
 function lgDay(d){ if(!SPEN) return jdate(d); const [y,m,dd]=d.split('-').map(Number), t=new Date(Date.UTC(y,m-1,dd)); return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][t.getUTCDay()]+' '+dd+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]; }
@@ -3506,12 +3506,12 @@ function lgMatches(){
     /* 色分け：勝ったクラブは緑・負けたクラブは薄く。アーセナル戦は行の色を勝ち（緑）・引き分け（灰）・負け（赤）にする。ネタバレ防止で隠している間は色を付けない */
     const shown=done&&!(sd&&spHide(sd)), res=!shown?'':r[3]>r[4]?'h':r[3]<r[4]?'a':'d', cl=x=>res&&res!=='d'?(res===x?' class="w"':' class="l"'):'';
     const ar=!me||!res?'':res==='d'?' aD':(res==='h')===(C[r[1]]==='アーセナル')?' aW':' aL', lk=me?lgLink(r,C):'', tag=lk?'a':'div';
-    /* 終わった試合は、その試合の映像を Football Archive のクラブのページで探せる（ホームのクラブ優先。どちらも掲載が無ければ出さない）。行全体がリンクのこともあるので、▶ は行の外に重ねて置く */
-    const fa=done?(faUrl(C[r[1]],D.season)||faUrl(C[r[2]],D.season)):'';
+    /* 終わった試合は、その試合の Football Archive のページへ（ホームのクラブ優先。向こうにまだ載っていない試合・どちらのクラブも掲載が無い試合には出さない）。行全体がリンクのこともあるので、▶ は行の外に重ねて置く */
+    const fd=r[5]||day, fa=done?(faM(C[r[1]],D.season,fd)||faM(C[r[2]],D.season,fd)):'';
     const row='<'+tag+(lk?' href="'+lk+'"':'')+' class="lg-m'+(me?' me':'')+ar+(lk?' lk':'')+'"><span'+cl('h')+'>'+lgClub(C[r[1]])+'</span><b'+(done?'':' class="ko"')+'>'+(done&&sd?spV(sd,sc):sc)+'</b><span'+cl('a')+'>'+lgClub(C[r[2]])+'</span></'+tag+'>';
     return hd+(anyFa?'<div class="lg-mw">'+row+(fa?'<a class="fal" href="'+fa+'" target="_blank" rel="noopener" data-noi18n title="'+esc(SL('Football Archive｜公式動画のリンク集（外部サイト）','Football Archive | index of official videos (external site)'))+'" aria-label="'+esc(SL('この試合の映像を Football Archive で探す','Find video of this match on Football Archive'))+'">▶</a>':'')+'</div>':row); }).join('');
   return '<h2 class="sec" style="margin-top:4px">'+(D.wk?'MATCHES':'MATCHWEEK '+S.w)+' <small>'+SL(LX.ja+'の全試合・日本時間','All '+LX.en+' matches · Japan time')+'</small></h2>'+
-    '<div class="lg-nav" id="lgnav">'+nb(ws[i-1],'‹ '+(i>0?lgWk(ws[i-1]):''))+'<button type="button" class="on" disabled>'+lgWk(S.w)+'</button>'+nb(ws[i+1],(i<ws.length-1?lgWk(ws[i+1]):'')+' ›')+'</div><div class="lg-box">'+ms+'</div>'+(anyFa?'<div class="lg-src" data-noi18n>'+SL('▶＝その試合の公式ハイライト・フルマッチを Football Archive（公式動画のリンク集・外部サイト）で探せます。掲載のないクラブ同士の試合には出ません。','▶ = find official highlights and full matches on Football Archive (an index of official videos, external site). Not shown when neither club is covered there.')+'</div>':'')+lgSrc();
+    '<div class="lg-nav" id="lgnav">'+nb(ws[i-1],'‹ '+(i>0?lgWk(ws[i-1]):''))+'<button type="button" class="on" disabled>'+lgWk(S.w)+'</button>'+nb(ws[i+1],(i<ws.length-1?lgWk(ws[i+1]):'')+' ›')+'</div><div class="lg-box">'+ms+'</div>'+(anyFa?'<div class="lg-src" data-noi18n>'+SL('▶＝その試合の公式ハイライト・フルマッチを Football Archive（公式動画のリンク集・外部サイト）で見られます。向こうに載るまで数日かかることがあり、まだ載っていない試合と、掲載のないクラブ同士の試合には出ません。','▶ = official highlights and full matches for that match on Football Archive (an index of official videos, external site). It can take a few days to appear there; not shown until then, or when neither club is covered.')+'</div>':'')+lgSrc();
 }
 function lgSrc(){ const D=LX.d; return '<div class="lg-src" data-noi18n>'+SL(LX.src[0],LX.src[1])+(D.asof?SL('・最終更新 ',' · Updated ')+updFmt(D.asof):'')+'</div>'; }
 /* 直近の結果が入るランキングは、ネタバレ防止中は隠す（season.json にまだ入っていないアーセナル戦も見る） */
@@ -3753,17 +3753,17 @@ function vTable(){
 /* ===== クラブのページ（#team-pl-クラブ名 / #team-cl-クラブ名） =====
    順位表・チームスタッツのクラブ名から開く。league.json / cl.json だけで作る（今季の試合・選手一覧・チームスタッツ）。アーセナルは選手一覧（#people）へ。
    映像は Football Archive（https://footballarchive.org/ ・公式動画のリンク集・運営者の許可あり）のクラブのシーズンページへのリンクだけ（動画やデータは取り込まない）。
-   向こうの掲載クラブ（FAT）だけリンクを出す。試合ごとのページは相手名の書き方が一定でないので使わない */
+   向こうの掲載クラブ（FAT）だけリンクを出す。▶ は試合ごとのページ（faM＝fa.json にある試合だけ）、大きいボタンはクラブのシーズンページ（faUrl） */
 const FAT={'アーセナル':'arsenal','アストン・ヴィラ':'aston-villa','ブライトン':'brighton','チェルシー':'chelsea','クリスタル・パレス':'crystal-palace','ハル・シティ':'hull-city','イプスウィッチ':'ipswich','リヴァプール':'liverpool','マンチェスター・シティ':'manchester-city','マンチェスター・ユナイテッド':'manchester-united','ニューカッスル':'newcastle','トッテナム':'tottenham',
   'リール':'lille','リヨン':'lyon','マルセイユ':'marseille','パリ・サンジェルマン':'psg','PSG':'psg','ランス':'lens','RCランス':'lens',
   'レヴァークーゼン':'bayer-leverkusen','バイエルン':'bayern-munich','ドルトムント':'borussia-dortmund','ボルシアMG':'borussia-monchengladbach','RBライプツィヒ':'rb-leipzig','ライプツィヒ':'rb-leipzig','フライブルク':'freiburg','シュトゥットガルト':'stuttgart',
   'ミラン':'ac-milan','ローマ':'as-roma','アタランタ':'atalanta','カリアリ':'cagliari','コモ':'como','フィオレンティーナ':'fiorentina','インテル':'inter-milan','ユヴェントス':'juventus','ラツィオ':'lazio','ナポリ':'napoli',
   'アトレティコ・マドリード':'atletico-madrid','バルセロナ':'barcelona','レアル・マドリード':'real-madrid','レアル・ソシエダ':'real-sociedad'};
-/* 24/25 からの過去シーズンの結果（past.json＝tools/past.py が毎日作る）。Football Archive に載っているクラブだけ。▶ はそのクラブ・そのシーズンのページへ */
+/* 24/25 からの過去シーズンの結果（past.json＝tools/past.py が毎日作る）。Football Archive に載っているクラブだけ。▶ はその試合のページへ（faM） */
 const PAST={d:null,p:null,s:'',c:'all',x:null};
 const PSHORT={'eng.1':['PL','PL'],'eng.2':['CH','CH'],'esp.1':['LL','LL'],'ita.1':['SA','SA'],'ger.1':['BL','BL'],'fra.1':['L1','L1'],'uefa.champions':['CL','CL'],'uefa.europa':['EL','EL'],'uefa.europa.conf':['ECL','ECL'],
   'eng.fa':['FA杯','FA Cup'],'eng.league_cup':['カラバオ','EFL Cup'],'esp.copa_del_rey':['国王杯','Copa'],'ita.coppa_italia':['伊杯','Coppa'],'ger.dfb_pokal':['DFB杯','DFB'],'fra.coupe_de_france':['仏杯','CdF']};
-function pastLoad(){ if(PAST.p) return; PAST.p=fetch('past.json?'+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ PAST.d=j&&j.clubs?j:null; if(/^#(team|past)-/.test(location.hash)){ const y=window.scrollY; route(); window.scrollTo(0,y); } }); }
+function pastLoad(){ faLoad(); if(PAST.p) return; PAST.p=fetch('past.json?'+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ PAST.d=j&&j.clubs?j:null; if(/^#(team|past)-/.test(location.hash)){ const y=window.scrollY; route(); window.scrollTo(0,y); } }); }
 function pastLk(ja){ if(ja==='アーセナル') return '#people'; for(const k of ['pl','cl']){ const X=LGC[k]; if(X.d&&tmFind(X,ja)>=0) return tmHref(k,ja); } return ''; }
 function pastBox(){
   const x=PAST.x, D=PAST.d; if(!x||!D) return '';
@@ -3783,11 +3783,11 @@ function pastBox(){
     '<div class="wrapchips" id="pst-s" data-noi18n>'+sea.map(se=>'<span class="chip'+(se===PAST.s?' on':'')+'" data-v="'+se+'">'+se+'</span>').join('')+'</div>'+
     '<div class="wrapchips" id="pst-c" data-noi18n><span class="chip'+(PAST.c==='all'?' on':'')+'" data-v="all">'+SL('すべて','All')+'</span>'+cs.map(c=>'<span class="chip'+(PAST.c===c?' on':'')+'" data-v="'+c+'">'+esc(cn(c))+'</span>').join('')+'</div>'+
     (fa?'<a class="hlb" href="'+fa+'" target="_blank" rel="noopener" data-noi18n>'+SL('▶ '+nk+' '+PAST.s+' のハイライト・フルマッチを見る','▶ '+PAST.s+' highlights & full matches')+'<small>'+faNote+'</small></a>':'')+
-    '<div class="lg-box">'+rows.map(([c,r])=>{ const ja=nj(r[2]), ao=ja==='アーセナル'||nk==='アーセナル', hide=ao&&spHide(r[0]), res=r[3]>r[4]?'W':r[3]<r[4]?'L':'D', lk=pastLk(ja), sc=r[3]+'-'+r[4];
+    '<div class="lg-box">'+rows.map(([c,r])=>{ const ja=nj(r[2]), ao=ja==='アーセナル'||nk==='アーセナル', hide=ao&&spHide(r[0]), res=r[3]>r[4]?'W':r[3]<r[4]?'L':'D', lk=pastLk(ja), sc=r[3]+'-'+r[4], f=fa?(faM(nk,PAST.s,r[0])||faM(ja,PAST.s,r[0])):'';
       return '<div class="tm-m pa'+(SPEN?' en':'')+(fa?' fa':'')+(ja==='アーセナル'?' me':'')+'"><time data-noi18n>'+lgDay(r[0])+'</time><i data-noi18n>'+r[1]+'</i><span class="o2" data-noi18n>'+(lk?'<a class="o" href="'+lk+'">':'<span class="o">')+cIco(ja)+esc(SPEN?r[2]:ja)+(lk?'</a>':'</span>')+(PAST.c==='all'?tg(c):'')+'</span>'+
         '<b data-noi18n>'+(ao?spV(r[0],sc):sc)+'</b>'+(hide?'<i class="rb D">?</i>':rb(res))+
-        (fa?'<a class="fal" href="'+fa+'" target="_blank" rel="noopener" data-noi18n title="'+esc(faNote)+'" aria-label="'+esc(SL('このシーズンの映像を Football Archive で探す','Find video from this season on Football Archive'))+'">▶</a>':'')+'</div>'; }).join('')+'</div>'+
-    '<div class="lg-src" data-noi18n>'+SL('取得元は ESPN の公開データ。▶＝そのクラブ・そのシーズンの公式ハイライト・フルマッチを Football Archive（外部サイト）で探せます（試合ごとのページには飛びません）。対象は Football Archive に載っているクラブだけで、それ以外のクラブとの試合は相手の名前だけ出ます。','Source: ESPN public data. ▶ = find official highlights and full matches for that club and season on Football Archive (external site); it opens the season page, not each match. Only clubs covered there are listed; opponents outside it appear by name only.')+'</div>';
+        (f?'<a class="fal" href="'+f+'" target="_blank" rel="noopener" data-noi18n title="'+esc(faNote)+'" aria-label="'+esc(SL('この試合の映像を Football Archive で見る','Watch video of this match on Football Archive'))+'">▶</a>':fa?'<span></span>':'')+'</div>'; }).join('')+'</div>'+
+    '<div class="lg-src" data-noi18n>'+SL('取得元は ESPN の公開データ。▶＝その試合の公式ハイライト・フルマッチを Football Archive（外部サイト）で見られます（向こうに載っていない試合には出ません）。対象は Football Archive に載っているクラブだけで、それ以外のクラブとの試合は相手の名前だけ出ます。','Source: ESPN public data. ▶ = official highlights and full matches for that match on Football Archive (external site); not shown for matches that are not there. Only clubs covered there are listed; opponents outside it appear by name only.')+'</div>';
 }
 function pastMount(){ const b=document.getElementById('pastbox'); if(!b) return; b.innerHTML=pastBox();
   b.onclick=e=>{ const c=e.target.closest('.chip'); if(!c) return; if(c.parentNode.id==='pst-s') PAST.s=c.dataset.v; else PAST.c=c.dataset.v; const y=window.scrollY; pastMount(); window.scrollTo(0,y); }; }
@@ -3797,6 +3797,16 @@ function vPast(raw){ let n=raw; try{ n=decodeURIComponent(raw); }catch(e){} lgLo
     '<div id="pastbox"></div>'+(PAST.d?'':'<div class="empty" data-noi18n>'+SL(PAST.p?'読み込み中…':'データがありません','Loading…')+'</div>');
   pastMount(); }
 function faUrl(n,season){ const sl=FAT[n], m=/^(\d\d)\/(\d\d)$/.exec(season||''); return sl&&m?'https://footballarchive.org/t/'+sl+'-20'+m[1]+'-'+m[2]:''; }
+/* 試合ごとのページ（/m/クラブ-日付-vs-相手）。相手名の書き方が一定でないので、向こうに実際にあるページの一覧（fa.json＝tools/fa_matches.py が毎日作る）から探す。
+   fa.json が無い・そのクラブのシーズンが入っていない → クラブのシーズンページ。入っていてその試合が無い（向こうにまだ載っていない）→ ''（▶ を出さない）。
+   日付は現地の日付。こちらの日付が日本時間や UTC のこともあるので、前後1日まで見る */
+const FAX={d:null,p:null};
+function faLoad(){ if(FAX.p) return; FAX.p=fetch('fa.json?'+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ FAX.d=j&&j.m?j:null; if(!FAX.d) return;
+  const y=window.scrollY; if(/^#(team|past)-/.test(location.hash)) route(); else if(/^#table(-cl)?$/.test(location.hash)&&(LGC.pl.d||LGC.cl.d)) vTable(); else return; window.scrollTo(0,y); }); }
+function faM(n,season,day){ const t=faUrl(n,season); if(!t||!FAX.d) return t; const l=FAX.d.m[t.slice(t.lastIndexOf('/')+1)]; if(!l) return t;
+  if(!/^\d{4}-\d\d-\d\d/.test(day||'')) return '';
+  for(const d of [0,-1,1]){ const x=new Date(day.slice(0,10)+'T00:00:00Z'); x.setUTCDate(x.getUTCDate()+d); const k=x.toISOString().slice(0,10), e=l.find(z=>z.slice(0,10)===k); if(e) return 'https://footballarchive.org/m/'+FAT[n]+'-'+e; }
+  return ''; }
 function tmHref(k,n){ return n==='アーセナル'?'#people':'#team-'+k+'-'+encodeURIComponent(n); }
 function tmA(k,n,html){ return '<a href="'+tmHref(k,n)+'">'+html+'</a>'; }
 function tmFind(X,n){ const D=X.d; return D?D.clubs.findIndex(c=>c===n||((D.alias||{})[c]||[]).indexOf(n)>=0):-1; }
@@ -3826,7 +3836,7 @@ function vTeam(key,raw){
     (dn.length?'<div class="tm-fm">'+tmS('直近5試合（右が最新）','Last 5 (latest on the right)')+' '+dn.slice(-5).map(m=>rb(m.res)).join('')+'</div>':'');
   const season=D.season||'', fa=faUrl(nm,season), anyFa=fa||dn.some(m=>faUrl(m.o,season));
   const faNote=SL('Football Archive｜公式動画のリンク集（外部サイト）','Football Archive | index of official videos (external site)');
-  const mrow=m=>{ const r=m.r, day=r[0].slice(0,10), ars=m.o==='アーセナル', hide=m.done&&m.sd&&spHide(m.sd), lk=ars?(lgLink(r,C)||'#people'):tmHref(key,m.o), f=m.done?(fa||faUrl(m.o,season)):'';
+  const mrow=m=>{ const r=m.r, day=r[0].slice(0,10), ars=m.o==='アーセナル', hide=m.done&&m.sd&&spHide(m.sd), lk=ars?(lgLink(r,C)||'#people'):tmHref(key,m.o), fd=r[5]||day, f=m.done?(faM(nm,season,fd)||faM(m.o,season,fd)):'';
     return '<div class="tm-m'+(SPEN?' en':'')+(anyFa?' fa':'')+(ars?' me':'')+'"><time data-noi18n>'+lgDay(day)+'</time><i data-noi18n>'+(m.h?'H':'A')+'</i><a class="o" href="'+lk+'">'+cIco(m.o)+esc(m.o)+'</a>'+
       (m.done?'<b>'+(m.sd?spV(m.sd,m.gf+'-'+m.ga):m.gf+'-'+m.ga)+'</b>'+(hide?'<i class="rb D">?</i>':rb(m.res)):'<b class="ko" data-noi18n>'+r[0].slice(11,16)+'</b><span></span>')+
       (anyFa?(f?'<a class="fal" href="'+f+'" target="_blank" rel="noopener" data-noi18n title="'+esc(faNote)+'" aria-label="'+esc(SL('この試合の映像を Football Archive で探す','Find video of this match on Football Archive'))+'">▶</a>':'<span></span>'):'')+'</div>'; };
@@ -3836,7 +3846,7 @@ function vTeam(key,raw){
     body=(fa?'<a class="hlb" href="'+fa+'" target="_blank" rel="noopener" data-noi18n>'+SL('▶ '+nm+'のハイライト・フルマッチを見る','▶ Highlights & full matches')+'<small>'+faNote+'</small></a>':'')+
       '<h2 class="sec" style="margin-top:14px">RESULTS <small data-noi18n>'+SL('今季の'+X.ja+'・新しい順（スコアは左がこのクラブ）','This season in the '+X.en+', newest first (this club\'s score on the left)')+'</small></h2>'+
       '<div class="lg-box">'+(dn.length?dn.slice().reverse().map(mrow).join(''):'<div class="lg-d" style="padding-bottom:9px" data-noi18n>'+SL('まだ試合がありません','No matches yet')+'</div>')+'</div>'+
-      (anyFa?'<div class="lg-src" data-noi18n>'+SL('▶＝その試合の公式ハイライト・フルマッチを Football Archive（公式動画のリンク集・外部サイト）で探せます。掲載のないクラブ同士の試合には出ません。','▶ = find official highlights and full matches on Football Archive (an index of official videos, external site). Not shown when neither club is covered there.')+'</div>':'')+
+      (anyFa?'<div class="lg-src" data-noi18n>'+SL('▶＝その試合の公式ハイライト・フルマッチを Football Archive（公式動画のリンク集・外部サイト）で見られます。向こうに載るまで数日かかることがあり、まだ載っていない試合と、掲載のないクラブ同士の試合には出ません。','▶ = official highlights and full matches for that match on Football Archive (an index of official videos, external site). It can take a few days to appear there; not shown until then, or when neither club is covered.')+'</div>':'')+
       (upl.length?'<h2 class="sec">FIXTURES <small data-noi18n>'+SL('今後の試合・日本時間','Upcoming · Japan time')+'</small></h2><div class="lg-box">'+upl.map(mrow).join('')+(up.length>upl.length?'<button type="button" class="lg-more" id="tmmore" data-noi18n>'+SL('残りの'+(up.length-upl.length)+'試合も見る','Show '+(up.length-upl.length)+' more')+' ▾</button>':'')+'</div>':'')+'<div id="pastbox"></div>';
   } else if(TMS.tab==='sq'){
     const sq=(D.squads||[])[i];
