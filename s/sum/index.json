@@ -1,0 +1,53 @@
+{
+ "note": "試合後のまとめ画像（自動生成・自動投稿はしない）。drafts.html で確認。作るのは tools/match_summary.py",
+ "list": [
+  {
+   "d": "2026-12-02",
+   "o": "ブレントフォード",
+   "c": "プレミアリーグ",
+   "ha": "A",
+   "sc": "1-1",
+   "sig": "2332535444",
+   "rsig": "",
+   "rated": false,
+   "mom": 0,
+   "xg": true,
+   "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-19-2026-12-02",
+   "text": {
+    "ja": "【試合結果】12/2 ブレントフォード 1-1 アーセナル（プレミアリーグ）\n⚽ エゼ 29'\nxG 1.02 - 3.17\n#アーセナル\nArsenal News Archive",
+    "en": "Full time (2 Dec): Brentford 1-1 Arsenal (Premier League)\n⚽ Eze 29'\nxG 1.02 - 3.17\n#Arsenal\nArsenal News Archive"
+   },
+   "img": {
+    "ja-light": "2026-12-02-ja-light.png",
+    "ja-dark": "2026-12-02-ja-dark.png",
+    "en-light": "2026-12-02-en-light.png",
+    "en-dark": "2026-12-02-en-dark.png"
+   },
+   "at": "2026-12-03 15:16"
+  },
+  {
+   "d": "2026-11-29",
+   "o": "マンチェスター・シティ",
+   "c": "プレミアリーグ",
+   "ha": "H",
+   "sc": "2-2",
+   "sig": "4b7479a533",
+   "rsig": "",
+   "rated": false,
+   "mom": 0,
+   "xg": true,
+   "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-1-2026-11-29",
+   "text": {
+    "ja": "【試合結果】11/29 アーセナル 2-2 マンチェスター・シティ（プレミアリーグ）\n⚽ ハヴァーツ 40'／ティンバー 83'\nxG 2.19 - 1.38\n#アーセナル\nArsenal News Archive",
+    "en": "Full time (29 Nov): Arsenal 2-2 Manchester City (Premier League)\n⚽ Havertz 40' / Timber 83'\nxG 2.19 - 1.38\n#Arsenal\nArsenal News Archive"
+   },
+   "img": {
+    "ja-light": "2026-11-29-ja-light.png",
+    "ja-dark": "2026-11-29-ja-dark.png",
+    "en-light": "2026-11-29-en-light.png",
+    "en-dark": "2026-11-29-en-dark.png"
+   },
+   "at": "2026-12-03 15:16"
+  }
+ ]
+}

@@ -3067,7 +3067,7 @@ function seasonOf(d){const y=+d.slice(0,4), m=+d.slice(5,7); const s=m>=7?y:y-1;
 function mtPost(o){ const hl=hlBtn(o.club,o.d,o.ha,o.comp), st=statsBox(o.d,{club:o.club,d:o.d},1), pv=typeof pvPost==='function'?pvPost(o.d):'', cmp=o.cmp||'';
   const top=hl?'<div class="hlg">'+hl+'</div>':'';
   return list=>{ const n=o.n;
-    return top+mtWrap(o.k,[{id:'st',j:'試合',e:'Match',h:st[0]+st[1]+st[2]},{id:'pv',j:'採点',e:'Ratings',h:pv},{id:'cmp',j:'比較',e:'Compare',h:cmp},{id:'posts',j:'ポスト',e:'Posts',n,h:list}],st[0]?'st':'posts'); }; }
+    return top+mtWrap(o.k,[{id:'st',j:'試合',e:'Match',h:(st[0]&&typeof sumBtn==='function'?sumBtn(o.d):'')+st[0]+st[1]+st[2]},{id:'pv',j:'採点',e:'Ratings',h:pv},{id:'cmp',j:'比較',e:'Compare',h:cmp},{id:'posts',j:'ポスト',e:'Posts',n,h:list}],st[0]?'st':'posts'); }; }
 function vMatch(id){
   const m=MATCH[id]; if(!m) return vMatches();
   const base=POSTS.filter(p=>(p.m||[]).includes(id));
@@ -4881,6 +4881,7 @@ Promise.all([FIRSTP,fetch('meta.json').then(r=>r.json()),fetch('season.json').th
 .pv .pvmr .p small{display:block;font-family:inherit;font-size:calc(11px*var(--fz,1));color:var(--ink3);font-weight:700;margin-top:2px}
 .pv .pvsh{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-weight:900;font-size:calc(13px*var(--fz,1));padding:10px;cursor:pointer}
 .pv .pvsh:active{opacity:.7}
+.sumb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:12px 0 2px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit;font-weight:900;font-size:calc(13.5px*var(--fz,1));padding:11px 10px;cursor:pointer}.sumb svg{flex:none}.sumb:active{opacity:.7}
 .pvshm{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;padding:12px}
 .pvshm.on{display:flex}
 html.pvsh-on{overflow:hidden}
@@ -4890,7 +4891,7 @@ html.pvsh-on{overflow:hidden}
 .pvshh b{font-size:calc(15px*var(--fz,1));font-weight:900}
 .pvshx{border:0;background:var(--paper2);color:var(--ink2);width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
 .pvshi{position:relative;aspect-ratio:1200/675;background:var(--paper2);border-radius:10px;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line)}
-.pvshi.tall{aspect-ratio:1080/1350;max-height:52dvh;margin:0 auto;width:auto;height:52dvh}
+.pvshi.tall{aspect-ratio:1080/1350;margin:0 auto;width:min(100%,calc(52dvh*.8));height:auto}
 .pvshi img{width:100%;height:100%;object-fit:contain;display:block}
 .pvshi span{font-size:calc(12px*var(--fz,1));color:var(--ink3);font-weight:700}
 .pvsht{display:flex;gap:6px;justify-content:center}
@@ -5245,14 +5246,97 @@ function cmpShDraw(o,P,ico){ const W=1080,H=1350, cv=document.createElement('can
   pvTx(c,o.note+(o.items.length>RK.length&&RK.length>=3?SL('・'+o.items.length+'項目中'+RK.length+'項目',' · '+RK.length+' of '+o.items.length+' stats'):''),'700 22px '+PVF.j,P.ink3,W/2,H-96-30,{al:'center',max:W-144});
   pvShFoot(c,P,W,H,ico); return cv; }
 
+/* ===== 試合後のまとめ画像（1080×1350） =====
+   スコア・得点者・xG・主なスタッツ・公式MOM・みんなの採点（上位3人／下位3人）を1枚にする。中身は matchstats.json と集計サーバーの採点。
+   出せる項目だけを上から詰める：xG・MOM が未発表なら出さない。採点とみんなのMOTMは受付終了後（試合終了の12時間後）だけ
+   （受付中は送信した人にしか平均を見せない決まりなので、画像にも入れない）。ネタバレ防止で隠している試合はボタンごと出さない。
+   同じ絵を tools/match_summary.py が試合後に自動で作る（s/sum/）。この区画（SUM-BEGIN〜SUM-END）を変えると次の実行で描き直す。 */
+/* SUM-BEGIN */
+const SUMST=[['xG','xG（ゴール期待値）','xG (expected goals)'],['ボール保持率','ボール保持率','Possession'],['シュート','シュート','Shots'],['枠内シュート','枠内シュート','Shots on target'],['コーナー','コーナー','Corners'],['イエローカード','イエローカード','Yellow cards']];
+function sumBtn(d){ const S=MSTAT[d]; if(!S||!/^\d+-\d+$/.test(S.sc||'')||spHide(d)) return '';
+  return '<button type="button" class="sumb" data-noi18n onclick="sumShOpen(\''+d+'\')"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h16v14H4zM4 15l4.5-4.5 4 4 2.5-2.5 5 5"/><circle cx="15.5" cy="9" r="1.6" fill="currentColor"/></svg>'+SL('試合のまとめを画像で保存・共有','Save / share a match summary image')+'</button>'; }
+// 採点（集計サーバー）がまだ読めていなければ、少しだけ待ってから開く。読めなくても採点なしの画像を出す
+function sumShOpen(d){ if(PV[d]||PVAPI==='') return pvShOpen('sum',d);
+  Promise.race([pvApi().then(api=>api&&!PV[d]?pvLoad(d):null),new Promise(r=>setTimeout(r,3500))]).catch(()=>{}).then(()=>pvShOpen('sum',d)); }
+function sumShData(d){ const S=MSTAT[d]; if(!S||!/^\d+-\d+$/.test(S.sc||'')) return null; if(typeof spHide==='function'&&spHide(d)) return null;
+  const [ga,gb]=S.sc.split('-').map(Number), away=S.ha==='A', oppN=pvShClub(S.o)||SL('相手','Opponent'), side=(a,b)=>away?[b,a]:[a,b];   // matchstats.json の sc・st はアーセナルが先
+  const ars={n:SL('アーセナル','Arsenal'),e:SPEN?'':'ARSENAL',col:'#DB0007',g:ga,ars:1,sc:[]}, opp={n:oppN,e:SPEN?'':((CLEN[S.o]&&CLEN[S.o][0])||'').toUpperCase(),col:(CLUBCOL[S.o]||['#8E867A'])[0],g:gb,ars:0,sc:[]};
+  (S.goals||[]).forEach(g=>{ const T=g.t==='A'?ars:opp, og=/^オウンゴール/.test(g.nt||''), pk=/^PK/.test(g.nt||''), n=pvNm(g.p)+(og?SL('（OG）',' (OG)'):''), t=g.m+"'"+(pk?SL('（PK）',' (PK)'):'');
+    const x=T.sc.find(z=>z.n===n); if(x) x.t.push(t); else T.sc.push({n,t:[t]}); });
+  [ars,opp].forEach(T=>{ T.sc=T.sc.map(z=>z.n+' '+z.t.join(SL('・',', '))); });
+  const [L,Rt]=side(ars,opp), res=ga>gb?'W':ga<gb?'L':'D';
+  const o={kind:'sum',d,L,Rt,res,resL:SL({W:'勝利',L:'敗戦',D:'引き分け'}[res],{W:'WIN',L:'DEFEAT',D:'DRAW'}[res]),nt:SPEN?'':(S.nt||''),
+    when:pvShWhen({d,c:S.c,ha:S.ha==='N'?'':S.ha}).replace(/ · $/,''),ttl:SL('試合のまとめ','MATCH SUMMARY'),st:[],ex:[],mom:[],top:[],low:[]};
+  if(S.ha==='N') o.when=[SPEN?(COMP_EN[S.c]||S.c):S.c,d.replace(/-/g,'/')].join(' · ');
+  // スタッツ：xG・保持率・シュート・枠内は必ず（データがあれば）、コーナーとイエローカードは場所が余るときだけ（ex）
+  SUMST.forEach((k,i)=>{ const r=(S.st||[]).find(r=>r[0]===k[0]); if(!r) return; const f=v=>k[0]==='xG'?(+v).toFixed(2):v+(r[3]||''), [l,rt]=side(r[1],r[2]);
+    (i<4?o.st:o.ex).push({xg:k[0]==='xG',l:SL(k[1],k[2]),a:f(l),b:f(rt),av:+l||0,bv:+rt||0}); });
+  // MOM：公式（大会・アーセナル）は発表されたものだけ。みんなのMOTMは受付終了後・3人以上の投票があるとき
+  const who=e=>pvNm(e,true)+(momOpp(S,e)?SL('（'+oppN+'）',' ('+oppN+')'):''), C=MOMC[S.c];
+  if(S.potm) o.mom.push({l:C?SL(C[0],C[1]):SL('大会公式','Competition'),n:who(S.potm)});
+  if(S.potmA) o.mom.push({l:SL('アーセナル公式','Arsenal official'),n:who(S.potmA)});
+  const V=PV[d], R=V&&V.rate, M=V&&V.motm;
+  if(M&&M.phase==='closed'&&M.rank&&M.rank.length&&M.n>=3) o.mom.push({l:SL('みんなのMOTM（サイトの投票）','Fans’ MOTM (site vote)'),n:pvNm(M.rank[0].p,true)});
+  o.momL=SL('マン・オブ・ザ・マッチ','');
+  // 採点：受付終了後だけ。平均が出た選手（3票以上・監督を除く）の上位3人と、6人以上いれば下位3人（低い順）
+  if(R&&R.phase==='closed'&&R.agg){ const A=Object.keys(R.agg).filter(e=>e!==PVMGR&&R.agg[e]&&R.agg[e].avg!=null).map(e=>({e,n:pvNm(e,true),s:pvNm(e),v:R.agg[e].avg,raw:R.agg[e].raw==null?R.agg[e].avg:R.agg[e].raw})).sort((a,b)=>b.raw-a.raw||a.e.localeCompare(b.e));
+    if(A.length>=3){ o.top=A.slice(0,3); if(A.length>=6) o.low=A.slice(-3).reverse(); o.rn=R.n||0;
+      o.rateL=SL('みんなの採点','FAN RATINGS'); o.rateN=SL(pvNum(o.rn)+'人が採点・10点満点',pvNum(o.rn)+' voters · out of 10'); o.topL=SL('上位3人','Top 3'); o.lowL=SL('下位3人（低い順）','Bottom 3 (lowest first)'); } }
+  const src=(S.src||[]).slice(0,3).join(SL('・',', '));
+  o.note=[src?SL('出典：','Source: ')+src:'',o.top.length?SL('採点はサイトのファン投票（外れた点は除外）','Ratings: fan vote on this site (outliers excluded)'):''].filter(Boolean).join(SL('｜',' | '));
+  const dt=+d.slice(5,7)+'/'+ +d.slice(8,10), comp=SPEN?(COMP_EN[S.c]||S.c):S.c, xg=o.st.find(x=>x.xg), sl=L.g+'-'+Rt.g;
+  o.text=SL('【試合結果】'+dt+' '+L.n+' '+sl+' '+Rt.n+'（'+comp+'）'+(ars.sc.length?'\n⚽ '+ars.sc.join('／'):'')+(xg?'\nxG '+xg.a+' - '+xg.b:'')+(o.top.length?'\nみんなの採点 1位：'+o.top[0].s+' '+o.top[0].v.toFixed(1):'')+'\n#アーセナル\nArsenal News Archive',
+    'Full time ('+ +d.slice(8,10)+' '+'Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec'.split(',')[+d.slice(5,7)-1]+'): '+L.n+' '+sl+' '+Rt.n+' ('+comp+')'+(ars.sc.length?'\n⚽ '+ars.sc.join(' / '):'')+(xg?'\nxG '+xg.a+' - '+xg.b:'')+(o.top.length?'\nTop fan rating: '+o.top[0].s+' '+o.top[0].v.toFixed(1):'')+'\n#Arsenal\nArsenal News Archive');
+  o.hash=mLink(S.o,d)||'#fixtures'; o.file='arsenal-match-'+d+(SPEN?'-en':'')+'.png'; return o; }
+function sumShDraw(o,P,ico){ const W=1080,H=1350, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const c=cv.getContext('2d'), dk=P.bg==='#151413', X=72, CW=W-144;
+  const RED=dk?'#F0575B':'#DB0007', GRY=dk?'#6F675B':'#B5AC9C', colOf=T=>T.ars?RED:GRY, J=PVF.j, A=PVF.a, B=PVF.b;
+  pvShHead(c,P,W,'FULL TIME',o.when); pvTx(c,o.ttl,(SPEN?'800 30px '+B:'900 28px '+J),P.redt,W-72,80,{bl:'middle',al:'right'});
+  const top=140, bottom=H-96-64, avail=bottom-top, blocks=[];
+  /* 1) スコアと得点者 */
+  { const tw=330, nl=Math.max(o.L.sc.length,o.Rt.sc.length), lh=nl>6?32:nl>4?36:40, fs=nl>6?24:nl>4?26:28, y0=o.L.e||o.Rt.e?150:118, hs=Math.max(206,y0+nl*lh+4);
+    blocks.push({h:hs+(o.nt?40:0),draw:y=>{
+      [[o.L,X],[o.Rt,W-X-tw]].forEach(([T,x])=>{ pvRR(c,x,y,tw,14,7,T.col,/^#f{3,6}$/i.test(T.col)?P.line:null,2); pvTx(c,T.n,'900 48px '+J,P.ink,x+tw/2,y+76,{al:'center',max:tw}); if(T.e) pvTx(c,T.e,'700 26px '+B,P.ink2,x+tw/2,y+112,{al:'center',max:tw});
+        T.sc.forEach((s,i)=>pvTx(c,s,'900 '+fs+'px '+J,P.ink2,x+tw/2,y+y0+i*lh+lh/2,{al:'center',bl:'middle',max:tw})); });
+      pvTx(c,String(o.L.g),'150px '+A,P.ink,W/2-36,y+134,{al:'right',max:96}); pvTx(c,'-','84px '+A,P.ink3,W/2,y+110,{al:'center'}); pvTx(c,String(o.Rt.g),'150px '+A,P.ink,W/2+36,y+134,{max:96});
+      const pf='900 26px '+J, pw=pvW(c,o.resL,pf)+44, pc=o.res==='W'?[P.okb,P.ok]:o.res==='L'?[P.p2,P.redt]:[P.p2,P.ink2]; pvRR(c,W/2-pw/2,y+158,pw,46,23,pc[0]); pvTx(c,o.resL,pf,pc[1],W/2,y+182,{al:'center',bl:'middle'});
+      if(o.nt) pvTx(c,o.nt,'700 23px '+J,P.ink3,W/2,y+hs+22,{al:'center',bl:'middle',max:CW}); }}); }
+  /* 2) スタッツ（xG は大きく） */
+  const stB=(rows,pad)=>{ pad=pad||0; const hh=r=>(r.xg?112:72)+pad, h=22+rows.reduce((s,r)=>s+hh(r),0)+4;
+    return {h,draw:y=>{ pvRR(c,X,y,CW,h,18,P.card,P.line,1.5); let ry=y+22;
+      rows.forEach(r=>{ const rh=hh(r), vf=(r.xg?'62px ':'40px ')+A, ty=ry+(r.xg?32:20)+pad*.3, bx=X+32, bw=CW-64, bh=r.xg?12:8, by=ty+(r.xg?44:30)+pad*.25, t=(r.av+r.bv)||1, lw=Math.max(bh,Math.min(bw-bh-6,Math.round((bw-6)*r.av/t)));
+        pvTx(c,r.a,vf,P.ink,bx,ty,{bl:'middle'}); pvTx(c,r.b,vf,P.ink,bx+bw,ty,{bl:'middle',al:'right'}); pvTx(c,r.l,'900 '+(r.xg?28:25)+'px '+J,P.ink2,W/2,ty,{bl:'middle',al:'center',max:bw-2*(r.xg?190:130)});
+        pvRR(c,bx,by,lw,bh,bh/2,colOf(o.L)); pvRR(c,bx+lw+6,by,bw-lw-6,bh,bh/2,colOf(o.Rt)); ry+=rh; }); }}; };
+  let st=o.st.length?stB(o.st):null;
+  /* 3) MOM */
+  const mom=o.mom.length?{h:136,draw:y=>{ pvTx(c,'PLAYER OF THE MATCH','800 28px '+B,P.ink3,X,y+14,{bl:'middle'}); if(o.momL) pvTx(c,o.momL,'700 22px '+J,P.ink3,W-X,y+14,{bl:'middle',al:'right'});
+    const n=o.mom.length, bw=(CW-(n-1)*16)/n; o.mom.forEach((m,i)=>{ const x=X+i*(bw+16); pvRR(c,x,y+36,bw,100,14,P.card,P.line,1.5); pvTx(c,m.l,'700 21px '+J,P.redt,x+22,y+68,{bl:'middle',max:bw-44}); pvTx(c,m.n,'900 '+(n>2?30:34)+'px '+J,P.ink,x+22,y+108,{bl:'middle',max:bw-44}); }); }}:null;
+  /* 4) 採点（上位3人・下位3人） */
+  const rate=o.top.length?{h:36+34+3*62-8,draw:y=>{ pvTx(c,'FAN RATINGS','800 28px '+B,P.ink3,X,y+14,{bl:'middle'}); const lw=SPEN?0:pvTx(c,o.rateL,'700 22px '+J,P.ink3,X+pvW(c,'FAN RATINGS','800 28px '+B)+14,y+14,{bl:'middle'}); pvTx(c,o.rateN,'700 22px '+J,P.ink3,W-X,y+14,{bl:'middle',al:'right'});
+    const cols=o.low.length?[[o.topL,o.top,1],[o.lowL,o.low,0]]:[[o.topL,o.top,1]], cw=(CW-(cols.length-1)*20)/cols.length;
+    cols.forEach(([lb,rows,up],q)=>{ const x=X+q*(cw+20); pvTx(c,lb,'900 23px '+J,up?P.ok:P.redt,x+4,y+52,{bl:'middle'});
+      rows.forEach((r,i)=>{ const yy=y+70+i*62, cy=yy+27; pvRR(c,x,yy,cw,54,12,P.card,P.line,1.5); if(up) pvTx(c,String(i+1),'30px '+A,P.ink3,x+30,cy+2,{bl:'middle',al:'center'});
+        pvTx(c,r.v.toFixed(1),'40px '+A,r.v>=7.5?P.ok:r.v<6?P.redt:P.ink,x+cw-18,cy+2,{bl:'middle',al:'right'}); const nf='900 28px '+J, nx=up?58:22, nm=cw-nx-104; pvTx(c,pvW(c,r.n,nf)*0.82>nm?r.s:r.n,nf,P.ink,x+nx,cy,{bl:'middle',max:nm}); }); }); }}:null;
+  [st,mom,rate].forEach(b=>{ if(b) blocks.push(b); });
+  /* 場所が余るとき（MOM・採点がまだ無い試合）はコーナーとイエローカードの行を足す */
+  const sum=()=>blocks.reduce((s,b)=>s+b.h,0), MING=26;
+  if(st){ let rows=o.st, left=()=>avail-sum()-MING*(blocks.length-1); if(o.ex.length&&left()>=o.ex.length*72+120){ rows=o.st.concat(o.ex); blocks[1]=stB(rows); }
+    const pad=Math.min(26,Math.floor((left()-150)/rows.length)); if(pad>3) blocks[1]=stB(rows,pad); }   // まだ余るなら行の間を広げる
+  /* 上から順に置く。入りきらないときは全体を少し縮め、余るときは間を広げて上下の中ほどに置く */
+  const n=blocks.length, need=sum()+MING*(n-1), k=Math.min(1,avail/need), gap=k<1?MING:Math.min(54,MING+(avail-need)/Math.max(1,n-1)), free=k<1?0:avail-sum()-gap*(n-1);
+  c.save(); c.translate(W/2,top); c.scale(k,k); c.translate(-W/2,-top); let y=top+free*0.42;
+  blocks.forEach(b=>{ b.draw(Math.round(y)); y+=b.h+gap; }); c.restore();
+  if(o.note) pvTx(c,o.note,'700 20px '+J,P.ink3,W/2,H-96-24,{al:'center',max:CW});
+  pvShFoot(c,P,W,H,ico); return cv; }
+/* SUM-END */
+
 function pvShDark(){ return document.documentElement.getAttribute('data-theme')==='dark'; }
-function pvShOpen(kind,d){ const o=kind==='pred'?pvShPredData(d):kind==='xi'?xiShData():kind==='cmp'?cmpShData():kind==='plt'?pltShData():pvShRateData(d); if(!o) return;
+function pvShOpen(kind,d){ const o=kind==='pred'?pvShPredData(d):kind==='xi'?xiShData():kind==='cmp'?cmpShData():kind==='plt'?pltShData():kind==='sum'?sumShData(d):pvShRateData(d); if(!o) return;
   PVSH.o=o; PVSH.dark=PVSH.dark==null?pvShDark():PVSH.dark;
   let m=document.getElementById('pvshm'); if(!m){ m=document.createElement('div'); m.id='pvshm'; m.className='pvshm'; m.setAttribute('data-noi18n',''); document.body.appendChild(m);
     m.addEventListener('click',e=>{ if(e.target===m) pvShClose(); }); document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&m.classList.contains('on')) pvShClose(); }); window.addEventListener('hashchange',()=>{ if(m.classList.contains('on')) pvShClose(); }); }
   const files=!!(navigator.canShare&&window.File&&(()=>{ try{ return navigator.canShare({files:[new File([new Blob(['x'],{type:'image/png'})],'a.png',{type:'image/png'})]}); }catch(e){ return false; } })());
   PVSH.files=files;
-  m.innerHTML='<div class="pvshb" role="dialog" aria-modal="true" aria-label="'+esc(SL('画像でシェア','Share as image'))+'"><div class="pvshh"><b>'+(kind==='pred'?SL('予想をXでシェア','Share your prediction'):kind==='xi'?SL('スタメンをXでシェア','Share your line-up'):kind==='cmp'?SL('スタッツ比較をXでシェア','Share this comparison'):kind==='plt'?SL('グラフをXでシェア','Share this chart'):SL('採点をXでシェア','Share your ratings'))+'</b><button type="button" class="pvshx" aria-label="'+SL('閉じる','Close')+'" onclick="pvShClose()">×</button></div>'+
+  m.innerHTML='<div class="pvshb" role="dialog" aria-modal="true" aria-label="'+esc(SL('画像でシェア','Share as image'))+'"><div class="pvshh"><b>'+(kind==='pred'?SL('予想をXでシェア','Share your prediction'):kind==='xi'?SL('スタメンをXでシェア','Share your line-up'):kind==='cmp'?SL('スタッツ比較をXでシェア','Share this comparison'):kind==='plt'?SL('グラフをXでシェア','Share this chart'):kind==='sum'?SL('試合のまとめをXでシェア','Share the match summary'):SL('採点をXでシェア','Share your ratings'))+'</b><button type="button" class="pvshx" aria-label="'+SL('閉じる','Close')+'" onclick="pvShClose()">×</button></div>'+
     '<div class="pvshi'+(kind!=='pred'?' tall':'')+'"><span>'+SL('画像を作成中…','Making the image…')+'</span><img alt="" hidden></div>'+
     '<div class="pvsht" role="group" aria-label="'+SL('画像の色','Image colours')+'"><button type="button" data-t="l" aria-pressed="'+!PVSH.dark+'" onclick="pvShTheme(0)">☀ '+SL('ライト','Light')+'</button><button type="button" data-t="d" aria-pressed="'+PVSH.dark+'" onclick="pvShTheme(1)">☾ '+SL('ダーク','Dark')+'</button></div>'+
     '<div class="pvsha">'+(files?'<button type="button" class="pvgo" onclick="pvShShare()">'+SL('画像つきで共有（Xアプリなど）','Share with image (X app etc.)')+'</button>':'')+
@@ -5265,12 +5349,12 @@ function pvShTheme(dk){ PVSH.dark=!!dk; document.querySelectorAll('#pvshm .pvsht
 function pvShMake(){ const o=PVSH.o; if(!o) return; const seq=PVSH.seq=(PVSH.seq||0)+1;
   const txt=JSON.stringify(o)+'あなたの予想得点者結果スコア勝敗みんなの平均上位人位点採点なし選んでいない作成中1234567890〜（）・'+(o.kind==='plt'?'アーセナル｜トップチーム年月日時点平均歳利両右左足週給推定値クラブ公表実際額違うことがあります市場価値契約満了報道目安今季成績全大会試合通算英語版身長プレミアリーグ公式背番号点線数字中値のある選手×：'+Object.keys(PLTD).map(k=>PLTD[k].n[0]).join(''):'');
   return Promise.all([pvShFonts(txt),pvShIcon()]).then(([_,ico])=>{ if(seq!==PVSH.seq) return; const P=pvShPal(PVSH.dark);
-    const cv=o.kind==='pred'?pvShDrawPred(o,P,ico):o.kind==='xi'?xiShDraw(o,P,ico):o.kind==='cmp'?cmpShDraw(o,P,ico):o.kind==='plt'?pltShDraw(o,P,ico):pvShDrawRate(o,P,ico);
+    const cv=o.kind==='pred'?pvShDrawPred(o,P,ico):o.kind==='xi'?xiShDraw(o,P,ico):o.kind==='cmp'?cmpShDraw(o,P,ico):o.kind==='plt'?pltShDraw(o,P,ico):o.kind==='sum'?sumShDraw(o,P,ico):pvShDrawRate(o,P,ico);
     return new Promise(r=>cv.toBlob(r,'image/png')).then(b=>{ if(seq!==PVSH.seq||!b) return; PVSH.blob=b; if(PVSH.url) URL.revokeObjectURL(PVSH.url); PVSH.url=URL.createObjectURL(b);
       const box=document.querySelector('#pvshm .pvshi'); if(!box) return; const im=box.querySelector('img'); im.src=PVSH.url; im.alt=o.text; im.hidden=false; const s=box.querySelector('span'); if(s) s.remove(); }); }); }
 function pvShFile(){ return new File([PVSH.blob],PVSH.o.file,{type:'image/png'}); }
 function pvShShare(){ if(!PVSH.blob) return; const o=PVSH.o;
-  navigator.share({files:[pvShFile()],text:o.text+'\n'+shareLink(o.hash)+(o.kind==='cmp'||o.kind==='plt'?' @gooner1031':'')}).catch(e=>{ if(e&&e.name!=='AbortError') pvShSave(); }); }
+  navigator.share({files:[pvShFile()],text:o.text+'\n'+shareLink(o.hash)+(o.kind==='cmp'||o.kind==='plt'||o.kind==='sum'?' @gooner1031':'')}).catch(e=>{ if(e&&e.name!=='AbortError') pvShSave(); }); }
 function pvShX(){ const o=PVSH.o; if(!o) return;
   if(!PVSH.files&&PVSH.blob&&navigator.clipboard&&window.ClipboardItem){ navigator.clipboard.write([new ClipboardItem({'image/png':PVSH.blob})]).then(()=>toastMsg(SL('画像をコピーしました。Xの投稿画面に貼り付けてください','Image copied. Paste it into your post on X')),()=>{ pvShSave(); toastMsg(SL('画像を保存しました。Xの投稿に添付してください','Image saved. Attach it to your post on X')); }); }
   else if(!PVSH.files){ pvShSave(); }

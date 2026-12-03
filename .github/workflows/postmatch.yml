@@ -17,6 +17,7 @@ on:
         default: 'false'
 permissions:
   contents: write
+  actions: write   # まとめ画像（match-summary）を起動するため
 concurrency:
   group: postmatch
   cancel-in-progress: false
@@ -63,3 +64,9 @@ jobs:
           git commit -m "試合後の更新（${STAGE:-ハイライト確認}${STAGE:+回目}）${SCORE:+：}${SCORE}"
           for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*5)); done
           exit 1
+      - name: まとめ画像（match-summary を起動。失敗しても30分ごとの実行が拾う）
+        if: steps.get.outputs.updated == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run match-summary.yml --ref main
