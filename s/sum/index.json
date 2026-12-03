@@ -31,15 +31,15 @@
    "c": "プレミアリーグ",
    "ha": "H",
    "sc": "2-2",
-   "sig": "4b7479a533",
-   "rsig": "",
-   "rated": false,
-   "mom": 0,
+   "sig": "ca8f63f7bf",
+   "rsig": "601de3f8",
+   "rated": true,
+   "mom": 1,
    "xg": true,
    "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-1-2026-11-29",
    "text": {
-    "ja": "【試合結果】11/29 アーセナル 2-2 マンチェスター・シティ（プレミアリーグ）\n⚽ ハヴァーツ 40'／ティンバー 83'\nxG 2.19 - 1.38\n#アーセナル\nArsenal News Archive",
-    "en": "Full time (29 Nov): Arsenal 2-2 Manchester City (Premier League)\n⚽ Havertz 40' / Timber 83'\nxG 2.19 - 1.38\n#Arsenal\nArsenal News Archive"
+    "ja": "【試合結果】11/29 アーセナル 2-2 マンチェスター・シティ（プレミアリーグ）\n⚽ ハヴァーツ 40'／ティンバー 83'\nxG 2.19 - 1.38\nみんなの採点 1位：ハヴァーツ 6.8\n#アーセナル\nArsenal News Archive",
+    "en": "Full time (29 Nov): Arsenal 2-2 Manchester City (Premier League)\n⚽ Havertz 40' / Timber 83'\nxG 2.19 - 1.38\nTop fan rating: Havertz 6.8\n#Arsenal\nArsenal News Archive"
    },
    "img": {
     "ja-light": "2026-11-29-ja-light.png",
@@ -47,7 +47,7 @@
     "en-light": "2026-11-29-en-light.png",
     "en-dark": "2026-11-29-en-dark.png"
    },
-   "at": "2026-12-03 15:16"
+   "at": "2026-12-03 15:23"
   }
  ]
 }
