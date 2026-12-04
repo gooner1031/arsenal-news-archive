@@ -13,7 +13,19 @@
   "Matt Smith": "Matt Smith (footballer, born 2000)",
   "Emiliano Martínez": "Emiliano Martinez",
   "Charlie Gilmour": "Charlie Gilmour (footballer, born 1999)",
-  "Denílson": "Denílson Pereira Neves"
+  "Denílson": "Denílson Pereira Neves",
+  "Igors Stepanovs": "Igors Stepanovs (footballer, born 1976)",
+  "Lauren": "Lauren (Cameroonian footballer)",
+  "Edu": "Edu (footballer, born 1978)",
+  "Stuart Taylor": "Stuart Taylor (footballer, born 1980)",
+  "Alberto Méndez": "Alberto Méndez (footballer)",
+  "Richard Wright": "Richard Wright (footballer)",
+  "Juan": "Juan (footballer, born 1982)",
+  "Graham Stack": "Graham Stack (footballer)",
+  "John Spicer": "John Spicer (footballer)",
+  "Ryan Smith": "Ryan Smith (footballer)",
+  "Mark Randall": "Mark Randall (footballer)",
+  "Paul Rodgers": "Paul Rodgers (footballer)"
  },
  "ja": {
   "Arsenal": "アーセナル",
@@ -276,12 +288,58 @@
   "Atlético Baleares": "アトレティコ・バレアレス",
   "AIK": "AIK",
   "AZ": "AZ",
-  "Al-Adalah": "アル・アダラ"
+  "Al-Adalah": "アル・アダラ",
+  "Reading": "レディング",
+  "Hull City": "ハル・シティ",
+  "Milton Keynes Dons": "MKドンズ",
+  "1860 Munich": "1860ミュンヘン",
+  "Boavista": "ボアヴィスタ",
+  "Hammarby IF": "ハンマルビー",
+  "Paris Saint-Germain": "パリ・サンジェルマン",
+  "Atlético Mineiro": "アトレチコ・ミネイロ",
+  "Port Vale": "ポート・ヴェイル",
+  "Torquay United": "トーキー・ユナイテッド",
+  "Paços Ferreira": "パソス・デ・フェレイラ",
+  "Shamrock Rovers": "シャムロック・ローヴァーズ",
+  "Buriram United": "ブリーラム・ユナイテッド",
+  "FC Cincinnati": "FCシンシナティ",
+  "Cartagena": "カルタヘナ",
+  "Córdoba": "コルドバ",
+  "Extremadura": "エストレマドゥーラ",
+  "Macclesfield": "マックルズフィールド",
+  "Chiasso": "キアッソ",
+  "Breidablik": "ブレイザブリク",
+  "Larne": "ラーン",
+  "Montrose": "モントローズ",
+  "Skoda Xanthi": "スコダ・クサンシ",
+  "NEC": "NEC",
+  "St Albans City": "セント・オールバンズ・シティ"
  },
  "fix": {
   "Tommy Setford": {
    "until": "2026/27シーズン終了まで",
    "untilEn": "Until end of 2026/27"
+  },
+  "Martin Keown": {
+   "last": [
+    "Reading",
+    "2005"
+   ]
+  },
+  "Ray Parlour": {
+   "last": [
+    "Hull City",
+    "2007"
+   ]
+  },
+  "Michal Papadopulos": {
+   "st": "staff",
+   "c": "Baník Ostrava",
+   "role": "assistant coach"
+  },
+  "Sebastian Larsson": {
+   "c": "Sweden national team",
+   "cJ": "スウェーデン代表"
   }
  },
  "skip": []

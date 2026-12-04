@@ -1,7 +1,7 @@
 {
 "note": "tools/now_club.py が自動で作るファイル。手で直すときは tools/now_club.json の fix に書く",
 "src": "Wikipedia (en) infobox, CC BY-SA 4.0",
-"asof": "2026-12-02",
+"asof": "2026-12-04",
 "players": {
 "Aaron Ramsdale": {
 "st": "club",
@@ -40,6 +40,15 @@
 "u": "https://en.wikipedia.org/wiki/Ainsley_Maitland-Niles",
 "cJ": "エヴァートン"
 },
+"Alberto Méndez": {
+"st": "ret",
+"last": [
+"SpVgg Weiden",
+"2009–2010"
+],
+"ars": "1997–2002",
+"u": "https://en.wikipedia.org/wiki/Alberto_M%C3%A9ndez_%28footballer%29"
+},
 "Alex Iwobi": {
 "st": "club",
 "c": "Fulham",
@@ -48,6 +57,16 @@
 "upd": "2026-11-29",
 "u": "https://en.wikipedia.org/wiki/Alex_Iwobi",
 "cJ": "フラム"
+},
+"Alex Manninger": {
+"st": "free",
+"last": [
+"Liverpool",
+"2016–2017"
+],
+"ars": "1997–2002",
+"u": "https://en.wikipedia.org/wiki/Alex_Manninger",
+"lastJ": "リヴァプール"
 },
 "Alex Oxlade-Chamberlain": {
 "st": "club",
@@ -68,6 +87,15 @@
 "u": "https://en.wikipedia.org/wiki/Alex_Song",
 "lastJ": "アルタ/ソラール7"
 },
+"Alexander Hleb": {
+"st": "ret",
+"last": [
+"Isloch Minsk Raion",
+"2019"
+],
+"ars": "2005–2008",
+"u": "https://en.wikipedia.org/wiki/Alexander_Hleb"
+},
 "Alexandre Lacazette": {
 "st": "club",
 "c": "Neom",
@@ -85,6 +113,15 @@
 "upd": "2026-11-08",
 "u": "https://en.wikipedia.org/wiki/Alexis_S%C3%A1nchez",
 "cJ": "CFモントリオール"
+},
+"Amaury Bischoff": {
+"st": "ret",
+"last": [
+"Colmar",
+"2021–2023"
+],
+"ars": "2008–2009",
+"u": "https://en.wikipedia.org/wiki/Amaury_Bischoff"
 },
 "Andrey Arshavin": {
 "st": "ret",
@@ -106,6 +143,13 @@
 "u": "https://en.wikipedia.org/wiki/Andr%C3%A9_Santos",
 "lastJ": "ソコル・セリツォ"
 },
+"Anthony Stokes": {
+"st": "club",
+"c": "Blackforge",
+"y": "2025",
+"ars": "2005–2007",
+"u": "https://en.wikipedia.org/wiki/Anthony_Stokes"
+},
 "Armand Traoré": {
 "st": "ret",
 "last": [
@@ -126,6 +170,24 @@
 "arsM": 1,
 "u": "https://en.wikipedia.org/wiki/Ars%C3%A8ne_Wenger",
 "lastJ": "アーセナル"
+},
+"Arturo Lupoli": {
+"st": "club",
+"c": "Borgo San Donnino",
+"y": "2021",
+"ars": "2005–2007",
+"upd": "2021-11-14",
+"u": "https://en.wikipedia.org/wiki/Arturo_Lupoli"
+},
+"Ashley Cole": {
+"st": "ret",
+"last": [
+"Derby County",
+"2019"
+],
+"ars": "1999–2006",
+"u": "https://en.wikipedia.org/wiki/Ashley_Cole",
+"lastJ": "ダービー・カウンティ"
 },
 "Ayden Heaven": {
 "st": "club",
@@ -189,6 +251,15 @@
 "ars": "2011–2019",
 "u": "https://en.wikipedia.org/wiki/Carl_Jenkinson",
 "lastJ": "ブロムリー"
+},
+"Carlin Itonga": {
+"st": "ret",
+"last": [
+"Fisher Athletic",
+"2003–2004"
+],
+"ars": "2001–2003",
+"u": "https://en.wikipedia.org/wiki/Carlin_Itonga"
 },
 "Carlos Vela": {
 "st": "ret",
@@ -269,6 +340,15 @@
 "u": "https://en.wikipedia.org/wiki/Christian_N%C3%B8rgaard",
 "cJ": "エヴァートン"
 },
+"Christopher Wreh": {
+"st": "ret",
+"last": [
+"Perseman Manokwari",
+"2007–2010"
+],
+"ars": "1997–2000",
+"u": "https://en.wikipedia.org/wiki/Christopher_Wreh"
+},
 "Chuba Akpom": {
 "st": "club",
 "c": "Ipswich Town",
@@ -337,6 +417,15 @@
 "u": "https://en.wikipedia.org/wiki/Daniel_Boateng",
 "lastJ": "ハリンゲイ・バラ"
 },
+"Danny Karbassiyoon": {
+"st": "ret",
+"last": [
+"Roanoke Star",
+"2006–2007"
+],
+"ars": "2003–2005",
+"u": "https://en.wikipedia.org/wiki/Danny_Karbassiyoon"
+},
 "Danny Welbeck": {
 "st": "club",
 "c": "Chelsea",
@@ -345,6 +434,16 @@
 "upd": "2026-11-27",
 "u": "https://en.wikipedia.org/wiki/Danny_Welbeck",
 "cJ": "チェルシー"
+},
+"David Bentley": {
+"st": "ret",
+"last": [
+"Tottenham Hotspur",
+"2008–2013"
+],
+"ars": "2001–2006",
+"u": "https://en.wikipedia.org/wiki/David_Bentley",
+"lastJ": "トッテナム"
 },
 "David Luiz": {
 "st": "club",
@@ -413,6 +512,16 @@
 "u": "https://en.wikipedia.org/wiki/Eddie_Nketiah",
 "cJ": "クリスタル・パレス"
 },
+"Edu": {
+"st": "ret",
+"last": [
+"Corinthians",
+"2009–2010"
+],
+"ars": "2001–2005",
+"u": "https://en.wikipedia.org/wiki/Edu_%28footballer%2C_born_1978%29",
+"lastJ": "コリンチャンス"
+},
 "Eduardo da Silva": {
 "st": "ret",
 "last": [
@@ -440,6 +549,15 @@
 "upd": "2026-11-27",
 "u": "https://en.wikipedia.org/wiki/Emiliano_Martinez",
 "cJ": "チェルシー"
+},
+"Emmanuel Adebayor": {
+"st": "ret",
+"last": [
+"Semassi",
+"2021–2023"
+],
+"ars": "2006–2009",
+"u": "https://en.wikipedia.org/wiki/Emmanuel_Adebayor"
 },
 "Emmanuel Eboué": {
 "st": "ret",
@@ -479,6 +597,14 @@
 "cJ": "ドルトムント",
 "parentJ": "アーセナル"
 },
+"Fabrice Muamba": {
+"st": "staff",
+"c": "Burnley",
+"role": "Academy coach",
+"ars": "2005–2007",
+"u": "https://en.wikipedia.org/wiki/Fabrice_Muamba",
+"cJ": "バーンリー"
+},
 "Folarin Balogun": {
 "st": "club",
 "c": "Monaco",
@@ -505,6 +631,24 @@
 "upd": "2026-05-02",
 "u": "https://en.wikipedia.org/wiki/Francis_Coquelin",
 "cJ": "ラヴァル"
+},
+"Francis Jeffers": {
+"st": "staff",
+"c": "Macclesfield",
+"role": "Assistant manager",
+"ars": "2001–2004",
+"u": "https://en.wikipedia.org/wiki/Francis_Jeffers",
+"cJ": "マックルズフィールド"
+},
+"Frank Simek": {
+"st": "ret",
+"last": [
+"Carlisle United",
+"2010–2013"
+],
+"ars": "2003–2005",
+"u": "https://en.wikipedia.org/wiki/Frank_Simek",
+"lastJ": "カーライル・ユナイテッド"
 },
 "Freddie Ljungberg": {
 "st": "ret",
@@ -552,6 +696,14 @@
 "u": "https://en.wikipedia.org/wiki/Gabriel_Paulista",
 "cJ": "コリンチャンス"
 },
+"Gavin Hoyte": {
+"st": "club",
+"c": "Sittingbourne",
+"y": "2025",
+"ars": "2007–2012",
+"upd": "2025-05-04",
+"u": "https://en.wikipedia.org/wiki/Gavin_Hoyte"
+},
 "Gaël Clichy": {
 "st": "staff",
 "c": "Caen",
@@ -580,6 +732,45 @@
 "u": "https://en.wikipedia.org/wiki/Gervinho",
 "lastJ": "アリス"
 },
+"Gilberto Silva": {
+"st": "ret",
+"last": [
+"Atlético Mineiro",
+"2013–2014"
+],
+"ars": "2002–2008",
+"u": "https://en.wikipedia.org/wiki/Gilberto_Silva",
+"lastJ": "アトレチコ・ミネイロ"
+},
+"Gilles Grimandi": {
+"st": "ret",
+"last": [
+"Colorado Rapids",
+"2003"
+],
+"ars": "1997–2002",
+"u": "https://en.wikipedia.org/wiki/Gilles_Grimandi",
+"lastJ": "コロラド・ラピッズ"
+},
+"Gilles Sunu": {
+"st": "free",
+"last": [
+"Châteauroux B",
+"2022–2023"
+],
+"ars": "2009–2011",
+"upd": "2023-05-26",
+"u": "https://en.wikipedia.org/wiki/Gilles_Sunu"
+},
+"Giovanni van Bronckhorst": {
+"st": "staff",
+"c": "Feyenoord",
+"role": "head coach",
+"y": "2026",
+"ars": "2001–2003",
+"u": "https://en.wikipedia.org/wiki/Giovanni_van_Bronckhorst",
+"cJ": "フェイエノールト"
+},
 "Glen Kamara": {
 "st": "loan",
 "c": "Queens Park Rangers",
@@ -589,21 +780,43 @@
 "prev": [
 [
 "Southend United",
-"2016"
+"2016",
+"サウスエンド・ユナイテッド"
 ],
 [
 "Colchester United",
-"2016–2017"
+"2016–2017",
+"コルチェスター・ユナイテッド"
 ],
 [
 "Al Shabab",
-"2025"
+"2025",
+"アル・シャバブ"
 ]
 ],
 "upd": "2026-11-22",
 "u": "https://en.wikipedia.org/wiki/Glen_Kamara",
 "cJ": "クイーンズ・パーク・レンジャーズ",
 "parentJ": "レンヌ"
+},
+"Graham Barrett": {
+"st": "ret",
+"last": [
+"Shamrock Rovers",
+"2009–2010"
+],
+"ars": "1998–2003",
+"u": "https://en.wikipedia.org/wiki/Graham_Barrett",
+"lastJ": "シャムロック・ローヴァーズ"
+},
+"Graham Stack": {
+"st": "ret",
+"last": [
+"Kings Langley",
+"2024"
+],
+"ars": "2000–2006",
+"u": "https://en.wikipedia.org/wiki/Graham_Stack_%28footballer%29"
 },
 "Granit Xhaka": {
 "st": "club",
@@ -666,6 +879,15 @@
 "u": "https://en.wikipedia.org/wiki/Ignasi_Miquel",
 "cJ": "レガネス"
 },
+"Igors Stepanovs": {
+"st": "ret",
+"last": [
+"FK Jūrmala",
+"2010–2011"
+],
+"ars": "2000–2004",
+"u": "https://en.wikipedia.org/wiki/Igors_Stepanovs_%28footballer%2C_born_1976%29"
+},
 "Isaac Hayden": {
 "st": "club",
 "c": "Leyton Orient",
@@ -711,6 +933,16 @@
 "u": "https://en.wikipedia.org/wiki/Jay_Emmanuel-Thomas",
 "cJ": "ホワイトホーク"
 },
+"Jay Simpson": {
+"st": "ret",
+"last": [
+"Welling United",
+"2022"
+],
+"ars": "2007–2010",
+"u": "https://en.wikipedia.org/wiki/Jay_Simpson",
+"lastJ": "ウェリング・ユナイテッド"
+},
 "Jeff Reine-Adélaïde": {
 "st": "club",
 "c": "Heracles Almelo",
@@ -730,6 +962,15 @@
 "u": "https://en.wikipedia.org/wiki/Jens_Lehmann",
 "lastJ": "アーセナル"
 },
+"Jermaine Pennant": {
+"st": "ret",
+"last": [
+"Billericay Town",
+"2017"
+],
+"ars": "1999–2005",
+"u": "https://en.wikipedia.org/wiki/Jermaine_Pennant"
+},
 "Jernade Meade": {
 "st": "club",
 "c": "Royston Town",
@@ -738,6 +979,16 @@
 "upd": "2025-06-04",
 "u": "https://en.wikipedia.org/wiki/Jernade_Meade",
 "cJ": "ロイストン・タウン"
+},
+"Jerome Thomas": {
+"st": "ret",
+"last": [
+"Port Vale",
+"2016–2017"
+],
+"ars": "2001–2004",
+"u": "https://en.wikipedia.org/wiki/Jerome_Thomas",
+"lastJ": "ポート・ヴェイル"
 },
 "Joe Willock": {
 "st": "club",
@@ -767,6 +1018,36 @@
 "u": "https://en.wikipedia.org/wiki/Johan_Djourou",
 "lastJ": "ノアシェラン"
 },
+"John Halls": {
+"st": "ret",
+"last": [
+"Wycombe Wanderers",
+"2011–2012"
+],
+"ars": "2000–2003",
+"u": "https://en.wikipedia.org/wiki/John_Halls",
+"lastJ": "ウィコム・ワンダラーズ"
+},
+"John Lukic": {
+"st": "ret",
+"last": [
+"Arsenal",
+"1996–2001"
+],
+"ars": "1983–1990, 1996–2001",
+"u": "https://en.wikipedia.org/wiki/John_Lukic",
+"lastJ": "アーセナル"
+},
+"John Spicer": {
+"st": "ret",
+"last": [
+"Southend United",
+"2012–2013"
+],
+"ars": "2001–2004",
+"u": "https://en.wikipedia.org/wiki/John_Spicer_%28footballer%29",
+"lastJ": "サウスエンド・ユナイテッド"
+},
 "Jorginho": {
 "st": "club",
 "c": "Flamengo",
@@ -794,6 +1075,26 @@
 "u": "https://en.wikipedia.org/wiki/Josh_Nichols",
 "cJ": "クストシヤ"
 },
+"José Antonio Reyes": {
+"st": "free",
+"last": [
+"Extremadura",
+"2019"
+],
+"ars": "2004–2007",
+"u": "https://en.wikipedia.org/wiki/Jos%C3%A9_Antonio_Reyes",
+"lastJ": "エストレマドゥーラ"
+},
+"Juan": {
+"st": "free",
+"last": [
+"Boavista",
+"2019"
+],
+"ars": "2001–2004",
+"u": "https://en.wikipedia.org/wiki/Juan_%28footballer%2C_born_1982%29",
+"lastJ": "ボアヴィスタ"
+},
 "Julio Pleguezuelo": {
 "st": "club",
 "c": "Plymouth Argyle",
@@ -803,6 +1104,42 @@
 "u": "https://en.wikipedia.org/wiki/Julio_Pleguezuelo",
 "cJ": "プリマス・アーガイル"
 },
+"Junichi Inamoto": {
+"st": "ret",
+"last": [
+"Nankatsu SC",
+"2022–2024"
+],
+"ars": "2001–2002",
+"u": "https://en.wikipedia.org/wiki/Junichi_Inamoto"
+},
+"Justin Hoyte": {
+"st": "ret",
+"last": [
+"FC Cincinnati",
+"2017–2019"
+],
+"ars": "2002–2008",
+"u": "https://en.wikipedia.org/wiki/Justin_Hoyte",
+"lastJ": "FCシンシナティ"
+},
+"Jérémie Aliadière": {
+"st": "ret",
+"last": [
+"Lorient B",
+"2016"
+],
+"ars": "2001–2007",
+"u": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%A9mie_Aliadi%C3%A8re"
+},
+"Júlio Baptista": {
+"st": "staff",
+"c": "São Paulo U20",
+"role": "head coach",
+"y": "2026",
+"ars": "2006–2007",
+"u": "https://en.wikipedia.org/wiki/J%C3%BAlio_Baptista"
+},
 "Karl Hein": {
 "st": "club",
 "c": "Werder Bremen",
@@ -811,6 +1148,16 @@
 "upd": "2026-10-31",
 "u": "https://en.wikipedia.org/wiki/Karl_Hein_%28footballer%29",
 "cJ": "ヴェルダー・ブレーメン"
+},
+"Kerrea Gilbert": {
+"st": "ret",
+"last": [
+"St Albans City",
+"2014"
+],
+"ars": "2005–2010",
+"u": "https://en.wikipedia.org/wiki/Kerrea_Gilbert",
+"lastJ": "セント・オールバンズ・シティ"
 },
 "Kieran Gibbs": {
 "st": "ret",
@@ -840,6 +1187,16 @@
 "u": "https://en.wikipedia.org/wiki/Kim_K%C3%A4llstr%C3%B6m",
 "lastJ": "ユールゴーデン"
 },
+"Kolo Touré": {
+"st": "ret",
+"last": [
+"Celtic",
+"2016–2017"
+],
+"ars": "2002–2009",
+"u": "https://en.wikipedia.org/wiki/Kolo_Tour%C3%A9",
+"lastJ": "セルティック"
+},
 "Konstantinos Mavropanos": {
 "st": "club",
 "c": "West Ham United",
@@ -867,6 +1224,36 @@
 "u": "https://en.wikipedia.org/wiki/Krystian_Bielik",
 "cJ": "カーディフ"
 },
+"Kyle Bartley": {
+"st": "ret",
+"last": [
+"West Bromwich Albion",
+"2018–2025"
+],
+"ars": "2009–2012",
+"u": "https://en.wikipedia.org/wiki/Kyle_Bartley",
+"lastJ": "ウェスト・ブロム"
+},
+"Lassana Diarra": {
+"st": "ret",
+"last": [
+"Paris Saint-Germain",
+"2018–2019"
+],
+"ars": "2007–2008",
+"u": "https://en.wikipedia.org/wiki/Lassana_Diarra",
+"lastJ": "パリ・サンジェルマン"
+},
+"Lauren": {
+"st": "ret",
+"last": [
+"Córdoba",
+"2010"
+],
+"ars": "2000–2007",
+"u": "https://en.wikipedia.org/wiki/Lauren_%28Cameroonian_footballer%29",
+"lastJ": "コルドバ"
+},
 "Laurent Koscielny": {
 "st": "staff",
 "c": "Lorient",
@@ -883,6 +1270,26 @@
 "upd": "2026-11-22",
 "u": "https://en.wikipedia.org/wiki/Leandro_Trossard",
 "cJ": "ベシクタシュ"
+},
+"Lee Canoville": {
+"st": "ret",
+"last": [
+"Spalding United",
+"2012–2013"
+],
+"ars": "1998–2001",
+"upd": "2010-04-18",
+"u": "https://en.wikipedia.org/wiki/Lee_Canoville"
+},
+"Lee Dixon": {
+"st": "ret",
+"last": [
+"Arsenal",
+"1988–2002"
+],
+"ars": "1988–2002",
+"u": "https://en.wikipedia.org/wiki/Lee_Dixon",
+"lastJ": "アーセナル"
 },
 "Lucas Pérez": {
 "st": "free",
@@ -942,6 +1349,15 @@
 "u": "https://en.wikipedia.org/wiki/Marcus_McGuane",
 "cJ": "ハダースフィールド・タウン"
 },
+"Mark Randall": {
+"st": "club",
+"c": "Larne",
+"y": "2019",
+"ars": "2006–2011",
+"upd": "2026-04-29",
+"u": "https://en.wikipedia.org/wiki/Mark_Randall_%28footballer%29",
+"cJ": "ラーン"
+},
 "Marouane Chamakh": {
 "st": "ret",
 "last": [
@@ -961,6 +1377,16 @@
 "u": "https://en.wikipedia.org/wiki/Marquinhos_%28footballer%2C_born_2003%29",
 "cJ": "クルゼイロ"
 },
+"Mart Poom": {
+"st": "ret",
+"last": [
+"Watford",
+"2007–2009"
+],
+"ars": "2005–2006, 2006–2007",
+"u": "https://en.wikipedia.org/wiki/Mart_Poom",
+"lastJ": "ワトフォード"
+},
 "Martin Angha": {
 "st": "club",
 "c": "Uthai Thani",
@@ -969,6 +1395,16 @@
 "upd": "2026-05-10",
 "u": "https://en.wikipedia.org/wiki/Martin_Angha",
 "cJ": "ウタイターニー"
+},
+"Martin Keown": {
+"st": "ret",
+"last": [
+"Reading",
+"2005"
+],
+"ars": "1984–1986, 1993–2004",
+"u": "https://en.wikipedia.org/wiki/Martin_Keown",
+"lastJ": "レディング"
 },
 "Mathew Ryan": {
 "st": "club",
@@ -1048,6 +1484,27 @@
 "u": "https://en.wikipedia.org/wiki/Matteo_Guendouzi",
 "cJ": "フェネルバフチェ"
 },
+"Matthew Connolly": {
+"st": "ret",
+"last": [
+"Cardiff City",
+"2012–2020"
+],
+"ars": "2006–2008",
+"upd": "2018-03-06",
+"u": "https://en.wikipedia.org/wiki/Matthew_Connolly",
+"lastJ": "カーディフ"
+},
+"Matthew Upson": {
+"st": "ret",
+"last": [
+"Milton Keynes Dons",
+"2015–2016"
+],
+"ars": "1997–2003",
+"u": "https://en.wikipedia.org/wiki/Matthew_Upson",
+"lastJ": "MKドンズ"
+},
 "Mesut Özil": {
 "st": "ret",
 "last": [
@@ -1057,6 +1514,13 @@
 "ars": "2013–2021",
 "u": "https://en.wikipedia.org/wiki/Mesut_%C3%96zil",
 "lastJ": "イスタンブール・バシャクシェヒル"
+},
+"Michal Papadopulos": {
+"st": "staff",
+"c": "Baník Ostrava",
+"ars": "2003–2004",
+"u": "https://en.wikipedia.org/wiki/Michal_Papadopulos",
+"role": "assistant coach"
 },
 "Miguel Azeez": {
 "st": "club",
@@ -1086,6 +1550,27 @@
 "u": "https://en.wikipedia.org/wiki/Mohamed_Elneny",
 "cJ": "レヴァディアコス"
 },
+"Moritz Volz": {
+"st": "ret",
+"last": [
+"1860 Munich",
+"2012–2015"
+],
+"ars": "2000–2004",
+"u": "https://en.wikipedia.org/wiki/Moritz_Volz",
+"lastJ": "1860ミュンヘン"
+},
+"Nacer Barazite": {
+"st": "free",
+"last": [
+"Buriram United",
+"2019–2020"
+],
+"ars": "2007–2011",
+"upd": "2018-12-24",
+"u": "https://en.wikipedia.org/wiki/Nacer_Barazite",
+"lastJ": "ブリーラム・ユナイテッド"
+},
 "Nacho Monreal": {
 "st": "ret",
 "last": [
@@ -1104,6 +1589,14 @@
 "upd": "2026-09-28",
 "u": "https://en.wikipedia.org/wiki/Nathan_Butler-Oyedeji",
 "cJ": "ローザンヌ・スポルト"
+},
+"Nelson Vivas": {
+"st": "staff",
+"c": "Atlético Madrid",
+"role": "assistant coach",
+"ars": "1998–2001",
+"u": "https://en.wikipedia.org/wiki/Nelson_Vivas",
+"cJ": "アトレティコ・マドリード"
 },
 "Neto": {
 "st": "club",
@@ -1151,6 +1644,25 @@
 "u": "https://en.wikipedia.org/wiki/Nuno_Tavares",
 "cJ": "ラツィオ"
 },
+"Nwankwo Kanu": {
+"st": "ret",
+"last": [
+"Portsmouth",
+"2006–2012"
+],
+"ars": "1999–2004",
+"u": "https://en.wikipedia.org/wiki/Nwankwo_Kanu",
+"lastJ": "ポーツマス"
+},
+"Oleh Luzhnyi": {
+"st": "ret",
+"last": [
+"Venta",
+"2005"
+],
+"ars": "1999–2003",
+"u": "https://en.wikipedia.org/wiki/Oleh_Luzhnyi"
+},
 "Oleksandr Zinchenko": {
 "st": "free",
 "last": [
@@ -1192,6 +1704,15 @@
 "u": "https://en.wikipedia.org/wiki/Pablo_Mar%C3%AD",
 "lastJ": "アル・ヒラル"
 },
+"Paolo Vernazza": {
+"st": "ret",
+"last": [
+"Bishop's Stortford",
+"2010–2011"
+],
+"ars": "1997–2000",
+"u": "https://en.wikipedia.org/wiki/Paolo_Vernazza"
+},
 "Park Chu-young": {
 "st": "ret",
 "last": [
@@ -1202,6 +1723,26 @@
 "u": "https://en.wikipedia.org/wiki/Park_Chu-young",
 "lastJ": "蔚山HD"
 },
+"Pascal Cygan": {
+"st": "ret",
+"last": [
+"Cartagena",
+"2009–2011"
+],
+"ars": "2002–2006",
+"u": "https://en.wikipedia.org/wiki/Pascal_Cygan",
+"lastJ": "カルタヘナ"
+},
+"Patrick Cregg": {
+"st": "ret",
+"last": [
+"Montrose",
+"2018–2019"
+],
+"ars": "2004–2006",
+"u": "https://en.wikipedia.org/wiki/Patrick_Cregg",
+"lastJ": "モントローズ"
+},
 "Patrick Vieira": {
 "st": "staff",
 "c": "Senegal",
@@ -1210,6 +1751,16 @@
 "ars": "1996–2005",
 "u": "https://en.wikipedia.org/wiki/Patrick_Vieira",
 "cJ": "セネガル代表"
+},
+"Paul Rodgers": {
+"st": "free",
+"last": [
+"Harlow Town",
+"2018–2019"
+],
+"ars": "2007–2009",
+"upd": "2018-04-30",
+"u": "https://en.wikipedia.org/wiki/Paul_Rodgers_%28footballer%29"
 },
 "Per Mertesacker": {
 "st": "ret",
@@ -1231,6 +1782,16 @@
 "u": "https://en.wikipedia.org/wiki/Petr_%C4%8Cech",
 "lastJ": "アーセナル"
 },
+"Philippe Senderos": {
+"st": "ret",
+"last": [
+"Chiasso",
+"2019"
+],
+"ars": "2003–2010",
+"u": "https://en.wikipedia.org/wiki/Philippe_Senderos",
+"lastJ": "キアッソ"
+},
 "Pierre-Emerick Aubameyang": {
 "st": "club",
 "c": "Deportivo A Coruña",
@@ -1239,6 +1800,16 @@
 "upd": "2026-11-29",
 "u": "https://en.wikipedia.org/wiki/Pierre-Emerick_Aubameyang",
 "cJ": "デポルティボ・ラ・コルーニャ"
+},
+"Quincy Owusu-Abeyie": {
+"st": "ret",
+"last": [
+"NEC",
+"2016–2017"
+],
+"ars": "2003–2006",
+"u": "https://en.wikipedia.org/wiki/Quincy_Owusu-Abeyie",
+"lastJ": "NEC"
 },
 "Raheem Sterling": {
 "st": "free",
@@ -1251,6 +1822,26 @@
 "u": "https://en.wikipedia.org/wiki/Raheem_Sterling",
 "lastJ": "フェイエノールト"
 },
+"Rami Shaaban": {
+"st": "ret",
+"last": [
+"Hammarby IF",
+"2008–2012"
+],
+"ars": "2002–2004",
+"u": "https://en.wikipedia.org/wiki/Rami_Shaaban",
+"lastJ": "ハンマルビー"
+},
+"Ray Parlour": {
+"st": "ret",
+"last": [
+"Hull City",
+"2007"
+],
+"ars": "1992–2004",
+"u": "https://en.wikipedia.org/wiki/Ray_Parlour",
+"lastJ": "ハル・シティ"
+},
 "Reiss Nelson": {
 "st": "club",
 "c": "Feyenoord",
@@ -1259,6 +1850,23 @@
 "upd": "2026-09-20",
 "u": "https://en.wikipedia.org/wiki/Reiss_Nelson",
 "cJ": "フェイエノールト"
+},
+"Rhys Weston": {
+"st": "ret",
+"last": [
+"Cobham",
+"2019"
+],
+"ars": "1999–2000",
+"u": "https://en.wikipedia.org/wiki/Rhys_Weston"
+},
+"Richard Wright": {
+"st": "staff",
+"c": "Manchester City",
+"role": "goalkeeping coach",
+"ars": "2001–2002",
+"u": "https://en.wikipedia.org/wiki/Richard_Wright_%28footballer%29",
+"cJ": "マンチェスター・シティ"
 },
 "Rob Holding": {
 "st": "club",
@@ -1288,6 +1896,44 @@
 "ars": "2004–2012",
 "u": "https://en.wikipedia.org/wiki/Robin_van_Persie",
 "lastJ": "フェイエノールト"
+},
+"Rohan Ricketts": {
+"st": "ret",
+"last": [
+"Unionville Milliken SC",
+"2024"
+],
+"ars": "2001–2002",
+"upd": "2024-07-13",
+"u": "https://en.wikipedia.org/wiki/Rohan_Ricketts"
+},
+"Rui Fonte": {
+"st": "ret",
+"last": [
+"Paços Ferreira",
+"2023–2025"
+],
+"ars": "2008–2009",
+"u": "https://en.wikipedia.org/wiki/Rui_Fonte",
+"lastJ": "パソス・デ・フェレイラ"
+},
+"Ryan Garry": {
+"st": "staff",
+"c": "Norwich City",
+"role": "first team coach",
+"ars": "2001–2007",
+"u": "https://en.wikipedia.org/wiki/Ryan_Garry",
+"cJ": "ノリッジ"
+},
+"Ryan Smith": {
+"st": "ret",
+"last": [
+"Skoda Xanthi",
+"2013"
+],
+"ars": "2003–2006",
+"u": "https://en.wikipedia.org/wiki/Ryan_Smith_%28footballer%29",
+"lastJ": "スコダ・クサンシ"
 },
 "Ryo Miyaichi": {
 "st": "club",
@@ -1326,6 +1972,16 @@
 "u": "https://en.wikipedia.org/wiki/Samir_Nasri",
 "lastJ": "アンデルレヒト"
 },
+"Sanchez Watt": {
+"st": "ret",
+"last": [
+"Wealdstone",
+"2019–2020"
+],
+"ars": "2009–2013",
+"u": "https://en.wikipedia.org/wiki/Sanchez_Watt",
+"lastJ": "ウィールドストーン"
+},
 "Santi Cazorla": {
 "st": "ret",
 "last": [
@@ -1344,6 +2000,23 @@
 "upd": "2026-11-22",
 "u": "https://en.wikipedia.org/wiki/Sead_Kola%C5%A1inac",
 "cJ": "アタランタ"
+},
+"Sebastian Larsson": {
+"st": "staff",
+"c": "Sweden national team",
+"role": "assistant coach",
+"ars": "2004–2007",
+"u": "https://en.wikipedia.org/wiki/Sebastian_Larsson",
+"cJ": "スウェーデン代表"
+},
+"Sebastian Svärd": {
+"st": "ret",
+"last": [
+"Þróttur",
+"2016"
+],
+"ars": "2000–2005",
+"u": "https://en.wikipedia.org/wiki/Sebastian_Sv%C3%A4rd"
 },
 "Serge Gnabry": {
 "st": "club",
@@ -1384,6 +2057,25 @@
 "u": "https://en.wikipedia.org/wiki/Sol_Campbell",
 "lastJ": "ニューカッスル"
 },
+"Stathis Tavlaridis": {
+"st": "ret",
+"last": [
+"Aris",
+"2017"
+],
+"ars": "2001–2004",
+"u": "https://en.wikipedia.org/wiki/Stathis_Tavlaridis",
+"lastJ": "アリス"
+},
+"Stefan Malz": {
+"st": "ret",
+"last": [
+"FSV Oggersheim",
+"2006–2008"
+],
+"ars": "1999–2001",
+"u": "https://en.wikipedia.org/wiki/Stefan_Malz"
+},
 "Stefan O'Connor": {
 "st": "ret",
 "last": [
@@ -1403,6 +2095,36 @@
 "ars": "2018–2019",
 "u": "https://en.wikipedia.org/wiki/Stephan_Lichtsteiner",
 "cJ": "バーゼル"
+},
+"Stuart Taylor": {
+"st": "ret",
+"last": [
+"Southampton",
+"2016–2018"
+],
+"ars": "1997–2005",
+"u": "https://en.wikipedia.org/wiki/Stuart_Taylor_%28footballer%2C_born_1980%29",
+"lastJ": "サウサンプトン"
+},
+"Sylvain Wiltord": {
+"st": "ret",
+"last": [
+"Nantes",
+"2011–2012"
+],
+"ars": "2000–2004",
+"u": "https://en.wikipedia.org/wiki/Sylvain_Wiltord",
+"lastJ": "ナント"
+},
+"Sylvinho": {
+"st": "ret",
+"last": [
+"Manchester City",
+"2009–2010"
+],
+"ars": "1999–2001",
+"u": "https://en.wikipedia.org/wiki/Sylvinho",
+"lastJ": "マンチェスター・シティ"
 },
 "Sébastien Squillaci": {
 "st": "ret",
@@ -1443,6 +2165,16 @@
 "u": "https://en.wikipedia.org/wiki/Thierry_Henry",
 "lastJ": "ニューヨーク・レッドブルズ"
 },
+"Thomas Cruise": {
+"st": "ret",
+"last": [
+"Torquay United",
+"2012–2015"
+],
+"ars": "2009–2011",
+"u": "https://en.wikipedia.org/wiki/Thomas_Cruise",
+"lastJ": "トーキー・ユナイテッド"
+},
 "Thomas Eisfeld": {
 "st": "free",
 "last": [
@@ -1472,6 +2204,16 @@
 "ars": "2009–2014",
 "u": "https://en.wikipedia.org/wiki/Thomas_Vermaelen",
 "lastJ": "ヴィッセル神戸"
+},
+"Tomas Danilevičius": {
+"st": "ret",
+"last": [
+"Parma",
+"2013–2014"
+],
+"ars": "2000–2001",
+"u": "https://en.wikipedia.org/wiki/Tomas_Danilevi%C4%8Dius",
+"lastJ": "パルマ"
 },
 "Tommy Setford": {
 "st": "loan",
@@ -1574,6 +2316,14 @@
 "upd": "2026-09-12",
 "u": "https://en.wikipedia.org/wiki/Zech_Medley",
 "cJ": "ヨーク・シティ"
+},
+"Ólafur Ingi Skúlason": {
+"st": "staff",
+"c": "Breidablik",
+"role": "head coach",
+"ars": "2001–2005",
+"u": "https://en.wikipedia.org/wiki/%C3%93lafur_Ingi_Sk%C3%BAlason",
+"cJ": "ブレイザブリク"
 },
 "Łukasz Fabiański": {
 "st": "ret",
