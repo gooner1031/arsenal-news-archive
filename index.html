@@ -797,13 +797,32 @@ nav.tabs a small{display:block;font-family:"Zen Kaku Gothic New";font-weight:700
 .hz-n.open .ogr{display:none}.hz-n.open .hz-ni{display:none}.hz-n.open .hz-nb.hi{display:block}
 .hz-nx .post{margin:0;padding-top:0;border:0!important;box-shadow:none!important;background:none}
 .hz-nx .post .meta{display:none}
-.hz-tr{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.hz-tr{display:block;padding:12px 16px}
+.hz-tr1{display:flex;align-items:center;gap:10px}
+.trx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:7px;font-size:calc(13.5px*var(--fz,1));line-height:1.55;font-weight:600;color:var(--ink2)}
+.trx.trw{min-height:1.5em;opacity:.5}.trx:empty:not(.trw){display:none}
+.trs{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;margin-top:4px;font-size:calc(12px*var(--fz,1));font-weight:700;color:var(--ink3)}
+.trs b{font-weight:800;color:var(--ink2)}.trs>*+*:before{content:"·";margin-right:6px;color:var(--ink3);font-weight:700}
+.trl2{margin:10px 0 8px;padding-top:9px;border-top:1px solid var(--hair-08,rgba(0,0,0,.08))}
+.trl2 em{font-style:normal;font-size:calc(12px*var(--fz,1));font-weight:900;color:var(--ink)}.trl2 .trx{margin-top:3px}
+.hz-find{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hz-find a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--card);color:inherit;text-decoration:none}
+.d1 .hz-find a{box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.hz-find i{grid-row:1/span 2;font-style:normal;font-size:calc(20px*var(--fz,1));line-height:1}
+.hz-find b{font-weight:900;font-size:calc(14.5px*var(--fz,1));line-height:1.35}
+.hz-find small{font-size:calc(11.5px*var(--fz,1));font-weight:700;color:var(--ink3);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pex{margin:0 0 8px;padding:10px 12px;border-radius:10px;border-left:3px solid var(--redt);background:var(--hair-05,rgba(0,0,0,.05));font-size:calc(14px*var(--fz,1));line-height:1.65;color:var(--ink)}
+.pex b{display:block;font-size:calc(11.5px*var(--fz,1));font-weight:900;color:var(--redt);margin-bottom:2px}
+.pex span{display:block;white-space:pre-line}.pex small{display:block;margin-top:5px;font-size:calc(11.5px*var(--fz,1));font-weight:700;color:var(--ink3)}
+.tli .pex{margin-top:6px}
 .hz-tr+.hz-tr{border-top:1px solid var(--hair-08,rgba(0,0,0,.08))}
 .hz-trn{flex:1;min-width:0;font-weight:800;font-size:calc(15px*var(--fz,1))}
 .hz-tr small{color:var(--ink3);font-weight:700;font-size:calc(12.5px*var(--fz,1))}
 .hz-yd{display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:16px;background:var(--card);margin:0 0 4px}
 .hz-ydk{font-weight:900;font-size:calc(14.5px*var(--fz,1));white-space:nowrap}
-.hz-ydt{flex:1;min-width:0;font-size:calc(13px*var(--fz,1));color:var(--ink2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hz-ydw{flex:1;min-width:0;display:block}
+.hz-ydk{display:flex;align-items:center;gap:8px;font-size:calc(12px*var(--fz,1))!important;color:var(--ink3)}.hz-ydk em{font-style:normal;font-weight:700}
+.hz-ydt{display:block;margin-top:2px;font-size:calc(14.5px*var(--fz,1));color:var(--ink);font-weight:800;line-height:1.5}
 .hz-yd i{font-style:normal;color:var(--ink3);font-size:18px}
 .hzw .td-mom{margin:-4px 0 12px;padding:10px 14px;border:0;border-radius:14px;background:var(--card)}
 body:has(.hzw.d1) .sbar{background:transparent;border-bottom-color:transparent}
@@ -1388,7 +1407,7 @@ const ogHost=u=>{ try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e
 const ogFrom=u=>{ const h=ogHost(u); return h?(SPEN?'From '+h:h+'から'):''; };
 // X のリンクカードと同じ形：横長の画像・下端に記事タイトル・その下に配信元。link=1 は元記事へのリンク、0 はホームの行の中（行のタップで開く）
 function ogCard(p,row){ if(!ogOk(p.og)) return ''; const t=typeof p.og.t==='string'?p.og.t.slice(0,200):'', tg=row?'span':'a';
-  return '<'+tg+' class="ogc'+(row?' ogr':'')+'"'+(row?'':' href="'+esc(p.og.u)+'" target="_blank" rel="noopener noreferrer"')+' data-noi18n><span class="ogi"><img src="'+esc(p.og.img)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'.ogc\').remove()">'+(t?'<span class="ogt">'+esc(t)+'</span>':'')+'</span><span class="lch">'+esc(ogFrom(p.og.u))+(row?'':' ↗')+'</span></'+tg+'>'; }
+  return '<'+tg+' class="ogc'+(row?' ogr':'')+'"'+(row?'':' href="'+esc(p.og.u)+'" target="_blank" rel="noopener noreferrer"')+' data-noi18n><span class="ogi"><img src="'+esc(p.og.img)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest(\'.ogc\').remove()">'+(t&&row!==2?'<span class="ogt">'+esc(t)+'</span>':'')+'</span>'+(row===2?'':'<span class="lch">'+esc(ogFrom(p.og.u))+(row?'':' ↗')+'</span>')+'</'+tg+'>'; }
 function ogThumb(p){ if(!ogOk(p.og)) return ''; return '<img class="hz-ni" src="'+esc(p.og.img)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove(\'hi\');this.remove()">'; }
 let CARDNEW=null; const cNew=p=>CARDNEW?CARDNEW(p):isNew(p);
 function card(p,hl){
@@ -1686,16 +1705,37 @@ function short(n){ // shorter display for tags
 
 /* ---------- list with paging ---------- */
 let LIST=null;
+/* その人に触れた部分の抜粋（ホームの移籍の行・移籍の一覧と年表・選手ページで共通）
+   本文を空行で段落に分け、名前が最初に出てくる段落から、名前を含む文（短い見出しなら次の文も）を取り出す。
+   pos＝本文の中で名前が最初に出てくる位置（出典の見出しとURLを除いた本文での文字数） */
+const PXHEAD=/^\s*【[^】]{1,60}】(?:[ 　]*[（(][^）)]{1,80}[）)])?/;
+function pxOf(t,nms){
+  const body=String(t||'').replace(PXHEAD,'').replace(/https?:\/\/\S+/g,'').replace(/\u200b/g,'').trim();
+  const nm=(nms||[]).find(n=>n&&body.includes(n)); if(!nm) return null;
+  const blk=body.split(/\n[ 　\t]*\n/).find(b=>b.includes(nm))||body, ja=/[ぁ-んァ-ヶ一-龠]/.test(blk);
+  const sg=[]; blk.split('\n').forEach(l=>(ja?l.replace(/。/g,'。\n'):l.replace(/([.!?]["’”)]?)\s+(?=[A-Z“"‘])/g,'$1\n')).split('\n').forEach(x=>{ x=x.trim(); if(x) sg.push(x); }));
+  const out=[]; sg.forEach((x,j)=>{ if(!x.includes(nm)) return; if(!out.includes(x)) out.push(x); if(x.length<(ja?40:70)&&!/[。.!?]$/.test(x)&&sg[j+1]&&!out.includes(sg[j+1])) out.push(sg[j+1]); });
+  return {pos:body.indexOf(nm),txt:out.join(ja?'':' '),first:out[0]||''}; }
+const pxJa=i=>{ const P=META.people[i]; return [P.n,trNm(i)]; };
+const pxEn=i=>{ const e=META.people[i].e||'', v=x=>[x,x.split(' ').slice(1).join(' '),x.split(' ').pop()]; return v(e).concat(v(e.normalize('NFD').replace(/[\u0300-\u036f]/g,''))); }; // 英訳ではアクセントなし（Vinicius Junior）で書かれることがある
+const pxCut=(x,n)=>x.length>n?x.slice(0,n).replace(/[、,\s]+$/,'')+'…':x;
+const PXMIN=110; // 名前がこれより後ろに出てくるポストだけ、抜粋を先に見せる（カードの最初の数行に名前が見えているなら不要）
+/* 選手ページ・移籍の年表：カードの上に「◯◯に触れた部分」を出す。カード本体は元の順番のまま（続きを読む＝全文）。
+   英語表示のときは、カードの英訳が入った時点で英訳から取り直す（showEn → pexEn） */
+function pex(p,i){ if(i==null||!META.people[i]) return ''; const x=pxOf(p.t,pxJa(i)); if(!x||x.pos<PXMIN||!x.txt) return '';
+  const P=META.people[i];
+  return '<div class="pex" data-noi18n data-pex="'+i+'"'+(SPEN?' hidden':'')+'><b>'+(SPEN?esc(P.e)+' in this post':esc(trNm(i))+'に触れた部分')+'</b><span>'+(SPEN?'':esc(pxCut(x.txt,220)))+'</span><small>'+tdL('↓ 投稿の全文（元の順番）','↓ Full post, in its original order')+'</small></div>'; }
+function pexEn(el,en){ const i=+el.getAttribute('data-pex'), x=pxOf(en,pxEn(i)); if(!x||!x.txt) return; el.querySelector('span').textContent=pxCut(x.txt,360); el.hidden=false; }
 function listBlock(posts,opt){
   opt=opt||{};
-  LIST={posts,shown:0,hl:opt.hl||[]};
+  LIST={posts,shown:0,hl:opt.hl||[],fx:opt.fx};
   return '<div class="count" id="cnt"><b>'+fmt(posts.length)+'</b>件</div><div id="plist"></div><button class="more" id="more" type="button">もっと見る</button>';
 }
 function pageMore(){
   if(!LIST) return;
   const el=$('#plist'); if(!el) return;
   const next=LIST.posts.slice(LIST.shown,LIST.shown+30);
-  el.insertAdjacentHTML('beforeend',next.map(p=>card(p,LIST.hl)).join(''));
+  el.insertAdjacentHTML('beforeend',next.map(p=>pex(p,LIST.fx)+card(p,LIST.hl)).join(''));
   LIST.shown+=next.length;
   const b=$('#more'); if(b) b.style.display=LIST.shown<LIST.posts.length?'block':'none';
   if(!LIST.posts.length) el.innerHTML='<div class="empty">該当するポストはありません</div>';
@@ -1733,7 +1773,7 @@ function subFilter(base,render,opt){
     const q=fz(st.q);
     let r=base.filter(p=>(!st.f||p.d.slice(0,10)>=st.f)&&(!st.t||p.d.slice(0,10)<=st.t)&&(st.k<0||(p.k||[]).includes(st.k))&&(!q||pn(p).includes(q)));
     r=sortPosts(r,st.sort);
-    $('#sfL').innerHTML=listBlock(r,{hl:st.q?[hlRx(st.q)].filter(Boolean):[]}); mountList();
+    $('#sfL').innerHTML=listBlock(r,{hl:st.q?[hlRx(st.q)].filter(Boolean):[],fx:opt.fx}); mountList();
   };
   const bindChips=(id,key,num)=>{const box=$(id); if(!box) return; box.onclick=e=>{const c=e.target.closest('.chip'); if(!c) return; box.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); c.classList.add('on'); st[key]=num?Number(c.dataset.v):c.dataset.v; apply();};};
   bindChips('#sfK','k',true);
@@ -2362,10 +2402,16 @@ function tdLeft(jst){ const s=Math.floor((new Date(jst+'+09:00').getTime()-Date.
   return SPEN?'in '+h+'h '+pad(m)+'m':'あと'+h+'時間'+pad(m)+'分'; }
 // ポストの見出し：先頭の【媒体】（@記者）を外した最初の行
 function tdHead(t){ const src=(t.match(/^\s*【([^】]{1,60})】/)||[])[1]||''; const body=t.replace(/^\s*【[^】]{1,60}】(?:[ 　]*[（(][^）)]{1,80}[）)])?/,'');
-  const L=body.split('\n').map(s=>s.replace(/https?:\/\/\S+/g,'').trim()).filter(Boolean);
+  const L=body.split('\n').map(s=>s.replace(/https?:\/\/\S+/g,'').replace(/\u200b/g,'').trim()).filter(Boolean);
   // 古い形式「名前🗣💬(@媒体)」＋次の行に発言、は2行をつなげる
   let line=L[0]||''; if(L[1]&&line.length<=30&&/[（(]@\w+[）)]$/.test(line)) line=line.replace(/\s*[（(]@\w+[）)]$/,'')+' '+L[1];
+  // 1行目が発言の引用だけ（「もはや小さなつまずき」など）だと何の記事か分からないので、次の行（誰の・何の話か）をつなげる
+  else if(L[1]&&L[1].length<=120&&/^[^「」『』“”"]{0,4}(「[^」]*」|『[^』]*』|“[^”]*”|"[^"]*")[。.!！?？]?$/.test(line)) line+=' '+L[1];
+  // 文末の（@記者ID）は見出しには出さない（出典はカードの上の行に出す）
+  line=line.replace(/\s*[（(]@\w+[）)]\s*$/,'')||line;
   return {src,line}; }
+// 【媒体】の見出しがないポストは、出典タグ（媒体・記者）の名前を出す
+function tdSrc(p,h){ if(h.src) return h.src; const i=(p.so||[])[0]; return i==null?'':(SPEN?META.sen[i]:META.sources[i])||''; }
 /* 直近の試合の終了時刻（ミリ秒）。24時間の起点。
    試合後の更新で season.json の results に ft（試合終了・日本時間 "YYYY-MM-DDTHH:MM"）を入れる。
    ft がなければ jst（キックオフ・日本時間）+115分（延長・PK戦は+150分）、
@@ -2579,7 +2625,7 @@ function vTransfers(){
     if(TRW==='ALL') L.sort((a,b)=>trWinKey(b.w)-trWinKey(a.w)||(b.st==='done')-(a.st==='done')||b.n-a.n); else L.sort((a,b)=>(b.st==='done')-(a.st==='done')||(a.dead-b.dead)||TR_ST.findIndex(x=>x[0]===b.st)-TR_ST.findIndex(x=>x[0]===a.st)||b.top-a.top||b.n-a.n);
     $('#trm').style.display=TRW==='ALL'?'none':'';
     if(TRW!=='ALL'&&TRM==='grid'){ $('#trl').innerHTML=trGrid(TRW,rs)+trChart(TRW); bindCur(); return; }
-    $('#trl').innerHTML=(TRW==='ALL'?trChart(''):'')+(L.length?L.map(r=>'<a class="trcard'+(nwTrN(r)?' isnew':'')+'" href="#tr-'+r.i+'-'+r.w+'"><div class="trh"><span class="dir '+r.dir+'">'+r.dir+'</span><span class="nm">'+(nwTrN(r)?'<span class="nb">'+(nwTrNew(r)?'NEW':'UPDATE')+'</span>':'')+esc(META.people[r.i].n)+'<small>'+esc(META.people[r.i].e)+'</small></span>'+stBadge(r.st,r.dead,r.past)+'</div>'+trProg(r.st,r.dead)+'<div class="trm">'+(TRW==='ALL'?'<b class="trw">'+trWinLbl(r.w)+'</b>':'')+stars(r.top)+'<span>'+r.n+'件の報道</span>'+(nwTrN(r)&&!nwTrNew(r)?'<span class="trnw">+'+nwTrN(r)+'件の新着</span>':'')+'<span>最終更新 '+r.last.slice(5,10).replace('-','/')+'</span></div></a>').join(''):'<div class="empty">'+(TRW===CUR&&TRF==='all'?'まだ噂はありません。移籍市場に向けた報道が入ると、ここに自動で追加されます。':'該当なし')+'</div>'); bindCur();
+    $('#trl').innerHTML=(TRW==='ALL'?trChart(''):'')+(L.length?L.map(r=>'<a class="trcard'+(nwTrN(r)?' isnew':'')+'" href="#tr-'+r.i+'-'+r.w+'"><div class="trh"><span class="dir '+r.dir+'">'+r.dir+'</span><span class="nm">'+(nwTrN(r)?'<span class="nb">'+(nwTrNew(r)?'NEW':'UPDATE')+'</span>':'')+esc(META.people[r.i].n)+'<small>'+esc(META.people[r.i].e)+'</small></span>'+stBadge(r.st,r.dead,r.past)+'</div>'+trProg(r.st,r.dead)+'<div class="trl2"><em data-noi18n>'+trLbl(r)+'</em>'+trLastHtml(r)+'</div><div class="trm">'+(TRW==='ALL'?'<b class="trw">'+trWinLbl(r.w)+'</b>':'')+stars(r.top)+'<span>'+r.n+'件の報道</span>'+(nwTrN(r)&&!nwTrNew(r)?'<span class="trnw">+'+nwTrN(r)+'件の新着</span>':'')+'<span>最終更新 '+r.last.slice(5,10).replace('-','/')+'</span></div></a>').join(''):'<div class="empty">'+(TRW===CUR&&TRF==='all'?'まだ噂はありません。移籍市場に向けた報道が入ると、ここに自動で追加されます。':'該当なし')+'</div>'); bindCur(); trxScan();
   };
   $('#trw').onclick=e=>{const c=e.target.closest('.chip'); if(!c) return; TRW=c.dataset.v; $('#trw').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c)); draw();};
   const bindCur=()=>{ const c=$('#trcur'); if(c) c.onclick=e=>{const k=e.target.closest('.chip'); if(!k) return; TRCUR=k.dataset.v; draw();}; };
@@ -2619,7 +2665,7 @@ function vTransfer(i,w){
   const key=i+'-'+w; if(TRTK!==key){ TRTK=key; TRTT='all'; }
   const tiers=[5,4,3,2,1,0].filter(t=>r.posts.some(x=>(x.tier||0)===t));
   if(TRTT!=='all'&&!tiers.includes(+TRTT)) TRTT='all';
-  const item=x=>{const s=TR_ST.find(y=>y[0]===x.st); return '<div class="tli"><div class="tld" style="background:'+(x.dead?'#555':s[2])+'"></div><div class="tlh"><b>'+x.p.d.slice(0,10).replace(/-/g,'/')+'</b>'+(x.dead?'<span class="trst sm" style="background:#555">破談・停滞</span>':'<span class="trst sm" style="background:'+s[2]+'">'+s[1]+'</span>')+stars(x.tier)+'</div>'+card(x.p)+'</div>';};
+  const item=x=>{const s=TR_ST.find(y=>y[0]===x.st); return '<div class="tli"><div class="tld" style="background:'+(x.dead?'#555':s[2])+'"></div><div class="tlh"><b>'+x.p.d.slice(0,10).replace(/-/g,'/')+'</b>'+(x.dead?'<span class="trst sm" style="background:#555">破談・停滞</span>':'<span class="trst sm" style="background:'+s[2]+'">'+s[1]+'</span>')+stars(x.tier)+'</div>'+pex(x.p,i)+card(x.p)+'</div>';};
   const draw=()=>{
     const cnt=t=>r.posts.filter(x=>(x.tier||0)===t).length, chip=(v,l,on,n)=>'<span class="chip'+(on?' on':'')+'" role="button" tabindex="0" aria-pressed="'+(on?'true':'false')+'" data-v="'+v+'">'+l+(n==null?'':'<em>'+n+'</em>')+'</span>';
     $('#trtf').innerHTML='<div class="filters trtf" data-noi18n><div class="row"><label>'+SL('並び順','Order')+'</label><div class="chips" id="trto">'+chip('old',SL('古い順','Oldest first'),TRTO==='old')+chip('new',SL('新しい順','Newest first'),TRTO==='new')+'</div></div>'+
@@ -2655,18 +2701,44 @@ function hzHero(){ const u=nextMatch(), rc=tdRecent(u);
 function hzHead(t,href,more){ return '<div class="hz-h"><h2>'+t+'</h2>'+(href?'<a href="'+href+'">'+(more||tdL('すべて','See all'))+' ›</a>':'')+'</div>'; }
 function hzNews(n){ const L=POSTS.filter(p=>!spPost(p)).slice(0,n); L.forEach(p=>TD_IDS.add(p.id)); const big=L.find(p=>ogOk(p.og));   // 大きいカードは画像のある最初の1件だけ。ほかは右に小さい画像（ホームが縦に長くならないように）
   return L.map(p=>{ const h=tdHead(p.t), today=p.d.slice(0,10)===ydKey(0);
-    return '<div class="hz-n" data-hzn="'+esc(p.id)+'"><button type="button" class="hz-nb'+(p!==big&&ogOk(p.og)?' hi':'')+'">'+(p!==big?ogThumb(p):'')+'<span class="hz-nm">'+(isNew(p)?'<span class="nb">NEW</span>':'')+(h.src?'<b>'+esc(h.src)+'</b>':'')+'<span>'+(today?p.d.slice(11,16):tdDate(p.d))+'</span>'+(p.n?'<span>🧵 '+p.n+'</span>':'')+((p.f||0)?'<span class="hz-lk">♥ '+fmt(p.f)+'</span>':'')+'</span><span class="hz-nt" data-noi18n data-tdh="'+esc(p.id)+'">'+esc(h.line)+'</span>'+(p===big?ogCard(p,1):'')+'</button><div class="hz-nx" hidden></div></div>'; }).join(''); }
+    return '<div class="hz-n" data-hzn="'+esc(p.id)+'"><button type="button" class="hz-nb'+(p!==big&&ogOk(p.og)?' hi':'')+'">'+(p!==big?ogThumb(p):'')+'<span class="hz-nm">'+(isNew(p)?'<span class="nb">NEW</span>':'')+(tdSrc(p,h)?'<b data-noi18n>'+esc(tdSrc(p,h))+'</b>':'')+'<span>'+(today?p.d.slice(11,16):tdDate(p.d))+'</span>'+(p.n?'<span>🧵 '+p.n+'</span>':'')+((p.f||0)?'<span class="hz-lk">♥ '+fmt(p.f)+'</span>':'')+'</span><span class="hz-nt" data-noi18n data-tdh="'+esc(p.id)+'">'+esc(h.line)+'</span>'+(p===big?ogCard(p,2):'')+'</button><div class="hz-nx" hidden></div></div>'; }).join(''); }
+/* 移籍の行に出す「最新の報道」：その選手に触れた1文と、出典・Tier・日付。ホームと移籍トラッカーのリストで共通 */
+function trLast(x){ const q=(x.dead&&!x.past&&x.posts.filter(y=>y.dead).pop())||x.posts[x.posts.length-1], p=q.p, // 破談・停滞の行は、そう判定した報道を出す（後から名前が出ただけのまとめ記事ではなく）
+  h=tdHead(p.t), px=pxOf(p.t,pxJa(x.i));
+  const so=(p.so||[]).slice().sort((a,b)=>(META.tier[b]||0)-(META.tier[a]||0))[0], src=h.src||(so==null?'':(SPEN?META.sen[so]:META.sources[so]))||'';
+  return {p,txt:(px&&px.first)||h.line,src,tier:q.tier||0,d:(+p.d.slice(5,7))+'/'+(+p.d.slice(8,10))}; }
+// IN/OUT だけだと初めての人に伝わらないので、言葉で添える（加入候補・退団の噂・加入で合意 など）
+function trLbl(x){ const i=x.dir==='IN'; if(x.dead) return x.past?tdL(i?'加入は実現せず':'退団は実現せず',i?'Signing didn’t happen':'Exit didn’t happen'):tdL(i?'加入は破談・停滞':'退団は破談・停滞',i?'Signing off / stalled':'Exit off / stalled');
+  return ({rumor:tdL(i?'加入候補':'退団の噂',i?'Signing target':'Exit rumour'),talks:tdL(i?'加入交渉中':'退団交渉中',i?'Signing: in talks':'Exit: in talks'),agreed:tdL(i?'加入で合意':'退団で合意',i?'Signing agreed':'Exit agreed'),medical:tdL(i?'加入へメディカル':'退団へメディカル',i?'Signing: medical':'Exit: medical'),done:tdL(i?'加入決定':'退団決定',i?'Signed':'Left')})[x.st]||''; }
+function trLblBadge(x){ const s=TR_ST.find(y=>y[0]===x.st); return '<span class="trst sm" data-noi18n style="background:'+(x.dead?'#555':s[2])+'">'+trLbl(x)+'</span>'; }
+function trLastHtml(x){ const l=trLast(x);
+  return '<span class="trx'+(SPEN?' trw':'')+'" data-noi18n'+(SPEN?' data-trx="'+esc(l.p.id)+'|'+x.i+'"':'')+'>'+(SPEN?'':esc(l.txt))+'</span>'+
+    '<span class="trs" data-noi18n>'+(l.src?'<b>'+esc(l.src)+'</b>':'')+(l.tier?'<span>'+(SPEN&&l.tier===5?'Official':TIERL[l.tier][0])+'</span>':'')+'<span>'+l.d+'</span></span>'; }
+// 英語表示：抜粋は英訳から取り直す（画面に入った行だけ）
+let TRXIO=null;
+function trxScan(){ if(!SPEN||!window.enPost) return;
+  const run=el=>{ const [id,i]=el.getAttribute('data-trx').split('|'), p=POSTS.find(q=>q.id===id); el.removeAttribute('data-trx'); if(!p){ el.classList.remove('trw'); return; }
+    window.enPost(p).then(en=>{ el.classList.remove('trw'); if(!en||!el.isConnected) return; const x=pxOf(en,pxEn(+i)); el.textContent=(x&&x.first)||tdHead(en).line||''; }); };
+  if(!TRXIO&&'IntersectionObserver' in window) TRXIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ TRXIO.unobserve(e.target); if(e.target.hasAttribute('data-trx')) run(e.target); } }),{rootMargin:'300px 0px'});
+  document.querySelectorAll('[data-trx]').forEach(el=>{ if(TRXIO) TRXIO.observe(el); else run(el); }); }
 function hzTr(){ let tr=[]; try{ const lim=new Date(Date.now()+9*3600e3-6*864e5).toISOString().slice(0,10); tr=trBuild().filter(x=>x.last.slice(0,10)>=lim).sort((a,b)=>b.last>a.last?1:-1); }catch(e){}
   if(!tr.length) return '';
   return hzHead(tdL('移籍の動き','Transfers'),'#transfers')+'<div class="hz-card hz-list">'+tr.slice(0,3).map(x=>{ const P=META.people[x.i];
-    return '<a class="hz-tr" href="#tr-'+x.i+'-'+x.w+'"><span class="dir '+x.dir+'">'+x.dir+'</span><span class="hz-trn">'+(nwTrN(x)?'<span class="nb">'+(nwTrNew(x)?'NEW':'UPDATE')+'</span>':'')+(SPEN?esc(P.e):esc(P.n))+'</span>'+stBadge(x.st,x.dead,x.past)+'<small>'+(+x.last.slice(5,7))+'/'+(+x.last.slice(8,10))+'</small></a>'; }).join('')+'</div>'; }
-function hzYd(){ const yk=ydKey(1), D=ydData(yk); if(!D.posts.length&&!D.res) return '';
-  return '<a class="hz-yd" href="#day-'+yk+'"><span class="hz-ydk">'+tdL('昨日のアーセナル','Yesterday')+'</span><span class="hz-ydt">'+ydSum(D)+'</span><i>›</i></a>'; }
+    return '<a class="hz-tr" href="#tr-'+x.i+'-'+x.w+'"><span class="hz-tr1"><span class="dir '+x.dir+'">'+x.dir+'</span><span class="hz-trn">'+(nwTrN(x)?'<span class="nb">'+(nwTrNew(x)?'NEW':'UPDATE')+'</span>':'')+(SPEN?esc(P.e):esc(P.n))+'</span>'+trLblBadge(x)+'</span>'+trLastHtml(x)+'</a>'; }).join('')+'</div>'; }
+/* 過去のポストを探す入口（選手・試合・媒体と記者・年月）。どれも既存の画面へのリンク */
+function hzFind(){ const np=META.people.length, nm=(META.matches||[]).length, ns=META.sources.length;
+  const it=[['#people','👤',tdL('選手から','By player'),tdL('選手・監督 '+np+'人',np+' players & staff')],['#matches','⚽',tdL('試合から','By match'),tdL(nm+'試合',nm+' matches')],['#sources','📰',tdL('媒体・記者から','By outlet / reporter'),tdL(ns+'の出典・Tier別',ns+' sources, by tier')],['#timeline','🗓',tdL('年月から','By month'),tdL('月別アーカイブ','Monthly archive')]];
+  return hzHead(tdL('過去のポストを探す','Find past posts'),'#search',tdL('検索','Search'))+'<div class="hz-find" data-noi18n>'+it.map(a=>'<a href="'+a[0]+'"><i>'+a[1]+'</i><b>'+a[2]+'</b><small>'+a[3]+'</small></a>').join('')+'</div>'; }
+// 昨日の1行：押した先で何が読めるかが分かる文にする（例：ブレントフォード戦 1-1 を9本のポストで振り返る）
+function hzYd(){ const yk=ydKey(1), D=ydData(yk); if(!D.posts.length&&!D.res) return ''; const n=D.posts.length, r=D.res, oe=r&&SPEN&&window.i18nT&&window.i18nT(r.o)||(r&&r.o);
+  const t=r?(n?tdL(esc(r.o)+'戦 '+spV(r.d,esc(r.sc))+' を'+n+'本のポストで振り返る',esc(oe)+' '+spV(r.d,esc(r.sc))+': look back in '+n+(n===1?' post':' posts')):tdL(esc(r.o)+'戦 '+spV(r.d,esc(r.sc))+' の結果を見る',esc(oe)+' '+spV(r.d,esc(r.sc))+': see the result'))
+    :tdL('昨日の'+n+'本のポストをまとめて読む','Read yesterday’s '+n+(n===1?' post':' posts'));
+  return '<a class="hz-yd" href="#day-'+yk+'"><span class="hz-ydw"><span class="hz-ydk">'+tdL('昨日のアーセナル','Yesterday')+(D.tr.length?'<em>'+tdL('移籍の動き'+D.tr.length+'人',D.tr.length+(D.tr.length===1?' transfer story':' transfer stories'))+'</em>':'')+'</span><span class="hz-ydt" data-noi18n>'+t+'</span></span><i>›</i></a>'; }
 function hzHome(){ TD_IDS=new Set(); YD_IDS=new Set();
   const m=ydMorning();
   return ''+hzHero()+(m?hzYd():'')+luBox()+
     hzHead(tdL('ニュース','News'),'#latest')+'<div class="hz-card hz-list hz-news">'+hzNews(5)+'</div>'+
-    (m?'':hzYd())+hzTr(); }
+    (m?'':hzYd())+hzFind()+hzTr(); }
 document.addEventListener('click',e=>{ const b=e.target.closest('.hz-nb'); if(!b) return; const w=b.parentNode, x=w.querySelector('.hz-nx');
   if(!x.innerHTML){ const p=POSTS.find(q=>q.id===w.dataset.hzn); if(p) x.innerHTML=card(p); }
   x.hidden=!x.hidden; w.classList.toggle('open',!x.hidden); });
@@ -2678,7 +2750,7 @@ function vHome(){
   const pop=POSTS.slice().sort((a,b)=>b.f-a.f).slice(0,5);
   const me=SEA.table.findIndex(x=>x.t==='アーセナル'); let fd='';
   V().innerHTML='<div class="hzw d1">'+hzHome()+(fd=fdHome(),'')+fd+formStrip()+compBox(1)+funTeaser()+supportBox()+'</div>';
-  startCd(); tdStart();
+  startCd(); tdStart(); trxScan();
 }
 function vPeople(){
   const pc={}; POSTS.forEach(p=>(p.p||[]).forEach(i=>pc[i]=(pc[i]||0)+1));
@@ -3005,7 +3077,7 @@ function vPerson(i){
     injBox(P)+nowBox(P)+rumBox(P)+personStats(P)+(P.g==='アーセナル選手'?cmpSlot({k:'p:'+i,m:'pl',p:[P.n,P.e],fold:['📊 ほかの選手とスタッツを比較','📊 Compare stats with another player']}):'')+personRt(P)+(rumOf(P.e)?'':profCard(P))+personSrc(P)+
     (rel.length?'<div class="rel"><div class="lbl">一緒に出てくる人物</div><div class="hscroll">'+rel.map(j=>'<a class="chip" href="#person-'+j+'">'+esc(META.people[j].n)+' <em>'+co[j]+'</em></a>').join('')+'</div></div>':'')+
     (rc.length?'<div class="rel"><div class="lbl">関連クラブ</div><div class="hscroll">'+rc.map(j=>'<a class="chip" href="#club-'+j+'">'+esc(META.clubs[j])+' <em>'+cc[j]+'</em></a>').join('')+'</div></div>':'')+'</div>';
-  subFilter(base,h=>V().innerHTML=head+h);
+  subFilter(base,h=>V().innerHTML=head+h,{fx:i});
 }
 function vSimple(title,grp,base,opt){
   const head='<button class="back" type="button" onclick="history.back()">← 戻る</button><div class="dhead"><div class="grp">'+esc(grp)+'</div><h1>'+esc(title)+'</h1>'+((opt&&opt.nocount)?'':'<div class="big"><b>'+fmt(base.length)+'</b><span>ポスト</span></div>')+((opt&&opt.nobars)?'':seasonBars(base))+((opt&&opt.extra)||'')+'</div>'+((opt&&opt.after)||'');
@@ -4608,6 +4680,7 @@ function vCount(){ const off=cntOff(), E=SPEN;   // リンクは置かない（�
     if(!en){ el.classList.add('trw'); try{ en=await trPost(p.t); tcSave(id,en); }catch(e){ en=null; } el.classList.remove('trw'); }
     if(!en||!el.isConnected) return;
     const ja=el.innerHTML, enH=srcHead(linkify(en,null));
+    const px=el.closest('.post'), pxe=px&&px.previousElementSibling; if(pxe&&pxe.classList.contains('pex')) pexEn(pxe,en);
     el.innerHTML=enH;
     const n=document.createElement('div'); n.className='trn'; n.setAttribute('data-noi18n','');
     n.innerHTML='<span>'+(auto?'Machine-translated from Japanese':'Translated from Japanese')+'</span><button type="button">Show original</button>';
