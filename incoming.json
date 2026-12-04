@@ -3157,7 +3157,7 @@
    "https://www.arsenal.com/news/arteta-on-two-lost-points-against-brentford-abgXW9v9zrgP"
   ],
   "img": [],
-  "f": 127,
+  "f": 128,
   "r": 6,
   "kx": [
    3
@@ -3339,7 +3339,7 @@
    "https://www.nytimes.com/athletic/7814208/2026/12/04/the-prospects-maalik-hashi-arsenal/"
   ],
   "img": [],
-  "f": 53,
+  "f": 54,
   "r": 4,
   "ogx": 1,
   "k": [
@@ -3366,7 +3366,7 @@
   "t": "今季プレミアリーグで「自陣スローインから10秒以内の失点」は計3件しか発生していないが、アーセナルはそのうち2件（ニューカッスル戦とブレントフォード戦）を喫している。昨季は5件、その前の5シーズンも3〜6件であり、今季は増加傾向にあるとも。（@TheAthleticFC）",
   "u": [],
   "img": [],
-  "f": 49,
+  "f": 50,
   "r": 1,
   "k": [
    10,
@@ -3436,7 +3436,7 @@
    "https://www.thesun.co.uk/sport/41254435/arsenal-shake-off-boring-tag-mikel-arteta/"
   ],
   "img": [],
-  "f": 53,
+  "f": 55,
   "r": 3,
   "ogx": 1,
   "k": [
@@ -3518,5 +3518,21 @@
    1
   ],
   "rv": 1
+ },
+ {
+  "id": "2128962851209712012",
+  "d": "2026-12-05 06:21",
+  "t": "【BBC】（@SamiMokbel_BBC）\n​🚨 アーセナル、グラナダの17歳FWオーウェン・エメカに関心\n​スペイン2部グラナダでトップチーム10試合2得点を記録しているU-18スペイン代表FWオーウェン・エメカにアーセナルが関心を寄せている。レアル・マドリード、バイヤー・レバークーゼン、ACミランも注目する逸材で、即戦力ではなく将来を見据えた育成枠の補強候補と位置づけられている。一方、今後2度の移籍市場ではトップチーム向けにエリート級のアタッカー補強も目指す方針だ。https://www.bbc.com/sport/football/articles/ckvg2p71njwyo",
+  "u": [
+   "https://www.bbc.com/sport/football/articles/ckvg2p71njwyo"
+  ],
+  "img": [],
+  "f": 5,
+  "r": 0,
+  "og": {
+   "u": "https://www.bbc.com/sport/football/articles/ckvg2p71njwyo",
+   "img": "https://ichef.bbci.co.uk/ace/branded_sport/1200/cpsprodpb/9b81/live/4f05dfc0-efff-11f1-8e99-17a57ee02872.jpg",
+   "t": "Arsenal transfer news: Gunners interest in Granada's Owen Emeka"
+  }
  }
 ]
