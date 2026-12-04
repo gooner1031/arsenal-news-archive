@@ -3341,7 +3341,24 @@
   "img": [],
   "f": 52,
   "r": 4,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   7,
+   15
+  ],
+  "p": [
+   185,
+   170,
+   85
+  ],
+  "c": [
+   0,
+   35
+  ],
+  "so": [
+   0
+  ],
+  "rv": 1
  },
  {
   "id": "2128780416312357290",
@@ -3350,7 +3367,20 @@
   "u": [],
   "img": [],
   "f": 48,
-  "r": 1
+  "r": 1,
+  "k": [
+   10,
+   4
+  ],
+  "p": [],
+  "c": [
+   6,
+   19
+  ],
+  "so": [
+   0
+  ],
+  "rv": 1
  },
  {
   "id": "2128781225750114719",
@@ -3359,7 +3389,17 @@
   "u": [],
   "img": [],
   "f": 32,
-  "r": 0
+  "r": 0,
+  "k": [
+   4,
+   15
+  ],
+  "p": [],
+  "c": [],
+  "so": [
+   0
+  ],
+  "rv": 1
  },
  {
   "id": "2128783131859939664",
@@ -3375,7 +3415,18 @@
    "u": "https://www.dailymail.com/sport/football/article-16342167/Former-Chelsea-Arsenal-star-Jorginho-argue-mistakenly-ingested-wifes-medication-bid-avoid-four-year-ban-positive-drug-test.html",
    "img": "https://i.dailymail.com/1s/2026/12/03/20/112850931-0-image-m-8_1796328856218.jpg",
    "t": "Jorginho 'mistakenly took wife's medication' as star bids to avoid ban"
-  }
+  },
+  "k": [
+   14
+  ],
+  "p": [
+   28
+  ],
+  "c": [],
+  "so": [
+   3
+  ],
+  "rv": 1
  },
  {
   "id": "2128784174102487118",
@@ -3387,7 +3438,24 @@
   "img": [],
   "f": 50,
   "r": 3,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   15,
+   4,
+   10
+  ],
+  "p": [
+   0,
+   39,
+   164,
+   166
+  ],
+  "c": [],
+  "so": [
+   2,
+   17
+  ],
+  "rv": 1
  },
  {
   "id": "2128789226762416312",
@@ -3399,7 +3467,27 @@
   "img": [],
   "f": 41,
   "r": 4,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   0,
+   7,
+   17
+  ],
+  "p": [
+   20,
+   0,
+   399,
+   112,
+   95,
+   223,
+   224
+  ],
+  "c": [],
+  "so": [
+   2,
+   17
+  ],
+  "rv": 1
  },
  {
   "id": "2128790552649068587",
@@ -3415,6 +3503,20 @@
    "u": "https://www.arsenal.com/news/fabregas-inducted-into-the-premier-league-hall-of-fame-aYVZw0d3WF6S",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/732dba897e3c-cesc-fabregas-with-hall-of-fame-medallion.jpg",
    "t": "Fabregas inducted into the Premier League Hall of Fame"
-  }
+  },
+  "k": [
+   1,
+   10,
+   3
+  ],
+  "p": [
+   60,
+   125
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]
