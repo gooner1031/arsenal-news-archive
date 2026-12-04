@@ -3834,7 +3834,7 @@ function faUrl(n,season){ const sl=FAT[n], m=/^(\d\d)\/(\d\d)$/.exec(season||'')
    日付は現地の日付。こちらの日付が日本時間や UTC のこともあるので、前後1日まで見る */
 const FAX={d:null,p:null};
 function faLoad(){ if(FAX.p) return; FAX.p=fetch('fa.json?'+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ FAX.d=j&&j.m?j:null; if(!FAX.d) return;
-  const y=window.scrollY; if(/^#(team|past)-/.test(location.hash)) route(); else if(/^#table(-cl)?$/.test(location.hash)&&(LGC.pl.d||LGC.cl.d)) vTable(); else return; window.scrollTo(0,y); }); }
+  const y=window.scrollY; if(/^#(team|past)-/.test(location.hash)||/^#squads-\d{4}-results$/.test(location.hash)) route(); else if(/^#table(-cl)?$/.test(location.hash)&&(LGC.pl.d||LGC.cl.d)) vTable(); else return; window.scrollTo(0,y); }); }
 function faM(n,season,day){ const t=faUrl(n,season); if(!t||!FAX.d) return t; const l=FAX.d.m[t.slice(t.lastIndexOf('/')+1)]; if(!l) return t;
   if(!/^\d{4}-\d\d-\d\d/.test(day||'')) return '';
   for(const d of [0,-1,1]){ const x=new Date(day.slice(0,10)+'T00:00:00Z'); x.setUTCDate(x.getUTCDate()+d); const k=x.toISOString().slice(0,10), e=l.find(z=>z.slice(0,10)===k); if(e) return 'https://footballarchive.org/m/'+FAT[n]+'-'+e; }
@@ -4150,7 +4150,7 @@ function route(){
   else if(h==='stats') vStats();
   else if(h==='ratings') vRatings();
   else if(h==='contracts') vContracts();
-  else if((m=h.match(/^squads(?:-(\d{4}))?$/))) vSquads(m[1]);
+  else if((m=h.match(/^squads(?:-(\d{4}))?(-results)?$/))) vSquads(m[1],m[2]?'res':'');
   else if(h==='plot') vPlot();
   else if(h==='matches') vMatches();
   else if(h==='fixtures') vFixtures();
@@ -4728,6 +4728,9 @@ Promise.all([FIRSTP,fetch('meta.json').then(r=>r.json()),fetch('season.json').th
 .pv .sqw .sqr{border-top:1px solid var(--line)}.pv .sqw{border-top:0}
 .pv .sqmb{display:block;width:100%;margin:8px 0 0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:inherit;font-weight:800;font-size:calc(12.5px*var(--fz,1));cursor:pointer;color:inherit}
 .pv table.sqm{width:100%;border-collapse:collapse;margin-top:8px;font-size:calc(11.5px*var(--fz,1))}.pv table.sqm th{color:var(--ink3);font-weight:700;text-align:left;padding:2px 3px}.pv table.sqm td{padding:3px;border-top:1px solid var(--line);text-align:left;white-space:nowrap}.pv table.sqm td.w{color:#0a7d33;font-weight:800}.pv table.sqm td.l{color:#c01c28;font-weight:800}.pv table.sqm td.d{color:var(--ink3);font-weight:800}
+.pv .sqtab{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 12px;border-radius:12px;background:var(--line)}.pv .sqtab a{padding:8px 4px;border-radius:9px;text-align:center;font-weight:900;font-size:calc(13px*var(--fz,1));color:var(--ink2);text-decoration:none}.pv .sqtab a.on{background:var(--card);color:var(--ink)}
+.pv .sqsum{margin:0 0 8px;font-size:calc(12.5px*var(--fz,1));font-weight:800;line-height:1.6}.pv .sqsum small{color:var(--ink3);font-weight:700}
+.pv .sqx{color:inherit;text-decoration:none}.pv .sqx .o2{flex-direction:column;align-items:flex-start;gap:2px}.pv .sqx .o2>.o{max-width:100%}.pv .sqx .o2>small{display:flex;align-items:center;gap:5px;font-size:calc(10.5px*var(--fz,1));color:var(--ink3);font-weight:700;line-height:1.3}.pv .sqx .o2>small .ctag{align-self:center}.pv .sqx:last-child{border-bottom:0}
 .pv .sqml{overflow-x:auto;margin-left:-64px}.pv .sqmb{white-space:normal}.pv table.sqm th{white-space:nowrap}
 .pv .pvn{font-size:calc(12px*var(--fz,1));color:var(--ink3);line-height:1.6;margin:0;text-align:center}
 .pv .pvn b{color:var(--ink2)}
@@ -5641,7 +5644,7 @@ function prtMap(re){ const R=prtData(); if(!R){ if(re) prtLoad().then(j=>{ if(j)
 function prtPill(RA,e){ const x=RA&&RA[e]; if(!x) return '';
   return '<span class="prtv '+rtCls(x.avg)+'" title="'+esc(SL('みんなの採点（今季平均・'+x.n+'試合）','Fan rating (season avg, '+x.n+' matches)'))+'"><small>'+SL('採点','Rating')+'</small>'+rtF(x.avg)+'</span>'; }
 
-/* ===== シーズン別スカッド（#squads / #squads-YYYY） =====
+/* ===== シーズン別スカッド（#squads / #squads-YYYY ／ 試合結果は #squads-YYYY-results） =====
    squads.json：{seasons:{'2000':[{n,s,no,p,c,lk,lc,ld,a,l}]}}。s=f トップチーム／l レンタル移籍中／y 若手・アカデミー。
    元データはWikipediaの各シーズンページと選手個人ページ。名前がサイト内の選手と一致すれば、その選手ページへリンクする。 */
 let SQD=null,SQP=null;
@@ -5654,13 +5657,50 @@ function sqmHtml(D,n){ const L=D&&D.p&&D.p[n]; if(!L||!L.length) return '<p clas
 const SQN=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ø/g,'o').replace(/ł/g,'l').replace(/đ/g,'d').toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
 const SQF={ENG:'🏴\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}',SCO:'🏴\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}',WAL:'🏴\u{E0067}\u{E0062}\u{E0077}\u{E006C}\u{E0073}\u{E007F}',NIR:'🇬🇧',FRA:'🇫🇷',ESP:'🇪🇸',BRA:'🇧🇷',NED:'🇳🇱',ITA:'🇮🇹',GER:'🇩🇪',POR:'🇵🇹',BEL:'🇧🇪',SWE:'🇸🇪',DEN:'🇩🇰',NOR:'🇳🇴',SUI:'🇨🇭',IRL:'🇮🇪',IRE:'🇮🇪',POL:'🇵🇱',CZE:'🇨🇿',CRO:'🇭🇷',SRB:'🇷🇸',GRE:'🇬🇷',TUR:'🇹🇷',RUS:'🇷🇺',UKR:'🇺🇦',USA:'🇺🇸',MEX:'🇲🇽',ARG:'🇦🇷',URU:'🇺🇾',COL:'🇨🇴',CHI:'🇨🇱',ECU:'🇪🇨',CRC:'🇨🇷',CIV:'🇨🇮',CMR:'🇨🇲',GHA:'🇬🇭',NGR:'🇳🇬',SEN:'🇸🇳',MAR:'🇲🇦',ALG:'🇩🇿',EGY:'🇪🇬',TOG:'🇹🇬',JPN:'🇯🇵',KOR:'🇰🇷',AUT:'🇦🇹',FIN:'🇫🇮',ISL:'🇮🇸',EST:'🇪🇪',LVA:'🇱🇻',LAT:'🇱🇻',LTU:'🇱🇹',LIT:'🇱🇹',UKR_:'',BLR:'🇧🇾',BIH:'🇧🇦',SVN:'🇸🇮',SVK:'🇸🇰',HUN:'🇭🇺',ROU:'🇷🇴',ISR:'🇮🇱',ARM:'🇦🇲',GAB:'🇬🇦',COD:'🇨🇩',GAM:'🇬🇲',LBR:'🇱🇷',AUS:'🇦🇺',CAN:'🇨🇦',JAM:'🇯🇲',TRI:'🇹🇹',BOL:'🇧🇴',NZL:'🇳🇿',ALB:'🇦🇱',KOS:'🇽🇰'};
 function sqDate(t){ const m=/^(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})$/.exec(t||''); if(!m) return t||''; const mo='JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[2])/3+1; return SL(m[3]+'年'+mo+'月'+(+m[1])+'日',(+m[1])+' '+m[2]+' '+m[3]); }
-function vSquads(y){
-  sqLoad(); const Y=(SQD&&SQD.seasons)||null;
+/* 試合結果タブ（#squads-YYYY-results）。results.json（tools/season_results.py）＝アーセナルの 2000/01 からの公式戦。
+   行＝[日付, 大会, H|A|N, 相手, 得点, 失点, ラウンド, 補足('aet'|'pk4-1')]。行を押すと Football Archive のその試合のページへ（fa.json にある試合だけ・無い試合はリンクにしない）。 */
+let SQR=null,SQRP=null,SQRC='all';
+function sqrLoad(){ faLoad(); if(!SQRP) SQRP=fetch('results.json?'+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ SQR=j&&j.seasons?j:{seasons:{}}; if(/^#squads-\d{4}-results$/.test(location.hash)){ const t=window.scrollY; route(); window.scrollTo(0,t); } }); }
+const sqFaKey=y=>'arsenal-'+y+'-'+String((+y+1)%100).padStart(2,'0');
+function sqFa(y,day){ const l=FAX.d&&FAX.d.m[sqFaKey(y)]; if(!l) return '';
+  for(const d of [0,-1,1]){ const x=new Date(day+'T00:00:00Z'); x.setUTCDate(x.getUTCDate()+d); const k=x.toISOString().slice(0,10), e=l.find(z=>z.slice(0,10)===k); if(e) return 'https://footballarchive.org/m/arsenal-'+e; }
+  return ''; }
+const SQRK={PL:['PL','PL','プレミアリーグ','Premier League','pl'],FAC:['FA杯','FA Cup','FAカップ','FA Cup','cup'],LC:['リーグ杯','Lge Cup','リーグカップ','League Cup','cup'],CL:['CL','CL','チャンピオンズリーグ','Champions League','cl'],EL:['EL','EL','ヨーロッパリーグ','Europa League','cl'],CS:['CS','CS','コミュニティ・シールド','Community Shield','cup']};
+const SQRN={R2:['2回戦','2nd round'],R3:['3回戦','3rd round'],R4:['4回戦','4th round'],R5:['5回戦','5th round'],R32:['ベスト32','Round of 32'],R16:['ベスト16','Round of 16'],QF:['準々決勝','Quarter-final'],SF:['準決勝','Semi-final'],F:['決勝','Final'],GS:['グループステージ','Group stage'],GS2:['2次リーグ','2nd group stage'],LP:['リーグフェーズ','League phase'],Q3:['予選3回戦','3rd qual. round'],PO:['プレーオフ','Play-off']};
+function sqResHtml(y,last){
+  if(!SQR) return '<p class="pvn">'+SL('読み込み中…','Loading…')+'</p>';
+  const all=SQR.seasons[y]||[]; if(!all.length) return '<p class="pvn">'+SL('このシーズンの試合結果はまだありません。','No results for this season yet.')+'</p>';
+  const N=SQR.names||{}, cs=Object.keys(SQRK).filter(c=>all.some(r=>r[1]===c)); if(SQRC!=='all'&&cs.indexOf(SQRC)<0) SQRC='all';
+  const L=all.filter(r=>SQRC==='all'||r[1]===SQRC); if(last) L.reverse();
+  const key=sqFaKey(y), fl=FAX.d&&FAX.d.m[key], fa=fl&&fl.length?'https://footballarchive.org/t/'+key:'', lab=String(y).slice(2)+'/'+String(+y+1).slice(2);
+  const faNote=SL('Football Archive｜公式動画のリンク集（外部サイト）','Football Archive | index of official videos (external site)');
+  let w=0,dr=0,l=0,gf=0,ga=0,nf=0;
+  const rows=L.map(r=>{ const d=r[0],c=r[1],o=r[3],ja=N[o]||o, hide=last&&spHide(d), res=r[4]>r[5]?'W':r[4]<r[5]?'L':'D', f=hide?'':sqFa(y,d), K=SQRK[c], pk=/^pk(\d+)-(\d+)$/.exec(r[7]||''), rp=(r[6]||'').split('-'), rn=SQRN[rp[0]];
+    if(!hide){ if(res==='W') w++; else if(res==='L') l++; else dr++; gf+=r[4]; ga+=r[5]; } if(f) nf++;
+    const sub=[rn?SL(rn[0],rn[1])+(rp[1]?SL(' 第'+rp[1]+'戦',' leg '+rp[1]):''):'', hide?'':pk?SL('PK '+pk[1]+'-'+pk[2]+(+pk[1]>+pk[2]?' 勝ち':' 負け'),'Pens '+pk[1]+'-'+pk[2]+(+pk[1]>+pk[2]?' won':' lost')):r[7]==='aet'?SL('延長','AET'):''].filter(Boolean).join('・');
+    const tag=SQRC==='all'?'<i class="ctag c-'+K[4]+'" title="'+esc(SL(K[2],K[3]))+'">'+esc(SL(K[0],K[1]))+'</i>':'';
+    const body='<time>'+lgDay(d)+'</time><i title="'+esc(SL(r[2]==='H'?'ホーム':r[2]==='A'?'アウェイ':'中立地',r[2]==='H'?'Home':r[2]==='A'?'Away':'Neutral'))+'">'+r[2]+'</i><span class="o2"><span class="o">'+cIco(ja)+esc(SPEN?o:ja)+'</span>'+(tag||sub?'<small>'+tag+esc(sub)+'</small>':'')+'</span>'+
+      '<b>'+spV(d,r[4]+'-'+r[5])+'</b>'+(hide?'<i class="rb D">?</i>':rb(res))+(f?'<span class="fal" aria-hidden="true">▶</span>':fa?'<span></span>':'');
+    const cls='tm-m pa sqx'+(fa?' fa':'')+(SPEN?' en':'');
+    return f?'<a class="'+cls+'" href="'+f+'" target="_blank" rel="noopener" title="'+esc(faNote)+'" aria-label="'+esc(SL(lgDay(d)+' '+ja+'戦の映像を Football Archive で見る',lgDay(d)+' v '+o+': watch on Football Archive'))+'">'+body+'</a>':'<div class="'+cls+'">'+body+'</div>'; }).join('');
+  return '<div class="wrapchips" id="sqrc"><span class="chip'+(SQRC==='all'?' on':'')+'" data-v="all">'+SL('すべて','All')+'</span>'+cs.map(c=>'<span class="chip'+(SQRC===c?' on':'')+'" data-v="'+c+'">'+esc(SL(SQRK[c][2],SQRK[c][3]))+'</span>').join('')+'</div>'+
+    '<p class="sqsum">'+SL(lab+' '+(SQRC==='all'?'公式戦':SQRK[SQRC][2])+' '+(w+dr+l)+'試合｜'+w+'勝 '+dr+'分 '+l+'敗｜得点 '+gf+'・失点 '+ga,lab+' '+(SQRC==='all'?'all competitions':SQRK[SQRC][3])+': '+(w+dr+l)+' played | W'+w+' D'+dr+' L'+l+' | GF '+gf+' GA '+ga)+
+      ' <small>'+SL(last?'新しい順':'日付順',last?'newest first':'by date')+'</small></p>'+
+    (fa?'<a class="hlb" href="'+fa+'" target="_blank" rel="noopener">'+SL('▶ アーセナル '+lab+' のハイライト・フルマッチを見る','▶ Arsenal '+lab+' highlights & full matches')+'<small>'+faNote+'</small></a>':'')+
+    '<div class="lg-box">'+rows+'</div>'+
+    '<p class="pvn" style="margin-top:10px">'+SL((nf?'▶ のある試合は、行を押すとその試合の公式ハイライト・フルマッチを Football Archive（外部サイト）で開きます。':'このシーズンの試合の映像ページは、まだ Football Archive にありません。')+'スコアは延長までの得点で、勝ち・分け・負けもそのスコアで数えています（PK戦は別に表記）。H＝ホーム、A＝アウェイ、N＝中立地。出典：ESPN の公開データ（00/01 は Wikipedia）。終わったシーズンは Wikipedia の各シーズンページと1試合ずつ照合済み。<a href="#contact-squads">間違いを指摘</a>',
+      (nf?'Rows with ▶ open that match\'s official highlights / full match on Football Archive (external site). ':'No video pages for this season on Football Archive yet. ')+'Scores are after extra time; W/D/L follow that score (shoot-outs shown separately). H = home, A = away, N = neutral. Source: ESPN public data (Wikipedia for 00/01); finished seasons are cross-checked match by match against Wikipedia.')+'</p>'; }
+function vSquads(y,tab){
+  sqLoad(); if(tab==='res') sqrLoad(); const Y=(SQD&&SQD.seasons)||null;
   const ys=Y?Object.keys(Y).sort():[]; if(!y&&ys.length) y=ys[ys.length-1];
   const lab=k=>String(k).slice(2)+'/'+String(+k+1).slice(2);
   let h='<div class="dhead"><div class="grp">SEASON SQUADS</div><h1>'+SL('シーズン別スカッド','Squad by season')+'</h1><div class="al">'+SL('2000/01〜 現役・引退・レンタル中の選手を含む','From 2000/01 · includes current players, retired players and loanees')+'</div></div><div class="pv">';
   if(!Y){ V().innerHTML='<div data-noi18n>'+h+'<p class="pvn">'+SL('読み込み中…','Loading…')+'</p></div></div>'; return; }
-  h+='<div class="sqs" id="sqs">'+ys.slice().reverse().map(k=>'<a href="#squads-'+k+'"'+(k===y?' class="on"':'')+'>'+lab(k)+'</a>').join('')+'</div>';
+  h+='<div class="sqs" id="sqs">'+ys.slice().reverse().map(k=>'<a href="#squads-'+k+(tab==='res'?'-results':'')+'"'+(k===y?' class="on"':'')+'>'+lab(k)+'</a>').join('')+'</div>';
+  h+='<div class="sqtab"><a href="#squads-'+y+'"'+(tab==='res'?'':' class="on"')+'>'+SL('スカッド','Squad')+'</a><a href="#squads-'+y+'-results"'+(tab==='res'?' class="on"':'')+'>'+SL('試合結果','Results')+'</a></div>';
+  if(tab==='res'){ V().innerHTML='<div data-noi18n>'+h+sqResHtml(y,y===ys[ys.length-1])+'</div></div>';
+    const rc=document.getElementById('sqrc'); if(rc) rc.onclick=e=>{ const c=e.target.closest('.chip'); if(!c) return; SQRC=c.dataset.v; const t=window.scrollY; vSquads(y,'res'); window.scrollTo(0,t); };
+    const on=document.querySelector('#sqs a.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'center',block:'nearest'}); return; }
   const L=Y[y]||[], idx={}; META.people.forEach((p,i)=>{ idx[SQN(p.e)]=i; });
   const CN={PL:['プレミアリーグ','Premier League'],FAC:['FAカップ','FA Cup'],LC:['リーグカップ','League Cup'],EU:['欧州の大会','European'],CS:['コミュニティ・シールド','Community Shield']};
   const detail=(r,i)=>{ const o=['PL','FAC','LC','EU','CS'].filter(c=>r.st&&r.st[c]); let a=0,b=0,g=0;
