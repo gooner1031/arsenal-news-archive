@@ -2396,7 +2396,7 @@ function tdDate(s,withTime){ const [y,m,d]=s.slice(0,10).split('-').map(Number),
   return SPEN?tdWD[w]+' '+m+'/'+d+t:m+'/'+d+'('+WD[w]+')'+t; }
 function tdUK(jst){ try{ return new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(jst+'+09:00')); }catch(e){ return ''; } }
 function tdLeft(jst){ const s=Math.floor((new Date(jst+'+09:00').getTime()-Date.now())/1000);
-  if(s<=0) return s>-2*3600?tdL('試合中','Live now'):'';
+  if(s<=0) return s>-115*60?tdL('試合中','Live now'):s>-2*3600?tdL('試合終了','Full time'):'';   // キックオフ115分後を試合終了とみなす（採点の受付開始と同じ）
   const d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
   if(d>=1) return SPEN?'in '+d+'d '+h+'h':'あと'+d+'日'+h+'時間';
   return SPEN?'in '+h+'h '+pad(m)+'m':'あと'+h+'時間'+pad(m)+'分'; }
@@ -2691,13 +2691,13 @@ function hzHero(){ const u=nextMatch(), rc=tdRecent(u);
   if(rc){ const r=rc.r, href=mLink(r.o,r.d)||'#fixtures', H=r.ha==='H';
     return '<a class="hz hz-res" href="'+href+'"><div class="hz-top"><span class="hz-c">'+esc(r.c)+'</span><span>'+tdL('試合終了','Full time')+' · '+tdDate(r.ft||r.jst||r.d)+'</span></div>'+
       '<div class="hz-mid">'+team(H?'アーセナル':r.o)+'<div class="hz-ctr"><b class="hz-sc">'+spV(r.d,esc(r.sc))+'</b>'+(spHide(r.d)?'':'<em class="hz-r r'+esc(r.r)+'">'+(r.r==='W'?tdL('勝利','Win'):r.r==='L'?tdL('敗戦','Loss'):tdL('引き分け','Draw'))+'</em>')+'</div>'+team(H?r.o:'アーセナル')+'</div>'+
-      (u?'<div class="hz-bot"><span>'+tdL('次','Next')+'</span>'+cIco(u.o)+'<b>'+esc(u.o)+'</b><small>'+(u.jst?tdDate(u.jst,true):tdDate(u.d))+'</small></div>':'')+'<span class="hz-go" data-noi18n>'+tdL('スコア・スタッツ・採点を見る ›','Score, stats & ratings ›')+'</span></a>'+momLine(r,href)+(typeof pvBubble==='function'?pvBubble('rate',r.d,href):''); }
+      (u?'<div class="hz-bot"><span>'+tdL('次','Next')+'</span>'+cIco(u.o)+'<b>'+esc(u.o)+'</b><small>'+(u.jst?tdDate(u.jst,true):tdDate(u.d))+'</small></div>':'')+'<span class="hz-go" data-noi18n>'+tdL('スコア・スタッツ・採点を見る ›','Score, stats & ratings ›')+'</span></a>'+momLine(r,href)+(typeof pvBubble==='function'?pvBubble('rate',r.d,href)+pvPendBubble():''); }
   if(!u) return '';
   const H=u.ha==='H', isToday=u.jst&&u.jst.slice(0,10)===ydKey(0);
   return '<a class="hz" href="#matchinfo"><div class="hz-top"><span class="hz-c">'+esc(u.c)+'</span><span>'+(isToday?tdL('今日の試合','Matchday'):tdL('次の試合','Next match'))+'</span></div>'+
     '<div class="hz-mid">'+team(H?'アーセナル':u.o)+'<div class="hz-ctr">'+(u.jst?'<b class="hz-time">'+u.jst.slice(11,16)+'</b><span>'+tdDate(u.jst)+'</span>':'<b class="hz-time">TBC</b><span>'+tdDate(u.d)+'</span>')+'</div>'+team(H?u.o:'アーセナル')+'</div>'+
     '<div class="hz-bot">'+(u.jst?'<em class="hz-left" id="tdcd">'+tdLeft(u.jst)+'</em><small>'+tdL('日本時間','JST')+(tdUK(u.jst)?' · '+tdL('英国 ','UK ')+tdUK(u.jst):'')+'</small>':'<small>'+tdL('キックオフ時間未定','Kick-off TBC')+'</small>')+'</div></a>'+
-    (typeof pvBubble==='function'&&u.d&&u.jst?pvBubble('pred',u.d,'#matchinfo'):''); }
+    (typeof pvBubble==='function'&&u.d&&u.jst?pvBubble('pred',u.d,'#matchinfo')+pvPendBubble():''); }
 function hzHead(t,href,more){ return '<div class="hz-h"><h2>'+t+'</h2>'+(href?'<a href="'+href+'">'+(more||tdL('すべて','See all'))+' ›</a>':'')+'</div>'; }
 function hzNews(n){ const L=POSTS.filter(p=>!spPost(p)).slice(0,n); L.forEach(p=>TD_IDS.add(p.id)); const big=L.find(p=>ogOk(p.og));   // 大きいカードは画像のある最初の1件だけ。ほかは右に小さい画像（ホームが縦に長くならないように）
   return L.map(p=>{ const h=tdHead(p.t), today=p.d.slice(0,10)===ydKey(0);
@@ -3505,7 +3505,7 @@ function vMatchInfo(){
   const isCL=u.c==='チャンピオンズリーグ', T=isCL?(SEA.cl&&SEA.cl.table||[]):SEA.table;
   const rows=T.filter(r=>r.t==='アーセナル'||r.t===u.o);
   const gd=r=>r.GD!=null?r.GD:(r.GF-r.GA);
-  const top='<button class="back" type="button" onclick="history.back()">← 戻る</button>'+nmCard(), pPred=luBox()+(typeof pvBox==='function'?pvBox(u)+pvLast():'')+xiLink()+wgLink();
+  const top='<button class="back" type="button" onclick="history.back()">← 戻る</button>'+nmCard(), pPred=(typeof pvPendBox==='function'?pvPendBox(u):'')+luBox()+(typeof pvBox==='function'?pvBox(u)+pvLast():'')+xiLink()+wgLink();
   let pInfo='', pOpp='', pRef='', pPosts='', pLast='', pTable='', pH2h='';
   pInfo+='<h2 class="sec">MATCH INFO <small>試合情報</small></h2><div class="mi-box"><div class="mi-row"><span>大会</span><b>'+esc(u.c)+'</b></div>'+
      '<div class="mi-row"><span>会場</span><b>'+esc(N&&N.venue||(u.ha==='H'?'エミレーツ・スタジアム':u.o+'のホーム'))+'</b></div>'+
@@ -4802,7 +4802,7 @@ Promise.all([FIRSTP,fetch('meta.json').then(r=>r.json()),fetch('season.json').th
 }).catch(e=>{ V().innerHTML='<div class="empty">データを読み込めませんでした。ページを再読み込みしてください。</div>'; });
 </script>
 <style>/* ===== スコア予想・選手採点・MOTM投票（集計は worker/ の Cloudflare Worker） ===== */
-.pv{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+.pv{display:flex;flex-direction:column;gap:10px;margin:0 0 12px;scroll-margin-top:168px}
 .pv .pvc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
 .pv .pvh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:calc(12px*var(--fz,1));font-weight:800;color:var(--ink2);flex-wrap:wrap}
 .pv .pvdl{color:var(--red-d,#9E0B22);font-weight:900}
@@ -4817,6 +4817,9 @@ Promise.all([FIRSTP,fetch('meta.json').then(r=>r.json()),fetch('season.json').th
 .pv .pvres{text-align:center;font-size:calc(12px*var(--fz,1));font-weight:800;color:var(--ink2);margin-top:8px}
 .pv .pvl{font-size:calc(12px*var(--fz,1));font-weight:900;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pv .pvl span{color:var(--ink3);font-weight:700}
+.pv .pvft{display:flex;flex-direction:column;gap:3px;margin-bottom:10px;border-left:4px solid var(--red,#DB0007)}
+.pv .pvft b{font-size:calc(14px*var(--fz,1));font-weight:900}
+.pv .pvft span{font-size:calc(12px*var(--fz,1));color:var(--ink2);font-weight:700;line-height:1.5}
 .pv .pvg{font-size:calc(11.5px*var(--fz,1));font-weight:800;color:var(--ink3);letter-spacing:.06em;margin:10px 0 6px}
 .pv .pvchips{display:flex;flex-wrap:wrap;gap:6px}
 .pv .pvchip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 10px;font-size:calc(12px*var(--fz,1));font-weight:800;color:var(--ink2);cursor:pointer}
@@ -5071,10 +5074,22 @@ function pvSlot(kind,d,o){ if(!d) return ''; setTimeout(pvHydrate,0);
 function pvBox(u){ return u&&u.d?pvSlot('pre',u.d,u.o):''; }
 function pvLast(){ const R=(SEA&&SEA.results)||[]; const r=R[R.length-1]; return r?pvSlot('last',r.d,r.o):''; }
 function pvPost(d){ return pvSlot('post',d); }
-function pvHydrate(){ const els=[...document.querySelectorAll('.pv[data-pv],.pvb[data-d]')]; if(!els.length) return; if(document.querySelector('.pv[data-pv=pre],.pv[data-pv=post]')) pvGo();
+/* 試合後の更新（スコアが入り results に移る）を待っている試合：キックオフを過ぎたのに、まだ upcoming に残っているもの。
+   採点の受付は集計サーバーがキックオフ115分後に開けるので、更新を待たずにここから採点できるようにする（対象は発表されたスタメン＋ベンチ）。
+   受付終了（キックオフ115分後＋12時間）を過ぎたら出さない */
+function pvPend(){ const now=Date.now(); return ((SEA&&SEA.upcoming)||[]).find(u=>{ if(!u.d||!u.jst) return false; const ko=new Date(u.jst+'+09:00').getTime(); return ko<=now&&now<ko+(115*60+12*3600)*1e3; })||null; }
+/* マッチ情報に置く、更新待ちの試合の採点。次の試合と同じ試合のあいだ（キックオフ2時間後まで）は予想カード（pre）の上に出すので置かない */
+function pvPendBox(u){ const p=pvPend(); return p&&!(u&&u.d===p.d)?pvSlot('ft',p.d,p.o):''; }
+/* ホームの吹き出し。試合終了とみなす時刻になったら「採点に参加」が出る */
+function pvPendBubble(){ const p=pvPend(), u=nextMatch(); return p&&u?pvBubble('rate',p.d,'#matchinfo',u.d===p.d?'pre':'ft'):''; }
+function pvHydrate(){ const els=[...document.querySelectorAll('.pv[data-pv],.pvb[data-d]')]; if(!els.length) return; if(document.querySelector('.pv[data-pv=pre],.pv[data-pv=post],.pv[data-pv=ft]')) pvGo();
   pvApi().then(api=>{ if(!api) return; const ds=[...new Set(els.map(e=>e.dataset.d))]; ds.forEach(d=>pvLoad(d)); }); }
 function pvLoad(d){ if(!PVAPI) return Promise.resolve();
-  return fetch(PVAPI+'/api/m?m='+encodeURIComponent(d)+'&dev='+encodeURIComponent(pvDev())).then(r=>r.ok?r.json():null).then(j=>{ if(!j) return; j.at=Date.now(); PV[d]=j; pvPaint(d); pvPoll(); }).catch(()=>{}); }
+  return fetch(PVAPI+'/api/m?m='+encodeURIComponent(d)+'&dev='+encodeURIComponent(pvDev())).then(r=>r.ok?r.json():null).then(j=>{ if(!j) return; j.at=Date.now(); PV[d]=j; pvPaint(d); pvPoll(); pvAtFt(d,j); }).catch(()=>{}); }
+// 採点の受付前に開いた画面は、受付が始まる時刻（サーバーの時計で数える）に読み直して、開いたまま採点に入れるようにする
+const PVFT={};
+function pvAtFt(d,j){ if(PVFT[d]||!j.rate||j.rate.phase!=='before'||!j.ft||!j.now) return; const w=j.ft-j.now; if(w<0||w>4*3600e3) return;
+  PVFT[d]=setTimeout(()=>{ PVFT[d]=0; if(document.querySelector('.pv[data-d="'+d+'"],.pvb[data-d="'+d+'"]')) pvLoad(d); },w+3000); }
 function pvPaint(d){ document.querySelectorAll('.pv[data-d="'+d+'"]').forEach(el=>{ el.innerHTML=pvHtml(el.dataset.pv,d,el.dataset.o||''); });
   mtSync();
   document.querySelectorAll('.pvb[data-d="'+d+'"]').forEach(el=>{ const k=el.dataset.k, h=pvBubbleHtml(d,k); el.innerHTML=h; el.hidden=!h; el.classList.toggle('done',pvBubbleDone(d,k)); }); }
@@ -5084,7 +5099,8 @@ function pvPoll(){ if(PVT) return; PVT=setInterval(()=>{ if(document.hidden) ret
 
 function pvHtml(kind,d,o){ const S=PV[d]; if(!S) return '';
   const hide=typeof spHide==='function'&&spHide(d);
-  if(kind==='pre') return S.pred.phase==='open'?pvPredForm(d,o):S.pred.phase==='early'?pvPredEarly(S):pvPredClosed(d,S,o,hide);
+  if(kind==='pre') return S.pred.phase==='open'?pvPredForm(d,o):S.pred.phase==='early'?pvPredEarly(S):pvFt(d,S,o,hide)+pvPredClosed(d,S,o,hide);
+  if(kind==='ft') return pvFt(d,S,o,hide);
   const show=S.rate.phase==='open'||S.rate.phase==='closed';
   if(kind==='last'){ if(S.rate.phase!=='open') return ''; }
   let h='';
@@ -5093,6 +5109,12 @@ function pvHtml(kind,d,o){ const S=PV[d]; if(!S) return '';
   if(show&&!hide&&kind==='post') h+='<a class="rtgo" href="#ratings">'+SL('シーズン通算の採点・MOTMランキング →','Season ratings & MOTM ranking →')+'</a>';
   if(hide&&show) h+='<h2 class="sec">PLAYER RATINGS <small>'+SL('選手採点・MOTM','Ratings & MOTM')+'</small></h2>'+spCover('',d);
   return h; }
+
+/* 試合後の更新を待っている試合の採点・MOTM（受付中だけ）。スコアが入ると試合ページ（post）と「直近の試合」（last）に引き継がれる */
+function pvFt(d,S,o,hide){ if(S.rate.phase!=='open'||!(S.rate.players||[]).length) return ''; const p=pvPend(); if(!p||p.d!==d) return '';
+  const nm=o?(SPEN?pvShClub(o):o+'戦'):'';
+  return '<div class="pvc pvft"><b>'+SL('試合終了'+(nm?'｜'+esc(nm):''),'Full time'+(nm?' | '+esc(nm):''))+'</b><span>'+SL('覚えているうちに採点をどうぞ。スコアとスタッツはこのあと入ります','Rate the players while it is fresh. Score and stats will follow shortly')+'</span></div>'+
+    (hide?'<h2 class="sec">PLAYER RATINGS <small>'+SL('選手採点・MOTM','Ratings & MOTM')+'</small></h2>'+spCover('',d):pvRate(d,S)+pvMotm(d,S)+(pvShRateOk(S)?pvShBtn('rate',d):'')); }
 
 /* ---- 試合前の予想 ---- */
 function pvIn(d){ const S=PV[d]; if(!PVIN[d]){ const m=S&&S.pred.mine; PVIN[d]={h:m?m.h:1,a:m?m.a:0,s:m?m.s.slice():[],r:Object.assign({},S&&S.rate.mine||{}),mo:(S&&S.motm.mine||[]).slice(),edR:false,edM:false}; } return PVIN[d]; }
@@ -5128,14 +5150,14 @@ function pvPredEarly(S){ if(!S.opens) return '';
 const pvRateDone=S=>!!(S.rate.mine&&(S.motm.mine||[]).length);
 function pvBubbleDone(d,k){ const S=PV[d]; return !!S&&(k==='rate'?pvRateDone(S):!!S.pred.mine); }
 function pvBubbleHtml(d,k){ const S=PV[d]; if(!S) return '';
-  if(k==='rate'){ if(S.rate.phase!=='open'||!(S.rate.players||[]).length) return '';
-    return pvRateDone(S)?'<span>'+SL('採点済み ✓','Rated ✓')+'</span>':'<span>'+SL('採点に参加','Join the ratings')+' ›</span><small>'+SL('あと ','')+pvLeft(S.ko+(115*60+12*3600)*1e3-Date.now())+SL('',' left')+'</small>'; }
+  if(k==='rate'){ if(S.rate.phase!=='open'||!(S.rate.players||[]).length) return ''; const pe=pvPend();   // 更新待ちの試合は、次の試合のカードの下に出ることがあるので相手の名前を入れる
+    return pvRateDone(S)?'<span>'+SL('採点済み ✓','Rated ✓')+'</span>':'<span>'+(pe&&pe.d===d&&pe.o?SL(esc(pe.o)+'戦の採点に参加','Rate the '+esc(pvShClub(pe.o))+' match'):SL('採点に参加','Join the ratings'))+' ›</span><small>'+SL('あと ','')+pvLeft(S.ko+(115*60+12*3600)*1e3-Date.now())+SL('',' left')+'</small>'; }
   if(S.pred.phase!=='open') return '';
   return S.pred.mine?'<span>'+SL('予想済み ✓','Predicted ✓')+'</span>':'<span>'+SL('予想に参加','Join the prediction')+' ›</span><small>'+SL('あと ','')+pvLeft(S.ko-Date.now())+SL('',' left')+'</small>'; }
 /* k=pred：次の試合の予想（マッチ情報へ）、k=rate：直近の試合の採点・MOTM（試合ページへ） */
-function pvBubble(k,d,href){ if(!d) return ''; setTimeout(pvHydrate,0);
+function pvBubble(k,d,href,go){ if(!d) return ''; setTimeout(pvHydrate,0);
   const h=pvBubbleHtml(d,k);
-  return '<a class="pvb'+(pvBubbleDone(d,k)?' done':'')+'" href="'+esc(href)+'" data-k="'+k+'" data-d="'+esc(d)+'" data-noi18n onclick="try{sessionStorage.setItem(\'pv-go\',\''+(k==='rate'?'post':'pre')+'\')}catch(e){}"'+(h?'':' hidden')+'>'+h+'</a>'; }
+  return '<a class="pvb'+(pvBubbleDone(d,k)?' done':'')+'" href="'+esc(href)+'" data-k="'+k+'" data-d="'+esc(d)+'" data-noi18n onclick="try{sessionStorage.setItem(\'pv-go\',\''+(go||(k==='rate'?'post':'pre'))+'\')}catch(e){}"'+(h?'':' hidden')+'>'+h+'</a>'; }
 function pvGo(){ let g=''; try{ g=sessionStorage.getItem('pv-go')||''; sessionStorage.removeItem('pv-go'); }catch(e){} if(!g) return;
   let n=0; const t=setInterval(()=>{ const el=document.querySelector('.pv[data-pv='+g+']'); if(el&&el.innerHTML){ clearInterval(t); mtShow(el); el.scrollIntoView({behavior:'smooth',block:'start'}); } else if(++n>30) clearInterval(t); },150); }
 /* 「どんまい」に添えるひと言：サイトのポストの言葉そのまま。ちょっと笑えるもの（PVDM）と、クイズのミスで使っている励ましの言葉（QW_RESET）から、日替わりで選ぶ。

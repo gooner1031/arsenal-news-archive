@@ -41,7 +41,10 @@ export function median(a) {
 }
 
 // 採点の集計。ballots = [{player: 点数, ...}, ...]
-export function aggRatings(ballots) {
+// played（Set）を渡すと、そこにいない選手への点は数えない：試合データが入る前は発表されたベンチ全員に付けられるので、
+// 出場しなかった選手に付いた点を、試合データが入ったあとで落とすため
+export function aggRatings(ballots, played) {
+  if (played) ballots = ballots.map(b => Object.fromEntries(Object.entries(b).filter(([p]) => played.has(p))));
   const per = {}, flat = {};
   let used = 0;
   for (const b of ballots) {
@@ -66,9 +69,9 @@ export function aggRatings(ballots) {
 }
 
 // MOTM：1位3点・2位2点・3位1点。同点は1位票、次に2位票の多い方が上
-export function aggMotm(rows) {
+export function aggMotm(rows, played) {
   const t = {};
-  const add = (p, k) => { if (!p) return; const x = t[p] = t[p] || { p, pts: 0, r1: 0, r2: 0, r3: 0 }; x.pts += 4 - k; x['r' + k]++; };
+  const add = (p, k) => { if (!p || (played && !played.has(p))) return; const x = t[p] = t[p] || { p, pts: 0, r1: 0, r2: 0, r3: 0 }; x.pts += 4 - k; x['r' + k]++; };
   for (const r of rows) { add(r.p1, 1); add(r.p2, 2); add(r.p3, 3); }
   const rank = Object.values(t).sort((a, b) => b.pts - a.pts || b.r1 - a.r1 || b.r2 - a.r2 || a.p.localeCompare(b.p));
   return { n: rows.length, rank };
@@ -127,6 +130,8 @@ export function playersOf(ms, lu, m) {
   if (lu && lu.d === m && lu.xi && lu.xi.length) return { src: 'lineup', list: [...lu.xi, ...(lu.bench || []), MANAGER] };
   return { src: 'none', list: [] };
 }
+// 試合データが入った試合の出場選手（＋監督）。まだなら null（＝絞らない）
+export const playedOf = ms => { const p = playersOf(ms, null, ''); return p.src === 'stats' ? new Set(p.list) : null; };
 
 // ---- シーズン通算 ----
 // サッカーのシーズン（8月〜翌7月）。サイトの sYear と同じ区切り
@@ -134,8 +139,8 @@ export const seasonOf = m => +m.slice(5, 7) >= 8 ? +m.slice(0, 4) : +m.slice(0, 
 export const seasonRange = y => [y + '-08-01', (y + 1) + '-07-31'];
 
 // 1試合分をシーズン通算用に縮める。採点は平均が出た選手だけ（3票以上）、MOTMは3人以上が投票した試合の上位3人
-export function seasonMatch(m, o, rateRows, motmRows) {
-  const R = aggRatings(rateRows), M = aggMotm(motmRows), r = {};
+export function seasonMatch(m, o, rateRows, motmRows, played) {
+  const R = aggRatings(rateRows, played), M = aggMotm(motmRows, played), r = {};
   for (const [p, x] of Object.entries(R.players)) if (x.raw != null) r[p] = x.raw;
   return { m, o: o || '', n: R.n, r, mn: M.n, top: M.n >= MIN_SHOW ? M.rank.slice(0, 3).map(x => x.p) : [] };
 }
