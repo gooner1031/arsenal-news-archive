@@ -718,6 +718,16 @@ body.nosb .sbar{display:none}
 .pnav a small{font-size:calc(10.5px*var(--fz,1));font-weight:700;color:var(--fg-8a8070)}
 #cmpemb[data-k=people]{margin-top:0}#cmpemb[data-k=people] .tm-fold{margin-bottom:8px}#cmpemb[data-k=people] .tm-fold>summary{padding:9px 12px;font-size:calc(13px*var(--fz,1))}
 #cmpemb[data-k=people] .tm-fold:not([open])>summary{margin-bottom:0}
+.pmode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 10px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.pmode button{appearance:none;border:0;background:none;padding:9px 0;border-radius:9px;font:inherit;font-weight:900;font-size:calc(15px*var(--fz,1));color:var(--ink2);cursor:pointer}
+.pmode button.on{background:var(--fg-17140f);color:var(--bg-fffdf8)}
+.ptools{display:flex;gap:6px;overflow-x:auto;margin:0 0 8px;scrollbar-width:none}.ptools::-webkit-scrollbar{display:none}
+.ptools a{flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none;font-weight:800;font-size:calc(12.5px*var(--fz,1))}.ptools a i{font-style:normal}
+.psq{display:flex;align-items:center;gap:12px;margin:0 0 10px;padding:13px 14px;border-radius:12px;border:1.5px solid var(--bd-17140f);background:var(--bg-fffdf8);color:var(--fg-17140f);text-decoration:none}
+.psq i{font-style:normal;font-size:1.5em}.psq span{flex:1;display:flex;flex-direction:column;gap:2px}.psq b{font-weight:900;font-size:calc(15px*var(--fz,1))}.psq small{font-size:calc(11.5px*var(--fz,1));font-weight:700;color:var(--fg-8a8070)}.psq em{font-style:normal;font-weight:900}
+.pfil .pchips{display:flex;flex-wrap:wrap;gap:6px}.pfil .pchips .chip{padding:6px 12px}
+.pfn{display:block;margin-top:2px;font-size:calc(11px*var(--fz,1));color:var(--fg-8a8070);font-weight:600}
+.fvhint .fvx{flex:none;appearance:none;border:0;background:none;color:inherit;font-size:1.3em;line-height:1;padding:0 2px;cursor:pointer}
 .pfil #pp{display:grid;gap:8px}.pfil .finput{font-size:calc(16px*var(--fz,1))}
 .pseg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.pseg .chip{justify-content:center;padding:7px 2px;min-width:0}
 .pfil .wrapchips .chip{padding:5px 10px}
@@ -2674,44 +2684,66 @@ function vPeople(){
   const pc={}; POSTS.forEach(p=>(p.p||[]).forEach(i=>pc[i]=(pc[i]||0)+1));
   const PL={GK:'GK',DF:'DF',MF:'MF',FW:'FW'}, PO=['GK','DF','MF','FW'];
   let POSF=(()=>{try{return sessionStorage.getItem('ana-pos')||'all';}catch(e){return 'all';}})();
-  const tabs=[['all','すべて'],['GK','GK'],['DF','DF'],['MF','MF'],['FW','FW'],['staff','監督・スタッフ']].concat((ACAD&&ACAD.players&&ACAD.players.length)?[['academy','アカデミー']]:[]).concat([['legend','レジェンド'],['ob','OB（引退）'],['former','過去の所属選手（現役）']]);
+  /* 上部は「現役｜歴代」の切り替え。現役＝今のトップチーム・スタッフ・アカデミー、歴代＝シーズン別・レジェンド・OB・過去の所属選手。
+     名前で探すときは、どちらのタブにいても全選手から探す */
+  let MODE=(()=>{try{return sessionStorage.getItem('ana-pmode')==='past'?'past':'now';}catch(e){return 'now';}})();
+  const tabsNow=[['all','すべて'],['GK','GK'],['DF','DF'],['MF','MF'],['FW','FW'],['staff','スタッフ']].concat((ACAD&&ACAD.players&&ACAD.players.length)?[['academy','アカデミー']]:[]);
+  const tabsPast=[['pall','すべて'],['legend','レジェンド'],['ob','OB（引退）'],['former','他クラブで現役']];
+  if(MODE==='now'&&!tabsNow.some(t=>t[0]===POSF)) POSF='all'; if(MODE==='past'&&!tabsPast.some(t=>t[0]===POSF)) POSF='pall';
   const GRPF={legend:'レジェンド',ob:'OB',former:'過去の所属選手'}; // その区分だけを出すタブ
-  const GS=META.groups.flatMap(g=>g==='OB・レジェンド'?['OB','レジェンド']:[g]), alum=g=>!!GRPL[g];
+  const GS0=META.groups.flatMap(g=>g==='OB・レジェンド'?['OB','レジェンド']:[g]), alum=g=>!!GRPL[g], past=g=>alum(g)||/^過去の/.test(g);
+  const PORD=['レジェンド','OB','過去の所属選手'], GS=GS0.filter(g=>!past(g)).concat(PORD.filter(g=>GS0.includes(g)),GS0.filter(g=>past(g)&&!PORD.includes(g))); // 歴代はレジェンド→OB→過去の所属選手の順
   /* 上部は一覧がすぐ見えるように小さくまとめる：3つの入口は横並びのボタン、絞り込みは「ポジション」と「区分」の2段。
      この画面の検索欄は名前の絞り込み1つだけ（全体検索の欄は route() が隠す。ヘッダーの ⌕ で出せる） */
-  const nav=[['#stats','📊',SL('スタッツ','Stats'),SL('今季ランキング','Rankings')],['#contracts','📝',SL('契約満了','Contracts'),SL('残り期間順','By expiry')],['#plot','📈',SL('グラフ','Charts'),SL('週給・年齢','Wages, age')],['#squads','🗂️',SL('シーズン別','Season squads'),SL('00/01〜現在','2000/01–now')]];
-  const chip=([k,l])=>'<span class="chip'+(k===POSF?' on':'')+'" data-v="'+k+'" role="button" tabindex="0"'+(GRPF[k]?' data-noi18n':'')+'>'+(GRPF[k]?esc(SL(GRPL[GRPF[k]][0],GRPL[GRPF[k]][1])):l)+'</span>';
-  V().innerHTML='<div class="pnav" data-noi18n>'+nav.map(n=>'<a href="'+n[0]+'"><i aria-hidden="true">'+n[1]+'</i><b>'+n[2]+'</b><small>'+n[3]+'</small></a>').join('')+'</div>'+cmpSlot({k:'people',m:'pl',fold:['📊 選手を選んでスタッツを比較','📊 Pick players and compare stats']})+'<div class="filters pfil"><div class="row"><input class="finput" id="pf" type="search" enterkeyhint="search" autocomplete="off" placeholder="名前で探す（例：サカ、冨安）"></div>'+
-    '<div id="pp"><div class="pseg">'+tabs.slice(0,5).map(chip).join('')+'</div><div class="chips wrapchips">'+tabs.slice(5).map(chip).join('')+'</div></div></div><div class="fvhint" id="fvh" data-noi18n>'+fvHint()+'</div><div id="pg"></div>';
+  const nav=[['#stats','📊',SL('スタッツ','Stats')],['#contracts','📝',SL('契約満了','Contracts')],['#plot','📈',SL('週給・年齢グラフ','Wage & age charts')]];
+  const fvOff=()=>{try{return localStorage.getItem('ana-fvh-off')==='1';}catch(e){return false;}};
+  const chip=([k,l])=>'<span class="chip'+(k===POSF?' on':'')+'" data-v="'+k+'" role="button" tabindex="0"'+(GRPF[k]?' data-noi18n':'')+'>'+(GRPF[k]?esc(k==='former'?SL('他クラブで現役','Playing elsewhere'):SL(GRPL[GRPF[k]][0],GRPL[GRPF[k]][1])):l)+'</span>';
+  const top=()=>{ const now=MODE==='now', tb=now?tabsNow:tabsPast;
+    return '<div class="pmode" role="tablist" data-noi18n>'+[['now',SL('現役','Current')],['past',SL('歴代','All-time')]].map(([k,l])=>'<button type="button" role="tab" aria-selected="'+(k===MODE)+'" data-m="'+k+'"'+(k===MODE?' class="on"':'')+'>'+l+'</button>').join('')+'</div>'+
+      (now?'<div class="ptools" data-noi18n>'+nav.map(n=>'<a href="'+n[0]+'"><i aria-hidden="true">'+n[1]+'</i>'+n[2]+'</a>').join('')+'</div>'+cmpSlot({k:'people',m:'pl',fold:['📊 選手を選んでスタッツを比較','📊 Pick players and compare stats']})
+          :'<a class="psq" href="#squads" data-noi18n><i aria-hidden="true">🗂️</i><span><b>'+SL('シーズン別の選手一覧','Squads by season')+'</b><small>'+SL('2000/01〜現在。その年の所属選手と成績','2000/01 to now: each season\'s squad and stats')+'</small></span><em>→</em></a>')+
+      '<div class="filters pfil"><div class="row"><input class="finput" id="pf" type="search" enterkeyhint="search" autocomplete="off" placeholder="'+(now?'名前で探す（例：サカ、冨安）':'名前で探す（例：アンリ、ベルカンプ）')+'"></div>'+
+      '<div id="pp"><div class="chips pchips">'+tb.map(chip).join('')+'</div></div><small class="pfn" data-noi18n>'+SL('名前で探すと、現役・歴代の全選手から探します','Name search covers every player, current and past')+'</small></div>'+
+      (now&&!fvOff()?'<div class="fvhint" id="fvh" data-noi18n>'+fvHint()+'<button type="button" class="fvx" aria-label="'+SL('閉じる','Close')+'">×</button></div>':'')+'<div id="pg"></div>'; };
+  V().innerHTML=top();
   const isStaff=g=>/監督|スタッフ/.test(g);
   const draw=(q)=>{
     q=norm(q||'');
     const RA=prtMap(()=>{ if(location.hash==='#people'&&$('#pf')) draw($('#pf').value); });
-    if(POSF==='academy'){ $('#pg').innerHTML=acadList(q)+dsrc('academy'); return; }
+    if(POSF==='academy'&&!q){ $('#pg').innerHTML=acadList(q)+dsrc('academy'); return; }
+    const F=q?'any':POSF; // 名前で探すときはタブ・区分を問わず全選手から
     let out='';
     GS.forEach(g=>{
       if(/他クラブ|アカデミー/.test(g)) return; // アカデミー選手は「アカデミー」タブ（academy.json）に出す
-      if(GRPF[POSF]&&g!==GRPF[POSF]) return;
-      if(POSF==='staff'&&!isStaff(g)) return;
-      if(POSF!=='all'&&POSF!=='staff'&&isStaff(g)) return;
-      let ids=META.people.map((x,i)=>i).filter(i=>grpOf(META.people[i])===g&&(pc[i]||alum(g))&&(!q||norm(META.people[i].n+' '+META.people[i].e).includes(q))&&(POSF==='all'||POSF==='staff'||GRPF[POSF]||META.people[i].pos===POSF));
+      if(F!=='any'&&(MODE==='past')!==past(g)) return; // 現役タブは在籍中の区分だけ、歴代タブは過去の区分だけ
+      if(GRPF[F]&&g!==GRPF[F]) return;
+      if(F==='any'||F==='pall'){ let ids0=META.people.map((x,i)=>i).filter(i=>grpOf(META.people[i])===g&&(pc[i]||alum(g))&&(!q||norm(META.people[i].n+' '+META.people[i].e).includes(q))); if(!ids0.length) return; }
+      if(F==='staff'&&!isStaff(g)) return;
+      if(!['all','staff','any','pall'].includes(F)&&!GRPF[F]&&isStaff(g)) return;
+      let ids=META.people.map((x,i)=>i).filter(i=>grpOf(META.people[i])===g&&(pc[i]||alum(g))&&(!q||norm(META.people[i].n+' '+META.people[i].e).includes(q))&&(['all','staff','any','pall'].includes(F)||GRPF[F]||META.people[i].pos===F));
       if(!ids.length) return;
-      if((POSF==='all'||GRPF[POSF])&&!isStaff(g)) ids.sort((a,b)=>(PO.indexOf(META.people[a].pos)+9)%9-(PO.indexOf(META.people[b].pos)+9)%9||(pc[b]||0)-(pc[a]||0));
+      if((['all','any','pall'].includes(F)||GRPF[F])&&!isStaff(g)) ids.sort((a,b)=>(PO.indexOf(META.people[a].pos)+9)%9-(PO.indexOf(META.people[b].pos)+9)%9||(pc[b]||0)-(pc[a]||0));
       else ids.sort((a,b)=>(pc[b]||0)-(pc[a]||0));
       const mx=Math.max(...ids.map(i=>pc[i]||0));
-      const lim=(q||POSF!=='all')?ids.length:12;
+      const lim=(q||(F!=='all'&&F!=='pall'))?ids.length:12;
       out+='<h2 class="sec">'+grpLbl(g)+' <small>'+ids.length+'人</small></h2><div class="pgroup" data-g="'+esc(g)+'">'+
         ids.map((i,j)=>{const P=META.people[i], ps=P.pos, pr=prOf(P.e), inj=PROF&&PROF.inj&&PROF.inj[P.e], ag=ageOf(P.e), rl=roleOf(P.e);
           return '<a class="prow pl" href="#person-'+i+'" style="'+(j>=lim?'display:none':'')+'"><span class="pn">'+((pr&&pr.no)||'')+'</span>'+(ps?'<span class="pos pos-'+ps+'">'+PL[ps]+'</span>':'')+'<span class="nm">'+esc(P.n)+(inj?' <span class="inj" title="'+esc(inj)+'">✚</span>':'')+'<small>'+esc(P.e)+(rl?'｜'+esc(rl):'')+(inj?'｜'+esc(inj):'')+(nowShort(P.e)?'｜<span data-noi18n>'+esc(nowShort(P.e))+'</span>':'')+'</small></span><span class="pr-r">'+prtPill(RA,P.e)+(pr&&pr.nat&&FLAG[pr.nat]?'<span class="flag">'+FLAG[pr.nat]+'</span>':'')+(ag!=null?'<b>'+ag+'</b>歳':'')+'</span>'+fvStar(P)+'</a>';}).join('')+
         (ids.length>lim?'<button class="ptoggle" type="button">ほか'+(ids.length-lim)+'人を表示 ↓</button>':'')+'</div>';
     });
-    $('#pg').innerHTML=(out&&RA&&RA.n?prtNote(RA):'')+(out||'<div class="empty">見つかりませんでした</div>')+dsrc(['people','birthdays']);
+    const ac=q?acadList(q):''; // 名前で探すときはアカデミーの選手も
+    $('#pg').innerHTML=(out&&RA&&RA.n&&MODE==='now'&&!q?prtNote(RA):'')+((out||(q&&ac&&!/class="empty"/.test(ac)))?out+(q&&ac&&!/class="empty"/.test(ac)?'<h2 class="sec">'+SL('アカデミー','Academy')+'</h2>'+ac:''):'<div class="empty">見つかりませんでした</div>')+dsrc(['people','birthdays']);
     document.querySelectorAll('.ptoggle').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('.prow').forEach(r=>r.style.display=''); b.remove();});
   };
+  const bind=()=>{
+  document.querySelectorAll('.pmode button').forEach(b=>b.onclick=()=>{ if(b.dataset.m===MODE) return; MODE=b.dataset.m; POSF=MODE==='now'?'all':'pall';
+    try{sessionStorage.setItem('ana-pmode',MODE);sessionStorage.setItem('ana-pos',POSF);}catch(_){} V().innerHTML=top(); bind(); draw(''); });
+  const fx=$('#fvh .fvx'); if(fx) fx.onclick=()=>{ try{localStorage.setItem('ana-fvh-off','1');}catch(_){} $('#fvh').remove(); };
   $('#pp').onkeydown=e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.closest('.chip')){ e.preventDefault(); e.target.click(); } };
   $('#pp').onclick=e=>{const c=e.target.closest('.chip'); if(!c) return; POSF=c.dataset.v; try{sessionStorage.setItem('ana-pos',POSF);}catch(_){} $('#pp').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c)); draw($('#pf').value);};
   let t; $('#pf').oninput=e=>{clearTimeout(t); t=setTimeout(()=>draw(e.target.value),150);};
-  draw('');
+  };
+  bind(); draw('');
   if(!GRPRDY) GRPP.then(()=>{ if($('#pg')&&$('#pf')) draw($('#pf').value); }); // 現在の所属・区分が後から読めたら描き直す
 }
 // 役職（監督・スタッフ／過去のスタッフ）。[日本語, English]。出典で確認できたものだけ。過去の人は当時の役職
@@ -4321,7 +4353,7 @@ function vCount(){ const off=cntOff(), E=SPEN;   // リンクは置かない（�
   '媒体名・記者名で探す（例：アスレティック、Ornstein）':'Search outlet or reporter (e.g. Athletic, Ornstein)','人気ポスト（Xのいいね数順）':'Popular posts (by likes on X)','人物':'People','関連クラブ':'Related clubs','一緒に出てくる人物':'Often mentioned together','年表':'Timeline',
   '媒体':'Outlet','記者':'Reporter','データ':'Data','インサイダー':'Insider','媒体・記者':'Outlets & reporters','X のアカウント':'X account','クラブ公式':'Club official','公式':'Official','代表':'International','種類':'Type',
   // people
-  'アーセナル選手':'Arsenal players','ローン移籍中':'Out on loan','過去の所属選手':'Former players','OB・レジェンド':'Alumni & legends','監督・スタッフ':'Manager & staff','過去のスタッフ':'Former staff','他クラブ選手・移籍候補':'Other clubs’ players & targets','他クラブ監督':'Other managers',
+  'アーセナル選手':'Arsenal players','ローン移籍中':'Out on loan','過去の所属選手':'Former players','OB・レジェンド':'Alumni & legends','監督・スタッフ':'Manager & staff','スタッフ':'Staff','過去のスタッフ':'Former staff','他クラブ選手・移籍候補':'Other clubs’ players & targets','他クラブ監督':'Other managers',
   '元アーセナル':'Ex-Arsenal','現役':'Current','選手':'Players','アカデミー':'Academy','U21・アカデミー ':'U21 & academy ','ヒストリー':'History','Career｜経歴':'Career','Debut｜デビュー':'Debut','First goal｜初ゴール':'First goal','公式プロフィール ↗':'Official profile ↗',
   'ヒストリーは順次追加していきます。':'History will be added over time.','今季の成績（アカデミー）':'This season (academy)','途中':'Sub','合計':'Total','出場した試合':'Matches played','途中から':'Off the bench','先発出場':'Started','今季の試合レポートでは、まだ出場が確認できていません。':'No appearances found in this season’s match reports yet.','プレミアリーグ2':'Premier League 2','EFLトロフィー':'EFL Trophy','UEFAユースリーグ':'UEFA Youth League','U18プレミアリーグ':'U18 Premier League','U18プレミアリーグ杯':'U18 Premier League Cup','出典：アーセナル公式サイトほか':'Source: arsenal.com and others','契約':'Contract','背番号':'Number','国籍':'Nationality','加入':'Joined','誕生日':'Birthday','年齢':'Age','ポジション':'Position',
   'アーセナル公式の2026/27 U21登録リスト（契約選手・スカラー）から。':'From Arsenal’s official 2026/27 U21 registration list (contracted players and scholars).',
