@@ -5694,14 +5694,17 @@ function vSquads(y,tab){
   sqLoad(); if(tab==='res') sqrLoad(); const Y=(SQD&&SQD.seasons)||null;
   const ys=Y?Object.keys(Y).sort():[]; if(!y&&ys.length) y=ys[ys.length-1];
   const lab=k=>String(k).slice(2)+'/'+String(+k+1).slice(2);
-  let h='<div class="dhead"><div class="grp">SEASON SQUADS</div><h1>'+SL('シーズン別スカッド','Squad by season')+'</h1><div class="al">'+SL('2000/01〜 現役・引退・レンタル中の選手を含む','From 2000/01 · includes current players, retired players and loanees')+'</div></div><div class="pv">';
+  let h='<div class="dhead"><div class="grp">SEASON SQUADS</div><h1>'+SL('シーズン別スカッド','Squad by season')+'</h1><div class="al">'+SL('2000/01〜 そのシーズンに公式戦に出場した選手','From 2000/01 · players who appeared in a competitive match that season')+'</div></div><div class="pv">';
   if(!Y){ V().innerHTML='<div data-noi18n>'+h+'<p class="pvn">'+SL('読み込み中…','Loading…')+'</p></div></div>'; return; }
   h+='<div class="sqs" id="sqs">'+ys.slice().reverse().map(k=>'<a href="#squads-'+k+(tab==='res'?'-results':'')+'"'+(k===y?' class="on"':'')+'>'+lab(k)+'</a>').join('')+'</div>';
   h+='<div class="sqtab"><a href="#squads-'+y+'"'+(tab==='res'?'':' class="on"')+'>'+SL('スカッド','Squad')+'</a><a href="#squads-'+y+'-results"'+(tab==='res'?' class="on"':'')+'>'+SL('試合結果','Results')+'</a></div>';
   if(tab==='res'){ V().innerHTML='<div data-noi18n>'+h+sqResHtml(y,y===ys[ys.length-1])+'</div></div>';
     const rc=document.getElementById('sqrc'); if(rc) rc.onclick=e=>{ const c=e.target.closest('.chip'); if(!c) return; SQRC=c.dataset.v; const t=window.scrollY; vSquads(y,'res'); window.scrollTo(0,t); };
     const on=document.querySelector('#sqs a.on'); if(on&&on.scrollIntoView) on.scrollIntoView({inline:'center',block:'nearest'}); return; }
-  const L=Y[y]||[], idx={}; META.people.forEach((p,i)=>{ idx[SQN(p.e)]=i; });
+  /* 載せるのは、そのシーズンに公式戦で1試合以上出た選手だけ（アカデミー・レンタル中で出場なし・出場せずに退団した選手は出さない）。
+     今季だけは、まだ出場のないトップチームの登録選手（profiles.json にいて、退団もレンタルもしていない選手）も出す。squads.json 自体は全員ぶん残してある */
+  const sqAp=r=>Object.values(r.st||{}).reduce((a,v)=>a+v[0]+v[1],0), cur=y===ys[ys.length-1], PP=(PROF&&PROF.players)||{}, ppn={}; Object.keys(PP).forEach(k=>{ ppn[SQN(k)]=1; });
+  const L=(Y[y]||[]).filter(r=>sqAp(r)>0||(cur&&r.s==='f'&&!r.l&&r.lk!=='out'&&ppn[SQN(r.n)])).map(r=>r.s==='f'?r:Object.assign({},r,{s:'f'})), idx={}; META.people.forEach((p,i)=>{ idx[SQN(p.e)]=i; });
   const CN={PL:['プレミアリーグ','Premier League'],FAC:['FAカップ','FA Cup'],LC:['リーグカップ','League Cup'],EU:['欧州の大会','European'],CS:['コミュニティ・シールド','Community Shield']};
   const detail=(r,i)=>{ const o=['PL','FAC','LC','EU','CS'].filter(c=>r.st&&r.st[c]); let a=0,b=0,g=0;
     const tr=o.map(c=>{ const v=r.st[c]; a+=v[0]; b+=v[1]; g+=v[2]; return '<tr><td>'+SL(CN[c][0],CN[c][1])+'</td><td>'+v[0]+(v[1]?'<small>＋'+v[1]+'</small>':'')+'</td><td>'+v[2]+'</td></tr>'; }).join('');
@@ -5722,7 +5725,7 @@ function vSquads(y,tab){
   const sec=(t,sub,g)=>g.length?'<div class="pvc"><p class="pvl">'+t+'<span>'+sub+'</span></p>'+g.map(row).join('')+'</div>':'';
   const F=L.filter(r=>r.s==='f'),Ln=L.filter(r=>r.s==='l'),Yt=L.filter(r=>r.s==='y');
   h+=sec(SL(lab(y)+' トップチーム','First team '+lab(y)),SL(F.length+'人',F.length+' players'),F)+sec(SL('レンタル移籍中','On loan'),SL(Ln.length+'人',String(Ln.length)),Ln)+sec(SL('若手・アカデミー（別枠）','Youth / academy'),SL(Yt.length+'人',String(Yt.length)),Yt);
-  h+='<p class="pvn">'+SL('出典：Wikipediaの各シーズンページと選手個人ページ（'+esc((SQD.asof||'').replace(/-/g,'/'))+'時点）。背番号・ポジションは分かる範囲のみ。2000年代前半はレンタルの記録が少なく、載っていない選手がいる可能性があります。<a href="#contact-squads">間違いを指摘</a>','Source: Wikipedia season and player pages. Numbers/positions only where known; loan records for the early 2000s may be incomplete.')+'</p></div>';
+  h+='<p class="pvn">'+SL('出典：Wikipediaの各シーズンページと選手個人ページ（'+esc((SQD.asof||'').replace(/-/g,'/'))+'時点）。そのシーズンに公式戦で1試合以上出場した選手だけを載せています（アカデミーの選手・出場のないままレンタルや退団となった選手は除く。今季はまだ出場のないトップチームの登録選手も含む）。背番号・ポジションは分かる範囲のみ。2000年代前半はレンタルの記録が少なく、載っていない選手がいる可能性があります。<a href="#contact-squads">間違いを指摘</a>','Source: Wikipedia season and player pages. Numbers/positions only where known; loan records for the early 2000s may be incomplete.')+'</p></div>';
   V().innerHTML='<div data-noi18n>'+h+'</div>';
   document.querySelectorAll('#view .sqb').forEach(b=>b.onclick=()=>{ const d=b.nextElementSibling, o=d.hidden; d.hidden=!o; b.setAttribute('aria-expanded',o); });
   document.querySelectorAll('#view .sqmb').forEach(b=>b.onclick=()=>{ const box=b.nextElementSibling; if(!box.hidden){ box.hidden=true; return; } box.hidden=false; if(box.dataset.on) return; box.innerHTML='<p class="ck">'+SL('読み込み中…','Loading…')+'</p>'; sqmLoad(y).then(D=>{ box.dataset.on=1; box.innerHTML=sqmHtml(D,b.dataset.n)+'<p class="ck">'+SL('リーグ戦のみ。出典：PL History Dashboard（元データはプレミアリーグ公式の選手データ）。分は交代・退場の時刻から算出（アディショナルタイムを含まない）。','League only. Source: PL History Dashboard (from the Premier League\'s player data). Minutes are computed from substitution/sending-off times (no stoppage time).')+'</p>'; }); });
