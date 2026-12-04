@@ -74,8 +74,8 @@
 "srcEn": "arsenal.com, footballtransfers.com (contracts), Capology (wage estimates), latest reports"
 },
 "birthdays": {
-"t": "2026-12-03T14:52+09:00",
-"h": "9ac89f2c7376",
+"t": "2026-12-04T10:57+09:00",
+"h": "22cf5666ab91",
 "f": "index.html",
 "ja": "生年月日（年齢は毎日自動で計算）",
 "en": "Dates of birth (ages are calculated daily)",
@@ -83,8 +83,8 @@
 "srcEn": "arsenal.com, Wikipedia etc."
 },
 "people": {
-"t": "2026-12-03T17:07+09:00",
-"h": "c85171bf5678",
+"t": "2026-12-04T10:57+09:00",
+"h": "aec41fce43fa",
 "f": "meta.json",
 "ja": "人物の区分（選手・スタッフ・過去の所属など）",
 "en": "People categories (squad, staff, former, etc.)",
@@ -146,8 +146,8 @@
 "srcEn": "English Wikipedia player infoboxes (CC BY-SA 4.0)"
 },
 "nowclub": {
-"t": "2026-12-03T14:52+09:00",
-"h": "d3af16220623",
+"t": "2026-12-04T10:57+09:00",
+"h": "063f9e82114d",
 "f": "nowclub.json",
 "ja": "現在の所属（ローン中・過去の所属選手・OB）",
 "en": "Current clubs (loanees, former players, alumni)",
