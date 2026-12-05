@@ -3388,7 +3388,7 @@
   "t": "スローインからのロストが増えている背景には今季の新ルールが関わっている可能性。審判がスローイン時にカウントダウンを行うようになったため、アーセナルが得意とした「時間をかけてテンポを落とし、相手の集中を切る」手法が使えず、素早く投げざるを得なくなり、焦りからボールを失うリスクが高まっている。（@TheAthleticFC）",
   "u": [],
   "img": [],
-  "f": 40,
+  "f": 42,
   "r": 0,
   "k": [
    4,
@@ -3436,7 +3436,7 @@
    "https://www.thesun.co.uk/sport/41254435/arsenal-shake-off-boring-tag-mikel-arteta/"
   ],
   "img": [],
-  "f": 68,
+  "f": 69,
   "r": 3,
   "ogx": 1,
   "k": [
@@ -3527,7 +3527,7 @@
    "https://www.bbc.com/sport/football/articles/ckvg2p71njwyo"
   ],
   "img": [],
-  "f": 31,
+  "f": 33,
   "r": 0,
   "og": {
    "u": "https://www.bbc.com/sport/football/articles/ckvg2p71njwyo",
@@ -3543,7 +3543,7 @@
    "https://www.arsenal.com/news/every-word-from-mikel-artetas-pre-tottenham-presser-agz2r3U6s7Q3"
   ],
   "img": [],
-  "f": 25,
+  "f": 28,
   "r": 0,
   "kx": [
    3
@@ -3553,5 +3553,16 @@
    "img": "https://assets.arsenal.com/prod/images/gm_preview/4d932c9fdc00-london-colney-england-arsenal-manager-mikel-arteta-attends-a-press-conference-at.jpeg",
    "t": "Every word from Mikel Arteta's pre-Tottenham presser"
   }
+ },
+ {
+  "id": "2129066828915970418",
+  "d": "2026-12-05 13:14",
+  "t": "大嫌いです。でも最近はアーセナルのゴールシーンを沢山見せてくれているので、少し好きになっちゃってる😘 https://twitter.com/UNEXT_football/status/2129048137717170410",
+  "u": [
+   "https://twitter.com/UNEXT_football/status/2129048137717170410"
+  ],
+  "img": [],
+  "f": 24,
+  "r": 0
  }
 ]
