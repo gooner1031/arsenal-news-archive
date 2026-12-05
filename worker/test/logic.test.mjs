@@ -150,3 +150,20 @@ test('スタメン取り込みの起動：85分前〜キックオフ20分後で�
   assert.equal(L.lineupDue({ matches: [] }, none, t), false);
   assert.equal(L.lineupDue(null, null, t), false);
 });
+
+test('試合データが入ったら、出場しなかった選手への票は数えない', () => {
+  const B = [{ Saka: 7, Kepa: 5 }, { Saka: 8, Kepa: 5 }, { Saka: 9, Kepa: 5 }];
+  assert.equal(L.aggRatings(B).players.Kepa.avg, 5);                 // 試合データが入る前：ベンチの選手にも付けられる
+  const r = L.aggRatings(B, new Set(['Saka']));
+  assert.equal(r.players.Kepa, undefined);
+  assert.equal(r.players.Saka.avg, 8);
+  assert.equal(r.n, 3);
+  const M = [{ p1: 'Kepa', p2: 'Saka', p3: 'Rice' }, { p1: 'Saka', p2: 'Rice', p3: 'Kepa' }, { p1: 'Saka', p2: 'Kepa', p3: 'Rice' }];
+  assert.deepEqual(L.aggMotm(M, new Set(['Saka', 'Rice'])).rank.map(x => x.p), ['Saka', 'Rice']);
+  assert.equal(L.aggMotm(M).rank.length, 3);
+  const s = L.seasonMatch('2026-12-02', 'ブレントフォード', B, M, L.playedOf({ xi: ['Saka'], subs: [{ on: 'Rice' }] }));
+  assert.deepEqual(Object.keys(s.r), ['Saka']);
+  assert.deepEqual(s.top, ['Saka', 'Rice']);
+  assert.equal(L.playedOf(null), null);
+  assert.equal(L.playedOf({ sc: '1-1' }), null);
+});

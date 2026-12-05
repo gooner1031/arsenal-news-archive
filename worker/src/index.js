@@ -84,13 +84,15 @@ async function getState(env, m, dev) {
 
   // 採点・MOTM：自分が送信するか、受付が終わるまで平均・順位は出さない（人数だけ）
   const showRate = !!r || ph.rate === 'closed', showMotm = !!mo || ph.rate === 'closed';
-  const rateAgg = ph.rate === 'before' || ph.rate === 'none' ? null : await cached('rate-' + m, 30, async () => {
+  // 試合データが入ったら、出場しなかった選手への票（データが入る前にベンチの選手へ付いたもの）は数えない
+  const played = info.players.src === 'stats' ? new Set(info.players.list) : null, pk = played ? '-s' : '';
+  const rateAgg = ph.rate === 'before' || ph.rate === 'none' ? null : await cached('rate-' + m + pk, 30, async () => {
     const rows = (await env.DB.prepare('SELECT v FROM rate WHERE m = ?').bind(m).all()).results.map(x => JSON.parse(x.v));
-    return L.aggRatings(rows);
+    return L.aggRatings(rows, played);
   });
-  const motmAgg = ph.rate === 'before' || ph.rate === 'none' ? null : await cached('motm-' + m, 30, async () => {
+  const motmAgg = ph.rate === 'before' || ph.rate === 'none' ? null : await cached('motm-' + m + pk, 30, async () => {
     const rows = (await env.DB.prepare('SELECT p1, p2, p3 FROM motm WHERE m = ?').bind(m).all()).results;
-    return L.aggMotm(rows);
+    return L.aggMotm(rows, played);
   });
   out.rate = {
     phase: ph.rate, players: info.players.list, src: info.players.src,
@@ -108,7 +110,8 @@ async function getState(env, m, dev) {
 async function getSeason(env, y) {
   const [a, b] = L.seasonRange(y), now = Date.now();
   return cached('season-' + y, 600, async () => {
-    const [ms, rr, mr] = await Promise.all([
+    const [st, ms, rr, mr] = await Promise.all([
+      siteJson(env, 'matchstats.json', 300),
       env.DB.prepare('SELECT m, ko, o FROM matches WHERE m >= ? AND m <= ? ORDER BY m').bind(a, b).all(),
       env.DB.prepare('SELECT m, v FROM rate WHERE m >= ? AND m <= ?').bind(a, b).all(),
       env.DB.prepare('SELECT m, p1, p2, p3 FROM motm WHERE m >= ? AND m <= ?').bind(a, b).all(),
@@ -117,7 +120,7 @@ async function getSeason(env, y) {
     for (const x of rr.results) (R[x.m] = R[x.m] || []).push(JSON.parse(x.v));
     for (const x of mr.results) (M[x.m] = M[x.m] || []).push(x);
     const list = ms.results.filter(x => L.phase(x.ko, now).rate === 'closed' && (R[x.m] || M[x.m]))
-      .map(x => L.seasonMatch(x.m, x.o, R[x.m] || [], M[x.m] || []));
+      .map(x => L.seasonMatch(x.m, x.o, R[x.m] || [], M[x.m] || [], L.playedOf(st && st[x.m])));
     return { y, now, matches: list };
   });
 }
