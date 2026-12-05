@@ -264,6 +264,7 @@ ROWS = [
  ('other','エリオット・アンダーソン','Elliot Anderson',['エリオット・アンダーソン','Elliot Anderson']),
  ('other','エンソ・フェルナンデス','Enzo Fernández',['エンツォ・フェルナンデス','Enzo Fernández','Enzo Fernandez']),
  ('other','ジェレミー・ドク','Jérémy Doku',['ジェレミー・ドク','Jérémy Doku','Jeremy Doku']),
+ ('other','オーウェン・エメカ','Owen Emeka',['オーウェン・エメカ','Owen Emeka']),
  # --- academy（academy.json の U21登録リストのうち、上にいない選手。meta.json の g は 'アカデミー'）
  # 姓だけの別名は、ほかの言葉や別人（サポーター、ハミルトン、父マシュー・アップソン等）に当たらないものだけ
  ('academy','ハキーム・アブバカル','Hakeem Abubakar',['Hakeem Abubakar']),
@@ -335,6 +336,7 @@ ROWS = [
  ('rival_mgr','アンドニ・イラオラ','Andoni Iraola',['イラオラ','Iraola']),
  ('rival_mgr','ニコ・コヴァチ','Niko Kovač',['コヴァチ','コバチ','Kovač','Kovac']),
  ('rival_mgr','キース・アンドリュース','Keith Andrews',['Keith Andrews']),
+ ('rival_mgr','ロベルト・デ・ゼルビ','Roberto De Zerbi',['デ・ゼルビ','De Zerbi']),
 ]
 # A display name that is also another person's alias (e.g. GK 'ネト' vs Pedro Neto's 'ネト')
 # is not used as a match alias, so tagging stays unambiguous.

@@ -3533,7 +3533,22 @@
    "u": "https://www.bbc.com/sport/football/articles/ckvg2p71njwyo",
    "img": "https://ichef.bbci.co.uk/ace/branded_sport/1200/cpsprodpb/9b81/live/4f05dfc0-efff-11f1-8e99-17a57ee02872.jpg",
    "t": "Arsenal transfer news: Gunners interest in Granada's Owen Emeka"
-  }
+  },
+  "k": [
+   0,
+   7
+  ],
+  "p": [
+   400
+  ],
+  "c": [
+   63
+  ],
+  "so": [
+   6,
+   7
+  ],
+  "rv": 1
  },
  {
   "id": "2129031276967694535",
@@ -3552,17 +3567,29 @@
    "u": "https://www.arsenal.com/news/every-word-from-mikel-artetas-pre-tottenham-presser-agz2r3U6s7Q3",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/4d932c9fdc00-london-colney-england-arsenal-manager-mikel-arteta-attends-a-press-conference-at.jpeg",
    "t": "Every word from Mikel Arteta's pre-Tottenham presser"
-  }
- },
- {
-  "id": "2129066828915970418",
-  "d": "2026-12-05 13:14",
-  "t": "大嫌いです。でも最近はアーセナルのゴールシーンを沢山見せてくれているので、少し好きになっちゃってる😘 https://twitter.com/UNEXT_football/status/2129048137717170410",
-  "u": [
-   "https://twitter.com/UNEXT_football/status/2129048137717170410"
+  },
+  "k": [
+   19,
+   3,
+   22,
+   21
   ],
-  "img": [],
-  "f": 44,
-  "r": 0
+  "p": [
+   0,
+   18,
+   2,
+   5,
+   20,
+   64,
+   401
+  ],
+  "c": [
+   3,
+   19
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]
