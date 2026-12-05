@@ -3409,7 +3409,7 @@
    "https://www.dailymail.com/sport/football/article-16342167/Former-Chelsea-Arsenal-star-Jorginho-argue-mistakenly-ingested-wifes-medication-bid-avoid-four-year-ban-positive-drug-test.html"
   ],
   "img": [],
-  "f": 32,
+  "f": 33,
   "r": 2,
   "og": {
    "u": "https://www.dailymail.com/sport/football/article-16342167/Former-Chelsea-Arsenal-star-Jorginho-argue-mistakenly-ingested-wifes-medication-bid-avoid-four-year-ban-positive-drug-test.html",
@@ -3436,7 +3436,7 @@
    "https://www.thesun.co.uk/sport/41254435/arsenal-shake-off-boring-tag-mikel-arteta/"
   ],
   "img": [],
-  "f": 61,
+  "f": 63,
   "r": 3,
   "ogx": 1,
   "k": [
@@ -3497,7 +3497,7 @@
    "https://www.arsenal.com/news/fabregas-inducted-into-the-premier-league-hall-of-fame-aYVZw0d3WF6S"
   ],
   "img": [],
-  "f": 58,
+  "f": 60,
   "r": 3,
   "og": {
    "u": "https://www.arsenal.com/news/fabregas-inducted-into-the-premier-league-hall-of-fame-aYVZw0d3WF6S",
@@ -3527,12 +3527,31 @@
    "https://www.bbc.com/sport/football/articles/ckvg2p71njwyo"
   ],
   "img": [],
-  "f": 18,
+  "f": 23,
   "r": 0,
   "og": {
    "u": "https://www.bbc.com/sport/football/articles/ckvg2p71njwyo",
    "img": "https://ichef.bbci.co.uk/ace/branded_sport/1200/cpsprodpb/9b81/live/4f05dfc0-efff-11f1-8e99-17a57ee02872.jpg",
    "t": "Arsenal transfer news: Gunners interest in Granada's Owen Emeka"
+  }
+ },
+ {
+  "id": "2129031276967694535",
+  "d": "2026-12-05 10:53",
+  "t": "【Arsenal】\n​🔴 「シーズンで最も美しい試合」トッテナム戦前にアルテタが語った負傷者情報、ダウマンの去就、そしてダービーへの覚悟\n\n​🏥 負傷者状況とサリバへの評価\nブレントフォード戦での新たな負傷者はなく、全選手が金曜日朝のトレーニングに参加した。離脱中のマルティン・スビメンディについては「非常に順調。今後数日のステップ次第で来週戻せるか見てみる」と明かし、打撲明けのデクラン・ライスも数日間の練習で先発可否を判断する。また、ブレントフォード戦の失点場面について「私にとってウィロ（ウィリアム・サリバ）は失点に繋がった連鎖の一部ではない」と擁護。45分・60分・75分と状態を確認した上で本人の強い希望もあり90分間起用したと説明した。\n\n​🚫 ダウマンのローン噂とクロエンケ来訪の憶測を否定\n1月のローン移籍が取り沙汰されていたマックス・ダウマンについては「そうする予定はない」ときっぱり否定。ブレントフォード戦でダウマンではなくクリストス・ツォリスを投入したのも試合展開に応じた判断だったと語った。さらに、ジョシュ・クロエンケの現地観戦が1月の補強に影響しているかという問いに対しても「まったく関係ない。ジョシュは毎試合見ているし、ここ数年で我々は多くの試合に勝ってきた」と一蹴している。\n\n​⚔️ ダービーへの思いと、デ・ゼルビへの敬意\n4試合連続ドローについて「このクラブでは1度の引き分けでもフラストレーションが溜まる。毎試合勝つことを期待しているからだ」と基準の高さを示した指揮官。それでも日曜日のトッテナム戦を「シーズンで最も美しい試合」と位置づけ、ロベルト・デ・ゼルビ監督の勇気やアプローチを「リーグに特別なものをもたらした」と称賛した上で、「この対戦における最近の好成績に甘んじることなく、再び自力で勝ち取らなければならない」と決意を語っている。https://www.arsenal.com/news/every-word-from-mikel-artetas-pre-tottenham-presser-agz2r3U6s7Q3",
+  "u": [
+   "https://www.arsenal.com/news/every-word-from-mikel-artetas-pre-tottenham-presser-agz2r3U6s7Q3"
+  ],
+  "img": [],
+  "f": 3,
+  "r": 0,
+  "kx": [
+   3
+  ],
+  "og": {
+   "u": "https://www.arsenal.com/news/every-word-from-mikel-artetas-pre-tottenham-presser-agz2r3U6s7Q3",
+   "img": "https://assets.arsenal.com/prod/images/gm_preview/4d932c9fdc00-london-colney-england-arsenal-manager-mikel-arteta-attends-a-press-conference-at.jpeg",
+   "t": "Every word from Mikel Arteta's pre-Tottenham presser"
   }
  }
 ]
