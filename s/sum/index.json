@@ -2,6 +2,30 @@
  "note": "試合後のまとめ画像（自動生成・自動投稿はしない）。drafts.html で確認。作るのは tools/match_summary.py",
  "list": [
   {
+   "d": "2026-12-06",
+   "o": "トッテナム",
+   "c": "プレミアリーグ",
+   "ha": "A",
+   "sc": "1-1",
+   "sig": "9a9392e5da",
+   "rsig": "",
+   "rated": false,
+   "mom": 0,
+   "xg": true,
+   "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-3-2026-12-06",
+   "text": {
+    "ja": "【試合結果】12/6 トッテナム 1-1 アーセナル（プレミアリーグ）\n⚽ マガリャンイス 74'\nxG 1.84 - 0.97\n#アーセナル\nArsenal News Archive",
+    "en": "Full time (6 Dec): Tottenham 1-1 Arsenal (Premier League)\n⚽ Magalhães 74'\nxG 1.84 - 0.97\n#Arsenal\nArsenal News Archive"
+   },
+   "img": {
+    "ja-light": "2026-12-06-ja-light.png",
+    "ja-dark": "2026-12-06-ja-dark.png",
+    "en-light": "2026-12-06-en-light.png",
+    "en-dark": "2026-12-06-en-dark.png"
+   },
+   "at": "2026-12-07 03:45"
+  },
+  {
    "d": "2026-12-02",
    "o": "ブレントフォード",
    "c": "プレミアリーグ",
