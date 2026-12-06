@@ -2,8 +2,8 @@
 "note": "tools/stamp.py が自動で作るファイル。手で編集しない",
 "sections": {
 "table": {
-"t": "2026-12-06T07:24+09:00",
-"h": "f91174ad61ac",
+"t": "2026-12-07T03:44+09:00",
+"h": "fe897fa9e1f7",
 "f": "season.json",
 "ja": "プレミアリーグ順位表",
 "en": "Premier League table",
@@ -20,8 +20,8 @@
 "srcEn": "NBC Sports, Wikipedia etc. (checked in 2+ sources)"
 },
 "fixtures": {
-"t": "2026-12-04T07:24+09:00",
-"h": "5349013c122b",
+"t": "2026-12-07T03:44+09:00",
+"h": "feb1078899b4",
 "f": "season.json",
 "ja": "日程・結果",
 "en": "Fixtures & results",
@@ -29,8 +29,8 @@
 "srcEn": "Sky Sports, BBC, Wikipedia etc. (checked in 2+ sources)"
 },
 "nextmatch": {
-"t": "2026-12-04T07:24+09:00",
-"h": "82c0fd7d362b",
+"t": "2026-12-07T03:44+09:00",
+"h": "3ea7b740f57a",
 "f": "season.json",
 "ja": "次の試合（会場・相手の直近成績・過去の対戦）",
 "en": "Next match (venue, opponent form, head-to-head)",
@@ -38,8 +38,8 @@
 "srcEn": "BBC, ESPN, 11v11.com etc. (checked in 2+ sources)"
 },
 "referee": {
-"t": "2026-12-03T16:27+09:00",
-"h": "3831cd195dcc",
+"t": "2026-12-07T03:44+09:00",
+"h": "dd6fefe2b3ba",
 "f": "season.json",
 "ja": "主審と直近のアーセナル戦",
 "en": "Referee & recent Arsenal matches",
@@ -47,8 +47,8 @@
 "srcEn": "Premier League (appointments), transfermarkt, worldfootball.net etc."
 },
 "matchstats": {
-"t": "2026-12-03T20:59+09:00",
-"h": "1066c6d0f238",
+"t": "2026-12-07T03:44+09:00",
+"h": "502f5fafd14d",
 "f": "matchstats.json",
 "ja": "試合スタッツ・今季の選手スタッツ",
 "en": "Match stats & season player stats",
@@ -92,8 +92,8 @@
 "srcEn": "arsenal.com, Wikipedia, BBC, Sky Sports etc."
 },
 "milestones": {
-"t": "2026-12-03T07:29+09:00",
-"h": "c50651072e82",
+"t": "2026-12-07T03:44+09:00",
+"h": "6226ebc15d3a",
 "f": "milestones.json",
 "ja": "記念試合（プレミアリーグ出場数）",
 "en": "Milestones (Premier League appearances)",
@@ -721,6 +721,10 @@
 "ms:2026-12-02": {
 "t": "2026-12-03T20:59+09:00",
 "h": "3ed8f697532a"
+},
+"ms:2026-12-06": {
+"t": "2026-12-07T03:44+09:00",
+"h": "523a9909d2fa"
 }
 }
 }
