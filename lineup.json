@@ -1,37 +1,37 @@
 {
- "d": "2026-12-02",
- "o": "ブレントフォード",
- "o_en": "Brentford",
+ "d": "2026-12-06",
+ "o": "トッテナム",
+ "o_en": "Tottenham",
  "c": "プレミアリーグ",
  "ha": "A",
- "ko": "2026-12-03T05:15:00+09:00",
+ "ko": "2026-12-07T01:30:00+09:00",
  "v": 3,
  "fm": "4-2-3-1",
  "xi": [
   "David Raya",
-  "Ben White",
-  "William Saliba",
+  "Jurriën Timber",
+  "Ezri Konsa",
   "Gabriel Magalhães",
-  "Piero Hincapié",
+  "Riccardo Calafiori",
   "Bruno Guimarães",
-  "Mikel Merino",
+  "Declan Rice",
   "Noni Madueke",
   "Martin Ødegaard",
   "Eberechi Eze",
-  "Viktor Gyökeres"
- ],
- "bench": [
-  "Riccardo Calafiori",
-  "Christos Tzolis",
-  "Jurriën Timber",
-  "Max Dowman",
-  "Myles Lewis-Skelly",
-  "Kepa Arrizabalaga",
-  "Ezri Konsa",
-  "Declan Rice",
   "Kai Havertz"
  ],
+ "bench": [
+  "William Saliba",
+  "Max Dowman",
+  "Ben White",
+  "Mikel Merino",
+  "Christos Tzolis",
+  "Myles Lewis-Skelly",
+  "Viktor Gyökeres",
+  "Kepa Arrizabalaga",
+  "Piero Hincapié"
+ ],
  "src": "ESPN",
- "u": "https://www.espn.com/soccer/lineups/_/gameId/401878750",
- "at": "2026-12-03T04:48"
+ "u": "https://www.espn.com/soccer/lineups/_/gameId/401879209",
+ "at": "2026-12-07T00:32"
 }
