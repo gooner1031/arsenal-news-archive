@@ -3558,8 +3558,8 @@
    "https://www.arsenal.com/news/every-word-from-mikel-artetas-pre-tottenham-presser-agz2r3U6s7Q3"
   ],
   "img": [],
-  "f": 78,
-  "r": 0,
+  "f": 79,
+  "r": 1,
   "kx": [
    3
   ],
@@ -3600,8 +3600,8 @@
    "https://www.arsenal.com/news/preview-tottenham-hotspur-v-arsenal-acqRx8o7Zy6O"
   ],
   "img": [],
-  "f": 69,
-  "r": 0,
+  "f": 74,
+  "r": 1,
   "k": [
    19,
    21,
@@ -3637,7 +3637,7 @@
   "img": [
    "https://pbs.twimg.com/media/HY1o2cJawAAg7VQ.jpg"
   ],
-  "f": 224,
+  "f": 240,
   "r": 0
  },
  {
@@ -3648,8 +3648,8 @@
    "https://www.arsenal.com/long-read/martin-odegaard-the-games-that-made-me-antbQ5i78829"
   ],
   "img": [],
-  "f": 91,
-  "r": 1,
+  "f": 95,
+  "r": 4,
   "kx": [
    3
   ],
@@ -3679,7 +3679,7 @@
    "https://twitter.com/gooner1031/status/2129369353581990279"
   ],
   "img": [],
-  "f": 19,
+  "f": 20,
   "r": 0
  },
  {
@@ -3690,7 +3690,7 @@
    "https://www.nytimes.com/athletic/7836748/2026/12/06/tottenham-arsenal-north-london-derby-de-zerbi-arteta/"
   ],
   "img": [],
-  "f": 39,
+  "f": 44,
   "r": 0,
   "ogx": 1
  }
