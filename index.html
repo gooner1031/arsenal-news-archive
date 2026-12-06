@@ -4228,7 +4228,7 @@ function route(){
   if(!CMPE.ob){ CMPE.ob=new MutationObserver(()=>{ const e=document.getElementById('cmpemb'); if(e&&!e.dataset.on) cmpEmbInit(); }); CMPE.ob.observe(V(),{childList:true,subtree:true}); }
   const h=(location.hash||'#home').slice(1);
   const tab=(h.startsWith('contact')||h.startsWith('corrections'))?'contact':(h==='transfers'||h.startsWith('tr-'))?'transfers':((h.startsWith('person')||h==='contracts'||h==='plot'||h.startsWith('squads'))?'people':(h.startsWith('match')||h==='fixtures'||h==='calendar'||h.startsWith('mx-')||h==='table'||h.startsWith('team-')||h.startsWith('past-'))?'matches':h.startsWith('month')?'timeline':h.startsWith('source')?'sources':(h==='saved'||h==='feed')?'ranking':(['home','people','matches','timeline','search','sources','ranking'].includes(h)?h:'home'));
-  const t2=(h==='board'||h.startsWith('board-'))?'board':(h==='fun'||h==='onthisday'||h==='myxi'||h==='wallpaper')?'fun':h==='latest'?'latest':(h==='table'||h==='table-cl'||h.startsWith('team-'))?'table':tab; document.querySelectorAll('#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t2));
+  const t2=(h==='board'||h.startsWith('board-'))?'board':(h==='fun'||h==='onthisday'||h==='myxi'||h.startsWith('myxi-')||h==='wallpaper')?'fun':h==='latest'?'latest':(h==='table'||h==='table-cl'||h.startsWith('team-'))?'table':tab; document.querySelectorAll('#mnav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t2));
   document.body.classList.toggle('nosb',h==='people'); // 選手一覧は検索欄を「名前で探す」1つにする
   LIST=null; CARDNEW=null;
   let m;
@@ -4249,6 +4249,7 @@ function route(){
   else if((m=h.match(/^board-(\d+)$/))) vBoardT(+m[1]);
   else if(h==='fun') vFun();
   else if(h==='myxi') vMyXI();
+  else if((m=h.match(/^myxi-(\d{3,5})-(\d+(?:\.\d+){10})$/))) vMyXIShared(m[1],m[2]);
   else if(h==='wallpaper') vWall();
   else if(h==='people') vPeople();
   else if(h==='stats') vStats();
@@ -5484,7 +5485,7 @@ function pvShOpen(kind,d){ const o=kind==='pred'?pvShPredData(d):kind==='xi'?xiS
     '<div class="pvsha">'+(files?'<button type="button" class="pvgo" onclick="pvShShare()">'+SL('画像つきで共有（Xアプリなど）','Share with image (X app etc.)')+'</button>':'')+
     '<button type="button" class="pvgo'+(files?' gh':'')+'" onclick="pvShX()">'+XSVG+' '+(files?SL('Xの投稿画面を開く（画像は保存して添付）','Open X (attach the saved image)'):SL('画像をコピーしてXで投稿','Copy image & post on X'))+'</button>'+
     '<button type="button" class="pvgo gh" onclick="pvShSave()">'+SL('画像を保存','Save image')+'</button></div>'+
-    '<p class="pvn">'+(files?SL('「共有」でXを選ぶと、画像と文が入った投稿画面が開きます','Choose X in the share menu to post with the image and text'):SL('Xの投稿画面が開いたら、画像を貼り付け（Ctrl+V / ⌘V）てください','When X opens, paste the image (Ctrl+V / ⌘V)'))+'</p></div>';
+    '<p class="pvn">'+(files?SL('「共有」でXを選ぶと、画像と文が入った投稿画面が開きます','Choose X in the share menu to post with the image and text'):SL('Xの投稿画面が開いたら、画像を貼り付け（Ctrl+V / ⌘V）てください','When X opens, paste the image (Ctrl+V / ⌘V)'))+(kind==='xi'?'<br>'+SL('投稿文にも11人の名前が入るので、画像を付けられなくてもスタメンが伝わります','The post text also lists your XI, so it shows even without the image'):'')+'</p></div>';
   m.classList.add('on'); document.documentElement.classList.add('pvsh-on'); pvShMake(); }
 function pvShClose(){ const m=document.getElementById('pvshm'); if(m){ m.classList.remove('on'); m.innerHTML=''; } document.documentElement.classList.remove('pvsh-on'); if(PVSH.url){ URL.revokeObjectURL(PVSH.url); PVSH.url=null; } PVSH.blob=null; }
 function pvShTheme(dk){ PVSH.dark=!!dk; document.querySelectorAll('#pvshm .pvsht button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.t==='d')===PVSH.dark))); pvShMake(); }
@@ -5499,7 +5500,7 @@ function pvShShare(){ if(!PVSH.blob) return; const o=PVSH.o;
   navigator.share({files:[pvShFile()],text:o.text+'\n'+shareLink(o.hash)+(o.kind==='cmp'||o.kind==='plt'||o.kind==='sum'?' @gooner1031':'')}).catch(e=>{ if(e&&e.name!=='AbortError') pvShSave(); }); }
 function pvShX(){ const o=PVSH.o; if(!o) return;
   if(!PVSH.files&&PVSH.blob&&navigator.clipboard&&window.ClipboardItem){ navigator.clipboard.write([new ClipboardItem({'image/png':PVSH.blob})]).then(()=>toastMsg(SL('画像をコピーしました。Xの投稿画面に貼り付けてください','Image copied. Paste it into your post on X')),()=>{ pvShSave(); toastMsg(SL('画像を保存しました。Xの投稿に添付してください','Image saved. Attach it to your post on X')); }); }
-  else if(!PVSH.files){ pvShSave(); }
+  else{ pvShSave(); }
   window.open(xShareUrl(o.text,o.hash),'_blank','noopener'); }
 function pvShSave(){ if(!PVSH.url) return; const a=document.createElement('a'); a.href=PVSH.url; a.download=PVSH.o.file; document.body.appendChild(a); a.click(); a.remove(); }
 
@@ -5524,7 +5525,7 @@ function xiLoad(){ if(XI) return XI; let s=null; try{ s=JSON.parse(localStorage.
   const ok=new Set(xiPool().map(p=>p.e)), seen=new Set(), cl=(a,n)=>Array.from({length:n},(_,i)=>{ const e=a&&a[i]; if(typeof e!=='string'||!ok.has(e)||seen.has(e)) return null; seen.add(e); return e; });
   XI={fm:(s&&XI_FM[s.fm])?s.fm:'4-3-3'}; XI.xi=cl(s&&s.xi,11); XI.bn=cl(s&&s.bn,XI_BN); return XI; }
 function xiSave(){ try{ localStorage.setItem(XI_KEY,JSON.stringify(XI)); }catch(e){} }
-function xiSlots(){ const L=XI_FM[XI.fm], rows=L.length, out=[]; L.forEach((r,ri)=>{ const n=r.length, y0=88-ri*(76/(rows-1)); r.forEach((k,i)=>{ const sp=n>=4?78:n===3?64:40;
+function xiSlots(fm){ const L=XI_FM[fm||XI.fm], rows=L.length, out=[]; L.forEach((r,ri)=>{ const n=r.length, y0=88-ri*(76/(rows-1)); r.forEach((k,i)=>{ const sp=n>=4?78:n===3?64:40;
   out.push({k:k,n:n,x:n===1?50:(50+sp/2-i*sp/(n-1)),y:y0+(n>=5?(i%2?-5:5):0)}); }); }); return out; }
 function xiVs(u){ const o=esc(pvShClub(u.o)), a=SL('アーセナル','Arsenal'); return u.ha==='A'?cIco(u.o)+o+' vs '+a:a+' vs '+cIco(u.o)+o; }
 function xiHtml(){ const S=xiLoad(), u=nextMatch(), sl=xiSlots(), nx=S.xi.filter(Boolean).length, nb=S.bn.filter(Boolean).length;
@@ -5570,9 +5571,32 @@ function xiLast(){ const d=Object.keys(MSTAT||{}).filter(k=>MSTAT[k].xi&&MSTAT[k
   if(XI_FM[M.fm]) XI.fm=M.fm; XI.xi=M.xi.map(ok); const bn=(M.bench||[]).map(ok).filter(Boolean).slice(0,XI_BN); XI.bn=Array.from({length:XI_BN},(_,i)=>bn[i]||null); xiSave(); xiDraw(); }
 function xiShare(){ const n=XI.xi.filter(Boolean).length; if(n<11){ toastMsg(SL('スタメンをあと'+(11-n)+'人選んでください','Pick '+(11-n)+' more starters')); return; } pvShOpen('xi'); }
 function xiShData(){ const S=xiLoad(); if(S.xi.filter(Boolean).length<11) return null; const u=nextMatch(), pl=e=>{ const p=xiP(e); return {no:p.no||'–',s:xiShort(p)}; };
-  const o={kind:'xi',fm:S.fm,m:u||null,sl:xiSlots(),xi:S.xi.map(pl),bn:S.bn.filter(Boolean).map(pl),hash:'#myxi',file:'arsenal-my-xi'+(u?'-'+u.d:'')+'.png'};
+  const o={kind:'xi',fm:S.fm,m:u||null,sl:xiSlots(),xi:S.xi.map(pl),bn:S.bn.filter(Boolean).map(pl),hash:xiHash(S),file:'arsenal-my-xi'+(u?'-'+u.d:'')+'.png'};
   const opp=u?pvShClub(u.o):''; o.vs=u?(u.ha==='A'?opp+' vs '+SL('アーセナル','Arsenal'):SL('アーセナル','Arsenal')+' vs '+opp):SL('アーセナル','Arsenal');
-  o.text=SL('【わたしのスタメン】'+(u?o.vs+'\n':'')+S.fm+'\n#アーセナル','My Arsenal XI'+(u?' for '+o.vs:'')+' ('+S.fm+')\n#Arsenal'); return o; }
+  o.text=xiShText(S,u?o.vs:''); return o; }
+// 共有リンク：#myxi-<フォーメーションの数字>-<11人の人物番号（META.people の順番）を . でつなぐ>。開くと、そのスタメンがそのまま見られる（vMyXIShared）
+function xiHash(S){ const ix=S.xi.map(e=>META.people.findIndex(p=>p.e===e)); return ix.length===11&&ix.every(i=>i>=0)?'#myxi-'+S.fm.replace(/-/g,'')+'-'+ix.join('.'):'#myxi'; }
+// Xの文字数（英数字は1、日本語は2と数える。URLは23、「@gooner1031より」が後ろに付く）
+function xiXLen(t){ let n=0; for(const ch of t){ const c=ch.codePointAt(0); n+=(c<=0x10FF||(c>=0x2000&&c<=0x200D)||(c>=0x2010&&c<=0x201F)||(c>=0x2032&&c<=0x2037))?1:2; } return n; }
+// 投稿文：画像が付かなくてもスタメンが読めるよう、11人の名前をピッチと同じ並び（上がFW・下がGK、左から右）で入れる。Xの上限に収まらないときは、ハッシュタグ→対戦カードの順に削る
+function xiShText(S,vs){ const L=XI_FM[S.fm]; let k=0; const rows=L.map(r=>r.map(()=>xiShort(xiP(S.xi[k++]))).reverse().join(' ')).reverse().join('\n');
+  const hd=SL('【わたしのスタメン】','My Arsenal XI'), tag=SL('#アーセナル','#Arsenal'), v=vs?SL(vs+'\n',' for '+vs+' '):SL('',' ');
+  const c=[hd+v+SL(S.fm,'('+S.fm+')')+'\n'+rows+'\n'+tag, hd+v+SL(S.fm,'('+S.fm+')')+'\n'+rows, hd+SL('',' ')+SL(S.fm,'('+S.fm+')')+'\n'+rows];
+  return c.find(t=>xiXLen(t)<=236)||c[2]; }
+// シェアされたスタメンを見る画面（#myxi-…）。見るだけで、自分のスタメンは「もとにして作る」を押すまで変わらない
+function vMyXIShared(fd,ids){ const fm=Object.keys(XI_FM).find(f=>f.replace(/-/g,'')===fd), ix=ids.split('.').map(Number), PP=(PROF&&PROF.players)||{};
+  if(!fm||new Set(ix).size!==11||ix.some(i=>!META.people[i])){ vMyXI(); return; }
+  const sl=xiSlots(fm), ps=ix.map(i=>META.people[i]);
+  const pitch='<div class="pitch"><i class="pl1"></i><i class="pl2"></i><i class="pl3"></i><i class="pl4"></i>'+sl.map((s,i)=>{ const p=ps[i];
+    return '<a class="lp'+(s.n>=5?' w5':'')+'" style="left:'+s.x+'%;top:'+s.y+'%" href="#person-'+ix[i]+'" aria-label="'+esc(SL(XI_POS[s.k][0],XI_POS[s.k][1])+'：'+xiFull(p))+'"><span class="lc">'+((PP[p.e]&&PP[p.e].no)||'–')+'</span><span class="ln">'+esc(xiShort(p))+'</span></a>'; }).join('')+'</div>';
+  V().innerHTML='<div id="xi" class="xi" data-noi18n data-noswipe><button class="back" type="button" onclick="history.back()">← '+SL('戻る','Back')+'</button><h2 class="sec">MY XI <small>'+SL('シェアされたスタメン','A shared line-up')+'</small></h2><div class="mi-box lu">'+
+    '<div class="lu-h"><div><b>'+SL('みんなが考えたスタメン','A fan’s Arsenal XI')+'</b></div><small>'+fm+'</small></div>'+pitch+
+    '<div class="xi-act"><button type="button" class="p" onclick="xiUse(\''+fd+'\',\''+ids+'\')">'+SL('このスタメンをもとに自分のスタメンを作る','Start from this line-up')+'</button><button type="button" style="grid-column:1/-1" onclick="location.hash=\'#myxi\'">'+SL('自分のスタメンをいちから作る','Build my own from scratch')+'</button></div>'+
+    '<div class="lu-f">'+SL('Xなどでシェアされたスタメンです。選手をタップすると選手ページが開きます。','This line-up was shared on X or elsewhere. Tap a player to open their page.')+'</div></div></div>'; }
+function xiUse(fd,ids){ const fm=Object.keys(XI_FM).find(f=>f.replace(/-/g,'')===fd), S=xiLoad(); if(!fm) return;
+  if(xiAny()&&!confirm(SL('いま作ってあるスタメンを、このスタメンに置き換えますか？','Replace your current line-up with this one?'))) return;
+  const ok=new Set(xiPool().map(p=>p.e)), xi=ids.split('.').map(i=>{ const p=META.people[+i]; return p&&ok.has(p.e)?p.e:null; });
+  S.fm=fm; S.xi=xi; S.bn=S.bn.map(e=>e&&xi.indexOf(e)<0?e:null); xiSave(); location.hash='#myxi'; }
 function xiShDraw(o,P,ico){ const W=1080,H=1350, cv=document.createElement('canvas'); cv.width=W; cv.height=H; const c=cv.getContext('2d');
   pvShHead(c,P,W,'MY XI',o.m?pvShWhen(o.m):'ARSENAL');
   pvTx(c,SL('わたしのスタメン','MY LINE-UP'),(SPEN?'800 34px '+PVF.b:'900 30px '+PVF.j),P.redt,72,160,{bl:'middle'});
