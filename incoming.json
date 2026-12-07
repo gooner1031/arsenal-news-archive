@@ -3716,7 +3716,7 @@
    "https://www.cbssports.com/soccer/news/arsenal-are-losing-themselves-in-the-search-for-marginal-gains/"
   ],
   "img": [],
-  "f": 232,
+  "f": 234,
   "r": 17,
   "og": {
    "u": "https://www.cbssports.com/soccer/news/arsenal-are-losing-themselves-in-the-search-for-marginal-gains/",
@@ -3732,7 +3732,7 @@
    "https://twitter.com/gooner1031/status/2129698347032490491"
   ],
   "img": [],
-  "f": 150,
+  "f": 151,
   "r": 7
  },
  {
@@ -3743,7 +3743,7 @@
    "https://www.arsenal.com/news/every-word-from-artetas-post-tottenham-press-conference-ayUxH6K0G0KQ"
   ],
   "img": [],
-  "f": 35,
+  "f": 37,
   "r": 3,
   "kx": [
    3
@@ -3762,7 +3762,7 @@
    "https://www.independent.co.uk/sport/football/tottenham-arsenal-result-score-premier-league-north-london-derby-b3097628.html"
   ],
   "img": [],
-  "f": 71,
+  "f": 72,
   "r": 0,
   "ogx": 1
  },
@@ -3784,7 +3784,7 @@
   "t": "クドゥスの先制点直後、ミケル・アルテタの前で喜びを爆発させたことを謝罪したロベルト・デ・ゼルビは、その理由をこう明かした。\n「謝りたい。ミケルは私の友人であり、ナイスガイだ。マルセイユにいた時は私を助けてくれ、（イーサン・）ヌワネリを貸してくれた。私はミスを犯した。情熱的だから彼らの前で祝ってしまったんだ」\n（@ArtdeRoche）",
   "u": [],
   "img": [],
-  "f": 92,
+  "f": 94,
   "r": 2,
   "kx": [
    3
@@ -3817,12 +3817,28 @@
    "https://www.teamtalk.com/arsenal/adam-wharton-75m-crystal-palace-arsenal-transfer-latest"
   ],
   "img": [],
-  "f": 96,
+  "f": 97,
   "r": 4,
   "og": {
    "u": "https://www.teamtalk.com/arsenal/adam-wharton-75m-crystal-palace-arsenal-transfer-latest",
    "img": "https://images.teamtalk.com/content/uploads/2026/09/10082357/Mikel-Arteta-is-closing-in-on-a-new-Arsenal-contract.jpg",
    "t": "Arsenal ramp up £75m signing from beleaguered Premier League rival"
+  }
+ },
+ {
+  "id": "2130074082779800004",
+  "d": "2026-12-08 07:56",
+  "t": "【Arsenal】\n​🚨 アーセナル、FAカップ3回戦は敵地でブラッドフォード・シティと対戦へ\n​2026/27シーズンのFAカップ3回戦の抽選が行われ、アーセナルはアウェイ（ヴァレー・パレード）でブラッドフォード・シティと対戦することが決定した。開催日は1月9日（土）の週末（日時は後日発表）。なお再試合は廃止されており、引き分けの場合は延長戦およびPK戦で決着がつく。他カードではチェルシー対マンチェスター・ユナイテッドなどの好カードも実現している。https://www.arsenal.com/news/arsenal-to-play-bradford-city-in-fa-cup-third-round-anL624x6gJcm",
+  "u": [
+   "https://www.arsenal.com/news/arsenal-to-play-bradford-city-in-fa-cup-third-round-anL624x6gJcm"
+  ],
+  "img": [],
+  "f": 0,
+  "r": 0,
+  "og": {
+   "u": "https://www.arsenal.com/news/arsenal-to-play-bradford-city-in-fa-cup-third-round-anL624x6gJcm",
+   "img": "https://assets.arsenal.com/prod/images/gm_preview/e64e486fd9be-fa-cup-draw-169.png",
+   "t": "Arsenal to play Bradford City in FA Cup third round"
   }
  }
 ]
