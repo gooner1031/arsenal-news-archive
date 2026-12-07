@@ -43,6 +43,8 @@ jobs:
       - name: 相手のスタメン（ESPN）
         if: steps.get.outputs.updated == '1'
         run: python3 tools/opp_lineup.py
+      - name: 次の相手との過去の対戦をためる（試合後ページの HEAD TO HEAD 用）
+        run: python3 tools/h2h_archive.py
       - name: Table（順位表・節ごとの順位の推移）
         if: steps.get.outputs.updated == '1'
         run: |
@@ -62,7 +64,7 @@ jobs:
         run: |
           git config user.name "arsenal-archive-bot"
           git config user.email "gooner1031@users.noreply.github.com"
-          git add highlights.json matchstats.json season.json postmatch.json league.json tools/pl_days.json tools/pl_roles.json updated.json next.json fixtures.ics fixtures-en.ics
+          git add h2h.json highlights.json matchstats.json season.json postmatch.json league.json tools/pl_days.json tools/pl_roles.json updated.json next.json fixtures.ics fixtures-en.ics
           git diff --cached --quiet && exit 0
           git commit -m "試合後の更新（${STAGE:-ハイライト確認}${STAGE:+回目}）${SCORE:+：}${SCORE}"
           for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*5)); done

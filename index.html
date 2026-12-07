@@ -300,6 +300,7 @@ body.menu-open .drawer{transform:none}body.menu-open .drawer-bg{opacity:1;pointe
 .mi-sum b{display:block;font-family:"Barlow Condensed";font-size:calc(30px*var(--fz,1));line-height:1}.mi-sum span{font-size:calc(12px*var(--fz,1));color:var(--fg-8a8070);font-weight:700}
 .mi-h2h{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--hair-06);font-size:calc(12.5px*var(--fz,1));flex-wrap:wrap}.mi-h2h:last-child{border:0}
 .mi-h2h .s{font-family:"Barlow Condensed";color:var(--fg-8a8070);font-weight:700}.mi-h2h .t{flex:1;font-weight:700}.mi-h2h .t b{font-family:"Barlow Condensed";font-size:calc(16px*var(--fz,1));margin:0 3px}.mi-h2h small{width:100%;padding-left:28px;color:var(--fg-8a8070);font-size:calc(11.5px*var(--fz,1))}
+.mi-h2h.cur{background:rgba(219,0,7,.08);margin:0 -8px;padding-left:8px;padding-right:8px;border-radius:8px}
 .mi-f.lk,.mi-h2h.lk,.mi-cl{text-decoration:none;color:inherit}.mi-tb a.mi-cl{display:block;margin:-7px -4px;padding:7px 4px}.mi-f em,.mi-h2h em{font-style:normal;color:var(--fg-b0a694);font-weight:900;margin-left:2px}
 .mi-f.com{background:var(--bg-fff1c9);margin:0 -6px;padding:4px 6px;border-radius:6px}
 .mi-note{font-size:calc(12px*var(--fz,1));color:var(--fg-8a8070);margin:-4px 0 6px;display:flex;align-items:center;gap:5px}.mi-note i{width:12px;height:12px;border-radius:3px;background:var(--bg-fff1c9);border:1px solid #E8D59A}
@@ -3176,10 +3177,26 @@ function mtShow(el){ const p=el.closest('.mt-p'); if(p&&p.hidden){ mtSync(); mtP
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('.mt-bar>button'); if(b) mtPick(b.closest('.mt'),b.dataset.t,1); });
 function seasonOf(d){const y=+d.slice(0,4), m=+d.slice(5,7); const s=m>=7?y:y-1; return String(s%100).padStart(2,'0')+'/'+String((s+1)%100).padStart(2,'0');}
 /* 試合ページ（終了した試合）の並び：ハイライト → 試合（得点・MOM・スタッツ・スタメン）／採点／比較／ポスト */
+/* 試合後ページの HEAD TO HEAD：その相手との過去の公式戦（この試合を先頭に）。
+   2022年8月以降は meta.json の試合・matchstats.json から、それ以前の古い対戦は h2h.json（tools/h2h_archive.py が試合前ページ用の next.h2h をためたもの）から。同じ日の試合は1件にまとめる */
+let H2HA={};
+function h2hRows(club,upTo){ const rows=[], seen=(d)=>rows.some(x=>Math.abs(new Date(x.d)-new Date(d))<=1.5*864e5);
+  const sea=d=>{ const y=+d.slice(0,4), m=+d.slice(5,7), a=m>=7?y:y-1; return String(a%100).padStart(2,'0')+'/'+String((a+1)%100).padStart(2,'0'); };
+  const add=(d,c,ha,sc)=>{ if(!sc||!d||d>upTo||seen(d)) return; const [a,b]=sc.split('-').map(Number); if(isNaN(a)||isNaN(b)) return;
+    rows.push({d,s:sea(d),c,h:ha==='A'?club:'アーセナル',sc:ha==='A'?b+'-'+a:sc,r:a>b?'W':a<b?'L':'D'}); };
+  (H2HA[club]||[]).forEach(x=>{ if(x.d<=upTo&&!seen(x.d)) rows.push(x); });
+  Object.keys(MSTAT||{}).forEach(d=>{ const S=MSTAT[d]; if(S&&S.o===club) add(d,S.c,S.ha,S.sc); });
+  (META.matches||[]).forEach(m=>{ if(m.club===club&&m.sc) add(m.d,m.comp,m.ha,m.sc); });
+  return rows.sort((a,b)=>a.d<b.d?1:-1).slice(0,8); }
+function h2hBox(club,d){ const R=h2hRows(club,d); if(R.length<2) return '';
+  const w=R.filter(m=>m.r==='W').length, dr=R.filter(m=>m.r==='D').length, l=R.length-w-dr;
+  return '<h2 class="sec">HEAD TO HEAD <small>公式戦・直近'+R.length+'試合（この試合を含む）</small></h2><div class="mi-box">'+(R.some(m=>spHide(m.d))?'':'<div class="mi-sum"><div><b>'+w+'</b><span>アーセナル勝</span></div><div><b>'+dr+'</b><span>分</span></div><div><b>'+l+'</b><span>'+esc(club)+'勝</span></div></div>')+
+    R.map(m=>{ const [a,b]=m.sc.split('-'), ah=m.h==='アーセナル', cur=m.d===d||Math.abs(new Date(m.d)-new Date(d))<=1.5*864e5&&m.d>=d.slice(0,10), href=cur?'':mLink(club,m.d), tg=href?'a':'div';
+      return '<'+tg+' class="mi-h2h'+(href?' lk':'')+(cur?' cur':'')+'"'+(href?' href="'+href+'"':'')+'>'+(spHide(m.d)?'<i class="rb D">?</i>':rb(m.r))+'<span class="s">'+esc(m.s)+'</span><span class="t">'+esc(ah?'アーセナル':club)+' '+spV(m.d,'<b>'+a+'-'+b+'</b>')+' '+esc(ah?club:'アーセナル')+'</span>'+(href?'<em>›</em>':'')+'<small>'+m.d.replace(/-/g,'/')+'・'+esc(m.c)+(cur?'・この試合':'')+'</small></'+tg+'>'; }).join('')+'</div>'; }
 function mtPost(o){ const hl=hlBtn(o.club,o.d,o.ha,o.comp), st=statsBox(o.d,{club:o.club,d:o.d},1), pv=typeof pvPost==='function'?pvPost(o.d):'', cmp=o.cmp||'';
   const top=hl?'<div class="hlg">'+hl+'</div>':'';
   return list=>{ const n=o.n;
-    return top+mtWrap(o.k,[{id:'st',j:'試合',e:'Match',h:(st[0]&&typeof sumBtn==='function'?sumBtn(o.d):'')+st[0]+st[1]+st[2]},{id:'pv',j:'採点',e:'Ratings',h:pv},{id:'cmp',j:'比較',e:'Compare',h:cmp},{id:'posts',j:'ポスト',e:'Posts',n,h:list}],st[0]?'st':'posts'); }; }
+    return top+mtWrap(o.k,[{id:'st',j:'試合',e:'Match',h:(st[0]&&typeof sumBtn==='function'?sumBtn(o.d):'')+st[0]+st[1]+h2hBox(o.club,o.d)+st[2]},{id:'pv',j:'採点',e:'Ratings',h:pv},{id:'cmp',j:'比較',e:'Compare',h:cmp},{id:'posts',j:'ポスト',e:'Posts',n,h:list}],st[0]?'st':'posts'); }; }
 /* 試合ページのタイトル：クラブ名を押すとそのクラブのページへ（相手は大会に合わせた #team-…、アーセナルは #people）。
    リンクにできない相手（順位表にないクラブなど）は文字のまま */
 function mtTitle(club,ha,comp){
@@ -4806,7 +4823,7 @@ const FULLT=RESTP.then(()=>fetch('posts.json')).then(r=>r.text()), FULLP=FULLT.t
 // posts-old.json は posts.json の受信が終わったらすぐ（解析を待たずに）取りに行く
 const OLDP=(NEEDOLD?Promise.resolve():FULLT.catch(()=>null)).then(()=>fetch('posts-old.json')).then(r=>r.json()).catch(()=>[]);
 const FIRSTP=NEEDOLD?FULLP:fetch('posts-new.json').then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(j=>{ if(!Array.isArray(j)||!j.length) throw 0; PART=true; return j; }).catch(()=>{ RESTGO(); return FULLP; });
-Promise.all([FIRSTP,fetch('meta.json').then(r=>r.json()),fetch('season.json').then(r=>r.json()),fetch('milestones.json').then(r=>r.json()).catch(()=>null),fetch('profiles.json').then(r=>r.json()).catch(()=>null),fetch('matchstats.json').then(r=>r.json()).catch(()=>null),fetch('transfers.json').then(r=>r.json()).catch(()=>null),fetch('incoming.json?'+Date.now()).then(r=>r.json()).catch(()=>[]),fetch('highlights.json?'+Date.now()).then(r=>r.json()).catch(()=>[]),(NEEDOLD?OLDP:Promise.resolve(null)),fetch('academy.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('updated.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),fetch('academystats.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('lineup.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([p,m,s,ms,pf,mst,tri,inc,hl,old0,acad,upd,astat,lu])=>{
+Promise.all([FIRSTP,fetch('meta.json').then(r=>r.json()),fetch('season.json').then(r=>r.json()),fetch('milestones.json').then(r=>r.json()).catch(()=>null),fetch('profiles.json').then(r=>r.json()).catch(()=>null),fetch('matchstats.json').then(r=>r.json()).catch(()=>null),fetch('transfers.json').then(r=>r.json()).catch(()=>null),fetch('incoming.json?'+Date.now()).then(r=>r.json()).catch(()=>[]),fetch('highlights.json?'+Date.now()).then(r=>r.json()).catch(()=>[]),(NEEDOLD?OLDP:Promise.resolve(null)),fetch('academy.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('updated.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),fetch('academystats.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('lineup.json?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null),fetch('h2h.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([p,m,s,ms,pf,mst,tri,inc,hl,old0,acad,upd,astat,lu,h2a])=>{ if(h2a) H2HA=h2a;
   ACAD=acad; UPD=upd; ASTAT=astat; LU=lu;
   HL=hl||[];
   p=mergeIncoming(p,m,inc||[]);
