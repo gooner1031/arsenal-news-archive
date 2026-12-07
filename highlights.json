@@ -36,6 +36,18 @@
   "r": 14
  },
  {
+  "id": "eOsAO5aPCJ4",
+  "t": "【⚪️ノースロンドン・ダービー🔴｜トッテナム・ホットスパー v アーセナル｜ショートハイライト】プレミアリーグ2026/27 第14節",
+  "p": "2026-12-06",
+  "u": "https://www.youtube.com/watch?v=eOsAO5aPCJ4",
+  "src": "unext",
+  "h": "⚪️ノースロンドン・ダービー🔴｜トッテナム・ホットスパー",
+  "a": "アーセナル",
+  "c": "プレミアリーグ",
+  "s": 2026,
+  "r": 14
+ },
+ {
   "id": "ke7VfSchYDw",
   "t": "【チェルシー v リヴァプール｜ショートハイライト】プレミアリーグ2026/27 第14節",
   "p": "2026-12-05",
@@ -981,6 +993,30 @@
   "a": "Brighton",
   "sc": "3-0",
   "ext": false,
+  "s": 2026
+ },
+ {
+  "id": "GS6lpBFoaK0",
+  "t": "GABRIEL SCORES EQUALISER IN NORTH LONDON DERBY | HIGHLIGHTS | Tottenham vs Arsenal (1-1) | PL",
+  "p": "",
+  "u": "https://www.youtube.com/watch?v=GS6lpBFoaK0",
+  "src": "arsenal",
+  "h": "Tottenham",
+  "a": "Arsenal",
+  "sc": "1-1",
+  "ext": false,
+  "s": 2026
+ },
+ {
+  "id": "8B_ivV8GEVU",
+  "t": "EXTENDED HIGHLIGHTS | Unbeaten at Spurs in five seasons | Tottenham Hotspur vs Arsenal (1-1) | PL",
+  "p": "",
+  "u": "https://www.youtube.com/watch?v=8B_ivV8GEVU",
+  "src": "arsenal",
+  "h": "Tottenham Hotspur",
+  "a": "Arsenal",
+  "sc": "1-1",
+  "ext": true,
   "s": 2026
  },
  {
