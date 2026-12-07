@@ -2357,12 +2357,12 @@ function trGrid(w,rs){ const D=(TRI&&TRI.w&&TRI.w[w])||{}, done=TR_DONE[w]||{}; 
   const LV={rumor:20,talks:45,agreed:70,medical:85};
   const item=x=>{ const nm=x.i>=0?short(META.people[x.i].n):x.e; let cls='tg', sty='';
     if(x.done){ cls+=' dn'+(x.loan?' ln':''); } else if(x.dead){ cls+=' dd'; } else { const p=LV[x.st]||20; sty=' style="background:linear-gradient(90deg,rgba(219,0,7,.18) 0%,rgba(219,0,7,.18) '+p+'%,var(--bg-fffdf8) '+p+'%)"'; }
-    const sub=x.done?((x.club?cIco(x.club)+esc(x.club):'')+(x.loan?'<i class="lnb">ローン</i>':'')+(x.fee!=null&&!x.loan?'<i class="fee">'+trFee(x.fee,TRCUR)+'</i>':'')):(x.dead?'実現せず':(TR_ST.find(s=>s[0]===x.st)||[,'噂'])[1]);
+    const sub=x.done?((x.club?cIco(x.club)+esc(x.club):'')+(x.loan?'<i class="lnb">ローン</i>':'')+(x.fee!=null&&!x.loan?'<i class="fee">'+trFee(x.fee,TRCUR)+'</i>':'')):(x.dead?(trTalked(x.st)?'交渉後に実現せず':'噂のみ'):(TR_ST.find(s=>s[0]===x.st)||[,'噂'])[1]);
     return '<'+(x.href?'a href="'+x.href+'"':'div')+' class="'+cls+(x.nw?' nwdot':'')+'"'+sty+'><b>'+esc(nm)+'</b><small>'+sub+'</small></'+(x.href?'a':'div')+'>'; };
   const PL={GK:'GK',DF:'DF',MF:'MF',FW:'FW',OT:'その他'};
   let h='<div class="tgrid"><div class="tgh"><span></span><span class="o">OUT 退団</span><span class="i">IN 獲得</span></div>';
   Object.keys(rows).forEach(k=>{ const R=rows[k]; if(k==='OT'&&!R.IN.length&&!R.OUT.length) return; h+='<div class="tgr"><span class="tp">'+PL[k]+'</span><div>'+R.OUT.map(item).join('')+'</div><div>'+R.IN.map(item).join('')+'</div></div>'; });
-  return h+'</div><div class="tgkey"><span><i class="k dn"></i>完了</span><span><i class="k ln"></i>ローン</span><span><i class="k pr"></i>進行中（赤の割合＝進捗）</span><span><i class="k dd"></i>実現せず</span></div>'; }
+  return h+'</div><div class="tgkey"><span><i class="k dn"></i>完了</span><span><i class="k ln"></i>ローン</span><span><i class="k pr"></i>進行中（赤の割合＝進捗）</span><span><i class="k dd"></i>実現せず（噂のみ／交渉後）</span></div>'; }
 function trChart(sel){ if(!TRI||!TRI.w) return ''; const ws=Object.keys(TRI.w).sort((a,b)=>trWinKey(a)-trWinKey(b)); const r=TRCUR==='eur'?(TRI.eurRate||1.17):1, sym=TRCUR==='eur'?'€':'£';
   const sum=(w,d)=>Object.values((TRI.w[w]||{})[d]||{}).reduce((s,x)=>s+(x.loan?0:(x.gbp||0)),0)*r;
   const data=ws.map(w=>({w,sp:sum(w,'IN'),in:sum(w,'OUT')})); const mx=Math.max(1,...data.map(d=>Math.max(d.sp,d.in)));
@@ -2607,7 +2607,9 @@ function trBuild(){
     return r; }).filter(r=>r&&(r.n>=2||r.st==='done'||r.w===trCurWin()));
   return TRC;
 }
-function stBadge(st,dead,past){ if(dead) return '<span class="trst" style="background:#555">'+(past?'実現せず':'破談・停滞')+'</span>'; const s=TR_ST.find(x=>x[0]===st); return '<span class="trst" style="background:'+s[2]+'">'+s[1]+'</span>'; }
+// 実現せず／破談の中身：交渉・合意まで進んでいたか、噂のままだったか
+const trTalked=st=>st==='talks'||st==='agreed'||st==='medical';
+function stBadge(st,dead,past){ if(dead) return '<span class="trst" style="background:#555">'+(trTalked(st)?(past?'交渉したが実現せず':'交渉後に破談・停滞'):(past?'噂のみで実現せず':'噂のみで停滞'))+'</span>'; const s=TR_ST.find(x=>x[0]===st); return '<span class="trst" style="background:'+s[2]+'">'+s[1]+'</span>'; }
 function trProg(st,dead){ const k=TR_ST.findIndex(x=>x[0]===st); return '<div class="trprog'+(dead?' dead':'')+'">'+TR_ST.map((x,j)=>'<i class="'+(j<=k?'on':'')+'"><b>'+x[1]+'</b></i>').join('')+'</div>'; }
 let TRW=null, TRF='all';
 function vTransfers(){
@@ -2651,8 +2653,8 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done,()=>prompt('URL',u)); else prompt('URL',u); });
 const TR_EN={rumor:'Rumour',talks:'Talks',agreed:'Agreed',medical:'Medical',done:'Done'};
 const COMP_EN={'プレミアリーグ':'Premier League','チャンピオンズリーグ':'Champions League','カラバオ杯':'Carabao Cup','FA杯':'FA Cup','コミュニティ・シールド':'Community Shield'};
-function trShareText(r,pp){ const s=TR_ST.find(x=>x[0]===r.st), st=r.dead?(r.past?'実現せず':'破談・停滞'):(s?s[1]:'');
-  if(SPEN) return '[Transfer tracker] '+pp.e+(r.dir==='IN'?' to Arsenal':r.dir==='OUT'?' leaving Arsenal':'')+': '+(r.dead?(r.past?'Didn’t happen':'Off / stalled'):TR_EN[r.st]||'')+'\n'+r.posts.length+' reports in one timeline #Arsenal';
+function trShareText(r,pp){ const s=TR_ST.find(x=>x[0]===r.st), st=r.dead?(trTalked(r.st)?(r.past?'交渉したが実現せず':'交渉後に破談・停滞'):(r.past?'噂のみで実現せず':'噂のみで停滞')):(s?s[1]:'');
+  if(SPEN) return '[Transfer tracker] '+pp.e+(r.dir==='IN'?' to Arsenal':r.dir==='OUT'?' leaving Arsenal':'')+': '+(r.dead?(trTalked(r.st)?(r.past?'Talks held, didn’t happen':'Talks, then off / stalled'):(r.past?'Rumour only, didn’t happen':'Rumour only, stalled')):TR_EN[r.st]||'')+'\n'+r.posts.length+' reports in one timeline #Arsenal';
   return '【移籍トラッカー】'+pp.n+(r.dir==='IN'?'の加入':r.dir==='OUT'?'の退団':'')+'：'+st+'\n報道'+r.posts.length+'件を時系列でまとめました #アーセナル'; }
 let TRTO=(()=>{ try{ return localStorage.getItem('ana-tr-ord')==='new'?'new':'old'; }catch(e){ return 'old'; } })(), TRTT='all', TRTK='';
 function vTransfer(i,w){
@@ -2708,7 +2710,9 @@ function trLast(x){ const q=(x.dead&&!x.past&&x.posts.filter(y=>y.dead).pop())||
   const so=(p.so||[]).slice().sort((a,b)=>(META.tier[b]||0)-(META.tier[a]||0))[0], src=h.src||(so==null?'':(SPEN?META.sen[so]:META.sources[so]))||'';
   return {p,txt:(px&&px.first)||h.line,src,tier:q.tier||0,d:(+p.d.slice(5,7))+'/'+(+p.d.slice(8,10))}; }
 // IN/OUT だけだと初めての人に伝わらないので、言葉で添える（加入候補・退団の噂・加入で合意 など）
-function trLbl(x){ const i=x.dir==='IN'; if(x.dead) return x.past?tdL(i?'加入は実現せず':'退団は実現せず',i?'Signing didn’t happen':'Exit didn’t happen'):tdL(i?'加入は破談・停滞':'退団は破談・停滞',i?'Signing off / stalled':'Exit off / stalled');
+function trLbl(x){ const i=x.dir==='IN'; if(x.dead){ const t=trTalked(x.st); // 噂のままだったか、交渉まで進んだか
+  if(x.past) return t?tdL(i?'交渉したが加入は実現せず':'交渉したが退団は実現せず',i?'Talks held, signing didn’t happen':'Talks held, exit didn’t happen'):tdL(i?'噂のみで加入は実現せず':'噂のみで退団は実現せず','Rumour only, didn’t happen');
+  return t?tdL('交渉後に破談・停滞','Talks, then off / stalled'):tdL('噂のみで停滞','Rumour only, stalled'); }
   return ({rumor:tdL(i?'加入候補':'退団の噂',i?'Signing target':'Exit rumour'),talks:tdL(i?'加入交渉中':'退団交渉中',i?'Signing: in talks':'Exit: in talks'),agreed:tdL(i?'加入で合意':'退団で合意',i?'Signing agreed':'Exit agreed'),medical:tdL(i?'加入へメディカル':'退団へメディカル',i?'Signing: medical':'Exit: medical'),done:tdL(i?'加入決定':'退団決定',i?'Signed':'Left')})[x.st]||''; }
 function trLblBadge(x){ const s=TR_ST.find(y=>y[0]===x.st); return '<span class="trst sm" data-noi18n style="background:'+(x.dead?'#555':s[2])+'">'+trLbl(x)+'</span>'; }
 function trLastHtml(x){ const l=trLast(x);
@@ -4416,7 +4420,7 @@ function vCount(){ const off=cntOff(), E=SPEN;   // リンクは置かない（�
   'アシストなし（PK）':'No assist (PK)','アシストなし':'No assist','出場時間':'Minutes','カード':'Cards','ホームへ戻る':'Back to home','← 戻る':'← Back',
   // transfers
   'IN 獲得':'IN Signings','OUT 退団':'OUT Departures','支出（獲得）':'Spent (in)','収入（売却）':'Received (out)','全期間の収支 ':'All-time net ','移籍金の収支（£M）':'Transfer fees balance (£M)','£ ポンド':'£ GBP','€ ユーロ':'€ EUR','▦ 表で見る':'▦ Grid','☰ リストで見る':'☰ List',
-  '噂':'Rumour','交渉中':'Talks','合意':'Agreed','メディカル':'Medical','完了':'Done','破談・停滞':'Off / stalled','実現せず':'Didn’t happen','進行中':'Ongoing','進行中（赤の割合＝進捗）':'Ongoing (red = progress)','ローン':'Loan','加入予定':'Joining','フリー':'Free',
+  '噂':'Rumour','交渉中':'Talks','合意':'Agreed','メディカル':'Medical','完了':'Done','破談・停滞':'Off / stalled','実現せず':'Didn’t happen','交渉したが実現せず':'Talks held, didn’t happen','交渉後に破談・停滞':'Talks, then off / stalled','噂のみで実現せず':'Rumour only, didn’t happen','噂のみで停滞':'Rumour only, stalled','噂のみ':'Rumour only','交渉後に実現せず':'Talks, then didn’t happen','実現せず（噂のみ／交渉後）':'Didn’t happen (rumour only / after talks)','進行中':'Ongoing','進行中（赤の割合＝進捗）':'Ongoing (red = progress)','ローン':'Loan','加入予定':'Joining','フリー':'Free',
   'まだ噂はありません。移籍市場に向けた報道が入ると、ここに自動で追加されます。':'No rumours yet. Reports will be added here automatically as the window approaches.','報道の時系列（古い順）':'Timeline of reports (oldest first)','報道の時系列':'Timeline of reports','最終更新 ':'Updated ',
   '移籍金は報道ベースの概算（£M）。ローン料・アドオンの扱いは報道により異なります。':'Fees are approximate, based on reports (£M). Loan fees and add-ons vary by report.','※ティアはr/Gunnersの基準に準拠。段階（交渉中・合意）はTier 3以上の報道で判定':'*Tiers follow r/Gunners. Stages (talks, agreed) are judged from Tier 3+ reports.',
   'ほぼ信頼できる':'Mostly reliable','基本的に信頼できる':'Generally reliable','裏取りが欲しい':'Needs confirmation','上位ソース待ち':'Awaiting a top source',
