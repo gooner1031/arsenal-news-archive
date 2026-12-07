@@ -399,6 +399,7 @@ td.tn{white-space:nowrap}td.tn .cico{width:20px;height:20px;font-size:calc(12px*
 /* detail head */
 .dhead{background:var(--inkbg);color:#fff;border-radius:16px;padding:16px 16px 14px;margin-bottom:12px;position:relative;overflow:hidden}
 .dhead .grp{font-size:calc(12px*var(--fz,1));font-weight:700;color:#F3B3BD;letter-spacing:.06em}
+.dhead h1 a.tlink{color:inherit;text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:5px}
 .dhead h1{margin:4px 0 2px;padding-right:84px;font-size:calc(24px*var(--fz,1));font-weight:900;line-height:1.25}
 .dhead .al{font-size:calc(12px*var(--fz,1));color:#BDB5A8}
 .dhead .al.en{font-size:calc(14px*var(--fz,1));color:#E4DCCF;margin-top:2px}
@@ -3084,7 +3085,7 @@ function vPerson(i){
   subFilter(base,h=>V().innerHTML=head+h,{fx:i});
 }
 function vSimple(title,grp,base,opt){
-  const head='<button class="back" type="button" onclick="history.back()">← 戻る</button><div class="dhead"><div class="grp">'+esc(grp)+'</div><h1>'+esc(title)+'</h1>'+((opt&&opt.nocount)?'':'<div class="big"><b>'+fmt(base.length)+'</b><span>ポスト</span></div>')+((opt&&opt.nobars)?'':seasonBars(base))+((opt&&opt.extra)||'')+'</div>'+((opt&&opt.after)||'');
+  const head='<button class="back" type="button" onclick="history.back()">← 戻る</button><div class="dhead"><div class="grp">'+esc(grp)+'</div><h1>'+((opt&&opt.titleHtml)||esc(title))+'</h1>'+((opt&&opt.nocount)?'':'<div class="big"><b>'+fmt(base.length)+'</b><span>ポスト</span></div>')+((opt&&opt.nobars)?'':seasonBars(base))+((opt&&opt.extra)||'')+'</div>'+((opt&&opt.after)||'');
   subFilter(base,h=>V().innerHTML=head+(opt&&opt.wrap?opt.wrap(h):h),opt);
 }
 function vCat(i){ vSimple(META.cats[i],'カテゴリ',POSTS.filter(p=>(p.k||[]).includes(i))); }
@@ -3179,6 +3180,11 @@ function mtPost(o){ const hl=hlBtn(o.club,o.d,o.ha,o.comp), st=statsBox(o.d,{clu
   const top=hl?'<div class="hlg">'+hl+'</div>':'';
   return list=>{ const n=o.n;
     return top+mtWrap(o.k,[{id:'st',j:'試合',e:'Match',h:(st[0]&&typeof sumBtn==='function'?sumBtn(o.d):'')+st[0]+st[1]+st[2]},{id:'pv',j:'採点',e:'Ratings',h:pv},{id:'cmp',j:'比較',e:'Compare',h:cmp},{id:'posts',j:'ポスト',e:'Posts',n,h:list}],st[0]?'st':'posts'); }; }
+/* 試合ページのタイトル：クラブ名を押すとそのクラブのページへ（相手は大会に合わせた #team-…、アーセナルは #people）。
+   リンクにできない相手（順位表にないクラブなど）は文字のまま */
+function mtTitle(club,ha,comp){
+  const a=function(n){ const h=n==='アーセナル'?'#people':tmFor(n,comp); return h?'<a class="tlink" href="'+h+'">'+esc(n)+'</a>':esc(n); };
+  return ha==='H'?a('アーセナル')+' vs '+a(club):ha==='A'?a(club)+' vs '+a('アーセナル'):'vs '+a(club); }
 function vMatch(id){
   const m=MATCH[id]; if(!m) return vMatches();
   const base=POSTS.filter(p=>(p.m||[]).includes(id));
@@ -3186,7 +3192,7 @@ function vMatch(id){
   const title=(m.ha==='H'?'アーセナル vs ':m.ha==='A'?'':'vs ')+m.club+(m.ha==='A'?' vs アーセナル':'');
   const extra='<div class="al" style="margin-top:6px">'+m.d.replace(/-/g,'/')+'｜'+esc(m.comp)+(m.ha?'｜'+(m.ha==='H'?'ホーム':'アウェイ'):'')+(sc?'｜'+spV(m.d,'<b style="color:#fff;font-family:Anton;font-size:calc(16px*var(--fz,1))">'+sc+'</b> '+(r==='W'?'勝利':r==='L'?'敗戦':'引き分け')):'')+'</div>'+
     '<div class="xshw">'+xShare(mShareText(m,title,sc,r),'#match-'+id+(sc&&spHide(m.d)?'-ns':''),'',sc?'r':'')+'</div>';
-  vSimple(title,'試合',base,{nobars:true,extra,sort:'old',prepost:m.d,wrap:mtPost({k:'m:'+id,club:m.club,d:m.d,ha:m.ha,comp:m.comp,n:base.length,cmp:cmpSlot({k:'m:'+id,comp:m.comp,a:m.club})})});
+  vSimple(title,'試合',base,{titleHtml:mtTitle(m.club,m.ha,m.comp),nobars:true,extra,sort:'old',prepost:m.d,wrap:mtPost({k:'m:'+id,club:m.club,d:m.d,ha:m.ha,comp:m.comp,n:base.length,cmp:cmpSlot({k:'m:'+id,comp:m.comp,a:m.club})})});
 }
 // ネタバレ防止モードで結果を隠している試合は、シェア文にもスコアを入れず、スコアなしのカード（match-<id>-ns）を使う
 function mShareText(m,title,sc,r){ const hide=sc&&spHide(m.d), dt=m.d.slice(5).replace('-','/');
@@ -3467,14 +3473,29 @@ function momLine(r,href){ const S=MSTAT[r.d], R=momRows(r.d,S); if(!R.length) re
   const nm=e=>{ const i=META.people.findIndex(p=>p.e===e); return esc(SPEN||i<0?e:META.people[i].n); };
   return '<a class="td-row td-mom" href="'+href+'"><span class="td-lb">'+tdL('公式MOM','MOM')+'</span><span class="td-tx">'+
     spV(r.d,R.map(x=>'<i class="'+x.k+'">'+tdL(x.l,x.le)+'</i>'+(x.p?nm(x.p):'<em>'+tdL('発表待ち','TBA')+'</em>')).join(' '))+'</span></a>'; }
+/* 相手チームのスタメン図（matchstats の oxi / ofm / obench / osubs＝tools/opp_lineup.py が ESPN から入れる。選手名は英語表記のまま） */
+function oppShort(n){ const w=(n||'').split(' '); let i=w.length-1; while(i>0&&/^(van|de|der|den|da|di|dos|do|del|von|le|la|el|al|ter|ten|mac|mc)$/i.test(w[i-1])) i--; return w.slice(i).join(' '); }
+function oppBox(d,S,club){ if(!S||!S.oxi||S.oxi.length!==11) return ''; const spH=spHide(d);
+  let L=(S.ofm||'4-3-3').split('-').map(Number); if(L.reduce((a,b)=>a+b,0)!==10||L.some(isNaN)) L=[4,3,3]; L=[1].concat(L);
+  const goals=(S.goals||[]).filter(g=>g.t!=='A'), nm=e=>esc(e);
+  let k=0, pl=''; const rows=L.length;
+  L.forEach((n,r)=>{ const y=88-r*(76/(rows-1)); for(let i=0;i<n;i++){ const e=S.oxi[k++]; const sp=n>=4?78:n===3?64:40, x=n===1?50:(50+sp/2-i*sp/(n-1));
+    const o=(S.osubs||[]).find(z=>z.off===e), gc=spH?0:goals.filter(g=>g.p===e).length;
+    pl+='<span class="lp" style="left:'+x+'%;top:'+y+'%"><span class="lc"></span><span class="ln">'+esc(oppShort(e))+'</span>'+(o?'<em class="lb o">▼'+o.m+"'</em>":'')+(gc?'<em class="lb g">⚽'+(gc>1?'×'+gc:'')+'</em>':'')+'</span>'; } });
+  const on=new Set((S.osubs||[]).map(z=>z.on)), un=(S.obench||[]).filter(e=>!on.has(e));
+  return '<div class="mi-box"><div class="mi-h">スタメン <small>'+cName(club)+' '+esc(S.ofm||'')+'</small></div>'+
+    '<div class="lu"><div class="pitch"><i class="pl1"></i><i class="pl2"></i><i class="pl3"></i><i class="pl4"></i>'+pl+'</div><div class="lu-f">⚽ ゴール　▼ 途中交代／配置はフォーメーションと並び順からの目安です</div></div>'+
+    ((S.osubs&&S.osubs.length)?'<div class="mi-h" style="margin-top:10px">途中出場</div>'+S.osubs.map(z=>'<div class="ms-sub"><b>'+z.m+"'</b><span class=\"in\">▲ "+nm(z.on)+'</span><span class="out">▼ '+nm(z.off)+'</span></div>').join(''):'')+
+    (S.obench&&S.obench.length?'<div class="mi-h" style="margin-top:10px">ベンチ入り（出場なし）</div>'+(un.length?'<div class="ms-bn">'+un.map(e=>'<span>'+nm(e)+'</span>').join('')+'</div>':'<div class="mi-na">控え全員が出場</div>'):'')+
+    '</div>'; }
 function statsBox(d,m,parts){ const S=MSTAT[d]; if(!S) return parts?['','','']:''; let x='', h='<h2 class="sec">MATCH STATS <small>試合データ</small></h2>';
   if(S.goals&&S.goals.length) h+='<div class="mi-box"><div class="mi-h">⚽ 得点</div>'+S.goals.map(g=>'<div class="ms-g"><b>'+g.m+"'</b>"+(g.t==='A'?pName(g.p):esc(g.p)+'（'+esc(m.club)+'）')+(g.a?'<small>アシスト：'+pName(g.a)+'</small>':'<small>アシストなし'+(g.nt?'（'+esc(g.nt)+'）':'')+'</small>')+'</div>').join('')+'</div>';
   if(S.cards&&S.cards.length) h+='<div class="mi-box"><div class="mi-h" data-noi18n>'+SL('カード（アーセナル）','Cards (Arsenal)')+'</div>'+S.cards.map(c=>'<div class="ms-g"><b>'+c.m+"'</b><i class=\"cdi"+(c.k==='R'?' rd':'')+'"></i>'+pName(c.p)+'</div>').join('')+'</div>';
   h+=momBox(d,S);
   if(S.st) h+='<div class="mi-box"><div class="ms-th"><span>'+cName('アーセナル')+'</span><span>'+cName(m.club)+'</span></div>'+S.st.map(r=>{ const a=+r[1],b=+r[2],t=(a+b)||1; return '<div class="ms-st"><div class="ms-l"><b>'+r[1]+r[3]+'</b><span>'+esc(r[0])+'</span><b>'+r[2]+r[3]+'</b></div><div class="ms-bar"><i style="width:'+(a/t*100)+'%"></i><i style="width:'+(b/t*100)+'%"></i></div></div>'; }).join('')+'</div>';
-  if(S.xi) x+='<div class="mi-box"><div class="mi-h">スタメン <small>'+esc(S.fm||'')+'</small></div>'+(lineupBox(d,1)||'<div class="ms-xi">'+S.xi.map(e=>{ const o=(S.subs||[]).find(s=>s.off===e); return '<div>'+pName(e)+(o?'<small>▼'+o.m+"'</small>":'')+'</div>'; }).join('')+'</div>')+
+  if(S.xi) x+='<div class="mi-box"><div class="mi-h">スタメン <small>'+cName('アーセナル')+' '+esc(S.fm||'')+'</small></div>'+(lineupBox(d,1)||'<div class="ms-xi">'+S.xi.map(e=>{ const o=(S.subs||[]).find(s=>s.off===e); return '<div>'+pName(e)+(o?'<small>▼'+o.m+"'</small>":'')+'</div>'; }).join('')+'</div>')+
      ((S.subs&&S.subs.length)?'<div class="mi-h" style="margin-top:10px">途中出場</div>'+S.subs.map(s=>'<div class="ms-sub"><b>'+s.m+"'</b><span class=\"in\">▲ "+pName(s.on)+'</span><span class="out">▼ '+pName(s.off)+'</span></div>').join(''):'')+
-     benchHtml(S)+'</div>'+absHtml(S);
+     benchHtml(S)+'</div>'+oppBox(d,S,m.club)+absHtml(S);
   const cov=spHide(d)?'<h2 class="sec">MATCH STATS <small>試合データ</small></h2>'+spCover('',d):'', src=dsrc('ms:'+d,{src:(S.src||[]).join(SPEN?', ':'・')});
   if(parts) return cov?[cov,'','']:[h,x,src];
   return cov||h+x+src; }
@@ -3486,10 +3507,10 @@ function mxPosts(ci,d){ const t=new Date(d+'T12:00:00+09:00').getTime(), nm=META
 function vMx(ci,d){ const S=MSTAT[d], cl=META.clubs[ci];
   if(S&&S.o===cl){ const r=S.sc?(()=>{const [a,b]=S.sc.split('-').map(Number);return a>b?'勝利':a<b?'敗戦':'引き分け';})():'';
     const title=S.ha==='A'?cl+' vs アーセナル':'アーセナル vs '+cl;
-    return vSimple(title,'試合',mxPosts(ci,d),{nobars:true,sort:'old',prepost:d,extra:'<div class="al" style="margin-top:6px">'+d.replace(/-/g,'/')+'｜'+esc(S.c||'')+'｜'+(S.ha==='H'?'ホーム':'アウェイ')+(S.sc?'｜'+spV(d,'<b style="color:#fff;font-family:Anton;font-size:calc(16px*var(--fz,1))">'+S.sc+'</b> '+r):'')+'</div>',wrap:mtPost({k:'mx:'+cl+d,club:cl,d,ha:S.ha,comp:S.c,n:mxPosts(ci,d).length})}); }
+    return vSimple(title,'試合',mxPosts(ci,d),{titleHtml:mtTitle(cl,S.ha,S.c),nobars:true,sort:'old',prepost:d,extra:'<div class="al" style="margin-top:6px">'+d.replace(/-/g,'/')+'｜'+esc(S.c||'')+'｜'+(S.ha==='H'?'ホーム':'アウェイ')+(S.sc?'｜'+spV(d,'<b style="color:#fff;font-family:Anton;font-size:calc(16px*var(--fz,1))">'+S.sc+'</b> '+r):'')+'</div>',wrap:mtPost({k:'mx:'+cl+d,club:cl,d,ha:S.ha,comp:S.c,n:mxPosts(ci,d).length})}); }
   const U=(SEA.upcoming||[]).find(x=>x.o===cl&&(x.jst?x.jst.slice(0,10):x.d)===d);
   if(U){ const title=(U.ha==='A'?cl+' vs アーセナル':'アーセナル vs '+cl);
-    return vSimple(title,'試合',mxPosts(ci,d),{nobars:true,sort:'old',prepost:d,extra:'<div class="al" style="margin-top:6px">'+d.replace(/-/g,'/')+(U.jst?' '+U.jst.slice(11,16)+' JST':'')+'｜'+esc(U.c||'')+'｜'+(U.ha==='H'?'ホーム':'アウェイ')+'｜試合前</div>',wrap:list=>mtWrap('mx:'+cl+d,[{id:'posts',j:'ポスト',e:'Posts',n:mxPosts(ci,d).length,h:list},{id:'pv',j:'予想',e:'Predict',h:typeof pvBox==='function'?pvBox(U):''},{id:'cmp',j:'比較',e:'Compare',h:cmpSlot({k:'mx:'+cl+d,comp:U.c,a:cl})}],mxPosts(ci,d).length?'posts':'pv')}); }
+    return vSimple(title,'試合',mxPosts(ci,d),{titleHtml:mtTitle(cl,U.ha,U.c),nobars:true,sort:'old',prepost:d,extra:'<div class="al" style="margin-top:6px">'+d.replace(/-/g,'/')+(U.jst?' '+U.jst.slice(11,16)+' JST':'')+'｜'+esc(U.c||'')+'｜'+(U.ha==='H'?'ホーム':'アウェイ')+'｜試合前</div>',wrap:list=>mtWrap('mx:'+cl+d,[{id:'posts',j:'ポスト',e:'Posts',n:mxPosts(ci,d).length,h:list},{id:'pv',j:'予想',e:'Predict',h:typeof pvBox==='function'?pvBox(U):''},{id:'cmp',j:'比較',e:'Compare',h:cmpSlot({k:'mx:'+cl+d,comp:U.c,a:cl})}],mxPosts(ci,d).length?'posts':'pv')}); }
   vSimple(cl+' 関連ポスト','試合',mxPosts(ci,d),{nobars:true,sort:'old',prepost:d,extra:'<div class="al" style="margin-top:6px">'+d.replace(/-/g,'/')+' 前後のポスト</div>'}); }
 function posChart(u){ const H=SEA.posHist||{}, a=H['アーセナル'], b=H[u.o]; if(!a||!b) return '';
   const n=Math.max(a.length,b.length), W=340, Ht=190, L=24, R=8, T=10, B=22, X=i=>L+(n<2?0:i*(W-L-R)/(n-1)), Y=p=>T+(p-1)*(Ht-T-B)/19;
