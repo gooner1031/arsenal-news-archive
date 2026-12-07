@@ -40,6 +40,9 @@ jobs:
       - name: Cards（FPL と照合）
         if: steps.get.outputs.updated == '1'
         run: python3 tools/cards.py
+      - name: 相手のスタメン（ESPN）
+        if: steps.get.outputs.updated == '1'
+        run: python3 tools/opp_lineup.py
       - name: Table（順位表・節ごとの順位の推移）
         if: steps.get.outputs.updated == '1'
         run: |
