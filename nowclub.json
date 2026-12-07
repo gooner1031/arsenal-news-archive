@@ -1,7 +1,7 @@
 {
 "note": "tools/now_club.py が自動で作るファイル。手で直すときは tools/now_club.json の fix に書く",
 "src": "Wikipedia (en) infobox, CC BY-SA 4.0",
-"asof": "2026-12-04",
+"asof": "2026-12-07",
 "players": {
 "Aaron Ramsdale": {
 "st": "club",
@@ -36,7 +36,7 @@
 "c": "Everton",
 "y": "2026",
 "ars": "2014–2023",
-"upd": "2026-10-17",
+"upd": "2026-12-02",
 "u": "https://en.wikipedia.org/wiki/Ainsley_Maitland-Niles",
 "cJ": "エヴァートン"
 },
@@ -54,7 +54,7 @@
 "c": "Fulham",
 "y": "2023",
 "ars": "2015–2019",
-"upd": "2026-11-29",
+"upd": "2026-12-06",
 "u": "https://en.wikipedia.org/wiki/Alex_Iwobi",
 "cJ": "フラム"
 },
@@ -73,7 +73,7 @@
 "c": "Celtic",
 "y": "2026",
 "ars": "2011–2017",
-"upd": "2026-11-29",
+"upd": "2026-12-05",
 "u": "https://en.wikipedia.org/wiki/Alex_Oxlade-Chamberlain",
 "cJ": "セルティック"
 },
@@ -194,7 +194,7 @@
 "c": "Manchester United",
 "y": "2025",
 "ars": "2024–2025",
-"upd": "2026-11-08",
+"upd": "2026-12-05",
 "u": "https://en.wikipedia.org/wiki/Ayden_Heaven",
 "cJ": "マンチェスター・ユナイテッド"
 },
@@ -229,7 +229,7 @@
 "c": "Fulham",
 "y": "2022",
 "ars": "2018–2022",
-"upd": "2026-10-31",
+"upd": "2026-12-03",
 "u": "https://en.wikipedia.org/wiki/Bernd_Leno",
 "cJ": "フラム"
 },
@@ -384,7 +384,7 @@
 "c": "Eastbourne Borough",
 "y": "2025",
 "ars": "2009–2013",
-"upd": "2026-11-24",
+"upd": "2026-12-05",
 "u": "https://en.wikipedia.org/wiki/Craig_Eastmond",
 "cJ": "イーストボーン・ボロ"
 },
@@ -402,7 +402,7 @@
 "c": "Betis",
 "y": "2026",
 "ars": "2019–2021",
-"upd": "2026-11-08",
+"upd": "2026-12-06",
 "u": "https://en.wikipedia.org/wiki/Dani_Ceballos",
 "cJ": "レアル・ベティス"
 },
@@ -431,7 +431,7 @@
 "c": "Chelsea",
 "y": "2026",
 "ars": "2014–2019",
-"upd": "2026-11-27",
+"upd": "2026-12-05",
 "u": "https://en.wikipedia.org/wiki/Danny_Welbeck",
 "cJ": "チェルシー"
 },
@@ -508,7 +508,7 @@
 "c": "Crystal Palace",
 "y": "2024",
 "ars": "2017–2024",
-"upd": "2026-11-08",
+"upd": "2026-11-29",
 "u": "https://en.wikipedia.org/wiki/Eddie_Nketiah",
 "cJ": "クリスタル・パレス"
 },
@@ -546,7 +546,7 @@
 "c": "Chelsea",
 "y": "2026",
 "ars": "2012–2020",
-"upd": "2026-11-27",
+"upd": "2026-12-05",
 "u": "https://en.wikipedia.org/wiki/Emiliano_Martinez",
 "cJ": "チェルシー"
 },
@@ -665,7 +665,7 @@
 "c": "Hamburger SV",
 "y": "2026",
 "ars": "2022–2026",
-"upd": "2026-10-24",
+"upd": "2026-12-05",
 "u": "https://en.wikipedia.org/wiki/F%C3%A1bio_Vieira_%28footballer%2C_born_2000%29",
 "cJ": "ハンブルク"
 },
@@ -674,7 +674,7 @@
 "c": "Barcelona",
 "y": "2026",
 "ars": "2022–2026",
-"upd": "2026-10-31",
+"upd": "2026-12-05",
 "u": "https://en.wikipedia.org/wiki/Gabriel_Jesus",
 "cJ": "バルセロナ"
 },
@@ -683,7 +683,7 @@
 "c": "Al-Hilal",
 "y": "2026",
 "ars": "2019–2026",
-"upd": "2026-11-28",
+"upd": "2026-12-03",
 "u": "https://en.wikipedia.org/wiki/Gabriel_Martinelli",
 "cJ": "アル・ヒラル"
 },
@@ -856,7 +856,7 @@
 "c": "Betis",
 "y": "2023",
 "ars": "2013–2022",
-"upd": "2026-11-28",
+"upd": "2026-12-06",
 "u": "https://en.wikipedia.org/wiki/H%C3%A9ctor_Beller%C3%ADn",
 "cJ": "レアル・ベティス"
 },
@@ -920,7 +920,7 @@
 "c": "Porto",
 "y": "2026",
 "ars": "2023–2026",
-"upd": "2026-11-29",
+"upd": "2026-12-05",
 "u": "https://en.wikipedia.org/wiki/Jakub_Kiwior",
 "cJ": "ポルト"
 },
@@ -1053,7 +1053,7 @@
 "c": "Flamengo",
 "y": "2025",
 "ars": "2023–2025",
-"upd": "2026-11-21",
+"upd": "2026-12-02",
 "u": "https://en.wikipedia.org/wiki/Jorginho_%28footballer%2C_born_December_1991%29",
 "cJ": "フラメンゴ"
 },
@@ -1173,7 +1173,7 @@
 "c": "Celtic",
 "y": "2025",
 "ars": "2019–2025",
-"upd": "2026-11-29",
+"upd": "2026-12-05",
 "u": "https://en.wikipedia.org/wiki/Kieran_Tierney",
 "cJ": "セルティック"
 },
@@ -1202,7 +1202,7 @@
 "c": "West Ham United",
 "y": "2023",
 "ars": "2018–2022",
-"upd": "2026-11-28",
+"upd": "2026-12-04",
 "u": "https://en.wikipedia.org/wiki/Konstantinos_Mavropanos",
 "cJ": "ウェストハム"
 },
@@ -1267,7 +1267,7 @@
 "c": "Beşiktaş",
 "y": "2026",
 "ars": "2023–2026",
-"upd": "2026-11-22",
+"upd": "2026-12-06",
 "u": "https://en.wikipedia.org/wiki/Leandro_Trossard",
 "cJ": "ベシクタシュ"
 },
@@ -1373,7 +1373,7 @@
 "c": "Cruzeiro",
 "y": "2025",
 "ars": "2022–2025",
-"upd": "2025-12-13",
+"upd": "2026-12-05",
 "u": "https://en.wikipedia.org/wiki/Marquinhos_%28footballer%2C_born_2003%29",
 "cJ": "クルゼイロ"
 },
@@ -1449,7 +1449,7 @@
 "c": "Stevenage",
 "y": "2026",
 "ars": "2020–2023",
-"upd": "2026-11-28",
+"upd": "2026-12-05",
 "u": "https://en.wikipedia.org/wiki/Matt_Smith_%28footballer%2C_born_2000%29",
 "cJ": "スティーヴネイジ"
 },
@@ -1618,13 +1618,15 @@
 "lastJ": "コペンハーゲン"
 },
 "Nico Yennaris": {
-"st": "club",
-"c": "Shanghai Shenhua",
-"y": "2025",
+"st": "free",
+"last": [
+"Shanghai Shenhua",
+"2025–2026"
+],
 "ars": "2011–2014",
 "upd": "2026-08-16",
 "u": "https://en.wikipedia.org/wiki/Nico_Yennaris",
-"cJ": "上海申花"
+"lastJ": "上海申花"
 },
 "Nicolas Pépé": {
 "st": "club",
@@ -1679,7 +1681,7 @@
 "c": "Lille",
 "y": "2025",
 "ars": "2012–2018",
-"upd": "2026-11-28",
+"upd": "2026-12-05",
 "u": "https://en.wikipedia.org/wiki/Olivier_Giroud",
 "cJ": "リール"
 },
@@ -1694,15 +1696,12 @@
 "lastJ": "フォルトゥナ・シッタート"
 },
 "Pablo Marí": {
-"st": "free",
-"last": [
-"Al Hilal",
-"2026"
-],
+"st": "club",
+"c": "Al-Shamal",
+"y": "2026",
 "ars": "2020, 2020–2023",
 "upd": "2026-01-29",
-"u": "https://en.wikipedia.org/wiki/Pablo_Mar%C3%AD",
-"lastJ": "アル・ヒラル"
+"u": "https://en.wikipedia.org/wiki/Pablo_Mar%C3%AD"
 },
 "Paolo Vernazza": {
 "st": "ret",
@@ -1797,7 +1796,7 @@
 "c": "Deportivo A Coruña",
 "y": "2026",
 "ars": "2018–2022",
-"upd": "2026-11-29",
+"upd": "2026-12-05",
 "u": "https://en.wikipedia.org/wiki/Pierre-Emerick_Aubameyang",
 "cJ": "デポルティボ・ラ・コルーニャ"
 },
@@ -2191,7 +2190,7 @@
 "c": "Al-Shabab",
 "y": "2026",
 "ars": "2020–2025",
-"upd": "2026-11-26",
+"upd": "2026-12-03",
 "u": "https://en.wikipedia.org/wiki/Thomas_Partey",
 "cJ": "アル・シャバブ"
 },
@@ -2221,7 +2220,7 @@
 "parent": "Arsenal",
 "y": "2026",
 "ars": "2024–",
-"upd": "2026-10-19",
+"upd": "2026-12-01",
 "u": "https://en.wikipedia.org/wiki/Tommy_Setford",
 "until": "2026/27シーズン終了まで",
 "untilEn": "Until end of 2026/27",
