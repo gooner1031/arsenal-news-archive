@@ -3600,7 +3600,7 @@
    "https://www.arsenal.com/news/preview-tottenham-hotspur-v-arsenal-acqRx8o7Zy6O"
   ],
   "img": [],
-  "f": 82,
+  "f": 83,
   "r": 2,
   "k": [
    19,
@@ -3637,7 +3637,7 @@
   "img": [
    "https://pbs.twimg.com/media/HY1o2cJawAAg7VQ.jpg"
   ],
-  "f": 295,
+  "f": 296,
   "r": 0,
   "k": [
    11
@@ -3686,7 +3686,7 @@
    "https://www.nytimes.com/athletic/7836748/2026/12/06/tottenham-arsenal-north-london-derby-de-zerbi-arteta/"
   ],
   "img": [],
-  "f": 48,
+  "f": 49,
   "r": 1,
   "ogx": 1,
   "k": [
@@ -3716,8 +3716,8 @@
    "https://www.cbssports.com/soccer/news/arsenal-are-losing-themselves-in-the-search-for-marginal-gains/"
   ],
   "img": [],
-  "f": 149,
-  "r": 13,
+  "f": 163,
+  "r": 14,
   "og": {
    "u": "https://www.cbssports.com/soccer/news/arsenal-are-losing-themselves-in-the-search-for-marginal-gains/",
    "img": "https://sportshub.cbsistatic.com/i/r/2026/12/06/b80ebd74-9676-40ec-b5cf-907963584dcd/thumbnail/1200x675/0c0802924e6cada5084839238e3d0efa/gettyimages-2308004344.jpg",
@@ -3732,8 +3732,8 @@
    "https://twitter.com/gooner1031/status/2129698347032490491"
   ],
   "img": [],
-  "f": 105,
-  "r": 4
+  "f": 116,
+  "r": 5
  },
  {
   "id": "2129705343035027606",
@@ -3743,7 +3743,7 @@
    "https://www.arsenal.com/news/every-word-from-artetas-post-tottenham-press-conference-ayUxH6K0G0KQ"
   ],
   "img": [],
-  "f": 21,
+  "f": 25,
   "r": 2,
   "kx": [
    3
@@ -3752,6 +3752,77 @@
    "u": "https://www.arsenal.com/news/every-word-from-artetas-post-tottenham-press-conference-ayUxH6K0G0KQ",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/5bc4f450f817-arsenals-spanish-manager-mikel-arteta-reacts-during-the-english-premier-league.jpeg",
    "t": "Every word from Arteta's post-Tottenham press conference"
+  }
+ },
+ {
+  "id": "2129796664689057819",
+  "d": "2026-12-07 13:34",
+  "t": "【Independent】（@MiguelDelaney）\n​🔴 ウーデゴールのデュエル不足と、ギマランイス＝ライスの限界。ダービー1-1が示した中盤の課題\n\n​⚖️ 958ページの文書と「1か月勝利なし」の首位\nキックオフ直前に公表されたマンシティに関する958ページの法的文書が奇妙な空気を生む中、ノースロンドン・ダービーは1-1の引き分けに終わった。これでアーセナルはプレミアリーグ4試合連続、公式戦5試合連続のドローとなり、1か月間勝利から遠ざかっている。それでも首位で4ポイント差を保っている点に、今季の異常さが表れている。\n\n​📉 後ろ向きな前線と、ウーデゴールのデュエル不足\nトッテナムが2023年9月以来となるダービーの勝ち点1を獲得できた背景には、アーセナルの前半の低調さがあった。これまでの引き分けとは異なり、この日は内容自体が悪かった。前線のハヴァーツ、エゼ、マドゥエケは揃って後ろへパスを戻すばかりで出口を欠き、後方では主将ウーデゴールが課題を残した。デュエルの比重が高まる現在のプレミアリーグにおいて、序盤にウィリアムズ＝バーネットとの競り合いに敗れたのをはじめ、主将がもっとデュエルで勝たなければ、チームは繰り返しリズムと陣地を失ってしまう。\n\n​⚡️ ギマランイス＆ライス軸より機能するルイス＝スケリー\nアルテタがギマランイスとライスというフィジカルな中盤コンビに固執しているのは、そうした背景もあるのかもしれない。しかしこの組み合わせは最初に試されて以来うまく機能しておらず、ギマランイスの戦術的な規律の欠如がクドゥスの先制点の一因にもなった。デラニー記者は、トランジションの守備でもボールを前へ運んでラインを破る面でもエネルギーをもたらすルイス＝スケリーが入った方が、チームが明らかにうまく機能すると結論づけている。https://www.independent.co.uk/sport/football/tottenham-arsenal-result-score-premier-league-north-london-derby-b3097628.html",
+  "u": [
+   "https://www.independent.co.uk/sport/football/tottenham-arsenal-result-score-premier-league-north-london-derby-b3097628.html"
+  ],
+  "img": [],
+  "f": 7,
+  "r": 0,
+  "ogx": 1
+ },
+ {
+  "id": "2129798204510355456",
+  "d": "2026-12-07 13:40",
+  "t": "11月の代表ウィーク明けからリーグ戦未勝利が続くアーセナルについて、アート・デ・ロッシュ記者は2023年冬の補強を引き合いに出して考察している。アーセナルが最後に1月にトップチームの選手を獲得したのは、ミケル・アルテタ体制初の優勝争い中にトロサール、ジョルジーニョ、キヴィオルを迎え入れた2023年。「今年も同じような感覚が忍び寄っているかもしれない」と指摘している。\n（@ArtdeRoche）",
+  "u": [],
+  "img": [],
+  "f": 3,
+  "r": 0,
+  "kx": [
+   3
+  ]
+ },
+ {
+  "id": "2129798597747278308",
+  "d": "2026-12-07 13:42",
+  "t": "クドゥスの先制点直後、ミケル・アルテタの前で喜びを爆発させたことを謝罪したロベルト・デ・ゼルビは、その理由をこう明かした。\n「謝りたい。ミケルは私の友人であり、ナイスガイだ。マルセイユにいた時は私を助けてくれ、（イーサン・）ヌワネリを貸してくれた。私はミスを犯した。情熱的だから彼らの前で祝ってしまったんだ」\n（@ArtdeRoche）",
+  "u": [],
+  "img": [],
+  "f": 2,
+  "r": 0,
+  "kx": [
+   3
+  ]
+ },
+ {
+  "id": "2129799485111087173",
+  "d": "2026-12-07 13:45",
+  "t": "【TEAMtalk】\n​🔴 アーセナルが視察の€30M（£25M）FWグスタヴォ・ヴァレラ、コモ戦で先制弾も「ここ（モンツァ）で幸せ」\n​ヴィクトル・ギェケレシュの後釜候補としてアーセナルがスカウトを派遣したと報じられたモンツァの21歳FWグスタヴォ・ヴァレラが、土曜日のコモ戦（2-0）で29分に先制ゴールを挙げ存在感を示した。しかし試合後の『DAZN』の取材では「ここで幸せだし、チームメイトが大いに助けてくれる」と現状への満足を語っている。一方、イヴァン・ユリッチ監督は「我々は小さなクラブ」と引き留めの難しさを滲ませた。\nhttps://www.teamtalk.com/arsenal/gustavo-varela-arsenal-monza-como-january-transfer-latest",
+  "u": [
+   "https://www.teamtalk.com/arsenal/gustavo-varela-arsenal-monza-como-january-transfer-latest"
+  ],
+  "img": [],
+  "f": 9,
+  "r": 0,
+  "kx": [
+   3
+  ],
+  "og": {
+   "u": "https://www.teamtalk.com/arsenal/gustavo-varela-arsenal-monza-como-january-transfer-latest",
+   "img": "https://images.teamtalk.com/content/uploads/2026/12/06132655/TT-Gustavo-Varela-with-Arsenal-badge-1-1-1.jpg",
+   "t": "€30m striker wows Arsenal ‘emissary’ and responds when asked about January transfer"
+  }
+ },
+ {
+  "id": "2129801366256439629",
+  "d": "2026-12-07 13:53",
+  "t": "【TEAMtalk】\n​🚨 アーセナル、最下位に沈むパレスの£75M評価MFアダム・ウォートン獲得へ動きを加速か（来夏見据え）\n​ライスやギマランイスらを擁しながらも、アーセナルがクリスタル・パレスの22歳MFアダム・ウォートンへの関心を強めていると『Daily Briefing』が報じた。トーマス・フランク監督の下でプレミアリーグ最下位に苦しむパレスもシーズン終了後の退団に備えているという。1月ではなく2027年夏の移籍が最有力で、チェルシーやマンCの関心が薄れる中、アーセナルは先頭集団に位置する見込みとされている。https://www.teamtalk.com/arsenal/adam-wharton-75m-crystal-palace-arsenal-transfer-latest",
+  "u": [
+   "https://www.teamtalk.com/arsenal/adam-wharton-75m-crystal-palace-arsenal-transfer-latest"
+  ],
+  "img": [],
+  "f": 3,
+  "r": 0,
+  "og": {
+   "u": "https://www.teamtalk.com/arsenal/adam-wharton-75m-crystal-palace-arsenal-transfer-latest",
+   "img": "https://images.teamtalk.com/content/uploads/2026/09/10082357/Mikel-Arteta-is-closing-in-on-a-new-Arsenal-contract.jpg",
+   "t": "Arsenal ramp up £75m signing from beleaguered Premier League rival"
   }
  }
 ]
