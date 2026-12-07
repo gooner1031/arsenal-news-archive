@@ -7,6 +7,11 @@
   python3 tools/career_stats.py                 # profiles.json の全選手を取得して careerstats.json を更新
   python3 tools/career_stats.py --cache DIR     # DIR にあるページ（<名前>.txt）を使い、無ければ取得して置く
   python3 tools/career_stats.py --check         # 書き込まず、検算の結果だけ出す
+  python3 tools/career_stats.py --alumni        # 元選手（nowclub.json の人）を alumnistats.json に書く（毎日の更新で自動実行）
+
+元選手（--alumni）：nowclub.json にいる人（ローン中・過去の所属選手・OB）のうち profiles.json にいない人。
+ページ名は nowclub.json の u（Wikipedia の URL）から取る。前回から版（revision）が変わったページだけ読み直し、
+読み直して検算が合わなかった人は前回の値を残す。中身が変わったときだけ書き込む（t も変わらない）。アシストは入れない。
 
 検算：各行の大会別の数字の合計が「Total」列と合うこと、過去のクラブの「Total」行と行の合計が合うことを選手ごとに確かめる。
 合わない選手は careerstats.json に入れない（サイトでは過去シーズン・通算を出さない）。
@@ -286,7 +291,7 @@ def parse(txt):
     unknown = [a for a, b in cols[2:] if kind(a) is None]
     if unknown:
         prob.append('分類できない列: %r' % sorted(set(unknown)))
-    rows, raws, totals, career = [], [], {}, None
+    rows, raws, totals, career, seg = [], [], [], None, 0
     for r in G[2:]:
         if len(r) < n:
             r = r + [('', False)] * (n - len(r))
@@ -304,7 +309,9 @@ def parse(txt):
             career = val
             continue
         if re.search(r'\btotal\b', c1, re.I) or re.match(r'total', c0, re.I):
-            totals[c0 if not re.match(r'total', c0, re.I) else '?'] = val
+            # 同じクラブに2回在籍したページでは「Total」の行が2つある。それぞれ、前の「Total」の行より後の行だけの合計
+            totals.append((c0 if not re.match(r'total', c0, re.I) else '?', val, seg, len(rows)))
+            seg = len(rows)
             continue
         m = re.match(r'^(\d{4})(?:[–\-/](\d{2,4}))?', c1)
         if not m:
@@ -339,11 +346,15 @@ def parse(txt):
     # 今季分はサイトの試合データを使うので、注意だけ出す。過去のクラブで合わなければ取り込まない。
     cur = raws[-1] if raws else ''
     base = lambda c: re.sub(r'\s*\(loan\)', '', c, flags=re.I).strip()
-    for club, tv in totals.items():
+    for club, tv, s0, s1 in totals:
         # 合計行は、ローン期間を含めて書くページと、含めずに書くページがある。どちらかと合えばよい
-        sets = [[r for r, c in zip(rows, raws) if c == club], [r for r, c in zip(rows, raws) if base(c) == base(club)]]
-        if not sets[1]:
+        # 在籍が途中のローンなどで分かれているページもあるので、表全体のそのクラブの行と合ってもよい
+        sets = []
+        for rr in (list(zip(rows, raws))[s0:s1], list(zip(rows, raws))):
+            sets += [[r for r, c in rr if c == club], [r for r, c in rr if base(c) == base(club)]]
+        if not sets[3]:
             continue
+        sets = [x for x in sets if x]
         diff = None
         for mine in sets:
             d = [(kd, [sum(r[kd][i] for r in mine) for i in (0, 1)], tv[kd]) for kd in ('lg', 'nc', 'lc', 'eu', 'ot', 'tot')]
@@ -464,11 +475,108 @@ def parts(r):
     return {k: v for k, v in o.items() if v[0] or v[1]}
 
 
+API = 'https://en.wikipedia.org/w/api.php?'
+
+
+def revisions(titles):
+    """{ページ名: 最新の版番号}。50件ずつまとめて聞く。読めなければ {}。"""
+    out = {}
+    try:
+        for k in range(0, len(titles), 50):
+            part = titles[k:k + 50]
+            j = getj(API + urllib.parse.urlencode({'action': 'query', 'prop': 'revisions', 'rvprop': 'ids', 'format': 'json',
+                                                   'formatversion': '2', 'redirects': '1', 'titles': '|'.join(part)}))
+            q = j.get('query', {})
+            alias = {}
+            for x in q.get('normalized', []) + q.get('redirects', []):
+                alias[x['to']] = alias.get(x['from'], x['from'])
+            for pg in q.get('pages', []):
+                if pg.get('revisions'):
+                    t = pg['title']
+                    while t in alias and t not in part:
+                        t = alias[t]
+                    out[t] = pg['revisions'][0]['revid']
+            time.sleep(1)
+    except Exception as e:
+        print('版番号が読めない（全員読み直す）: %s' % e)
+        return {}
+    return out
+
+
+def alumni(a):
+    """元選手のキャリア成績を alumnistats.json に書く。"""
+    fn_out = os.path.join(ROOT, 'alumnistats.json')
+    N = json.load(open(os.path.join(ROOT, 'nowclub.json'), encoding='utf-8'))['players']
+    P = json.load(open(os.path.join(ROOT, 'profiles.json'), encoding='utf-8'))['players']
+    old = json.load(open(fn_out, encoding='utf-8')) if os.path.exists(fn_out) else {'players': {}}
+    prev = old.get('players', {})
+    who = {e: urllib.parse.unquote(v['u'].split('/wiki/', 1)[1]).replace('_', ' ') for e, v in N.items()
+           if e not in P and '/wiki/' in (v.get('u') or '')}
+    revs = {} if a.cache else revisions(sorted(set(who.values())))
+    out, bad, keep, new = {}, [], 0, 0
+    for e, title in sorted(who.items()):
+        rv = revs.get(title)
+        if e in prev and rv and prev[e].get('rev') == rv:
+            out[e] = prev[e]; keep += 1
+            continue
+        fn = a.cache and os.path.join(a.cache, ''.join(c if c.isalnum() else '_' for c in e) + '.txt')
+        try:
+            if fn and os.path.exists(fn):
+                txt = open(fn, encoding='utf-8').read()
+            else:
+                txt = fetch(title)
+                time.sleep(1)
+                if fn:
+                    open(fn, 'w', encoding='utf-8').write(txt)
+        except Exception as x:
+            print('NG %s  読めない: %s' % (e, x))
+            if e in prev:
+                out[e] = prev[e]
+            continue
+        rows, asof, prob = parse(txt)
+        if rows is None or not rows:
+            bad.append(e)
+            print('NG %s%s' % (e, '（前回の値を残す）' if e in prev else ''))
+            for p in prob:
+                print('     - ' + p)
+            if e in prev:
+                out[e] = prev[e]
+            continue
+        d = {'asof': asof, 'u': N[e]['u'], 'rows': rows}
+        if rv:
+            d['rev'] = rv
+        if {k: v for k, v in prev.get(e, {}).items() if k != 'rev'} != {k: v for k, v in d.items() if k != 'rev'}:
+            new += 1
+            print('更新 %s（%d行・%s）' % (e, len(rows), asof))
+        out[e] = d
+    print('alumnistats: %d人（版が同じ %d人・数字が変わった %d人・検算が合わない %d人）' % (len(out), keep, new, len(bad)))
+    if a.check:
+        return 0
+    # クラブの日本語名（nowclub と同じ表記。tools/now_club.json の ja）。無いクラブはサイトで英語のまま出る
+    ja = json.load(open(os.path.join(ROOT, 'tools', 'now_club.json'), encoding='utf-8')).get('ja', {})
+    clubs = sorted({r['club'] for d in out.values() for r in d['rows']})
+    J = {'note': 'tools/career_stats.py --alumni が自動で作るファイル。手で編集しない',
+         'src': 'Wikipedia (en) “Career statistics”, CC BY-SA 4.0', 't': '',
+         'ja': {c: ja[c] for c in clubs if c in ja}, 'players': out}
+    strip = lambda D: {e: {k: v for k, v in d.items() if k != 'rev'} for e, d in D.items()}
+    if strip(out) == strip(prev) and J['ja'] == old.get('ja'):  # 版番号だけ変わったとき（数字以外の編集）は書かない。次回また読み直す
+        print('変化なし')
+        return 0
+    J['t'] = datetime.now(JST).strftime('%Y-%m-%dT%H:%M+09:00')
+    with open(fn_out, 'w', encoding='utf-8') as f:
+        json.dump(J, f, ensure_ascii=False, separators=(',', ':'))
+        f.write('\n')
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cache')
     ap.add_argument('--check', action='store_true')
+    ap.add_argument('--alumni', action='store_true')
     a = ap.parse_args()
+    if a.alumni:
+        return alumni(a)
     P = json.load(open(os.path.join(ROOT, 'profiles.json'), encoding='utf-8'))['players']
     out, bad = {}, 0
     for e in P:

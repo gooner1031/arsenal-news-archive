@@ -2,6 +2,7 @@ name: league
 # プレミアリーグ（tools/league.py・FPL）とチャンピオンズリーグ（tools/cl_stats.py・ESPN）の全試合と、選手・チームのスタッツを取り込む。
 # 毎日の更新（season.json / matchstats.json）が main に入ったときに公開データを確認し、中身が変わったときだけ league.json / cl.json を main に入れる
 # （順位表と同じタイミングで更新して、順位表とスタッツの試合数がずれないようにする。定期実行はしない）。片方が取れなくても、もう片方は入れる。
+# 同じタイミングで、元選手（ローン中・過去の所属選手・OB）のシーズン別成績（alumnistats.json・tools/career_stats.py --alumni）も確認する（別のジョブ）。
 on:
   push:
     branches: [main]
@@ -16,6 +17,7 @@ on:
       - 'tools/past_names.json'
       - 'tools/fa_matches.py'        # Football Archive にある試合ページの一覧（▶ のリンク先）
       - 'tools/season_results.py'    # アーセナルの 2000/01 からの公式戦の結果（シーズン別スカッドの「試合結果」）
+      - 'tools/career_stats.py'      # 元選手のシーズン別成績（alumni のジョブ）
   workflow_dispatch:
 permissions:
   contents: write
@@ -63,4 +65,21 @@ jobs:
         if: steps.pl.outcome == 'failure' || steps.cl.outcome == 'failure' || steps.past.outcome == 'failure' || steps.fa.outcome == 'failure' || steps.results.outcome == 'failure'
         run: |
           echo "PL: ${{ steps.pl.outcome }} / CL: ${{ steps.cl.outcome }} / Past: ${{ steps.past.outcome }} / FA: ${{ steps.fa.outcome }} / Results: ${{ steps.results.outcome }}"
+          exit 1
+  alumni:
+    # 元選手のシーズン別成績：英語版Wikipediaの通算成績表で、前回から版が変わったページだけ読み直す。数字が変わったときだけ main に入れる
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Former players' career stats
+        run: python3 tools/career_stats.py --alumni
+      - name: Commit
+        run: |
+          git config user.name "arsenal-archive-bot"
+          git config user.email "gooner1031@users.noreply.github.com"
+          git add alumnistats.json
+          git diff --cached --quiet && exit 0
+          git commit -m "元選手のシーズン別成績を自動更新"
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i*5)); done
           exit 1

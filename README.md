@@ -295,6 +295,16 @@
   - 24/25・25/26のアーセナルの行は、試合データの集計（出場・ゴール、全大会／リーグ／CL）と全選手で一致することを確認済み（2026-11-27）。
   - ページ名が profiles.json の名前と違う選手は `TITLE` に足す（例：Ben White）。新しいクラブの日本語名は index.html の `CLUBJ` に足す（無ければ英語のまま出る）。
 
+## 元選手のシーズン別成績（alumnistats.json）
+- ローン中・過去の所属選手・OB（nowclub.json にいて profiles.json にいない人）の選手ページにも、現役選手と同じ SEASON の箱（シーズンのタブと「累計」）を出す（index.html の `personStats()`・`pstBody()`）。引退した人（nowclub.json の `st` が `ret`・`staff`）は「累計」タブから開く。
+- 「累計」タブの一番下に「シーズン別」の表（新しい順・クラブ名つき）。行を押すとそのシーズンのタブを開く（現役選手も同じ）。
+- 「NOW｜現在の所属」の箱に「今季の成績」（今のクラブでの今季の出場・ゴールと、リーグ戦／カップ戦などの内訳）と、表の時点（「◯月◯日の試合まで」）を出す。今季の行が無い人（引退・今季まだ出場なし）は出ない。
+- `alumnistats.json` は `python3 tools/career_stats.py --alumni` が作る。手で編集しない。出典・検算は careerstats.json と同じ（英語版Wikipediaの「Career statistics > Club」の表。検算が合わない人は載せない）。アシストは入れない（「–」）。
+  - ページ名は nowclub.json の `u` から。Wikipedia の版番号（revision）を見て、前回から変わったページだけ読み直す。読み直して検算が合わなければ前回の値を残す。数字が変わったときだけ書き込む。
+  - クラブの日本語名は tools/now_club.json の `ja` から `alumnistats.json` の `ja` に写す（index.html の `crClub()` が使う）。無いクラブは英語のまま出る。
+  - 更新：`.github/workflows/league.yml` の `alumni` ジョブ。順位表（season.json / matchstats.json）が main に入るたびに実行する。追加の作業は不要。
+  - 2026-12-07 時点で 240人中170人。残り70人は表が無い・表の数字が合計と合わない（Wikipedia 側の食い違い）ため載せていない。同じクラブに2回在籍した選手のクラブ合計の検算を、在籍ごとに見るよう直した。
+
 ## プレミアリーグの試合・選手・クラブのスタッツ（league.json）
 - 順位表ページのプレミアリーグには「順位表／試合／選手／チーム」のタブがある。「試合」（全クラブの結果・日程）、「選手」（攻撃：得点・アシスト・xG・xA など／守備：タックル・クリア等・ボール回収／GK：無失点・セーブ・PKセーブ／カード・出場時間）、「チーム」（得点・失点・無失点・xG・平均ポゼッション・シュート・枠内シュート・CK・ファウル・セーブ・ホーム/アウェーの勝点・イエロー・レッド）は `league.json` を表示する。`league.json` は手で編集しない。`tools/league.py` が FPL の公開データ（キー不要）から作り、`.github/workflows/league.yml` が毎日の更新（season.json / matchstats.json）が main に入ったときに実行し、中身が変わったときだけ main に入れる（順位表と同じタイミングで更新する。定期実行はしない）。追加の更新作業は不要。
 - ポゼッション・シュート・枠内シュート・CK・ファウルだけは FPL に無いので、同じ `tools/league.py` が ESPN の公開データ（キー不要・非公式）から足す。ESPN は1日ずつしか取れないので、取得済みの日は `tools/pl_days.json` に保存してある（手で編集しない。取り直したいときは `python3 tools/league.py --all`）。ESPN が取れないときはこの5項目だけ前回の値のままになる。クラブが替わったら `ESPN_CLUBS`、シーズンが替わったら `START` を直す。

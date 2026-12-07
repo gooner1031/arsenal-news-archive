@@ -240,7 +240,7 @@ body.menu-open .drawer{transform:none}body.menu-open .drawer-bg{opacity:1;pointe
 .ptb{width:100%;border-collapse:collapse;margin-top:12px;font-size:calc(13px*var(--fz,1))}.ptb th{font-size:calc(11.5px*var(--fz,1));color:#BDB5A8;font-weight:700;padding:4px;text-align:center;white-space:nowrap}.ptb td{padding:7px 4px;border-top:1px solid rgba(255,255,255,.14);text-align:center;font-family:"Barlow Condensed";font-size:calc(18px*var(--fz,1));font-weight:700;width:3.2em}
 .ptb th:first-child,.ptb td:first-child{text-align:left;width:auto}.ptb td:first-child{font-family:inherit;font-size:calc(13px*var(--fz,1));font-weight:800;line-height:1.4}.ptb td small{display:block;font-size:calc(11px*var(--fz,1));color:#BDB5A8;font-weight:700}
 .ptb tr.sb td{border-top:0;padding-top:2px;padding-bottom:4px;font-size:calc(15px*var(--fz,1));color:#D9D2C5}.ptb tr.sb td:first-child{padding-left:14px;font-size:calc(12px*var(--fz,1));font-weight:700}.ptb .pln{font-style:normal;font-size:calc(10.5px*var(--fz,1));font-weight:800;border:1px solid rgba(255,255,255,.4);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
-.ptb .na{font-style:normal;opacity:.5}.pcap{font-size:calc(11px*var(--fz,1));color:#BDB5A8;margin-top:10px;line-height:1.6}.pcap a{color:#F1DFA8;font-weight:700;white-space:nowrap}.pcap span{white-space:nowrap}.pst[hidden]{display:none}.pst .pr.p4 b{font-size:calc(20px*var(--fz,1))}
+.ptb .na{font-style:normal;opacity:.5}.ptb tr.psy{cursor:pointer}.ptb tr.psy:hover td{background:rgba(255,255,255,.06)}.pcap{font-size:calc(11px*var(--fz,1));color:#BDB5A8;margin-top:10px;line-height:1.6}.pcap a{color:#F1DFA8;font-weight:700;white-space:nowrap}.pcap span{white-space:nowrap}.pst[hidden]{display:none}.pst .pr.p4 b{font-size:calc(20px*var(--fz,1))}
 .hist .prw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #3A342B;font-size:calc(13px*var(--fz,1));font-weight:800;color:#fff;line-height:1.45}.hist .prw>span{flex:none;color:var(--fg-9a9080);font-weight:700}.hist .prw>p{margin:0;text-align:right}.hist .prw .mvy{font-style:normal;font-weight:700;opacity:.75}.hist .prw small.mvs{color:var(--fg-9a9080)}.hist .prw small.mvs a{color:inherit;text-decoration:none}.hist .prw a.vidl{color:#fff;text-decoration:none;border-bottom:1px solid #FF4D4D}.hist .prw small{display:block;font-size:calc(11.5px*var(--fz,1));color:#FF8A8A;font-weight:700}
 .hist details.hmore{border-top:1px solid #3A342B;margin-top:2px}.hist .hbio+details.hmore,.hist .hh+details.hmore{margin-top:8px}.hist .hh+.prw{margin-top:8px}.hist .hmore>summary{list-style:none;cursor:pointer;text-align:center;padding:11px 0 3px;font-size:calc(13px*var(--fz,1));font-weight:800;color:#F1DFA8;-webkit-tap-highlight-color:transparent}.hist .hmore>summary::-webkit-details-marker{display:none}.hist .hmore>summary::after{content:" ▾"}.hist .hmore[open]>summary::after{content:" ▴"}.hist .hmore>summary:focus-visible{outline:2px solid #F1DFA8;outline-offset:2px;border-radius:6px}
 .sns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}.sns a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#221E19;border:1px solid #3A342C;color:#F2EBDD;font-size:calc(12px*var(--fz,1));text-decoration:none}.sns a:active{opacity:.7}.sns svg{width:14px;height:14px;fill:currentColor;flex:none}.sns small{color:#9A9080;font-size:calc(12px*var(--fz,1))}.sns.in{margin:4px 0 0;gap:10px}.sns.in a{width:34px;height:34px;padding:0;justify-content:center;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16);color:#F2EBDD}.sns.in svg{width:17px;height:17px}.hist .sns.in{margin:0;display:flex;font-family:inherit;text-transform:none;letter-spacing:0}
@@ -1583,11 +1583,20 @@ function vStats(){
    大会の切り替え（全大会/リーグ/CL/カップ）は試合データのあるシーズンだけ。その選手が出場した大会だけボタンを出す */
 let PSC={e:null,c:'all',y:null};
 let CAR=null; const CARP=fetch('careerstats.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ CAR=j; return j; });
+// 元選手（ローン中・過去の所属選手・OB）の通算成績。alumnistats.json は tools/career_stats.py --alumni が毎日の更新で作る。大きいので元選手のページを開いたときだけ読む
+const ALUG=/^(ローン移籍中|過去の所属選手|OB・レジェンド)$/;
+let ALU=null, ALUP=null; function aluLoad(){ return ALUP||(ALUP=fetch('alumnistats.json').then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{ ALU=j; return j; })); }
 const CLUBJ={'Ajax':'アヤックス','Arsenal':'アーセナル','Arsenal U21':'アーセナルU21','Aston Villa':'アストン・ヴィラ','Athletic Bilbao':'ビルバオ','Athletic Bilbao B':'ビルバオB','Athletico Paranaense':'アトレチコ・パラナエンセ','Audax':'アウダックス','Avaí':'アヴァイ','Basconia':'バスコニア','Basel':'バーゼル','Bayer Leverkusen':'レヴァークーゼン','Blackburn Rovers':'ブラックバーン','Blackburn Rovers U23':'ブラックバーンU23','Bologna':'ボローニャ','Borussia Dortmund':'ドルトムント','Bournemouth':'ボーンマス','Brentford':'ブレントフォード','Brighton & Hove Albion':'ブライトン','Brighton & Hove Albion U21':'ブライトンU21','Brighton & Hove Albion U23/21':'ブライトンU23/U21','Brommapojkarna':'ブロンマポイカルナ','Charlton Athletic':'チャールトン','Chelsea':'チェルシー','Club Brugge':'クラブ・ブルッヘ','Coventry City':'コヴェントリー','Crystal Palace':'クリスタル・パレス','Dinamo Zagreb':'ディナモ・ザグレブ','FC St. Pauli':'ザンクト・パウリ','Fortuna Düsseldorf':'デュッセルドルフ','Genoa':'ジェノア','Heerenveen':'ヘーレンフェーン','Independiente del Valle':'インデペンディエンテ・デル・バジェ','Jong Ajax':'ヨング・アヤックス','Jong PSV':'ヨングPSV','Leeds United':'リーズ','Lille':'リール','Lorient':'ロリアン','Lorient II':'ロリアンB','Lyon':'リヨン','Marseille':'マルセイユ','Newcastle United':'ニューカッスル','Newport County':'ニューポート・カウンティ','Nice':'ニース','Norwich City':'ノリッジ','Osasuna':'オサスナ','Osasuna B':'オサスナB','PAOK':'PAOK','PSV Eindhoven':'PSV','Peterborough United':'ピーターバラ','Ponferradina':'ポンフェラディーナ','Queens Park Rangers':'QPR','Real Madrid':'レアル・マドリード','Real Madrid Castilla':'レアル・マドリード・カスティージャ','Real Sociedad':'レアル・ソシエダ','Real Sociedad B':'レアル・ソシエダB','Real Valladolid':'バジャドリード','Roma':'ローマ','Saint-Étienne':'サンテティエンヌ','Saint-Étienne II':'サンテティエンヌB','Southport':'サウスポート','Sporting CP':'スポルティング','Strømsgodset':'ストレームスゴトセト','Strømsgodset 2':'ストレームスゴトセト2','Strømsgodset 3':'ストレームスゴトセト3','Swansea City':'スウォンジー','Talleres':'タジェレス','Troyes':'トロワ','Twente':'トゥウェンテ','Valencia':'バレンシア','Valencia B':'バレンシアB','Vitesse':'フィテッセ','West Ham United':'ウェストハム','West Ham United U23':'ウェストハムU23','Wycombe Wanderers':'ウィコム'};
 const DIVJ={'Premier League':'プレミアリーグ','Championship':'チャンピオンシップ（2部）','League One':'リーグ1（3部）','League Two':'リーグ2（4部）','La Liga':'ラ・リーガ','Segunda División':'スペイン2部','Segunda División B':'スペイン3部','Ligue 1':'リーグ・アン','Ligue 2':'フランス2部','Bundesliga':'ブンデスリーガ','2. Bundesliga':'ドイツ2部','Serie A':'セリエA','Eredivisie':'エールディヴィジ','Eerste Divisie':'オランダ2部','Primeira Liga':'ポルトガル1部','Belgian Pro League':'ベルギー1部','Super League Greece':'ギリシャ1部','Swiss Super League':'スイス1部','Série A':'ブラジル1部','Série B':'ブラジル2部','Tippeligaen':'ノルウェー1部','Superettan':'スウェーデン2部','Prva HNL':'クロアチア1部','Ecuadorian Serie A':'エクアドル1部','Argentine Primera División':'アルゼンチン1部'};
 const EUJ={cl:['チャンピオンズリーグ','Champions League'],el:['ヨーロッパリーグ','Europa League'],ecl:['カンファレンスリーグ','Conference League'],usc:['UEFAスーパーカップ','UEFA Super Cup'],yl:['UEFAユースリーグ','UEFA Youth League'],lib:['コパ・リベルタドーレス','Copa Libertadores'],sud:['コパ・スダメリカーナ','Copa Sudamericana'],eu:['欧州大会','Europe']};
-const crClub=c=>SPEN?c:(CLUBJ[c]||c), crDiv=d=>(!d||d==='—')?'':(SPEN?d:(DIVJ[d]||d));
-function crP(e){ return (CAR&&CAR.players&&CAR.players[e])||null; }
+const crClub=c=>SPEN?c:(CLUBJ[c]||(ALU&&ALU.ja&&ALU.ja[c])||c), crDiv=d=>(!d||d==='—')?'':(SPEN?d:(DIVJ[d]||d));
+function crP(e){ return (CAR&&CAR.players&&CAR.players[e])||(ALU&&ALU.players&&ALU.players[e])||null; }
+// シーズンの表記：「2026–27」→「26/27」、「2026」はそのまま
+const crSea=s=>String(s).replace(/^(\d{4})[–\-\/](\d{2,4})$/,(m,a,b)=>a.slice(2)+'/'+b.slice(-2));
+// Wikipedia の表の時点（「match played 5 December 2026」など）→ 日本語・英語の短い表記。読めなければ null
+function crAsof(e){ const p=crP(e), m=p&&/(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})/.exec(p.asof||''); if(!m) return null;
+  const mo=['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(m[2])+1;
+  return [m[3]+'年'+mo+'月'+(+m[1])+'日', (+m[1])+' '+MON3[mo-1]+' '+m[3]]; }
 function crRows(e){ const p=crP(e); return p?p.rows:[]; }
 // 1行を大会の区分に分ける：[[キー,出場,ゴール],…]。pl＝プレミアリーグ / lg＝その他のリーグ / cl・el…＝欧州など / cup＝国内カップ・その他
 function crParts(r){ const o=[]; o.push([r.div==='Premier League'?'pl':'lg',r.lg[0],r.lg[1]]);
@@ -1642,9 +1651,14 @@ function pstTot(P){ const ys=statSeasons(), cur=ys[0], e=P.e, comp={}, clubs=[],
     eo[0]?pstTr(SL('その他の国際大会','Other continental'),esc(eon),eo[0],eo[1],'',eo[2]):'',z('cup')[0]?pstTr(pstPart('cup'),'',z('cup')[0],z('cup')[1],'',z('cup')[2]):''];
   const last=clubs.length?clubs.reduce((m,t)=>t.y1>m.y1?t:m,clubs[0]):null;
   const kr=clubs.filter(t=>t.a||t.g||t===last).map(t=>pstTr(esc(crClub(t.c)),t===last&&last.y1>cur?t.y0+'–':(t.y0===t.y1?''+t.y0:t.y0+'–'+t.y1),t.a,t.g));
-  return pstT2(A,G,all)+pstTb(SL('大会別の通算','By competition'),cr)+pstTb(SL('クラブ別の通算','By club'),kr,1)+pstCap(e,own&&own[0]); }
+  // シーズン別（新しい順）。今季のアーセナルは試合データ。押すとそのシーズンのタブを開く
+  const sr=crRows(e).filter(r=>r.tot[0]&&!(own&&own[0]&&r.club==='Arsenal'&&r.y===cur)).map(r=>({y:r.y,s:crSea(r.s),c:r.club,l:r.loan,a:r.tot[0],g:r.tot[1]}));
+  if(own&&own[0]) sr.push({y:cur,s:sLbl(cur),c:'Arsenal',a:own[0],g:own[1]});
+  sr.sort((a,b)=>b.y-a.y);
+  const sy=sr.map(t=>'<tr class="psy" data-y="'+t.y+'"><td>'+esc(t.s)+'<small>'+esc(crClub(t.c))+(t.l?' <i class="pln">'+SL('ローン','Loan')+'</i>':'')+'</small></td><td>'+t.a+'</td><td>'+t.g+'</td></tr>');
+  return pstT2(A,G,all)+pstTb(SL('大会別の通算','By competition'),cr)+pstTb(SL('クラブ別の通算','By club'),kr,1)+(sy.length>1?pstTb(SL('シーズン別','By season'),sy,1):'')+pstCap(e,own&&own[0]); }
 function pstBody(P,y0){ const ys=statSeasons(), yrs=pstYears(P), has=crRows(P.e).length>0; if(!yrs.length&&!has) return '';
-  if(PSC.y==='tot'?!has:yrs.indexOf(PSC.y)<0) PSC.y=yrs.length?yrs[0]:'tot';
+  if(PSC.auto||(PSC.y==='tot'?!has:yrs.indexOf(PSC.y)<0)){ const rt=/^(ret|staff)$/.test((nowOf(P.e)||{}).st||''); PSC.y=yrs.length&&!(rt&&has)?yrs[0]:'tot'; PSC.auto=true; }  // 引退した人は「累計」（シーズン別の振り返り）から
   const y=PSC.y, own=y!=='tot'&&ys.indexOf(y)>=0&&calcStats(y).rows.some(r=>r.e===P.e&&(r.ap>0||y===ys[0]));
   const tabs=(yrs.length>1||has)?'<div class="pyt" data-noi18n><div class="pys">'+yrs.map(v=>'<button type="button" class="pyb'+(v===y?' on':'')+'" data-y="'+v+'" aria-pressed="'+(v===y)+'">'+sLbl(v)+'</button>').join('')+'</div>'+
     (has?'<button type="button" class="pyb tot'+(y==='tot'?' on':'')+'" data-y="tot" aria-pressed="'+(y==='tot')+'">'+SL('累計','Career')+'</button>':'')+'</div>':'';
@@ -1663,14 +1677,16 @@ function pstPaint(P){ const b=document.querySelector('#view .pst[data-pst]'); if
   const sc=b.querySelector('.pys'), x=sc?sc.scrollLeft:0, h=pstBody(P); b.innerHTML=h; b.hidden=!h; if(!h) return;
   const s2=b.querySelector('.pys'); if(s2) s2.scrollLeft=x;
   b.querySelectorAll('.pstb').forEach(c=>c.onclick=()=>{ PSC.c=c.dataset.v; pstPaint(P); });
-  b.querySelectorAll('.pyb').forEach(c=>c.onclick=()=>{ PSC.y=c.dataset.y==='tot'?'tot':+c.dataset.y; PSC.c='all'; pstPaint(P); });
+  b.querySelectorAll('.pyb').forEach(c=>c.onclick=()=>{ PSC.y=c.dataset.y==='tot'?'tot':+c.dataset.y; PSC.c='all'; PSC.auto=false; pstPaint(P); });
+  b.querySelectorAll('tr.psy').forEach(c=>c.onclick=()=>{ PSC.y=+c.dataset.y; PSC.c='all'; PSC.auto=false; pstPaint(P); b.scrollIntoView({block:'nearest'}); });
   const a=b.querySelector('.pst-h a'); if(a) a.onclick=()=>{ STS.y=PSC.y; STS.c=PSC.c; }; }
-function personStats(P){ const ys=statSeasons(); if(!/^(アーセナル選手)$/.test(P.g||'')&&!(ys.length&&calcStats(ys[0]).rows.some(r=>r.e===P.e))) return '';
+function personStats(P){ const ys=statSeasons(), alu=ALUG.test(P.g||''); if(!alu&&!/^(アーセナル選手)$/.test(P.g||'')&&!(ys.length&&calcStats(ys[0]).rows.some(r=>r.e===P.e))) return '';
   if(PSC.e!==P.e) PSC={e:P.e,c:'all',y:null};
   const H=location.hash, h=pstBody(P);
   // 描画後にボタンをつなぐ。通算データ・みんなの採点がまだ読み込まれていなければ読み込んで、このページのままなら描き直す
   setTimeout(()=>pstPaint(P),0);
   if(!CAR) CARP.then(()=>{ if(location.hash===H) pstPaint(P); });
+  if(alu&&!ALU) aluLoad().then(()=>{ if(location.hash===H) pstPaint(P); });
   if(ys.length&&stRt(ys[0])===null) rtLoad(ys[0]).then(()=>{ if(location.hash===H) pstPaint(P); });
   return '<div class="pst" data-pst="'+esc(P.e)+'"'+(h?'':' hidden')+'>'+h+'</div>'; }
 function pstRt(r){ return '<span class="prt" data-noi18n><b>'+r.avg.toFixed(2)+'</b>'+SL('みんなの評価','Fan rating')+'</span>'; }
@@ -2852,7 +2868,7 @@ function dsrc(keys,o){ o=o||{}; const S=(UPD&&UPD.sections)||{}, sec=[].concat(k
 function jstIso(d){ return d?String(d).slice(0,10)+'T'+(String(d).slice(11,16)||'00:00')+'+09:00':''; }
 function personSrc(P){ const pr=prOf(P.e), k=[];
   if(pr) k.push(pr.acad?'academy':'players'); if(BDAY[P.e]&&!rumOf(P.e)) k.push('birthdays'); if(rumOf(P.e)) k.push('rumors');
-  if(personStats(P)) k.push('matchstats');
+  if(personStats(P)) k.push(ALUG.test(P.g||'')?'alumnistats':'matchstats');
   return k.length?dsrc(k,{dark:1}):''; }
 function snsRow(o,inl){
   const s=o&&o.sns; if(!s||(!s.x&&!s.ig)) return '';
@@ -3018,7 +3034,8 @@ function nowLeft(e){ const W=(TRI&&TRI.w)||{}; let best=null;
   const en=/契約解除/.test(nt)?'contract terminated':/ローン終了/.test(nt)?'loan ended':x.gbp===0?'free':'';
   return [y+'年'+(sm?'夏':'冬')+(fee?'・'+fee:/契約解除|ローン終了/.test(nt)?'（'+nt+'）':x.gbp===0?'（フリー）':''), (sm?'Summer ':'January ')+y+(fee?' · '+fee:en?' ('+en+')':'')]; }
 function nowBox(P){ if(!/^(ローン移籍中|過去の所属選手|OB・レジェンド)$/.test(P.g||'')) return '';
-  const H=location.hash; if(!NOWC){ NOWCP.then(j=>{ const el=document.querySelector('#view .nowc[data-now]'); if(j&&el&&location.hash===H){ const h=nowBody(P); if(h){ el.innerHTML=h; el.hidden=false; } } }); }
+  const H=location.hash, rp=()=>{ const el=document.querySelector('#view .nowc[data-now]'); if(NOWC&&el&&location.hash===H){ const h=nowBody(P); if(h){ el.innerHTML=h; el.hidden=false; } } };
+  if(!NOWC) NOWCP.then(rp); if(!ALU) aluLoad().then(rp);
   const h=nowBody(P); return '<div class="nowc" data-now data-noi18n'+(h?'':' hidden')+'>'+h+'</div>'; }
 function nowBody(P){ const d=nowOf(P.e); if(!d) return '';
   const nm=(j,e)=>esc(SL(j||e,e)), yr=y=>y?SL(y+'年〜','Since '+y):'', rows=[], role=d.st==='staff'?esc(nowRole(d)):'';
@@ -3031,6 +3048,12 @@ function nowBody(P){ const d=nowOf(P.e); if(!d) return '';
   if(d.st==='loan'&&(d.prev||[]).length&&d.parent==='Arsenal') rows.push([SL('過去のローン','Earlier loans'),d.prev.map(x=>nm(x[2],x[0])+SL('（'+x[1]+'）',' ('+x[1]+')')).join(SL('、',', '))]);
   if(d.mgr) rows.push([SL('現在','Now'),nm(d.mgrJ,d.mgr[0])+SL(' 監督',' manager')+(d.mgr[1]?SL('（'+d.mgr[1]+'年〜）',' (since '+d.mgr[1]+')'):'')]);
   if((d.st==='ret'||d.st==='free')&&d.last&&d.last[0]!=='Arsenal') rows.push([SL('最後の所属','Last club'),nm(d.lastJ,d.last[0])+(d.last[1]?SL('（'+d.last[1]+'）',' ('+d.last[1]+')'):'')]);
+  // 今季の成績（英語版Wikipediaの通算成績表の今季の行。careerstats.json／alumnistats.json）
+  const cy=(statSeasons()[0])||null, cr=cy!=null&&d.st!=='ret'?crRows(P.e).filter(r=>r.y===cy&&r.tot[0]):[];
+  if(cr.length){ const at=crAsof(P.e);
+    rows.push([SL('今季の成績','This season'),cr.map(r=>'<b>'+esc(crClub(r.club))+'</b> '+SL(r.tot[0]+'試合 '+r.tot[1]+'ゴール',r.tot[0]+' apps, '+r.tot[1]+' goals')+
+      (r.div&&r.div!=='—'&&r.lg[0]?'<small style="display:block;opacity:.7;font-size:.85em;margin-top:2px">'+SL(esc(crDiv(r.div))+' '+r.lg[0]+'試合'+r.lg[1]+'ゴール'+(r.tot[0]>r.lg[0]?'・カップ戦など '+(r.tot[0]-r.lg[0])+'試合'+(r.tot[1]-r.lg[1])+'ゴール':''),esc(r.div)+': '+r.lg[0]+' apps, '+r.lg[1]+' goals'+(r.tot[0]>r.lg[0]?' · cups etc.: '+(r.tot[0]-r.lg[0])+' apps, '+(r.tot[1]-r.lg[1])+' goals':''))+'</small>':'')).join('')+
+      '<small style="display:block;opacity:.7;font-size:.85em;margin-top:2px">'+SL('英語版Wikipediaの成績表'+(at?'・'+at[0]+'の試合まで':'')+'。シーズン別は下の SEASON','English Wikipedia stats table'+(at?' · up to '+at[1]:'')+'. Season by season: see SEASON below')+'</small>']); }
   const lf=nowLeft(P.e);
   if(d.parent!=='Arsenal'){ if(d.ars) rows.push([SL(d.arsM?'アーセナル監督':'アーセナル在籍',d.arsM?'Arsenal manager':'At Arsenal'),esc(d.ars)]); if(lf) rows.push([SL('アーセナル退団','Left Arsenal'),esc(SL(lf[0],lf[1]))]); }
   return '<div class="nl"><span>'+SL('NOW｜現在の所属','CURRENT CLUB')+'</span>'+badge+'</div><div class="nr">'+ic+'<div><b>'+main+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</div></div>'+
