@@ -58,4 +58,9 @@ hit = [x['id'] for x in P if promo.is_promo(x.get('t'), x.get('u'), x['id'])]
 chk(not hit, 'アーカイブ内に宣伝ポストが残っていない（%d 件中 %s）' % (len(P), hit or 0))
 hit = [x['id'] for x in P if str(x['id']) in post_rule.skip_ids()]
 chk(not hit, '手で除外したポスト（skip_ids.txt）がアーカイブ内に残っていない（%s）' % (hit or 0))
+# 選手には必ずポジション（meta.json の people の pos）が付いている。無いと移籍ページの表で「その他」の行に入る
+PLAYER_G = ('アーセナル選手', 'ローン移籍中', 'アカデミー', '他クラブ選手・移籍候補', '過去の所属選手')
+M = json.load(open('meta.json', encoding='utf-8'))['people']
+hit = [x['e'] for x in M if x['g'] in PLAYER_G and x.get('pos') not in ('GK', 'DF', 'MF', 'FW')]
+chk(not hit, '選手の全員に pos（GK/DF/MF/FW）が付いている（無い人: %s）' % (hit or 0))
 sys.exit(1 if fails else 0)

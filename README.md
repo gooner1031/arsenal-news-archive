@@ -6,7 +6,7 @@
 - `tools/post_rule.py` … 自動取得で載せるポストの判定。引用RP・URL・画像/動画・出典表記（【媒体】/（@媒体））つきと、そのスレッドの続きだけ載せ、他人へのリプライ・私的な一言・宣伝は除外。既存データには適用しない。
 - `tools/skip_ids.txt` … ニュースとして載せないポストを手で除外する ID のリスト（感想・応援だけの引用RPなど、アーセナルの情報が入っていないポスト）。自動取得（fetch_x.py）は取り込まず、取り込み済みなら incoming.json から外す。毎日の正式タグ付けも、ここにある ID は登録し直さない。絵文字だけ＋引用RP（言葉のないポスト）は `tools/post_rule.py` の `wordless()` が自動で除外する。
 - 本人・クラブの否定は「インタビュー・コメント」等のポストに入っていても、トラッカーに載っている選手なら破談・停滞として反映する。
-- `tools/audit_transfers.py` … 直近の移籍ポストに出る未登録の選手名を `pending_players.json` に出力（毎時の fetch-x で自動更新）。候補は確認のうえ `tools/people.py` と meta.json に追加。
+- `tools/audit_transfers.py` … 直近の移籍ポストに出る未登録の選手名を `pending_players.json` に出力（毎時の fetch-x で自動更新）。候補は確認のうえ `tools/people.py` と meta.json に追加。meta.json には `pos`（GK / DF / MF / FW）も必ず付ける（無いと移籍ページの表で「その他」の行に入る。`python3 tools/test_promo.py` が `pos` の無い選手を検出する）。
 - 判定は「その選手が出てくる文（見出しなら次の文まで）」だけで行う。投稿全体で判定しない。
 
 ## 現在の所属（nowclub.json）
@@ -25,7 +25,7 @@
 - legends.json の `players` に、選手ページのプロフィールへ出す内容を入れる（index.html の `legOf()`・`pCard()`・`profCard()`）。名前は meta.json の people の英語表記（`e`）と同じにする。
   - `nat`＝国籍、`yrs`＝アーセナル在籍（公式戦に出た最初と最後の年）、`rec`＝アーセナル通算 `[日本語, English]`、`hon`＝アーセナルでの主なタイトル `[[日本語, English], …]`、`hist`＝`bio`（紹介文）・`debut`・`first`（初ゴール）・`path`（経歴）・`story`（`[[見出し, 本文], …]`）。`hist.en` に同じ項目の英語を入れる（英語表示ではこちらを使う）。無い項目は出ない。
 - 名簿：2010年以降に公式戦へ出た選手は、英語版 Wikipedia の選手一覧（List of Arsenal F.C. players の3ページ。`rosterAsof` 時点）から在籍・通算出場・得点を入れてある。紹介文はその数字から作った1文。エピソードと年表は主要選手から順に手で足す。
-- 選手を足すときは、meta.json の people の末尾（途中に入れるとポストの番号がずれる）、tools/people.py、tools/positions.py、legends.json に入れる。Wikipedia のページ名が選手名と違うときは tools/now_club.json の `title` にも書く。
+- 選手を足すときは、meta.json の people の末尾（途中に入れるとポストの番号がずれる）、tools/people.py、tools/positions.py、legends.json に入れる。meta.json には `pos`（GK / DF / MF / FW）を必ず付ける（サイトが読むのは meta.json の `pos`）。Wikipedia のページ名が選手名と違うときは tools/now_club.json の `title` にも書く。
 - 書くのはアーセナル公式サイトと英語版 Wikipedia で確認できた事実だけ（推測で埋めない）。今の所属や肩書きは nowclub.json の「NOW｜現在の所属」に任せ、ここには書かない。
 - 現役選手（profiles.json）は今までどおり profiles.json の `hist` に書く。両方にある名前は profiles.json を優先する。
 
