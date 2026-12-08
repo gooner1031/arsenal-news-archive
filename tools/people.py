@@ -265,6 +265,8 @@ ROWS = [
  ('other','エンソ・フェルナンデス','Enzo Fernández',['エンツォ・フェルナンデス','Enzo Fernández','Enzo Fernandez']),
  ('other','ジェレミー・ドク','Jérémy Doku',['ジェレミー・ドク','Jérémy Doku','Jeremy Doku']),
  ('other','オーウェン・エメカ','Owen Emeka',['オーウェン・エメカ','Owen Emeka']),
+ ('other','アダム・ウォートン','Adam Wharton',['アダム・ウォートン','ウォートン','Adam Wharton']),
+ ('other','グスタヴォ・ヴァレラ','Gustavo Varela',['グスタヴォ・ヴァレラ','Gustavo Varela']),
  # --- academy（academy.json の U21登録リストのうち、上にいない選手。meta.json の g は 'アカデミー'）
  # 姓だけの別名は、ほかの言葉や別人（サポーター、ハミルトン、父マシュー・アップソン等）に当たらないものだけ
  ('academy','ハキーム・アブバカル','Hakeem Abubakar',['Hakeem Abubakar']),

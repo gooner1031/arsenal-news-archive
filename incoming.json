@@ -3722,7 +3722,30 @@
    "u": "https://www.cbssports.com/soccer/news/arsenal-are-losing-themselves-in-the-search-for-marginal-gains/",
    "img": "https://sportshub.cbsistatic.com/i/r/2026/12/06/b80ebd74-9676-40ec-b5cf-907963584dcd/thumbnail/1200x675/0c0802924e6cada5084839238e3d0efa/gettyimages-2308004344.jpg",
    "t": "Arsenal are losing themselves in the search for marginal gains"
-  }
+  },
+  "k": [
+   4,
+   15,
+   20,
+   10
+  ],
+  "p": [
+   15,
+   4,
+   26,
+   2,
+   17,
+   32,
+   0
+  ],
+  "c": [
+   3
+  ],
+  "so": [
+   53,
+   40
+  ],
+  "rv": 1
  },
  {
   "id": "2129700194677846239",
@@ -3733,7 +3756,19 @@
   ],
   "img": [],
   "f": 152,
-  "r": 7
+  "r": 7,
+  "k": [
+   10
+  ],
+  "p": [
+   4,
+   2,
+   26,
+   15
+  ],
+  "c": [],
+  "so": [],
+  "rv": 1
  },
  {
   "id": "2129705343035027606",
@@ -3752,7 +3787,28 @@
    "u": "https://www.arsenal.com/news/every-word-from-artetas-post-tottenham-press-conference-ayUxH6K0G0KQ",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/5bc4f450f817-arsenals-spanish-manager-mikel-arteta-reacts-during-the-english-premier-league.jpeg",
    "t": "Every word from Arteta's post-Tottenham press conference"
-  }
+  },
+  "k": [
+   3,
+   20,
+   2
+  ],
+  "p": [
+   0,
+   8,
+   35,
+   12,
+   6,
+   4
+  ],
+  "c": [
+   3,
+   4
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2129796664689057819",
@@ -3764,7 +3820,27 @@
   "img": [],
   "f": 77,
   "r": 0,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   20,
+   4,
+   15
+  ],
+  "p": [
+   4,
+   26,
+   2,
+   15,
+   0
+  ],
+  "c": [
+   3
+  ],
+  "so": [
+   24,
+   34
+  ],
+  "rv": 1
  },
  {
   "id": "2129798204510355456",
@@ -3776,7 +3852,16 @@
   "r": 0,
   "kx": [
    3
-  ]
+  ],
+  "k": [
+   15
+  ],
+  "p": [],
+  "c": [],
+  "so": [
+   51
+  ],
+  "rv": 1
  },
  {
   "id": "2129798597747278308",
@@ -3788,7 +3873,22 @@
   "r": 2,
   "kx": [
    3
-  ]
+  ],
+  "k": [
+   3,
+   20
+  ],
+  "p": [
+   401,
+   0
+  ],
+  "c": [
+   3
+  ],
+  "so": [
+   51
+  ],
+  "rv": 1
  },
  {
   "id": "2129799485111087173",
@@ -3807,7 +3907,21 @@
    "u": "https://www.teamtalk.com/arsenal/gustavo-varela-arsenal-monza-como-january-transfer-latest",
    "img": "https://images.teamtalk.com/content/uploads/2026/12/06132655/TT-Gustavo-Varela-with-Arsenal-badge-1-1-1.jpg",
    "t": "€30m striker wows Arsenal ‘emissary’ and responds when asked about January transfer"
-  }
+  },
+  "k": [
+   0,
+   3
+  ],
+  "p": [
+   403
+  ],
+  "c": [
+   65
+  ],
+  "so": [
+   14
+  ],
+  "rv": 1
  },
  {
   "id": "2129801366256439629",
@@ -3823,7 +3937,20 @@
    "u": "https://www.teamtalk.com/arsenal/adam-wharton-75m-crystal-palace-arsenal-transfer-latest",
    "img": "https://images.teamtalk.com/content/uploads/2026/09/10082357/Mikel-Arteta-is-closing-in-on-a-new-Arsenal-contract.jpg",
    "t": "Arsenal ramp up £75m signing from beleaguered Premier League rival"
-  }
+  },
+  "k": [
+   0
+  ],
+  "p": [
+   402
+  ],
+  "c": [
+   8
+  ],
+  "so": [
+   14
+  ],
+  "rv": 1
  },
  {
   "id": "2130074082779800004",
