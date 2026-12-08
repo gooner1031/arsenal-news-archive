@@ -847,7 +847,7 @@
    "nat": "イングランド",
    "join": "2023 from West Ham",
    "contract": "Jun 2031",
-   "note": "New 5-year deal agreed (Nov 2026)",
+   "note": "New deal signed (Dec 2026)",
    "hist": {
     "bio": "ロンドン出身のイングランド代表MF。ウェストハムの主将を務めて2023年にカンファレンスリーグを制し、同年夏にクラブ史上最高額でアーセナルへ加入。2024/25シーズンのクラブ年間最優秀選手に選ばれ、2025/26シーズンにはプレミアリーグ優勝を果たした。",
     "debut": "2023年8月6日 マンチェスター・シティ戦（FAコミュニティ・シールド・1-1からPK戦4-1で優勝・先発）",
@@ -879,6 +879,12 @@
        "On 17 November 2026 David Ornstein reported that Rice had agreed a new five-year contract with Arsenal, running to the summer of 2031.",
        "Our post, 17 Nov 2026 (The Athletic report)",
        "https://x.com/gooner1031/status/2122439274939515308"
+      ],
+      [
+       "New contract signed",
+       "On 8 December 2026 Arsenal announced that Rice had signed a new long-term contract.",
+       "Arsenal.com",
+       "https://www.arsenal.com/news/declan-rice-signs-new-long-term-arsenal-contract-a4D5N1O4ONge"
       ]
      ]
     },
@@ -894,16 +900,30 @@
       "2026年11月17日、デイヴィッド・オーンスタインは、ライスがアーセナルと2031年夏まで続く新しい5年契約に合意したと報じた。",
       "当サイトのポスト 2026-11-17（The Athletic報道）",
       "https://x.com/gooner1031/status/2122439274939515308"
+     ],
+     [
+      "新契約にサイン",
+      "2026年12月8日、アーセナルはライスが新しい長期契約にサインしたと発表した。",
+      "Arsenal公式",
+      "https://www.arsenal.com/news/declan-rice-signs-new-long-term-arsenal-contract-a4D5N1O4ONge"
      ]
     ]
    },
    "off": "https://www.arsenal.com/fixtures/men/players/declan-rice-a4dRm2S0ScYi",
-   "vid": {
-    "id": "q5Biukp2WDc",
-    "t": "Welcome to The Arsenal, Declan Rice!",
-    "d": "2023-07-15",
-    "k": "welcome"
-   },
+   "vid": [
+    {
+     "id": "q5Biukp2WDc",
+     "t": "Welcome to The Arsenal, Declan Rice!",
+     "d": "2023-07-15",
+     "k": "welcome"
+    },
+    {
+     "id": "IhipHqf_s9U",
+     "t": "READY TO LEAVE A LEGACY | Declan Rice signs new Arsenal contract",
+     "d": "2026-12-08",
+     "k": "renew"
+    }
+   ],
    "sns": {
     "ig": "declanrice",
     "src": "Instagram認証済みバッジをユーザーのスクリーンショットで確認・2026-11-22"
