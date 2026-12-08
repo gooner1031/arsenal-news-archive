@@ -3994,7 +3994,22 @@
    "u": "https://www.bbc.com/sport/football/articles/cmd71jwdjrnro",
    "img": "https://ichef.bbci.co.uk/ace/branded_sport/1200/cpsprodpb/0326/live/81362550-f279-11f1-afc8-1fa1277e7603.jpg",
    "t": "Arsenal midfielder Declan Rice commits to long-term contract"
-  }
+  },
+  "k": [
+   16
+  ],
+  "p": [
+   2,
+   17,
+   42,
+   23
+  ],
+  "c": [],
+  "so": [
+   6,
+   7
+  ],
+  "rv": 1
  },
  {
   "id": "2130217108927922232",
@@ -4003,7 +4018,17 @@
   "u": [],
   "img": [],
   "f": 47,
-  "r": 0
+  "r": 0,
+  "k": [
+   9,
+   10
+  ],
+  "p": [],
+  "c": [],
+  "so": [
+   36
+  ],
+  "rv": 1
  },
  {
   "id": "2130217343804751879",
@@ -4012,7 +4037,20 @@
   "u": [],
   "img": [],
   "f": 37,
-  "r": 2
+  "r": 2,
+  "k": [
+   9,
+   16
+  ],
+  "p": [
+   26,
+   37
+  ],
+  "c": [],
+  "so": [
+   36
+  ],
+  "rv": 1
  },
  {
   "id": "2130218471535657366",
@@ -4021,7 +4059,16 @@
   "u": [],
   "img": [],
   "f": 49,
-  "r": 0
+  "r": 0,
+  "k": [
+   9
+  ],
+  "p": [],
+  "c": [],
+  "so": [
+   36
+  ],
+  "rv": 1
  },
  {
   "id": "2130242599424528488",
@@ -4037,7 +4084,19 @@
    "u": "https://www.arsenal.com/news/declan-rice-signs-new-long-term-arsenal-contract-a4D5N1O4ONge",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/11e02618d440-signing-dr.jpg",
    "t": "Declan Rice signs new long-term Arsenal contract"
-  }
+  },
+  "k": [
+   1,
+   16
+  ],
+  "p": [
+   2
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2130243399714480620",
@@ -4056,7 +4115,22 @@
    "u": "https://www.arsenal.com/news/five-things-we-spotted-when-rice-met-romesh-apo3O8H85oJE",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/4aa1b78abf6f-dsc0735ybhikg9p.jpg",
    "t": "Five things we spotted when Rice met Romesh"
-  }
+  },
+  "k": [
+   3,
+   16
+  ],
+  "p": [
+   2,
+   8,
+   63,
+   0
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2130243971087827393",
@@ -4072,7 +4146,18 @@
    "u": "https://www.arsenal.com/news/the-best-photos-from-declan-rices-contract-signing-aOLku5p9bHCH",
    "img": "https://pbs.twimg.com/news_img/2130243976418787328/1JLPoI7P?format=jpg&name=orig",
    "t": "The best photos from Declan Rice's contract signing"
-  }
+  },
+  "k": [
+   16
+  ],
+  "p": [
+   2
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2130254553014792691",
@@ -4084,7 +4169,19 @@
   "img": [],
   "f": 63,
   "r": 2,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   16
+  ],
+  "p": [
+   2
+  ],
+  "c": [],
+  "so": [
+   0,
+   10
+  ],
+  "rv": 1
  },
  {
   "id": "2130256019800682570",
@@ -4097,7 +4194,14 @@
    "https://pbs.twimg.com/media/HZAwjg9acAAH7w8.jpg"
   ],
   "f": 124,
-  "r": 2
+  "r": 2,
+  "k": [
+   11
+  ],
+  "p": [],
+  "c": [],
+  "so": [],
+  "rv": 1
  },
  {
   "id": "2130276542190383127",
@@ -4108,6 +4212,17 @@
   ],
   "img": [],
   "f": 74,
-  "r": 2
+  "r": 2,
+  "k": [
+   22
+  ],
+  "p": [
+   18
+  ],
+  "c": [],
+  "so": [
+   9
+  ],
+  "rv": 1
  }
 ]
