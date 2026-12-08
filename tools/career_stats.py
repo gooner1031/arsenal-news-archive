@@ -559,7 +559,9 @@ def alumni(a):
          'src': 'Wikipedia (en) “Career statistics”, CC BY-SA 4.0', 't': '',
          'ja': {c: ja[c] for c in clubs if c in ja}, 'players': out}
     strip = lambda D: {e: {k: v for k, v in d.items() if k != 'rev'} for e, d in D.items()}
-    if strip(out) == strip(prev) and J['ja'] == old.get('ja'):  # 版番号だけ変わったとき（数字以外の編集）は書かない。次回また読み直す
+    # 版番号だけ変わったとき（数字以外の編集）は書かない。次回また読み直す。ただし前回の版番号が無い人（初回など）がいれば書いて、次から読み直さずに済むようにする
+    norev = any(d.get('rev') and not prev.get(e, {}).get('rev') for e, d in out.items())
+    if strip(out) == strip(prev) and J['ja'] == old.get('ja') and not norev:
         print('変化なし')
         return 0
     J['t'] = datetime.now(JST).strftime('%Y-%m-%dT%H:%M+09:00')
