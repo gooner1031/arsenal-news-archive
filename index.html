@@ -1453,8 +1453,8 @@ function lineupBox(d0,only){
   const d=d0||ks[ks.length-1], S=MSTAT[d]; if(!S||!S.xi||S.xi.length!==11) return ''; const spH=spHide(d);
   let L=(S.fm||'4-3-3').split('-').map(Number); if(L.reduce((a,b)=>a+b,0)!==10) L=[4,3,3]; L=[1].concat(L);
   const goals=(S.goals||[]).filter(g=>g.t==='A'), pn=e=>{ const i=META.people.findIndex(p=>p.e===e); return i>=0?META.people[i].n:e; };
-  const sh=e=>{ const n=pn(e); return n.indexOf('・')>=0?n.split('・').pop():n; };
-  const no=e=>{ const v=PROF&&PROF.players&&PROF.players[e]; return v&&v.no?v.no:''; };
+  const sh=e=>{ if(opp) return oppShort(e); const n=pn(e); return n.indexOf('・')>=0?n.split('・').pop():n; };
+  const no=e=>{ if(opp) return ''; const v=PROF&&PROF.players&&PROF.players[e]; return v&&v.no?v.no:''; };
   let k=0, pl=''; const rows=L.length;
   L.forEach((n,r)=>{ const y=88-r*(76/(rows-1)); for(let i=0;i<n;i++){ const e=S.xi[k++]; const sp=n>=4?78:n===3?64:40, x=n===1?50:(50+sp/2-i*sp/(n-1));
     const o=(S.subs||[]).find(z=>z.off===e), gc=spH?0:goals.filter(g=>g.p===e).length, ac=spH?0:goals.filter(g=>g.a===e).length;
@@ -1473,13 +1473,13 @@ function lineupBox(d0,only){
 // 試合前に発表されたスタメン・ベンチ（lineup.json＝tools/lineup.py が ESPN から自動で取り込む）。次の試合と一致するときだけ表示
 let LU=null;
 function luNow(){ const u=nextMatch(); return (LU&&u&&LU.d===u.d&&LU.o===u.o&&LU.xi&&LU.xi.length===11)?LU:null; }
-function luPitch(xi,fm){
+function luPitch(xi,fm,opp){
   let L=(fm||'4-3-3').split('-').map(Number); if(L.reduce((a,b)=>a+b,0)!==10||L.some(isNaN)) L=[4,3,3]; L=[1].concat(L);
   const pn=e=>{ const i=META.people.findIndex(p=>p.e===e); if(i>=0) return META.people[i].n; const A=(ACAD&&ACAD.players)||[], j=A.findIndex(x=>x.e===e); return j>=0&&A[j].j?A[j].j:e; };
   const sh=e=>{ const n=pn(e); return n.indexOf('・')>=0?n.split('・').pop():n; };
   const no=e=>{ const v=PROF&&PROF.players&&PROF.players[e]; return v&&v.no?v.no:''; };
   let k=0, pl=''; const rows=L.length;
-  L.forEach((n,r)=>{ const y=88-r*(76/(rows-1)); for(let i=0;i<n;i++){ const e=xi[k++]; const sp=n>=4?78:n===3?64:40, x=n===1?50:(50+sp/2-i*sp/(n-1)); const pi=META.people.findIndex(p=>p.e===e);
+  L.forEach((n,r)=>{ const y=88-r*(76/(rows-1)); for(let i=0;i<n;i++){ const e=xi[k++]; const sp=n>=4?78:n===3?64:40, x=n===1?50:(50+sp/2-i*sp/(n-1)); const pi=opp?-1:META.people.findIndex(p=>p.e===e);
     pl+='<'+(pi>=0?'a href="#person-'+pi+'"':'span')+' class="lp" style="left:'+x+'%;top:'+y+'%"><span class="lc">'+no(e)+'</span><span class="ln">'+esc(sh(e))+'</span></'+(pi>=0?'a':'span')+'>'; } });
   return '<div class="pitch"><i class="pl1"></i><i class="pl2"></i><i class="pl3"></i><i class="pl4"></i>'+pl+'</div>'; }
 function luBox(){ const L=luNow(); if(!L) return ''; const u=nextMatch();
@@ -1488,6 +1488,9 @@ function luBox(){ const L=luNow(); if(!L) return ''; const u=nextMatch();
     '<div class="lu-h"><div>'+compTag(L.c)+' <b>'+(u.ha==='H'?'アーセナル vs '+cName(L.o):cName(L.o)+' vs アーセナル')+'</b></div><small>'+(u.jst?jdate(u.jst,true)+' '+SL('キックオフ','kick-off'):'')+'｜'+(u.ha==='H'?'ホーム':'アウェイ')+'｜'+esc(L.fm||'')+'</small></div>'+
     luPitch(L.xi,L.fm)+
     (L.bench&&L.bench.length?'<div class="mi-h" style="margin-top:10px">'+SL('ベンチ','Bench')+'<small style="font-weight:700;color:var(--fg-8a8070,#8A8070);margin-left:6px;font-size:calc(12px*var(--fz,1))">'+SL('控え'+L.bench.length+'人',L.bench.length+' subs')+'</small></div><div class="ms-bn">'+L.bench.map(pName).join('')+'</div>':'')+
+    (L.oxi&&L.oxi.length===11?'<div class="mi-h" style="margin-top:14px">'+cName(L.o)+' <small>'+esc(L.ofm||'')+'</small></div>'+luPitch(L.oxi,L.ofm,true)+
+      (L.obench&&L.obench.length?'<div class="mi-h" style="margin-top:10px">'+SL('ベンチ','Bench')+'</div><div class="ms-bn">'+L.obench.map(e=>'<span>'+esc(e)+'</span>').join('')+'</div>':'')+
+      '<div class="lu-f" data-noi18n>'+SL('相手の選手名は英語表記のままです。','Opponent names as listed by ESPN.')+'</div>':'')+
     '<div class="lu-f" data-noi18n>'+SL('配置はESPNの配置番号とフォーメーションからの目安です。'+(at?at+'（日本時間）に取り込み。':''),'Positions are approximate.'+(at?' Imported '+at+' JST.':''))+'</div>'+
     '<div class="dsrc" data-noi18n><span>'+SL('出典：','Source: ')+(L.u?'<a href="'+esc(L.u)+'" target="_blank" rel="noopener">'+esc(L.src||'ESPN')+'</a>':esc(L.src||'ESPN'))+'</span></div></div>'; }
 

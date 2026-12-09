@@ -19,7 +19,7 @@ JST = timezone(timedelta(hours=9))
 ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer/%s/%s'
 LEAGUE = {'プレミアリーグ': 'eng.1', 'チャンピオンズリーグ': 'uefa.champions', 'FA杯': 'eng.fa',
           'カラバオ杯': 'eng.league_cup', 'コミュニティ・シールド': 'eng.charity'}
-LAYOUT = 3      # 配置の作り方の版。変えたら上げる（lineup.json の v と違えば、試合前のうちに作り直す）
+LAYOUT = 4      # 配置の作り方の版。変えたら上げる（lineup.json の v と違えば、試合前のうちに作り直す）
 WINDOW = 80      # キックオフの何分前から確認を始めるか
 GIVEUP = 20      # キックオフ後この分数まで出なければあきらめる
 EVERY = 120      # 確認の間隔（秒）
@@ -140,7 +140,22 @@ def read_lineup(league, eid):
         foot = {e: v['ft'] for e, v in pf.items() if v.get('ft') in ('R', 'L')}
         xi, fm = arrange([(match_name(p['athlete'].get('displayName'), ars, others), (p.get('position') or {}).get('abbreviation'), int(p.get('formationPlace') or 0)) for p in st], r.get('formation'), foot)
         bench = [match_name(p['athlete'].get('displayName'), ars, others) for p in R if not p.get('starter')]
-        return {'xi': xi, 'bench': bench, 'fm': fm}
+        out = {'xi': xi, 'bench': bench, 'fm': fm}
+        out.update(read_opp(s) or {})
+        return out
+    return None
+
+
+def read_opp(s):
+    """相手チームのスタメン・ベンチ（選手名は ESPN の英語表記のまま）。11人そろわなければ入れない（アーセナル側は影響を受けない）"""
+    for r in s.get('rosters', []):
+        if (r.get('team') or {}).get('displayName', '') == 'Arsenal': continue
+        R = r.get('roster') or []
+        st = [p for p in R if p.get('starter')]
+        if len(st) != 11: return None
+        nm = lambda p: p['athlete'].get('displayName')
+        oxi, ofm = arrange([(nm(p), (p.get('position') or {}).get('abbreviation'), int(p.get('formationPlace') or 0)) for p in st], r.get('formation'))
+        return {'oxi': oxi, 'ofm': ofm, 'obench': [nm(p) for p in R if not p.get('starter')]}
     return None
 
 
@@ -221,6 +236,7 @@ def main():
         if got:
             L = {'d': m['d'], 'o': m['o'], 'o_en': m.get('o_en', ''), 'c': m.get('c', ''), 'ha': m.get('ha', ''), 'ko': m['ko'],
                  'v': LAYOUT, 'fm': got['fm'], 'xi': got['xi'], 'bench': got['bench'], 'src': 'ESPN',
+                 **{k: got[k] for k in ('oxi', 'ofm', 'obench') if k in got},
                  'u': 'https://www.espn.com/soccer/lineups/_/gameId/%s' % eid, 'at': now.astimezone(JST).strftime('%Y-%m-%dT%H:%M')}
             print(now.strftime('%H:%M:%S'), 'スタメンを取得', json.dumps(L, ensure_ascii=False))
             with open(os.path.join(ROOT, 'lineup.json'), 'w', encoding='utf-8') as f:
