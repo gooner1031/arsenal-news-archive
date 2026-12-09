@@ -4235,7 +4235,25 @@
   "img": [],
   "f": 78,
   "r": 2,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   3,
+   19,
+   21
+  ],
+  "p": [
+   0,
+   15,
+   18
+  ],
+  "c": [
+   4
+  ],
+  "so": [
+   0,
+   36
+  ],
+  "rv": 1
  },
  {
   "id": "2130433797518942481",
@@ -4254,7 +4272,29 @@
    "u": "https://www.arsenal.com/news/every-word-from-artetas-pre-real-madrid-presser-aTswt2f9vhKT",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/6e5ccea6e5eb-london-colney-england-arsenal-manager-mikel-arteta-is-interviewed-during-a-prem.jpeg",
    "t": "Every word from Arteta's pre-Real Madrid presser"
-  }
+  },
+  "k": [
+   19,
+   3,
+   16,
+   21
+  ],
+  "p": [
+   0,
+   2,
+   87,
+   18,
+   15,
+   19,
+   64
+  ],
+  "c": [
+   4
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2130434563554099415",
@@ -4270,6 +4310,18 @@
    "u": "https://www.arsenal.com/news/khari-ranson-extends-loan-stay-at-billericay-town-aazaF5v6D1Da",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/197c6159be1e-london-colney-england-khari-ranson-of-arsenal-during-the-arsenal-academy-u18-u2.jpeg",
    "t": "Khari Ranson extends loan stay at Billericay Town"
-  }
+  },
+  "k": [
+   1,
+   7
+  ],
+  "p": [
+   206
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]
