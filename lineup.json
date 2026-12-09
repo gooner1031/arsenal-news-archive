@@ -5,7 +5,7 @@
  "c": "チャンピオンズリーグ",
  "ha": "H",
  "ko": "2026-12-10T05:00:00+09:00",
- "v": 3,
+ "v": 4,
  "fm": "4-2-3-1",
  "xi": [
   "David Raya",
@@ -35,5 +35,33 @@
  ],
  "src": "ESPN",
  "u": "https://www.espn.com/soccer/lineups/_/gameId/401915367",
- "at": "2026-12-10T04:02"
+ "at": "2026-12-10T04:02",
+ "oxi": [
+  "Thibaut Courtois",
+  "Federico Valverde",
+  "Ibrahima Konaté",
+  "Dean Huijsen",
+  "Marc Cucurella",
+  "Eduardo Camavinga",
+  "Aurélien Tchouaméni",
+  "Arda Güler",
+  "Jude Bellingham",
+  "Yan Diomande",
+  "Kylian Mbappé"
+ ],
+ "ofm": "4-2-3-1",
+ "obench": [
+  "Thiago Pitarch",
+  "Denzel Dumfries",
+  "Antonio Rüdiger",
+  "Endrick",
+  "Vinícius Júnior",
+  "Carlos Espí",
+  "Éder Militão",
+  "Trent Alexander-Arnold",
+  "Andriy Lunin",
+  "Bernardo Silva",
+  "Álvaro Carreras",
+  "Brahim Díaz"
+ ]
 }
