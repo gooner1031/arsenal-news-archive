@@ -1,10 +1,10 @@
 {
- "d": "2026-12-06",
- "o": "トッテナム",
- "o_en": "Tottenham",
- "c": "プレミアリーグ",
- "ha": "A",
- "ko": "2026-12-07T01:30:00+09:00",
+ "d": "2026-12-09",
+ "o": "レアル・マドリード",
+ "o_en": "Real Madrid",
+ "c": "チャンピオンズリーグ",
+ "ha": "H",
+ "ko": "2026-12-10T05:00:00+09:00",
  "v": 3,
  "fm": "4-2-3-1",
  "xi": [
@@ -12,26 +12,28 @@
   "Jurriën Timber",
   "Ezri Konsa",
   "Gabriel Magalhães",
-  "Riccardo Calafiori",
-  "Bruno Guimarães",
+  "Piero Hincapié",
   "Declan Rice",
+  "Myles Lewis-Skelly",
   "Noni Madueke",
   "Martin Ødegaard",
-  "Eberechi Eze",
-  "Kai Havertz"
+  "Christos Tzolis",
+  "Viktor Gyökeres"
  ],
  "bench": [
-  "William Saliba",
-  "Max Dowman",
+  "Bruno Guimarães",
+  "Kai Havertz",
+  "Illan Meslier",
+  "Eberechi Eze",
   "Ben White",
+  "Max Dowman",
   "Mikel Merino",
-  "Christos Tzolis",
-  "Myles Lewis-Skelly",
-  "Viktor Gyökeres",
+  "Riccardo Calafiori",
   "Kepa Arrizabalaga",
-  "Piero Hincapié"
+  "William Saliba",
+  "Cristhian Mosquera"
  ],
  "src": "ESPN",
- "u": "https://www.espn.com/soccer/lineups/_/gameId/401879209",
- "at": "2026-12-07T00:32"
+ "u": "https://www.espn.com/soccer/lineups/_/gameId/401915367",
+ "at": "2026-12-10T04:02"
 }
