@@ -3960,7 +3960,7 @@
    "https://www.arsenal.com/news/arsenal-to-play-bradford-city-in-fa-cup-third-round-anL624x6gJcm"
   ],
   "img": [],
-  "f": 67,
+  "f": 68,
   "r": 3,
   "og": {
    "u": "https://www.arsenal.com/news/arsenal-to-play-bradford-city-in-fa-cup-third-round-anL624x6gJcm",
@@ -4193,7 +4193,7 @@
   "img": [
    "https://pbs.twimg.com/media/HZAwjg9acAAH7w8.jpg"
   ],
-  "f": 153,
+  "f": 154,
   "r": 2,
   "k": [
    11
@@ -4211,7 +4211,7 @@
    "https://twitter.com/HandofArsenal/status/2130275513168220436"
   ],
   "img": [],
-  "f": 97,
+  "f": 98,
   "r": 2,
   "k": [
    22
@@ -4233,8 +4233,8 @@
    "https://www.nytimes.com/athletic/7847371/2026/12/08/myles-lewis-skelly-mikel-arteta-midfield/"
   ],
   "img": [],
-  "f": 86,
-  "r": 2,
+  "f": 91,
+  "r": 3,
   "ogx": 1,
   "k": [
    3,
@@ -4263,8 +4263,8 @@
    "https://www.arsenal.com/news/every-word-from-artetas-pre-real-madrid-presser-aTswt2f9vhKT"
   ],
   "img": [],
-  "f": 57,
-  "r": 2,
+  "f": 60,
+  "r": 3,
   "kx": [
    3
   ],
@@ -4304,7 +4304,7 @@
    "https://www.arsenal.com/news/khari-ranson-extends-loan-stay-at-billericay-town-aazaF5v6D1Da"
   ],
   "img": [],
-  "f": 14,
+  "f": 15,
   "r": 0,
   "og": {
    "u": "https://www.arsenal.com/news/khari-ranson-extends-loan-stay-at-billericay-town-aazaF5v6D1Da",
@@ -4323,5 +4323,21 @@
    1
   ],
   "rv": 1
+ },
+ {
+  "id": "2130635938997162380",
+  "d": "2026-12-09 21:09",
+  "t": "【Arsenal】\n​🔴 「5戦全勝・0完封」のモウリーニョ率いるマドリードをどう攻略するか。歴史的記録がかかる大一番プレビュー\n\n​🇪🇸 CLでは5戦全勝18得点、だがいまだクリーンシートなし\nジョゼ・モウリーニョ監督の下でラ・リーガでは首位バルセロナに8ポイント差をつけられているものの、CLでは唯一無二の5戦全勝で首位を独走し、すでにノックアウトステージ進出を決めているレアル・マドリード。ビルドアッップからのシュート（33本）とダイレクトアタックからのシュート（17本）の双方で大会最多を記録し、ハイターンオーバーからも最多タイを大幅に上回る5得点を奪っている。一方、PSGに次ぐ18得点を挙げながら今季CLで一度も完封がなく、被枠内シュート数でも36チーム中19チームより多く許しており、付け入る隙はある。\n\n​🏥 チームニュースとモウリーニョの「羨望」\nアーセナルはマルティン・スビメンディが練習に復帰したものの間に合わず、ブカヨ・サカも引き続き懸念材料。マドリードは今季20得点のキリアン・エムバペやイブラヒマ・コナテ、エンドリッキ、アントニオ・リュディガーらが遠征帯同見込みで、ロドリゴとラウル・アセンシオが長期離脱中だ。モウリーニョ監督は「アーセナルでの7年に対し、マドリードでの5か月。欧州20戦無敗は彼らの強さの証」とアルテタへの羨望を口にしつつ、勝利を狙う構えを見せている。\n\n​📊 ウーデゴールの歴史的数字と20試合無敗の行方\n現在CLで20試合無敗（PK戦除く）のアーセナルは、この試合で敗れなければマンチェスター・シティ（26戦）とマンチェスター・ユナイテッド（25戦）に次ぐ大会史上3位の無敗記録に並ぶ。また90分あたりのオープンプレーでのチャンス創出数5.1回を記録しているマルティン・ウーデゴールは、300分以上出場選手として2003/04以降の1大会最高記録を保持中。3試合連続得点関与（2G2A）のヴィクトル・ギェケレシュと共に、ホームでの歴史的勝利を目指す。\nhttps://www.arsenal.com/news/preview-arsenal-v-real-madrid-apfXu4E5BWgB",
+  "u": [
+   "https://www.arsenal.com/news/preview-arsenal-v-real-madrid-apfXu4E5BWgB"
+  ],
+  "img": [],
+  "f": 23,
+  "r": 0,
+  "og": {
+   "u": "https://www.arsenal.com/news/preview-arsenal-v-real-madrid-apfXu4E5BWgB",
+   "img": "https://assets.arsenal.com/prod/images/gm_preview/8b3346a23480-arsenalclfixture16x9homerealmadrid.png",
+   "t": "Preview: Arsenal v Real Madrid"
+  }
  }
 ]
