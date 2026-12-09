@@ -2,6 +2,30 @@
  "note": "試合後のまとめ画像（自動生成・自動投稿はしない）。drafts.html で確認。作るのは tools/match_summary.py",
  "list": [
   {
+   "d": "2026-12-09",
+   "o": "レアル・マドリード",
+   "c": "チャンピオンズリーグ",
+   "ha": "H",
+   "sc": "2-4",
+   "sig": "a839c0bda3",
+   "rsig": "",
+   "rated": false,
+   "mom": 0,
+   "xg": false,
+   "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-4-2026-12-09",
+   "text": {
+    "ja": "【試合結果】12/9 アーセナル 2-4 レアル・マドリード（チャンピオンズリーグ）\n⚽ ウーデゴール 13'／ギェケレシュ 38'\n#アーセナル\nArsenal News Archive",
+    "en": "Full time (9 Dec): Arsenal 2-4 Real Madrid (Champions League)\n⚽ Ødegaard 13' / Gyökeres 38'\n#Arsenal\nArsenal News Archive"
+   },
+   "img": {
+    "ja-light": "2026-12-09-ja-light.png",
+    "ja-dark": "2026-12-09-ja-dark.png",
+    "en-light": "2026-12-09-en-light.png",
+    "en-dark": "2026-12-09-en-dark.png"
+   },
+   "at": "2026-12-10 07:15"
+  },
+  {
    "d": "2026-12-06",
    "o": "トッテナム",
    "c": "プレミアリーグ",
