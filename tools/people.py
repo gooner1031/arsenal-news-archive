@@ -267,6 +267,8 @@ ROWS = [
  ('other','オーウェン・エメカ','Owen Emeka',['オーウェン・エメカ','Owen Emeka']),
  ('other','アダム・ウォートン','Adam Wharton',['アダム・ウォートン','ウォートン','Adam Wharton']),
  ('other','グスタヴォ・ヴァレラ','Gustavo Varela',['グスタヴォ・ヴァレラ','Gustavo Varela']),
+ ('other','キリアン・エムバペ','Kylian Mbappé',['キリアン・エムバペ','エムバペ','ムバッペ','Mbappé','Mbappe']),
+ ('other','ヤン・ディオマンデ','Yan Diomande',['ヤン・ディオマンデ','ディオマンデ','Yan Diomande']),
  # --- academy（academy.json の U21登録リストのうち、上にいない選手。meta.json の g は 'アカデミー'）
  # 姓だけの別名は、ほかの言葉や別人（サポーター、ハミルトン、父マシュー・アップソン等）に当たらないものだけ
  ('academy','ハキーム・アブバカル','Hakeem Abubakar',['Hakeem Abubakar']),

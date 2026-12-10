@@ -4374,7 +4374,31 @@
    "u": "https://www.football.london/arsenal-fc/news/arsenal-konsa-mbappe-real-madrid-35034417",
    "img": "https://i2-prod.football.london/article35034676.ece/ALTERNATES/s1200d/0_GettyImages-2309077545.jpg",
    "t": "What Arsenal star Gabriel shouted at Rice after Konsa's Real Madrid disaster"
-  }
+  },
+  "k": [
+   20,
+   2,
+   4
+  ],
+  "p": [
+   37,
+   5,
+   8,
+   2,
+   404,
+   12,
+   43,
+   26,
+   4
+  ],
+  "c": [
+   4
+  ],
+  "so": [
+   30,
+   49
+  ],
+  "rv": 1
  },
  {
   "id": "2130796456118542729",
@@ -4390,7 +4414,31 @@
    "u": "https://www.arsenal.com/news/report-arsenal-2-4-real-madrid-axYRH7U4gQti",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/7d8628b656fe-london-england-bruno-guimaraes-of-arsenal-turns-away-from-kylian-mbappe-of-real.jpeg",
    "t": "Report: Arsenal 2-4 Real Madrid"
-  }
+  },
+  "k": [
+   20,
+   2,
+   10
+  ],
+  "p": [
+   404,
+   405,
+   4,
+   12,
+   20,
+   23,
+   81,
+   15,
+   2,
+   42
+  ],
+  "c": [
+   4
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2130797812166377532",
@@ -4402,7 +4450,34 @@
   "img": [],
   "f": 80,
   "r": 8,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   20,
+   15,
+   4,
+   2
+  ],
+  "p": [
+   404,
+   87,
+   0,
+   5,
+   37,
+   405,
+   81,
+   2,
+   12,
+   39,
+   32
+  ],
+  "c": [
+   4
+  ],
+  "so": [
+   24,
+   34
+  ],
+  "rv": 1
  },
  {
   "id": "2130803173870932215",
@@ -4414,6 +4489,36 @@
   "img": [],
   "f": 28,
   "r": 0,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   20,
+   4,
+   10,
+   14
+  ],
+  "p": [
+   0,
+   87,
+   404,
+   4,
+   12,
+   39,
+   37,
+   8,
+   17,
+   42
+  ],
+  "c": [
+   4,
+   2,
+   1,
+   7,
+   5,
+   61
+  ],
+  "so": [
+   0
+  ],
+  "rv": 1
  }
 ]
