@@ -4368,8 +4368,8 @@
    "https://www.football.london/arsenal-fc/news/arsenal-konsa-mbappe-real-madrid-35034417"
   ],
   "img": [],
-  "f": 18,
-  "r": 0,
+  "f": 57,
+  "r": 3,
   "og": {
    "u": "https://www.football.london/arsenal-fc/news/arsenal-konsa-mbappe-real-madrid-35034417",
    "img": "https://i2-prod.football.london/article35034676.ece/ALTERNATES/s1200d/0_GettyImages-2309077545.jpg",
@@ -4384,7 +4384,7 @@
    "https://www.arsenal.com/news/report-arsenal-2-4-real-madrid-axYRH7U4gQti"
   ],
   "img": [],
-  "f": 7,
+  "f": 14,
   "r": 0,
   "og": {
    "u": "https://www.arsenal.com/news/report-arsenal-2-4-real-madrid-axYRH7U4gQti",
@@ -4400,8 +4400,20 @@
    "https://www.independent.co.uk/sport/football/arsenal-real-madrid-champions-league-goals-highlights-b3099873.html"
   ],
   "img": [],
-  "f": 11,
-  "r": 1,
+  "f": 39,
+  "r": 4,
+  "ogx": 1
+ },
+ {
+  "id": "2130803173870932215",
+  "d": "2026-12-10 08:13",
+  "t": "【The Athletic】\n​🔴 守備を武器にタイトルを獲った両将の一戦で、なぜアーセナルは前半4失点を喫したのか\n\n​📉 初めて組まれた4バックと「ホーム今季5失点」からの急変\nともに堅守を土台にプレミアリーグ制覇を成し遂げたアルテタとモウリーニョの対決で、アーセナルは欧州大会のホームゲームで前半4失点を喫するイングランド勢初の記録を作った。この夜初めて先発で組まれた4バック（ティンバー、コンサ、ガブリエウ、インカピエ）は、ハイリスクなマンツーマン守備の裏をエムバペに突かれ、試合前までホーム全公式戦でわずか5失点だった守備陣がわずか45分で4度破られた。一方で、今季ラ・リーガ最少失点のレアル守備陣に対し、ウーデゴールとギェケレシュが得点を奪い、60分にはツォリスにも決定機があった。\n\n​🏴󠁧󠁢󠁥󠁮󠁧󠁿 イングランド勢5クラブ全滅と過密日程の影響\n今節のCLではアーセナルだけでなく、リヴァプール、マンチェスター・シティが敗れ、アストン・ヴィラとマンチェスター・ユナイテッドも引き分けに終わり、イングランド勢は5試合未勝利となった。ヴィラとアーセナルは、厳しいプレミアリーグの週末を経てメンバーをローテーションしなかった2クラブだった。直近3シーズン欧州制覇から遠ざかるプレミア勢の現在地として、現在リーグフェーズ最上位でもリヴァプールが7位、アーセナルは9位に留まっている。\n\n​🧸 ベティス対コモで見られた「空飛ぶテディベア」\nアーセナルの次戦相手でもあるレアル・ベティスは、現在4位の初出場コモと0-0で引き分け5位につけている。この一戦では2018年から続くクラブのクリスマス恒例行事（ハーフタイムに観客がピッチへテディベアを投げ入れ、地元の病院や慈善団体へ寄付する伝統）が欧州カップ戦で初めて実施され、両クラブにとって順調な勝ち点1のハイライトとなった。https://www.nytimes.com/athletic/7850989/2026/12/09/champions-league-arsenal-real-madrid-liverpool/",
+  "u": [
+   "https://www.nytimes.com/athletic/7850989/2026/12/09/champions-league-arsenal-real-madrid-liverpool/"
+  ],
+  "img": [],
+  "f": 8,
+  "r": 0,
   "ogx": 1
  }
 ]
