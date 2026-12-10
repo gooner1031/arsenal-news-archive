@@ -7,15 +7,15 @@
    "c": "チャンピオンズリーグ",
    "ha": "H",
    "sc": "2-4",
-   "sig": "5ad8f14f01",
-   "rsig": "",
-   "rated": false,
-   "mom": 0,
+   "sig": "980578d462",
+   "rsig": "37b3f6d7",
+   "rated": true,
+   "mom": 1,
    "xg": false,
    "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-4-2026-12-09",
    "text": {
-    "ja": "【試合結果】12/9 アーセナル 2-4 レアル・マドリード（チャンピオンズリーグ）\n⚽ ウーデゴール 13'／ギェケレシュ 38'\n#アーセナル\nArsenal News Archive",
-    "en": "Full time (9 Dec): Arsenal 2-4 Real Madrid (Champions League)\n⚽ Ødegaard 13' / Gyökeres 38'\n#Arsenal\nArsenal News Archive"
+    "ja": "【試合結果】12/9 アーセナル 2-4 レアル・マドリード（チャンピオンズリーグ）\n⚽ ウーデゴール 13'／ギェケレシュ 38'\nみんなの採点 1位：ライス 6.6\n#アーセナル\nArsenal News Archive",
+    "en": "Full time (9 Dec): Arsenal 2-4 Real Madrid (Champions League)\n⚽ Ødegaard 13' / Gyökeres 38'\nTop fan rating: Rice 6.6\n#Arsenal\nArsenal News Archive"
    },
    "img": {
     "ja-light": "2026-12-09-ja-light.png",
@@ -23,7 +23,7 @@
     "en-light": "2026-12-09-en-light.png",
     "en-dark": "2026-12-09-en-dark.png"
    },
-   "at": "2026-12-10 17:34"
+   "at": "2026-12-10 20:33"
   },
   {
    "d": "2026-12-06",
