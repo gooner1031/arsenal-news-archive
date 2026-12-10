@@ -4106,7 +4106,7 @@
    "https://www.arsenal.com/news/five-things-we-spotted-when-rice-met-romesh-apo3O8H85oJE"
   ],
   "img": [],
-  "f": 241,
+  "f": 243,
   "r": 19,
   "kx": [
    3
@@ -4332,7 +4332,7 @@
    "https://www.arsenal.com/news/preview-arsenal-v-real-madrid-apfXu4E5BWgB"
   ],
   "img": [],
-  "f": 45,
+  "f": 46,
   "r": 1,
   "og": {
    "u": "https://www.arsenal.com/news/preview-arsenal-v-real-madrid-apfXu4E5BWgB",
@@ -4368,7 +4368,7 @@
    "https://www.football.london/arsenal-fc/news/arsenal-konsa-mbappe-real-madrid-35034417"
   ],
   "img": [],
-  "f": 127,
+  "f": 130,
   "r": 5,
   "og": {
    "u": "https://www.football.london/arsenal-fc/news/arsenal-konsa-mbappe-real-madrid-35034417",
@@ -4448,7 +4448,7 @@
    "https://www.independent.co.uk/sport/football/arsenal-real-madrid-champions-league-goals-highlights-b3099873.html"
   ],
   "img": [],
-  "f": 80,
+  "f": 81,
   "r": 8,
   "ogx": 1,
   "k": [
@@ -4487,8 +4487,8 @@
    "https://www.nytimes.com/athletic/7850989/2026/12/09/champions-league-arsenal-real-madrid-liverpool/"
   ],
   "img": [],
-  "f": 28,
-  "r": 0,
+  "f": 29,
+  "r": 1,
   "ogx": 1,
   "k": [
    20,
@@ -4520,5 +4520,17 @@
    0
   ],
   "rv": 1
+ },
+ {
+  "id": "2130942263329255616",
+  "d": "2026-12-10 17:26",
+  "t": "アルテタは試合前、レアル・マドリードの試合を6試合チェックして準備したと語っていた。\n​その540分間の映像を見て、一体何が彼にキリアン・エムバペを1対1で残すメリットを確信させたのかは謎である。試合後、コンサを孤立させた点について問われたアルテタは「質問は理解している。今ここでその話はしたくない。プランはプランだったからだ」と答えた。\n​（@gunnerblog）",
+  "u": [],
+  "img": [],
+  "f": 23,
+  "r": 0,
+  "kx": [
+   3
+  ]
  }
 ]
