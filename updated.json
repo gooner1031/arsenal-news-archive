@@ -38,8 +38,8 @@
 "srcEn": "BBC, ESPN, 11v11.com etc. (checked in 2+ sources)"
 },
 "referee": {
-"t": "2026-12-10T07:34+09:00",
-"h": "dd8c2eab0464",
+"t": "2026-12-10T16:22+09:00",
+"h": "150410670b9c",
 "f": "season.json",
 "ja": "主審と直近のアーセナル戦",
 "en": "Referee & recent Arsenal matches",
@@ -137,8 +137,8 @@
 "srcEn": "English Wikipedia career statistics tables (CC BY-SA 4.0)"
 },
 "alumnistats": {
-"t": "2026-12-10T07:16+09:00",
-"h": "f239cc1ff15b",
+"t": "2026-12-10T07:35+09:00",
+"h": "a510249dcebd",
 "f": "alumnistats.json",
 "ja": "元選手のシーズン別成績（今季を含む）",
 "en": "Former players: season-by-season stats (incl. this season)",
