@@ -1453,8 +1453,8 @@ function lineupBox(d0,only){
   const d=d0||ks[ks.length-1], S=MSTAT[d]; if(!S||!S.xi||S.xi.length!==11) return ''; const spH=spHide(d);
   let L=(S.fm||'4-3-3').split('-').map(Number); if(L.reduce((a,b)=>a+b,0)!==10) L=[4,3,3]; L=[1].concat(L);
   const goals=(S.goals||[]).filter(g=>g.t==='A'), pn=e=>{ const i=META.people.findIndex(p=>p.e===e); return i>=0?META.people[i].n:e; };
-  const sh=e=>{ if(opp) return oppShort(e); const n=pn(e); return n.indexOf('・')>=0?n.split('・').pop():n; };
-  const no=e=>{ if(opp) return ''; const v=PROF&&PROF.players&&PROF.players[e]; return v&&v.no?v.no:''; };
+  const sh=e=>{ const n=pn(e); return n.indexOf('・')>=0?n.split('・').pop():n; };
+  const no=e=>{ const v=PROF&&PROF.players&&PROF.players[e]; return v&&v.no?v.no:''; };
   let k=0, pl=''; const rows=L.length;
   L.forEach((n,r)=>{ const y=88-r*(76/(rows-1)); for(let i=0;i<n;i++){ const e=S.xi[k++]; const sp=n>=4?78:n===3?64:40, x=n===1?50:(50+sp/2-i*sp/(n-1));
     const o=(S.subs||[]).find(z=>z.off===e), gc=spH?0:goals.filter(g=>g.p===e).length, ac=spH?0:goals.filter(g=>g.a===e).length;
@@ -1476,8 +1476,8 @@ function luNow(){ const u=nextMatch(); return (LU&&u&&LU.d===u.d&&LU.o===u.o&&LU
 function luPitch(xi,fm,opp){
   let L=(fm||'4-3-3').split('-').map(Number); if(L.reduce((a,b)=>a+b,0)!==10||L.some(isNaN)) L=[4,3,3]; L=[1].concat(L);
   const pn=e=>{ const i=META.people.findIndex(p=>p.e===e); if(i>=0) return META.people[i].n; const A=(ACAD&&ACAD.players)||[], j=A.findIndex(x=>x.e===e); return j>=0&&A[j].j?A[j].j:e; };
-  const sh=e=>{ const n=pn(e); return n.indexOf('・')>=0?n.split('・').pop():n; };
-  const no=e=>{ const v=PROF&&PROF.players&&PROF.players[e]; return v&&v.no?v.no:''; };
+  const sh=e=>{ if(opp) return oppShort(e); const n=pn(e); return n.indexOf('・')>=0?n.split('・').pop():n; };
+  const no=e=>{ if(opp) return ''; const v=PROF&&PROF.players&&PROF.players[e]; return v&&v.no?v.no:''; };
   let k=0, pl=''; const rows=L.length;
   L.forEach((n,r)=>{ const y=88-r*(76/(rows-1)); for(let i=0;i<n;i++){ const e=xi[k++]; const sp=n>=4?78:n===3?64:40, x=n===1?50:(50+sp/2-i*sp/(n-1)); const pi=opp?-1:META.people.findIndex(p=>p.e===e);
     pl+='<'+(pi>=0?'a href="#person-'+pi+'"':'span')+' class="lp" style="left:'+x+'%;top:'+y+'%"><span class="lc">'+no(e)+'</span><span class="ln">'+esc(sh(e))+'</span></'+(pi>=0?'a':'span')+'>'; } });
