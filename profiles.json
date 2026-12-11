@@ -1742,6 +1742,81 @@
   "Bukayo Saka": "左大腿四頭筋・全体練習復帰まであと数週間（12月下旬〜年明け頃の見込み）",
   "Martín Zubimendi": "ハムストリング・全体練習に復帰（12/9レアル戦は欠場、12/13ボーンマス戦以降に復帰見込み）"
  },
+ "injx": {
+  "Bukayo Saka": {
+   "of": "左大腿四頭筋・全体練習復帰まであと数週間（12月下旬〜年明け頃の見込み）",
+   "part": [
+    "左大腿四頭筋",
+    "Left quadriceps"
+   ],
+   "since": "2026-10-21",
+   "sinceNt": [
+    "バイエルン戦",
+    "v Bayern Munich"
+   ],
+   "st": "out",
+   "now": [
+    "チーム練習への合流まで、まだ数週間（アルテタ監督・12月1日）",
+    "Still a few weeks from training with the team (Arteta, 1 Dec)"
+   ],
+   "ret": {
+    "d": "2026-12-27",
+    "k": "report",
+    "t": [
+     "この試合で復帰の可能性と報じられている段階で、確定ではありません",
+     "Reported as a possible return date; not confirmed"
+    ]
+   },
+   "src": [
+    {
+     "n": "Daily Cannon",
+     "u": "https://dailycannon.com/2026/12/arsenal-bournemouth-injury-report/",
+     "d": "2026-12-10"
+    },
+    {
+     "n": "Sports Mole",
+     "u": "https://sportsmole.co.uk/football/arsenal/champions-league/injuries-and-suspensions/saka-zubimendi-updates-arsenal-injury-suspension-list-vs-real-madrid_610637.html",
+     "d": "2026-12-06"
+    }
+   ]
+  },
+  "Martín Zubimendi": {
+   "of": "ハムストリング・全体練習に復帰（12/9レアル戦は欠場、12/13ボーンマス戦以降に復帰見込み）",
+   "part": [
+    "ハムストリング",
+    "Hamstring"
+   ],
+   "sinceNt": [
+    "11月のスペイン代表の活動中に負傷",
+    "Injured on Spain duty in November"
+   ],
+   "st": "train",
+   "now": [
+    "全体練習に復帰（12月9日のレアル・マドリード戦は欠場）",
+    "Back in full training (missed Real Madrid on 9 Dec)"
+   ],
+   "ret": {
+    "d": "2026-12-13",
+    "k": "report",
+    "t": [
+     "出場できる可能性があると報じられている段階で、監督の確認はまだありません",
+     "Reported as possibly available; not yet confirmed by the manager"
+    ]
+   },
+   "src": [
+    {
+     "n": "Daily Cannon",
+     "u": "https://dailycannon.com/2026/12/arsenal-bournemouth-injury-report/",
+     "d": "2026-12-10"
+    },
+    {
+     "n": "Sports Mole",
+     "u": "https://sportsmole.co.uk/football/arsenal/champions-league/injuries-and-suspensions/saka-zubimendi-updates-arsenal-injury-suspension-list-vs-real-madrid_610637.html",
+     "d": "2026-12-06"
+    }
+   ]
+  }
+ },
  "injAsof": "2026-12-09",
  "bioAsof": "2026-11-29"
 }
