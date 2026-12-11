@@ -63,7 +63,7 @@ SECTIONS = [
     ('matchstats', 'matchstats.json', None,
      '試合スタッツ・今季の選手スタッツ', 'Match stats & season player stats',
      'fotmob・BBC・Sky Sports・ESPNなど（試合ごとに表示）', 'fotmob, BBC, Sky Sports, ESPN etc. (listed per match)'),
-    ('injuries', 'profiles.json', pick('inj', 'injAsof'),
+    ('injuries', 'profiles.json', pick('inj', 'injx', 'injAsof'),
      '負傷者', 'Injuries',
      'アーセナル公式・premierinjuries.com・BBC・Sky Sportsなど', 'arsenal.com, premierinjuries.com, BBC, Sky Sports etc.'),
     ('players', 'profiles.json', pick('players'),
