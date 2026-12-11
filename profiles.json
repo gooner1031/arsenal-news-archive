@@ -1740,7 +1740,7 @@
  },
  "inj": {
   "Bukayo Saka": "左大腿四頭筋・全体練習復帰まであと数週間（12月下旬〜年明け頃の見込み）",
-  "Martín Zubimendi": "ハムストリング・全体練習に復帰（12/9レアル戦は欠場、12/13ボーンマス戦以降に復帰見込み）"
+  "Martín Zubimendi": "ハムストリング・チーム練習に一部合流（12/13ボーンマス戦は出場微妙、復帰はその試合以降の見込み）"
  },
  "injx": {
   "Bukayo Saka": {
@@ -1781,7 +1781,7 @@
    ]
   },
   "Martín Zubimendi": {
-   "of": "ハムストリング・全体練習に復帰（12/9レアル戦は欠場、12/13ボーンマス戦以降に復帰見込み）",
+   "of": "ハムストリング・チーム練習に一部合流（12/13ボーンマス戦は出場微妙、復帰はその試合以降の見込み）",
    "part": [
     "ハムストリング",
     "Hamstring"
@@ -1792,18 +1792,23 @@
    ],
    "st": "train",
    "now": [
-    "全体練習に復帰（12月9日のレアル・マドリード戦は欠場）",
-    "Back in full training (missed Real Madrid on 9 Dec)"
+    "「まだ出場できる状態ではないが、今日はチーム練習の一部に参加した」（アルテタ監督・12月8日）。その後の監督からの続報はまだありません",
+    "\"Not fit enough to be involved, but he did a part with the team today\" (Arteta, 8 Dec). No further update from the manager yet"
    ],
    "ret": {
     "d": "2026-12-13",
     "k": "report",
     "t": [
-     "出場できる可能性があると報じられている段階で、監督の確認はまだありません",
-     "Reported as possibly available; not yet confirmed by the manager"
+     "負傷者トラッカーの予想日で、出場の確率は25%とされています。監督の確認はまだありません",
+     "Tracker estimate with a 25% chance of playing; not yet confirmed by the manager"
     ]
    },
    "src": [
+    {
+     "n": "premierinjuries.com",
+     "u": "https://www.premierinjuries.com/injury-table.php",
+     "d": "2026-12-10"
+    },
     {
      "n": "Daily Cannon",
      "u": "https://dailycannon.com/2026/12/arsenal-bournemouth-injury-report/",
@@ -1811,12 +1816,12 @@
     },
     {
      "n": "Sports Mole",
-     "u": "https://sportsmole.co.uk/football/arsenal/champions-league/injuries-and-suspensions/saka-zubimendi-updates-arsenal-injury-suspension-list-vs-real-madrid_610637.html",
-     "d": "2026-12-06"
+     "u": "https://sportsmole.co.uk/football/arsenal/champions-league/news/bad-and-great-news-for-arsenal-as-arteta-gives-zubimendi-update_610772.html",
+     "d": "2026-12-08"
     }
    ]
   }
  },
- "injAsof": "2026-12-09",
+ "injAsof": "2026-12-11",
  "bioAsof": "2026-11-29"
 }
