@@ -4368,7 +4368,7 @@
    "https://www.football.london/arsenal-fc/news/arsenal-konsa-mbappe-real-madrid-35034417"
   ],
   "img": [],
-  "f": 156,
+  "f": 157,
   "r": 6,
   "og": {
    "u": "https://www.football.london/arsenal-fc/news/arsenal-konsa-mbappe-real-madrid-35034417",
@@ -4559,7 +4559,7 @@
    "https://www.mirror.co.uk/sport/football/transfer-news/arsenal-transfer-news-cristhian-mosquera-37960291"
   ],
   "img": [],
-  "f": 70,
+  "f": 71,
   "r": 2,
   "og": {
    "u": "https://www.mirror.co.uk/sport/football/transfer-news/arsenal-transfer-news-cristhian-mosquera-37960291",
@@ -4590,8 +4590,8 @@
    "https://www.thesun.co.uk/sport/41341454/arsenal-files-transfer-ivan-fresneda-jude-bellingham/"
   ],
   "img": [],
-  "f": 48,
-  "r": 0,
+  "f": 50,
+  "r": 1,
   "ogx": 1,
   "k": [
    0,
@@ -4630,7 +4630,7 @@
    "https://www.dailymail.com/sport/football/article-16359915/Arsenal-transfers-forwards-shortlist.html"
   ],
   "img": [],
-  "f": 77,
+  "f": 82,
   "r": 3,
   "og": {
    "u": "https://www.dailymail.com/sport/football/article-16359915/Arsenal-transfers-forwards-shortlist.html",
@@ -4717,8 +4717,13 @@
    "https://www.arsenal.com/news/noni-madueke-wins-november-player-of-the-month-aA6KB5K0wJsg"
   ],
   "img": [],
-  "f": 14,
-  "r": 0
+  "f": 22,
+  "r": 0,
+  "og": {
+   "u": "https://www.arsenal.com/news/noni-madueke-wins-november-player-of-the-month-aA6KB5K0wJsg",
+   "img": "https://assets.arsenal.com/prod/images/gm_preview/f81192123d12-arsenals-english-midfielder-noni-madueke-reacts-after-scoring-their-second-goal.jpeg",
+   "t": "Noni Madueke wins November Player of the Month"
+  }
  },
  {
   "id": "2131326955203309893",
@@ -4728,7 +4733,7 @@
    "https://www.skysports.com/football/news/13622626/arsenal-transfer-news-antonio-nusa-interest-intensifying-ahead-of-january-transfer-window"
   ],
   "img": [],
-  "f": 7,
+  "f": 32,
   "r": 0,
   "og": {
    "u": "https://www.skysports.com/football/news/13622626/arsenal-transfer-news-antonio-nusa-interest-intensifying-ahead-of-january-transfer-window",
