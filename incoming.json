@@ -4592,7 +4592,35 @@
   "img": [],
   "f": 47,
   "r": 0,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   0,
+   6,
+   7
+  ],
+  "p": [
+   218,
+   81,
+   15,
+   43,
+   73,
+   20,
+   170,
+   215,
+   184,
+   103,
+   224
+  ],
+  "c": [
+   22,
+   10,
+   4
+  ],
+  "so": [
+   2,
+   17
+  ],
+  "rv": 1
  },
  {
   "id": "2131163054226460905",
@@ -4608,7 +4636,39 @@
    "u": "https://www.dailymail.com/sport/football/article-16359915/Arsenal-transfers-forwards-shortlist.html",
    "img": "https://i.dailymail.com/1s/2026/12/10/18/113018915-0-image-a-25_1796928247807.jpg",
    "t": "Arsenal transfer briefing: The eight forwards on January shortlist"
-  }
+  },
+  "k": [
+   0
+  ],
+  "p": [
+   43,
+   166,
+   406,
+   164,
+   407,
+   408,
+   403,
+   409,
+   410,
+   117,
+   218
+  ],
+  "c": [
+   4,
+   34,
+   61,
+   14,
+   20,
+   31,
+   65,
+   45,
+   0,
+   22
+  ],
+  "so": [
+   3
+  ],
+  "rv": 1
  },
  {
   "id": "2131165842322985403",
@@ -4624,6 +4684,29 @@
    "u": "https://www.theguardian.com/football/2026/dec/10/arsenal-real-madrid-champions-league-mikel-arteta-kylian-mbappe-jude-bellingham",
    "img": "https://i.guim.co.uk/img/media/4437e9898c2b12081558487cf5b71530d61e68d9/400_68_4915_3932/master/4915.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=8a60ebc7f0b19d7a2cf144322af0bfe8",
    "t": "Cartoon defending aside, real headache for Arteta is in attack and he needs painkillers | Barney Ronay"
-  }
+  },
+  "k": [
+   20,
+   15,
+   2
+  ],
+  "p": [
+   404,
+   37,
+   0,
+   81,
+   405,
+   2,
+   4,
+   12
+  ],
+  "c": [
+   4
+  ],
+  "so": [
+   18,
+   85
+  ],
+  "rv": 1
  }
 ]
