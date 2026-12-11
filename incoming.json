@@ -4723,7 +4723,18 @@
    "u": "https://www.arsenal.com/news/noni-madueke-wins-november-player-of-the-month-aA6KB5K0wJsg",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/f81192123d12-arsenals-english-midfielder-noni-madueke-reacts-after-scoring-their-second-goal.jpeg",
    "t": "Noni Madueke wins November Player of the Month"
-  }
+  },
+  "k": [
+   1
+  ],
+  "p": [
+   32
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2131326955203309893",
@@ -4739,6 +4750,19 @@
    "u": "https://www.skysports.com/football/news/13622626/arsenal-transfer-news-antonio-nusa-interest-intensifying-ahead-of-january-transfer-window",
    "img": "https://pbs.twimg.com/news_img/2131322517058977792/eF4cS90w?format=jpg&name=orig",
    "t": "Arsenal transfer news: Antonio Nusa interest intensifying ahead of January transfer window"
-  }
+  },
+  "k": [
+   0
+  ],
+  "p": [
+   166
+  ],
+  "c": [
+   34
+  ],
+  "so": [
+   8
+  ],
+  "rv": 1
  }
 ]
