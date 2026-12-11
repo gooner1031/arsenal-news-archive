@@ -4559,7 +4559,7 @@
    "https://www.mirror.co.uk/sport/football/transfer-news/arsenal-transfer-news-cristhian-mosquera-37960291"
   ],
   "img": [],
-  "f": 68,
+  "f": 70,
   "r": 2,
   "og": {
    "u": "https://www.mirror.co.uk/sport/football/transfer-news/arsenal-transfer-news-cristhian-mosquera-37960291",
@@ -4590,7 +4590,7 @@
    "https://www.thesun.co.uk/sport/41341454/arsenal-files-transfer-ivan-fresneda-jude-bellingham/"
   ],
   "img": [],
-  "f": 47,
+  "f": 48,
   "r": 0,
   "ogx": 1,
   "k": [
@@ -4630,7 +4630,7 @@
    "https://www.dailymail.com/sport/football/article-16359915/Arsenal-transfers-forwards-shortlist.html"
   ],
   "img": [],
-  "f": 73,
+  "f": 77,
   "r": 3,
   "og": {
    "u": "https://www.dailymail.com/sport/football/article-16359915/Arsenal-transfers-forwards-shortlist.html",
@@ -4708,5 +4708,32 @@
    85
   ],
   "rv": 1
+ },
+ {
+  "id": "2131318080102191330",
+  "d": "2026-12-11 18:20",
+  "t": "【Arsenal】\n​🏆 ノニ・マドゥエケが11月のクラブ月間最優秀選手賞（POTM）を受賞！\n​11月の公式戦（PL・CL）全6試合に出場し、62%の票を獲得（コンサ、ハヴァーツ、ガブリエウを抑えて選出）。ハル・シティ戦での決勝点演出やスラヴィア・プラハ戦の先制ゴール、ニューカッスル戦の独走弾、ドルトムント戦のギェケレシュへのアシストと随所で躍動した。https://www.arsenal.com/news/noni-madueke-wins-november-player-of-the-month-aA6KB5K0wJsg",
+  "u": [
+   "https://www.arsenal.com/news/noni-madueke-wins-november-player-of-the-month-aA6KB5K0wJsg"
+  ],
+  "img": [],
+  "f": 14,
+  "r": 0
+ },
+ {
+  "id": "2131326955203309893",
+  "d": "2026-12-11 18:55",
+  "t": "【Sky Sports】\n​🚨 アーセナル、1月の移籍市場に向けてRBライプツィヒのWGアントニオ・ヌサへの関心を強化。\n​特に左サイドでプレーできるトップレベルのFW獲得が優先事項となる中、今季21戦10G9Aを記録するノルウェー代表への動きを加速させている。https://www.skysports.com/football/news/13622626/arsenal-transfer-news-antonio-nusa-interest-intensifying-ahead-of-january-transfer-window",
+  "u": [
+   "https://www.skysports.com/football/news/13622626/arsenal-transfer-news-antonio-nusa-interest-intensifying-ahead-of-january-transfer-window"
+  ],
+  "img": [],
+  "f": 7,
+  "r": 0,
+  "og": {
+   "u": "https://www.skysports.com/football/news/13622626/arsenal-transfer-news-antonio-nusa-interest-intensifying-ahead-of-january-transfer-window",
+   "img": "https://pbs.twimg.com/news_img/2131322517058977792/eF4cS90w?format=jpg&name=orig",
+   "t": "Arsenal transfer news: Antonio Nusa interest intensifying ahead of January transfer window"
+  }
  }
 ]
