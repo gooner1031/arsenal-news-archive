@@ -230,7 +230,7 @@ body.menu-open .drawer{transform:none}body.menu-open .drawer-bg{opacity:1;pointe
 .clkey{display:flex;flex-wrap:wrap;gap:10px;font-size:calc(12.5px*var(--fz,1));color:var(--ink3);font-weight:700;margin:8px 0}
 .clkey i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}.clkey .k1{background:#1E7A46}.clkey .k2{background:#C9A227}.clkey .k3{background:#C8102E}
 .dhead .grp.gc{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.dhead .pcnt{color:#BDB5A8;font-weight:700;letter-spacing:0;white-space:nowrap}.dhead .pcnt b{font-family:"Barlow Condensed";font-size:calc(15px*var(--fz,1));color:#fff;margin-right:2px}
-.phero{display:flex;align-items:center;gap:12px;margin-top:4px}.phero>div{min-width:0}.phero h1{padding-right:0;margin:0 0 2px}.phno{flex:none;min-width:40px;text-align:center;font-family:Anton,sans-serif;font-weight:400;font-size:calc(52px*var(--fz,1));line-height:1;color:#FF4D4D}
+.phero{display:flex;align-items:center;gap:12px;margin-top:4px}.phero>div{min-width:0}.phero .kit{flex:none;width:64px;height:64px}.kit svg{display:block;width:100%;height:100%}.prow.pl .pn.kit{width:30px;height:30px;margin:-3px 0}.phero h1{padding-right:0;margin:0 0 2px}.phno{flex:none;min-width:40px;text-align:center;font-family:Anton,sans-serif;font-weight:400;font-size:calc(52px*var(--fz,1));line-height:1;color:#FF4D4D}
 .pmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pmeta>span{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px;font-size:calc(12.5px*var(--fz,1));font-weight:800;line-height:1.4}.pmeta>span.ps{background:#DB0007;font-family:"Barlow Condensed";font-size:calc(15px*var(--fz,1));letter-spacing:.04em;line-height:1.2}.pmeta .flag{font-style:normal;font-size:calc(15px*var(--fz,1));line-height:1}
 .pact{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.pact .fvb,.pact .xshw{margin-top:0}
 .pt3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pt3 span{background:rgba(255,255,255,.1);border-radius:10px;padding:8px 4px 7px;text-align:center;font-size:calc(11.5px*var(--fz,1));font-weight:700}.pt3 b{display:block;font-family:"Barlow Condensed";font-size:calc(34px*var(--fz,1));line-height:1.05}.pt3 .hl b{color:#FF6B6B}.pst .pr.p4{justify-content:space-around;margin-top:8px}.pt3.c2{grid-template-columns:repeat(2,1fr)}
@@ -2857,7 +2857,7 @@ function vPeople(){
       const lim=(q||(F!=='all'&&F!=='pall'))?ids.length:12;
       out+='<h2 class="sec">'+grpLbl(g)+' <small>'+ids.length+'人</small></h2><div class="pgroup" data-g="'+esc(g)+'">'+
         ids.map((i,j)=>{const P=META.people[i], ps=P.pos, pr=prOf(P.e), inj=PROF&&PROF.inj&&PROF.inj[P.e], ag=ageOf(P.e), rl=roleOf(P.e);
-          return '<a class="prow pl" href="#person-'+i+'" style="'+(j>=lim?'display:none':'')+'"><span class="pn">'+((pr&&pr.no)||'')+'</span>'+(ps?'<span class="pos pos-'+ps+'">'+PL[ps]+'</span>':'')+'<span class="nm">'+esc(P.n)+(inj?' <span class="inj" title="'+esc(inj)+'">✚</span>':'')+'<small>'+esc(P.e)+(rl?'｜'+esc(rl):'')+(inj?'｜'+esc(inj):'')+(nowShort(P.e)?'｜<span data-noi18n>'+esc(nowShort(P.e))+'</span>':'')+'</small></span><span class="pr-r">'+prtPill(RA,P.e)+(pr&&pr.nat&&FLAG[pr.nat]?'<span class="flag">'+FLAG[pr.nat]+'</span>':'')+(ag!=null?'<b>'+ag+'</b>歳':'')+'</span>'+fvStar(P)+'</a>';}).join('')+
+          return '<a class="prow pl" href="#person-'+i+'" style="'+(j>=lim?'display:none':'')+'">'+(personIco(P,pr)?'<span class="pn kit">'+personIco(P,pr)+'</span>':'<span class="pn">'+((pr&&pr.no)||'')+'</span>')+(ps?'<span class="pos pos-'+ps+'">'+PL[ps]+'</span>':'')+'<span class="nm">'+esc(P.n)+(inj?' <span class="inj" title="'+esc(inj)+'">✚</span>':'')+'<small>'+esc(P.e)+(rl?'｜'+esc(rl):'')+(inj?'｜'+esc(inj):'')+(nowShort(P.e)?'｜<span data-noi18n>'+esc(nowShort(P.e))+'</span>':'')+'</small></span><span class="pr-r">'+prtPill(RA,P.e)+(pr&&pr.nat&&FLAG[pr.nat]?'<span class="flag">'+FLAG[pr.nat]+'</span>':'')+(ag!=null?'<b>'+ag+'</b>歳':'')+'</span>'+fvStar(P)+'</a>';}).join('')+
         (ids.length>lim?'<button class="ptoggle" type="button">ほか'+(ids.length-lim)+'人を表示 ↓</button>':'')+'</div>';
     });
     const ac=q?acadList(q):''; // 名前で探すときはアカデミーの選手も
@@ -2934,9 +2934,17 @@ function grpLbl(g){ const l=GRPL[g]; return l?'<span data-noi18n>'+esc(SL(l[0],l
 function prOf(e){ const p=PROF&&PROF.players&&PROF.players[e]; if(p) return p; const l=legOf(e); if(l) return l; const a=ACAD&&ACAD.players&&ACAD.players.find(x=>x.e===e);
   return a?{no:a.no||'',nat:a.nat||'',hist:a.hist,off:a.off,acad:1}:null; }
 /* 選手ページの見出し（背番号・名前・ラベル・ボタン）。o＝{grp,no,name,en,cnt,chips,act} */
+/* 選手アイコン：顔写真は使わず、背番号入りのユニフォーム（GKは緑）。監督・コーチは作戦ボード。クラブのエンブレムやスポンサーのロゴは入れない。
+   白い袖がカードの地色に埋もれないよう、ライト・ダークとも同じ生成りの丸を敷く */
+function kitIco(no,pos){ const gk=pos==='GK', b=gk?'#2F8F5B':'#DB0007', sl=gk?'#1F6B42':'#fff', n=String(no==null?'':no).slice(0,2);
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#EDE6D8"/><path d="M33 16L43 12Q50 19 57 12L67 16L88 31L79 46L70 40V84H30V40L21 46L12 31Z" fill="'+b+'"/><path d="M33 16L12 31L21 46L30 40V24ZM67 16L88 31L79 46L70 40V24Z" fill="'+sl+'"/><path d="M43 12Q50 19 57 12" fill="none" stroke="'+sl+'" stroke-width="3" stroke-linecap="round"/><text x="50" y="67" text-anchor="middle" font-family="\'Barlow Condensed\',Anton,sans-serif" font-weight="800" font-size="36" fill="#fff">'+esc(n)+'</text></svg>'; }
+function boardIco(){ return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#EDE6D8"/><rect x="20" y="26" width="60" height="48" rx="5" fill="#1f2026"/><path d="M50 26V74M20 50H80" stroke="#fff" stroke-width="1.5" opacity=".5"/><circle cx="50" cy="50" r="9" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5"/><circle cx="34" cy="39" r="4" fill="#DB0007"/><circle cx="37" cy="62" r="4" fill="#DB0007"/><path d="M62 36l7 7m0-7l-7 7M61 58l7 7m0-7l-7 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M39 40Q50 43 57 54" fill="none" stroke="#F3C13A" stroke-width="2.2" stroke-dasharray="3 3"/></svg>'; }
+/* その人に出すアイコン：今のトップチームの選手（背番号あり）はユニフォーム、監督・コーチは作戦ボード、それ以外は無し */
+function personIco(P,pr){ if(!P) return ''; if(P.g==='アーセナル選手'&&pr&&pr.no) return kitIco(pr.no,P.pos);
+  if(P.g==='監督・スタッフ'&&/監督|コーチ/.test((ROLE[P.e]||[])[0]||'')) return boardIco(); return ''; }
 function pHero(o){ const ch=(o.chips||[]).filter(Boolean);
   return '<div class="grp gc"><span>'+o.grp+'</span>'+(o.cnt?'<span class="pcnt" data-noi18n><b>'+fmt(o.cnt)+'</b>'+SL('ポスト','posts')+'</span>':'')+'</div>'+
-    '<div class="phero">'+(o.no?'<b class="phno">'+esc(o.no)+'</b>':'')+'<div><h1>'+esc(o.name)+'</h1>'+(o.en&&!SPEN?'<div class="al en">'+esc(o.en)+'</div>':'')+'</div></div>'+
+    '<div class="phero">'+(o.ico?'<span class="kit">'+o.ico+'</span>':o.no?'<b class="phno">'+esc(o.no)+'</b>':'')+'<div><h1>'+esc(o.name)+'</h1>'+(o.en&&!SPEN?'<div class="al en">'+esc(o.en)+'</div>':'')+'</div></div>'+
     (ch.length?'<div class="pmeta">'+ch.join('')+'</div>':'')+(o.act?'<div class="pact">'+o.act+'</div>':''); }
 const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const posChip=p=>p?'<span class="ps">'+esc(p)+'</span>':'';
@@ -3141,7 +3149,7 @@ function vPerson(i){
   const rc=Object.keys(cc).map(Number).sort((a,b)=>cc[b]-cc[a]).slice(0,6);
   const pr=prOf(P.e)||rumPr(P.e)||{}, rl=roleOf(P.e);
   const head='<button class="back" type="button" onclick="history.back()">← 戻る</button><div class="dhead">'+
-    pHero({grp:grpLbl(grpOf(P)),no:pr.no,name:P.n,en:P.e,cnt:base.length,chips:[rl?'<span>'+esc(rl)+'</span>':'',posChip(P.pos),natChip(pr.nat),ageChip(ageOf(P.e)),conChip(pr.contract)],
+    pHero({grp:grpLbl(grpOf(P)),no:pr.no,ico:personIco(P,pr),name:P.n,en:P.e,cnt:base.length,chips:[rl?'<span>'+esc(rl)+'</span>':'',posChip(P.pos),natChip(pr.nat),ageChip(ageOf(P.e)),conChip(pr.contract)],
       act:fvBtn(P)+'<div class="xshw">'+xShare(SPEN?P.e+': news, transfers & stats in one place #Arsenal':P.n+'のニュース・移籍・スタッツまとめ #アーセナル','#person-'+i)+'</div>'})+
     injBox(P)+nowBox(P)+rumBox(P)+personStats(P)+(P.g==='アーセナル選手'?cmpSlot({k:'p:'+i,m:'pl',p:[P.n,P.e],fold:['📊 ほかの選手とスタッツを比較','📊 Compare stats with another player']}):'')+personRt(P)+(rumOf(P.e)?'':profCard(P))+personSrc(P)+
     (rel.length?'<div class="rel"><div class="lbl">一緒に出てくる人物</div><div class="hscroll">'+rel.map(j=>'<a class="chip" href="#person-'+j+'">'+esc(META.people[j].n)+' <em>'+co[j]+'</em></a>').join('')+'</div></div>':'')+
