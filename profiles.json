@@ -1739,12 +1739,12 @@
   }
  },
  "inj": {
-  "Bukayo Saka": "左大腿四頭筋・全体練習復帰まであと数週間（12月下旬〜年明け頃の見込み）",
-  "Martín Zubimendi": "ハムストリング・全体練習に復帰（12/9レアル戦は欠場、12/13ボーンマス戦以降に復帰見込み）"
+  "Bukayo Saka": "左大腿四頭筋・全体練習復帰まであと1週間〜10日（アルテタ監督12/11）",
+  "Martín Zubimendi": "ハムストリング・全体練習に復帰、12/13ボーンマス戦は出場可能の見込み（アルテタ監督12/11）"
  },
  "injx": {
   "Bukayo Saka": {
-   "of": "左大腿四頭筋・全体練習復帰まであと数週間（12月下旬〜年明け頃の見込み）",
+   "of": "左大腿四頭筋・全体練習復帰まであと1週間〜10日（アルテタ監督12/11）",
    "part": [
     "左大腿四頭筋",
     "Left quadriceps"
@@ -1756,32 +1756,32 @@
    ],
    "st": "out",
    "now": [
-    "チーム練習への合流まで、まだ数週間（アルテタ監督・12月1日）",
-    "Still a few weeks from training with the team (Arteta, 1 Dec)"
+    "チーム練習への合流まで1週間から10日ほど。その後、試合に出るための調整が必要（アルテタ監督・12月11日）",
+    "A week or 10 days from training with the team, then needs fitness work before playing (Arteta, 11 Dec)"
    ],
    "ret": {
     "d": "2026-12-27",
     "k": "report",
     "t": [
-     "この試合で復帰の可能性と報じられている段階で、確定ではありません",
-     "Reported as a possible return date; not confirmed"
+     "メディアによる予想で、クラブは試合への復帰日を示していません",
+     "A media estimate; the club has not given a date for his match return"
     ]
    },
    "src": [
     {
      "n": "Daily Cannon",
-     "u": "https://dailycannon.com/2026/12/arsenal-bournemouth-injury-report/",
-     "d": "2026-12-10"
+     "u": "https://dailycannon.com/2026/12/arsenal-bournemouth-injury-update/",
+     "d": "2026-12-11"
     },
     {
-     "n": "Sports Mole",
-     "u": "https://sportsmole.co.uk/football/arsenal/champions-league/injuries-and-suspensions/saka-zubimendi-updates-arsenal-injury-suspension-list-vs-real-madrid_610637.html",
-     "d": "2026-12-06"
+     "n": "Arsenal Core",
+     "u": "https://arsenalcore.com/bukayo-saka-return-date-arteta-update/",
+     "d": "2026-12-11"
     }
    ]
   },
   "Martín Zubimendi": {
-   "of": "ハムストリング・全体練習に復帰（12/9レアル戦は欠場、12/13ボーンマス戦以降に復帰見込み）",
+   "of": "ハムストリング・全体練習に復帰、12/13ボーンマス戦は出場可能の見込み（アルテタ監督12/11）",
    "part": [
     "ハムストリング",
     "Hamstring"
@@ -1792,31 +1792,31 @@
    ],
    "st": "train",
    "now": [
-    "全体練習に復帰（12月9日のレアル・マドリード戦は欠場）",
-    "Back in full training (missed Real Madrid on 9 Dec)"
+    "「出場できると思う」。土曜の最終確認を経てボーンマス戦に出場できる見込み（アルテタ監督・12月11日）",
+    "\"I think he is going to be available\" for Bournemouth, subject to a final check on Saturday (Arteta, 11 Dec)"
    ],
    "ret": {
     "d": "2026-12-13",
-    "k": "report",
+    "k": "club",
     "t": [
-     "出場できる可能性があると報じられている段階で、監督の確認はまだありません",
-     "Reported as possibly available; not yet confirmed by the manager"
+     "監督が出場可能の見込みと発言。前日の最終確認しだいです",
+     "The manager expects him to be available, subject to a final check the day before"
     ]
    },
    "src": [
     {
      "n": "Daily Cannon",
-     "u": "https://dailycannon.com/2026/12/arsenal-bournemouth-injury-report/",
-     "d": "2026-12-10"
+     "u": "https://dailycannon.com/2026/12/arsenal-bournemouth-injury-update/",
+     "d": "2026-12-11"
     },
     {
-     "n": "Sports Mole",
-     "u": "https://sportsmole.co.uk/football/arsenal/champions-league/injuries-and-suspensions/saka-zubimendi-updates-arsenal-injury-suspension-list-vs-real-madrid_610637.html",
-     "d": "2026-12-06"
+     "n": "The False 9",
+     "u": "https://thefalse9.com/2026/12/arsenal-news-today-12-december-2026.html",
+     "d": "2026-12-12"
     }
    ]
   }
  },
- "injAsof": "2026-12-09",
+ "injAsof": "2026-12-12",
  "bioAsof": "2026-11-29"
 }
