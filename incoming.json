@@ -4630,7 +4630,7 @@
    "https://www.dailymail.com/sport/football/article-16359915/Arsenal-transfers-forwards-shortlist.html"
   ],
   "img": [],
-  "f": 118,
+  "f": 119,
   "r": 4,
   "og": {
    "u": "https://www.dailymail.com/sport/football/article-16359915/Arsenal-transfers-forwards-shortlist.html",
@@ -4744,7 +4744,7 @@
    "https://www.skysports.com/football/news/13622626/arsenal-transfer-news-antonio-nusa-interest-intensifying-ahead-of-january-transfer-window"
   ],
   "img": [],
-  "f": 145,
+  "f": 147,
   "r": 5,
   "og": {
    "u": "https://www.skysports.com/football/news/13622626/arsenal-transfer-news-antonio-nusa-interest-intensifying-ahead-of-january-transfer-window",
@@ -4773,8 +4773,27 @@
    "https://www.nytimes.com/athletic/7852305/2026/12/11/arsenal-defending-timber-positioning/"
   ],
   "img": [],
-  "f": 23,
+  "f": 40,
   "r": 0,
   "ogx": 1
+ },
+ {
+  "id": "2131722133885813232",
+  "d": "2026-12-12 21:05",
+  "t": "【Arsenal】\n​🎤 ボーンマス戦へ向けたアルテタ会見　サカ＆スビメンディの復帰見通しと、失われた「守備の習慣」への危機感\n\n​🏥 サカ、スビメンディ、サリバ、コンサの最新状況\n負傷離脱中のブカヨ・サカについてアルテタは「1週間から10日でチーム練習に合流できると思う。かなり近づいている」と復帰間近を示唆。スビメンディについては「（ボーンマス戦で）起用可能になると思う」と明かし、彼がもたらすバランスやテンポ維持の重要性を改めて強調。一方、5〜6カ月離脱していたウィリアム・サリバは練習での負荷への適応を見極める段階にあり、レアル・マドリード戦のハーフタイムで下げたエズリ・コンサについては「今朝話したが本当に元気だ。交代は私の決断であり、加入以来の活躍は並外れている」と全幅の信頼を寄せた。\n\n​📉 6試合未勝利と「怪物」を自ら生み出した重圧\nアルテタ体制初の6試合未勝利については「自分たちが作り出した『毎試合勝ちたい』という怪物であり、その基準と向き合わなければならない」と正面から受け止めた。プレミアリーグ首位で4ポイント差をつけている現状にも慢心はなく、連覇への疑念の声には「12月以前は5カ月間そんな質問は一度も出なかった。ロッカールームにあるのはさらなる飢えと確信だ」と一蹴した。\n\n​🛡 守備の立て直しと「基本習慣」の徹底\n最近失点が増えている要因としてアルテタが挙げたのは「特定の習慣の基準」の一貫性だ。「かつてのようにできておらず、やらなかったときは毎回罰せられてきた。トッテナム戦でも2度あった」。さらに相手陣内で50タッチを記録するような圧倒的優位の場面でも「非常に無造作なボールの失い方」をしていたと反省を口にし、まずは日曜日のボーンマス戦で勝利とクリーンシートを取り戻す決意を語った。https://www.arsenal.com/news/every-word-of-mikels-pre-bournemouth-press-conference-af4hv4j9iStY",
+  "u": [
+   "https://www.arsenal.com/news/every-word-of-mikels-pre-bournemouth-press-conference-af4hv4j9iStY"
+  ],
+  "img": [],
+  "f": 8,
+  "r": 0,
+  "kx": [
+   3
+  ],
+  "og": {
+   "u": "https://www.arsenal.com/news/every-word-of-mikels-pre-bournemouth-press-conference-af4hv4j9iStY",
+   "img": "https://assets.arsenal.com/prod/images/gm_preview/4c2e603c0b27-gettyimages-2294673811.jpg",
+   "t": "Every word of Mikel’s pre-Bournemouth press conference"
+  }
  }
 ]
