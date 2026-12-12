@@ -4717,7 +4717,7 @@
    "https://www.arsenal.com/news/noni-madueke-wins-november-player-of-the-month-aA6KB5K0wJsg"
   ],
   "img": [],
-  "f": 87,
+  "f": 88,
   "r": 3,
   "og": {
    "u": "https://www.arsenal.com/news/noni-madueke-wins-november-player-of-the-month-aA6KB5K0wJsg",
@@ -4744,7 +4744,7 @@
    "https://www.skysports.com/football/news/13622626/arsenal-transfer-news-antonio-nusa-interest-intensifying-ahead-of-january-transfer-window"
   ],
   "img": [],
-  "f": 141,
+  "f": 143,
   "r": 5,
   "og": {
    "u": "https://www.skysports.com/football/news/13622626/arsenal-transfer-news-antonio-nusa-interest-intensifying-ahead-of-january-transfer-window",
@@ -4764,5 +4764,17 @@
    8
   ],
   "rv": 1
+ },
+ {
+  "id": "2131702854033563769",
+  "d": "2026-12-12 19:49",
+  "t": "【The Athletic】（@ArtdeRoche）\n​📊 「アーセナルの守備に何が起きたのか？」SBの役割から読み解く攻守の連鎖と原点回帰の必要性\n\n​🔄 攻撃と守備が直結する「ドミノ効果」\nアルテタ政権でリーグ王者へ辿り着く過程において、冨安健洋からベン・ホワイト、ジンチェンコからカラフィオーリへと進化してきたSBの役割は極めて大きかった。現在の6試合未勝利は攻撃と守備のどちらに原因があるのかという議論があるが、欧州のどのチームよりも全員で攻守を行うアーセナルにおいては、双方が密接に連動する。その象徴が、2025年CL準決勝PSG戦頃から少なくとも18カ月にわたり中央の高い位置で起用されているユリエン・ティンバーの立ち位置だ。\n\n​⚠️ 中央侵入の代償とボールロストの連鎖\nティンバーは10月のリール戦でチップキックを決めたものの、決定的な局面での判断やフィニッシュは「アタッカーではなくRSB」のものであり、トッテナム戦やレアル戦、バイエルン戦でも好機を逸している。さらに危険なのは、SBが高い位置にいる状態でのイージーなボールロストだ。先月のマンシティ戦（2-2）では、20分までにファイナルサードで35本のパスを通しながら、20分から32分の間にビルドアップで4度ボールを失い、相手に勢いを与えた。水曜日のレアル戦でのエムバペの独走弾も、ショートコーナー失敗からのロングボールが発端だった。\n\n​📊 数字が示すホワイトのシンプルさと左サイドの相性\nアルテタが最近口にするキーワードは「脅威」だが、昨季開幕以降のチーム保持30分あたりのオーバーラップ数は、プレミア2位のホワイトが5.0回に対し、ティンバーは2.3回。今のチームにはホワイトのシンプルさが合っているようにも映る。また左サイドでも、幅を取るツォリスと相性の良いカラフィオーリに対し、中央で活きるエゼを起用する場合は大外を走るインカピエのほうが機能する。不振の責任は決定機を逃した攻撃陣にもあるが、複雑に絡み合った役割を前に、アルテタは基本に立ち返る時期に来ているのかもしれない。https://www.nytimes.com/athletic/7852305/2026/12/11/arsenal-defending-timber-positioning/",
+  "u": [
+   "https://www.nytimes.com/athletic/7852305/2026/12/11/arsenal-defending-timber-positioning/"
+  ],
+  "img": [],
+  "f": 2,
+  "r": 0,
+  "ogx": 1
  }
 ]
