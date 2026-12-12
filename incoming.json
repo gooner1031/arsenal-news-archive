@@ -4775,7 +4775,26 @@
   "img": [],
   "f": 69,
   "r": 0,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   4,
+   15
+  ],
+  "p": [
+   17,
+   13,
+   0,
+   38,
+   39,
+   16,
+   42
+  ],
+  "c": [],
+  "so": [
+   0,
+   51
+  ],
+  "rv": 1
  },
  {
   "id": "2131722133885813232",
@@ -4794,6 +4813,26 @@
    "u": "https://www.arsenal.com/news/every-word-of-mikels-pre-bournemouth-press-conference-af4hv4j9iStY",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/4c2e603c0b27-gettyimages-2294673811.jpg",
    "t": "Every word of Mikel’s pre-Bournemouth press conference"
-  }
+  },
+  "k": [
+   19,
+   3,
+   22,
+   5
+  ],
+  "p": [
+   0,
+   1,
+   18,
+   5,
+   37
+  ],
+  "c": [
+   14
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]
