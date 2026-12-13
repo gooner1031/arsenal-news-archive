@@ -37,3 +37,8 @@ CREATE TABLE IF NOT EXISTS ckv (k TEXT PRIMARY KEY, v INTEGER);
 -- dev = 書いた端末（管理人が貼り付けたものは空。将来、一般の人の投稿を受け付けるときに使う）
 CREATE TABLE IF NOT EXISTS diary (id INTEGER PRIMARY KEY AUTOINCREMENT, m TEXT, o TEXT, title TEXT NOT NULL, body TEXT NOT NULL, name TEXT, st INTEGER DEFAULT 0, dev TEXT, ts INTEGER, upd INTEGER);
 CREATE INDEX IF NOT EXISTS diary_st ON diary (st, id);
+-- 観戦録の「いいね」（1端末1回）と、コメント欄（dlink：観戦録 d のコメントは、掲示板の表のスレッド t に入れる。そのスレッドは tag = 'diary' で、掲示板の一覧には出さない）
+CREATE TABLE IF NOT EXISTS dlike (d INTEGER NOT NULL, dev TEXT NOT NULL, iph TEXT, ts INTEGER, PRIMARY KEY (d, dev));
+CREATE INDEX IF NOT EXISTS dlike_ip ON dlike (d, iph);
+CREATE TABLE IF NOT EXISTS dlink (d INTEGER PRIMARY KEY, t INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS dlink_t ON dlink (t);
