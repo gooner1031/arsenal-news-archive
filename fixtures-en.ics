@@ -10,17 +10,6 @@ X-WR-CALDESC:Upcoming Arsenal matches. Kick-off times update automatically.
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:ars-2026-12-13-86c9f11a@gooner1031.github.io
-DTSTAMP:20261213T000000Z
-DTSTART:20261213T140000Z
-DTEND:20261213T160000Z
-SUMMARY:⚽ Arsenal vs Bournemouth (PL)
-DESCRIPTION:Premier League / Home\n2026-12-13 23:00 JST\nhttps://gooner1031
- .github.io/arsenal-news-archive/widget.html
-URL:https://gooner1031.github.io/arsenal-news-archive/widget.html
-LOCATION:Emirates Stadium\, London
-END:VEVENT
-BEGIN:VEVENT
 UID:ars-2026-12-20-889f7724@gooner1031.github.io
 DTSTAMP:20261213T000000Z
 DTSTART:20261220T163000Z
