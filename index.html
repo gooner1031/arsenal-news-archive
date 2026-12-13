@@ -6657,18 +6657,22 @@ function bdQ(c,to,ban){ bdAdm('com',{c:c,to:to,ban:ban}).then(j=>{ if(!j.ok){ BD
 .dylink{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px;color:var(--ink);text-decoration:none;font-size:calc(13px*var(--fz,1));font-weight:900}
 .dylink em{margin-left:auto;font-style:normal;color:var(--ink3)}
 .dys .dyl{margin-top:4px}
+.dypv{display:inline-block;font-size:calc(11.5px*var(--fz,1));font-weight:900;border-radius:999px;padding:2px 9px;background:var(--ink);color:var(--paper)}
 </style>
 <script>
 /* ===== みんなの観戦録 =====
-   試合を観て書いた記事を、試合にひもづけて並べる。読むのは誰でも。載せる・直す・消すのは管理人だけ（掲示板と同じ管理人キー ana-bdk。#board-admin で1回登録）。
+   試合を観て書いた記事を、試合にひもづけて並べる。読むのは誰でも（非公開にしたものは管理人の端末だけ）。載せる・直す・消すのは管理人だけ（掲示板と同じ管理人キー ana-bdk。#board-admin で1回登録）。
    載せ方：#diary-new に、書き上がった文章（ChatGPT などで整えたもの）を貼り付ける。見出し（# ）・強調（**…**）・箇条書き（- ）はそのまま整えて表示する（dyMd）。
    書きかけは端末に控える（ana-dyf。アプリを行き来して画面が読み直されても消えない）。試合ページには、その試合の観戦録があるときだけ「観戦録」タブを出す（dySlot）。 */
 const DY={list:null,at:0,p:null,E:{},form:null,err:'',msg:'',arm:'',pv:false};
 const DYERR={'タイトルは1〜80文字です':'The title must be 1 to 80 characters','本文を入力してください':'Please enter the text','本文は20000文字までです':'The text can be up to 20,000 characters','名前は20文字までです':'The name can be up to 20 characters','同じ内容の観戦録がすでにあります':'The same diary has already been posted','観戦録が見つかりません':'This diary was not found','管理人キーが違います':'Wrong admin key','送信内容が大きすぎます':'The text is too long'};
 const dyE=j=>{ const m=(j&&j.error)||''; return SPEN?(DYERR[m]||m||'Could not send. Please try again.'):(m||'送信できませんでした。通信状況を確認して、もう一度お試しください'); };
 const dyAdm=(act,body)=>bdCall('/api/diary/admin',Object.assign({key:bdKey(),act:act},body||{}));
+// 管理人の端末では、非公開の観戦録も含めて読む（管理人キーつき）。キーが通らなければ、誰でも読めるほうで読み直す
+const dyPub=(path,act,body)=>bdKey()?dyAdm(act,body).then(j=>j.ok?j:bdCall(path)):bdCall(path);
+const dyPv=e=>e.pv?'<span class="dypv">🔒 '+SL('非公開（自分だけ）','Private (only you)')+'</span>':'';
 function dyList(force){ if(DY.p&&!force&&Date.now()-DY.at<60e3) return DY.p; DY.at=Date.now();
-  DY.p=bdCall('/api/diary').then(j=>{ if(j.items) DY.list=j; else DY.at=0; return j; }); return DY.p; }
+  DY.p=dyPub('/api/diary','list').then(j=>{ if(j.items) DY.list=j; else DY.at=0; return j; }); return DY.p; }
 const dyNear=(a,b)=>Math.abs(new Date(a)-new Date(b))<=1.5*864e5;
 // その観戦録の試合（結果・ホーム/アウェイ・大会）。サイトの試合データから探す
 function dyMatch(e){ if(!e.m) return null;
@@ -6686,7 +6690,7 @@ function dyMLine(e){ const M=dyMatch(e); if(!M) return '';
   const mid=sc?' '+spV(M.d,'<b>'+esc(sc)+'</b>')+' ':' vs ';
   return '<span>'+dyDate(M.d)+'</span>'+(M.c?'<span>'+esc(SPEN?(COMP_EN[M.c]||M.c):M.c)+'</span>':'')+(o?'<span><b>'+(M.ha==='A'?o+mid+A:A+mid+o)+'</b></span>':''); }
 function dyCard(e){ const ml=dyMLine(e);
-  return '<a class="dyc" href="#diary-'+e.id+'">'+(ml?'<div class="dym">'+ml+'</div>':'')+'<div class="dyt">'+esc(e.title)+'</div><p class="dyx">'+esc(e.ex||'')+'</p><div class="dyf"><span class="who">✍ '+esc(dyWho(e))+'</span><span>'+dyTs(e.ts)+'</span>'+(e.len?'<span>'+dyMin(e.len)+'</span>':'')+'</div></a>'; }
+  return '<a class="dyc" href="#diary-'+e.id+'">'+(e.pv?'<div class="dym" style="margin-bottom:6px">'+dyPv(e)+'</div>':'')+(ml?'<div class="dym">'+ml+'</div>':'')+'<div class="dyt">'+esc(e.title)+'</div><p class="dyx">'+esc(e.ex||'')+'</p><div class="dyf"><span class="who">✍ '+esc(dyWho(e))+'</span><span>'+dyTs(e.ts)+'</span>'+(e.len?'<span>'+dyMin(e.len)+'</span>':'')+'</div></a>'; }
 function dyHead(){ return '<div class="dhead fun"><div class="grp">★ MATCH DIARY</div><h1>'+SL('みんなの観戦録','Match Diaries')+'</h1><div class="al">'+SL('試合を観て感じたことを、そのまま残しておく場所','What it felt like to watch the match, kept as it was')+'</div></div>'; }
 const dyNote=()=>SPEN?'<p class="bdnote" style="margin:0 0 10px">The diaries are written in Japanese.</p>':'';
 
@@ -6714,15 +6718,15 @@ function dyMd(src){ const inl=s=>esc(s).replace(/\*\*([^*\n]+?)\*\*/g,'<b>$1</b>
 function vDiaryE(id){ bdStop(); DY.err=''; DY.arm='';
   V().innerHTML='<div data-noi18n id="dyv"><a class="bdback" href="#diary">← '+SL('観戦録の一覧','All diaries')+'</a><div id="dye" data-id="'+id+'">'+(DY.E[id]?dyEHtml(id):'<div class="bdempty">'+SL('読み込み中…','Loading…')+'</div>')+'</div></div><div id="dysh"></div>';
   if(DY.E[id]) dyShare(id);
-  bdCall('/api/diary/e?id='+id).then(j=>{ const el=document.getElementById('dye'); if(!el||+el.dataset.id!==id) return;
+  dyPub('/api/diary/e?id='+id,'get',{id:id}).then(j=>{ const el=document.getElementById('dye'); if(!el||+el.dataset.id!==id) return;
     if(!j.e){ if(j.status===404) delete DY.E[id]; if(!DY.E[id]){ el.innerHTML='<div class="bdempty">'+(j.status===404?SL('この観戦録は見つかりません。','This diary was not found.'):SL('読み込めませんでした。時間をおいてお試しください。','Could not load. Please try again later.'))+'</div>'; const s=document.getElementById('dysh'); if(s) s.innerHTML=''; } return; }
     DY.E[id]=j.e; el.innerHTML=dyEHtml(id); dyShare(id); }); }
-function dyShare(id){ const e=DY.E[id], s=document.getElementById('dysh'); if(!e||!s) return;
+function dyShare(id){ const e=DY.E[id], s=document.getElementById('dysh'); if(!e||!s) return; if(e.pv){ s.innerHTML=''; return; }
   s.innerHTML='<div class="xshw">'+xShare(SL('観戦録','Match diary')+'「'+e.title+'」'+SL('（'+dyWho(e)+'）',' by '+dyWho(e))+'\n'+SL('#アーセナル','#Arsenal'),'#diary-'+id)+'</div>'; }
 function dyEHtml(id){ const e=DY.E[id], M=dyMatch(e), href=M?mLink(M.o,M.d):'', ml=dyMLine(e), adm=!!bdKey();
   return '<div class="dhead fun"><div class="grp">★ MATCH DIARY</div><h1>'+esc(e.title)+'</h1><div class="al">✍ '+esc(dyWho(e))+'｜'+dyTs(e.ts)+(e.upd?SL('（'+dyTs(e.upd)+' 更新）',' (updated '+dyTs(e.upd)+')'):'')+'｜'+dyMin([...e.body].length)+'</div></div>'+
     (ml?(href?'<a class="dymc" href="'+href+'">':'<div class="dymc">')+'<div><small>'+SL('この観戦録の試合','The match')+'</small><div class="dym">'+ml+'</div></div>'+(href?'<em>'+SL('試合ページ','Match page')+' ›</em></a>':'</div>'):'')+
-    dyNote()+'<article class="dyb">'+dyMd(e.body)+'</article>'+
+    (e.pv?'<div class="bdbar">🔒 '+SL('非公開：この端末（管理人）にだけ見えています。ほかの人には見えません。','Private: only this (admin) device can see it. Nobody else can.')+'</div>':'')+dyNote()+'<article class="dyb">'+dyMd(e.body)+'</article>'+
     (adm?'<div class="dyacts"><a href="#diary-edit-'+id+'">✎ '+SL('直す','Edit')+'</a><button type="button" class="'+(DY.arm==='del'?'go':'')+'" onclick="dyDel('+id+')">'+(DY.arm==='del'?SL('本当に削除（もう一度タップ）','Confirm delete (tap again)'):SL('削除','Delete'))+'</button></div>'+(DY.err?'<p class="bdnote" role="alert" style="color:#C8102E;font-weight:800">'+esc(DY.err)+'</p>':''):''); }
 function dyDel(id){ const paint=()=>{ const el=document.getElementById('dye'); if(el&&+el.dataset.id===id&&DY.E[id]) el.innerHTML=dyEHtml(id); };
   if(DY.arm!=='del'){ DY.arm='del'; paint(); setTimeout(()=>{ if(DY.arm==='del'){ DY.arm=''; paint(); } },5000); return; }
@@ -6745,16 +6749,16 @@ function dyOpts(F){ const seen={}, out=[], add=(d,o,ha,c)=>{ const k=d+'|'+o; if
   return out; }
 function dyFormNew(){ let F=null; try{ F=JSON.parse(localStorage.getItem('ana-dyf')||'null'); }catch(e){}
   if(!F||typeof F!=='object'||F.id) F=null;
-  if(!F){ const o=dyOpts({}); let nm=''; try{ nm=localStorage.getItem('ana-dyn')||''; }catch(e){} F={id:0,mk:o.length?o[0].k:'',title:'',name:nm||'グナ島',body:''}; }
+  if(!F){ const o=dyOpts({}); let nm=''; try{ nm=localStorage.getItem('ana-dyn')||''; }catch(e){} F={id:0,mk:o.length?o[0].k:'',title:'',name:nm||'グナ島',body:'',pv:false}; }
   return F; }
 function dyKeep(){ const F=DY.form; if(!F||F.id) return; try{ if(F.title||F.body) localStorage.setItem('ana-dyf',JSON.stringify(F)); else localStorage.removeItem('ana-dyf'); }catch(e){} }
 function vDiaryForm(id){ bdStop(); DY.err=''; DY.msg=''; DY.pv=false;
   V().innerHTML='<div data-noi18n id="dyv"><a class="bdback" href="#diary'+(id?'-'+id:'')+'">← '+(id?SL('観戦録に戻る','Back to the diary'):SL('観戦録の一覧','All diaries'))+'</a><div class="pv" id="dyfm"></div></div>';
   if(!bdKey()){ document.getElementById('dyfm').innerHTML='<div class="pvc"><div class="pvh"><span>🔑 '+SL('管理人専用','Admin only')+'</span></div><p class="pvn" style="text-align:left;margin-top:8px">'+SL('観戦録を載せるには、この端末を管理人として登録します（掲示板と同じ管理人キー）。','To post a diary, register this device as admin (the same admin key as the board).')+'</p><a class="dygo" style="margin:10px 0 0" href="#board-admin">'+SL('管理人キーを入力する','Enter the admin key')+'</a></div>'; return; }
   if(!id){ DY.form=dyFormNew(); return dyFPaint(); }
-  const fill=e=>{ DY.form={id:id,mk:e.m?e.m+'|'+e.o:'',title:e.title,name:e.name,body:e.body}; dyFPaint(); };
+  const fill=e=>{ DY.form={id:id,mk:e.m?e.m+'|'+e.o:'',title:e.title,name:e.name,body:e.body,pv:!!e.pv}; dyFPaint(); };
   document.getElementById('dyfm').innerHTML='<div class="bdempty">'+SL('読み込み中…','Loading…')+'</div>';
-  bdCall('/api/diary/e?id='+id).then(j=>{ if(location.hash!=='#diary-edit-'+id) return; if(j.e){ DY.E[id]=j.e; fill(j.e); } else { const el=document.getElementById('dyfm'); if(el) el.innerHTML='<div class="bdempty">'+SL('この観戦録は見つかりません。','This diary was not found.')+'</div>'; } }); }
+  dyPub('/api/diary/e?id='+id,'get',{id:id}).then(j=>{ if(location.hash!=='#diary-edit-'+id) return; if(j.e){ DY.E[id]=j.e; fill(j.e); } else { const el=document.getElementById('dyfm'); if(el) el.innerHTML='<div class="bdempty">'+SL('この観戦録は見つかりません。','This diary was not found.')+'</div>'; } }); }
 function dyFPaint(){ const el=document.getElementById('dyfm'); if(!el) return; const a=document.activeElement, k=a&&a.id, ss=a&&a.selectionStart, F=DY.form, n=[...F.body].length, O=dyOpts(F);
   const lab=o=>o.d.slice(5).replace('-','/')+' '+(o.ha==='A'?SL('アウェイ','Away'):o.ha==='H'?SL('ホーム','Home'):'')+' '+dyClub(o.o)+(o.c?'（'+(SPEN?(COMP_EN[o.c]||o.c):o.c)+'）':'');
   el.innerHTML='<div class="pvc"><div class="pvh"><span>✍ '+(F.id?SL('観戦録を直す','Edit the diary'):SL('観戦録を載せる','Post a diary'))+'</span></div>'+
@@ -6762,23 +6766,25 @@ function dyFPaint(){ const el=document.getElementById('dyfm'); if(!el) return; c
     '<label class="bdlbl" for="dyf-title">'+SL('タイトル（80文字まで）','Title (up to 80)')+'</label><input class="bdi" id="dyf-title" maxlength="80" value="'+esc(F.title)+'" oninput="dyFIn()">'+
     '<label class="bdlbl" for="dyf-name">'+SL('書いた人（20文字まで）','Written by (up to 20)')+'</label><input class="bdi" id="dyf-name" maxlength="20" value="'+esc(F.name)+'" oninput="dyFIn()">'+
     '<label class="bdlbl" for="dyf-body">'+SL('本文（書き上がった文章をそのまま貼り付け）','Text (paste the finished article as it is)')+'</label><textarea class="bdi dyta" id="dyf-body" oninput="dyFIn()" placeholder="'+SL('ここに貼り付け。「# 見出し」「**強調**」「- 箇条書き」はそのまま整えて表示します。','Paste here. “# Heading”, “**bold**” and “- list” are formatted for you.')+'">'+esc(F.body)+'</textarea><div class="bdcnt'+(n>20000?' over':'')+'" id="dyf-cnt">'+pvNum(n)+' / 20,000</div>'+
+    '<label class="bdlbl">'+SL('だれに見せる？','Who can see it?')+'</label><div class="bdseg" style="margin-bottom:10px"><button type="button" class="'+(F.pv?'':'on')+'" onclick="dyFPv(false)">🌐 '+SL('公開（みんな）','Public (everyone)')+'</button><button type="button" class="'+(F.pv?'on':'')+'" onclick="dyFPv(true)">🔒 '+SL('非公開（自分だけ）','Private (only you)')+'</button></div>'+
     '<div class="dyacts" style="margin:0 0 10px"><button type="button" onclick="dyFPrev()">'+(DY.pv?'✓ ':'')+SL('表示を確かめる','Preview')+'</button></div>'+
     (DY.pv?'<div class="dhead fun" style="margin-bottom:10px"><div class="grp">★ MATCH DIARY</div><h1>'+(esc(F.title)||SL('（タイトル）','(Title)'))+'</h1><div class="al">✍ '+esc(F.name||SL('名無しのグーナー','Anonymous Gooner'))+'｜'+dyMin(n)+'</div></div><article class="dyb" style="margin-bottom:12px">'+(dyMd(F.body)||'<p style="color:var(--ink3)">'+SL('（本文）','(Text)')+'</p>')+'</article>':'')+
-    '<button type="button" class="pvgo" id="dyf-go" onclick="dyFSend()">'+(F.id?SL('直した内容で保存する','Save changes'):SL('この内容で公開する','Publish'))+'</button>'+
+    '<button type="button" class="pvgo" id="dyf-go" onclick="dyFSend()">'+(F.pv?SL('非公開で保存する','Save as private'):F.id?SL('直した内容で保存する','Save changes'):SL('この内容で公開する','Publish'))+'</button>'+
     (DY.err?'<p class="pvn pverr" role="alert" style="margin-top:8px">'+esc(DY.err)+'</p>':'')+
-    '<p class="pvn" style="text-align:left;margin-top:8px">'+SL('公開するとすぐ「みんなの観戦録」と、その試合のページに出ます。あとから直す・消すこともできます。書きかけはこの端末に残るので、アプリを行き来しても消えません。','Once published it appears in Match Diaries and on the match page straight away. You can edit or delete it later. Your draft is kept on this device.')+'</p></div>';
+    '<p class="pvn" style="text-align:left;margin-top:8px">'+(F.pv?SL('非公開の観戦録は、管理人キーを登録した端末にだけ見えます（🔒の印が付きます）。ほかの人の一覧・試合ページには出ません。あとから公開に切り替えられます。','A private diary is visible only on devices registered with the admin key (marked 🔒). It does not appear in anyone else’s list or match pages. You can make it public later.'):SL('公開するとすぐ「みんなの観戦録」と、その試合のページに出ます。あとから直す・消す・非公開にすることもできます。','Once published it appears in Match Diaries and on the match page straight away. You can edit, delete or make it private later.'))+SL('書きかけはこの端末に残るので、アプリを行き来しても消えません。',' Your draft is kept on this device.')+'</p></div>';
   if(k){ const nd=document.getElementById(k); if(nd&&nd!==document.activeElement){ nd.focus({preventScroll:true}); try{ nd.setSelectionRange(ss,ss); }catch(e){} } } }
 function dyFIn(){ const F=DY.form; if(!F) return; const g=id=>{ const e=document.getElementById(id); return e?e.value:null; };
   [['mk','dyf-mk'],['title','dyf-title'],['name','dyf-name'],['body','dyf-body']].forEach(x=>{ const v=g(x[1]); if(v!=null) F[x[0]]=v; });
   const c=document.getElementById('dyf-cnt'), n=[...F.body].length; if(c){ c.textContent=pvNum(n)+' / 20,000'; c.classList.toggle('over',n>20000); } dyKeep(); }
 function dyFPrev(){ dyFIn(); DY.pv=!DY.pv; dyFPaint(); }
+function dyFPv(v){ dyFIn(); DY.form.pv=!!v; dyKeep(); dyFPaint(); }
 function dyFSend(){ dyFIn(); const F=DY.form; DY.err='';
   if(!F.title.trim()){ DY.err=SL('タイトルを入力してください','Please enter a title'); return dyFPaint(); }
   if(!F.body.trim()){ DY.err=SL('本文を入力してください','Please enter the text'); return dyFPaint(); }
   if([...F.body].length>20000){ DY.err=SL('本文は20000文字までです','The text can be up to 20,000 characters'); return dyFPaint(); }
   const btn=document.getElementById('dyf-go'); if(btn){ if(btn.disabled) return; btn.disabled=true; btn.style.opacity=.5; }
   const p=F.mk?F.mk.split('|'):['',''];
-  dyAdm('save',{id:F.id||undefined,m:p[0],o:p[1],title:F.title,name:F.name,body:F.body}).then(j=>{ if(!j.ok){ DY.err=dyE(j); return dyFPaint(); }
+  dyAdm('save',{id:F.id||undefined,m:p[0],o:p[1],title:F.title,name:F.name,body:F.body,pv:!!F.pv}).then(j=>{ if(!j.ok){ DY.err=dyE(j); return dyFPaint(); }
     try{ localStorage.setItem('ana-dyn',F.name.trim()); if(!F.id) localStorage.removeItem('ana-dyf'); }catch(e){}
     DY.form=null; DY.p=null; DY.list=null; delete DY.E[j.id]; go('diary-'+j.id); }); }
 </script>

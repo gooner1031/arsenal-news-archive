@@ -79,3 +79,26 @@ test('管理人キーの間違いは掲示板と合わせて数える（15分に
   for (let i = 0; i < 5; i++) assert.equal((await A.adm({ ...art, key: 'wrong-key-000000000' }, '10.7.7.7')).status, 401);
   assert.equal((await A.adm(art, '10.7.7.7')).status, 429);
 });
+
+test('非公開：誰でも読める一覧・1件には出ない。管理人キーを付けたときだけ読める。あとから公開・非公開を切り替えられる', async () => {
+  const env = makeEnv(), A = api(env);
+  const pub = await A.adm({ ...art, title: '公開', body: 'p' }), pv = await A.adm({ ...art, title: '自分だけ', body: 'ひみつ', pv: true });
+  assert.deepEqual([pub.pv, pv.pv], [false, true]);
+  assert.deepEqual((await A.get('/api/diary')).items.map(x => x.title), ['公開']);
+  assert.equal((await A.get('/api/diary/e?id=' + pv.id)).status, 404);
+  assert.ok(!JSON.stringify(await A.get('/api/diary')).includes('ひみつ'));
+  const al = await A.adm({ act: 'list' });
+  assert.deepEqual(al.items.map(x => [x.title, !!x.pv]), [['自分だけ', true], ['公開', false]]);
+  assert.equal((await A.adm({ act: 'get', id: pv.id })).e.body, 'ひみつ');
+  assert.equal((await A.adm({ act: 'list', key: 'wrong-key-000000000' })).status, 401);
+  assert.equal((await A.adm({ act: 'get', id: pv.id, key: 'wrong-key-000000000' })).status, 401);
+  // 非公開 → 公開
+  await A.adm({ ...art, id: pv.id, title: '自分だけ', body: 'ひみつ', pv: false });
+  assert.equal((await A.get('/api/diary/e?id=' + pv.id)).e.body, 'ひみつ');
+  // 公開 → 非公開（すぐ一覧・1件から消える）
+  await A.adm({ ...art, id: pub.id, title: '公開', body: 'p', pv: true });
+  assert.deepEqual((await A.get('/api/diary')).items.map(x => x.title), ['自分だけ']);
+  assert.equal((await A.get('/api/diary/e?id=' + pub.id)).status, 404);
+  assert.equal((await A.adm({ act: 'del', id: pub.id })).ok, true);
+  assert.equal((await A.adm({ act: 'get', id: pub.id })).status, 404);
+});

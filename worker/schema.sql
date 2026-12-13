@@ -33,7 +33,7 @@ CREATE INDEX IF NOT EXISTS bown_ip ON bown (iph, ts);
 CREATE TABLE IF NOT EXISTS cday (d TEXT PRIMARY KEY, u INTEGER NOT NULL DEFAULT 0, v INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE IF NOT EXISTS cseen (d TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (d, k));
 CREATE TABLE IF NOT EXISTS ckv (k TEXT PRIMARY KEY, v INTEGER);
--- みんなの観戦録。m = 試合の日付（YYYY-MM-DD・なくてもよい）、o = 相手（サイトのクラブ名）、name = 書いた人、st = 0 公開 / 3 削除（1 は将来の「確認待ち」用に空けてある）、
+-- みんなの観戦録。m = 試合の日付（YYYY-MM-DD・なくてもよい）、o = 相手（サイトのクラブ名）、name = 書いた人、st = 0 公開 / 1 非公開（管理人にだけ見える） / 3 削除、
 -- dev = 書いた端末（管理人が貼り付けたものは空。将来、一般の人の投稿を受け付けるときに使う）
 CREATE TABLE IF NOT EXISTS diary (id INTEGER PRIMARY KEY AUTOINCREMENT, m TEXT, o TEXT, title TEXT NOT NULL, body TEXT NOT NULL, name TEXT, st INTEGER DEFAULT 0, dev TEXT, ts INTEGER, upd INTEGER);
 CREATE INDEX IF NOT EXISTS diary_st ON diary (st, id);
