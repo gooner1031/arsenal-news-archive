@@ -4773,7 +4773,7 @@
    "https://www.nytimes.com/athletic/7852305/2026/12/11/arsenal-defending-timber-positioning/"
   ],
   "img": [],
-  "f": 79,
+  "f": 80,
   "r": 2,
   "ogx": 1,
   "k": [
@@ -4804,7 +4804,7 @@
    "https://www.arsenal.com/news/every-word-of-mikels-pre-bournemouth-press-conference-af4hv4j9iStY"
   ],
   "img": [],
-  "f": 56,
+  "f": 60,
   "r": 0,
   "kx": [
    3
@@ -4843,7 +4843,7 @@
    "https://www.nytimes.com/athletic/7855192/2026/12/12/arsenal-goals-finishing-inconsistency/"
   ],
   "img": [],
-  "f": 1,
+  "f": 8,
   "r": 0,
   "ogx": 1
  },
@@ -4855,11 +4855,27 @@
    "https://www.nytimes.com/athletic/7852757/2026/12/12/gabriel-interview-arsenal-brazil/"
   ],
   "img": [],
-  "f": 1,
-  "r": 0,
+  "f": 52,
+  "r": 2,
   "kx": [
    3
   ],
   "ogx": 1
+ },
+ {
+  "id": "2131924793188651251",
+  "d": "2026-12-13 10:30",
+  "t": "【Arsenal】\n​🔴 天敵ボーンマスをホームに迎える日曜決戦「60分以降の脆さ」とライスの相性が勝利への鍵に\n\n​🏥 チームニュース：スビメンディ復帰の可能性、相手の右SB陣に離脱者\nレアル・マドリード戦に間に合わなかったマルティン・スビメンディがトレーニングに復帰し、この試合で起用可能となる見通し。負傷離脱は2カ月前のバイエルン戦で太ももを痛めたブカヨ・サカのみとなった。一方、マルコ・ローゼ体制1年目のボーンマスは、若手MFアレックス・トートの長期離脱に加え、フリアン・アラウホやフアンル・サンチェスら右SB陣に負傷者を抱えている。\n\n​🧠 戦術的ポイント：ハイプレスと「後半の失速」\nエイドリアン・クラークの分析によれば、4-2-3-1のボーンマスは敵陣サードでのボール奪取数でリーグ2位、ボールリカバリー数で3位、ビッグチャンス創出数はブライトンに次ぐ2位と強度と迫力を兼ね備える。中盤のアレックス・スコットに加え、リーグ最多スプリント数を誇る左SBトリュフェとタヴァーニエの左サイドは要警戒だ。ただ、直近9戦6完封と堅守を誇る一方で、今季17失点のうち8失点が60分以降に集中し、前半の得失点差+7に対して後半は-4。序盤に先手を取れれば勝機は大きく広がる。\n\n​📊 注目データ：ライスとハヴァーツの傑出した数字\nリーグ戦4試合連続ドロー中（5連続は1994年と2009年のみ）のアーセナルにとって、直近のホーム対戦で2連敗中のボーンマスは難敵だ（エミレーツで3連勝以上したのは2018〜23年に6連勝したマンCのみ）。それでも、今季PLアシスト王（6）のデクラン・ライスはボーンマス戦でキャリア最多の5得点7関与を記録しており、カイ・ハヴァーツもエミレーツでの直近PL先発28試合で22ゴールに関与（直近6戦4発）。主軸の決定力で6試合ぶりの白星を掴み取りたいhttps://www.arsenal.com/news/preview-arsenal-v-bournemouth-adIcP1V5i97u",
+  "u": [
+   "https://www.arsenal.com/news/preview-arsenal-v-bournemouth-adIcP1V5i97u"
+  ],
+  "img": [],
+  "f": 12,
+  "r": 1,
+  "og": {
+   "u": "https://www.arsenal.com/news/preview-arsenal-v-bournemouth-adIcP1V5i97u",
+   "img": "https://assets.arsenal.com/prod/images/gm_preview/01729a3df8fb-arsenalpremierleaguefixture16x9homebournemouth.png",
+   "t": "Preview: Arsenal v Bournemouth"
+  }
  }
 ]
