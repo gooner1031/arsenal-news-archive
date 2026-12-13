@@ -4845,7 +4845,25 @@
   "img": [],
   "f": 36,
   "r": 1,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   4,
+   10,
+   15
+  ],
+  "p": [
+   12,
+   16,
+   38,
+   2,
+   26,
+   42
+  ],
+  "c": [],
+  "so": [
+   0
+  ],
+  "rv": 1
  },
  {
   "id": "2131916717471494226",
@@ -4860,7 +4878,24 @@
   "kx": [
    3
   ],
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   3,
+   6
+  ],
+  "p": [
+   8,
+   0,
+   2,
+   26,
+   37
+  ],
+  "c": [],
+  "so": [
+   0,
+   67
+  ],
+  "rv": 1
  },
  {
   "id": "2131924793188651251",
@@ -4876,7 +4911,26 @@
    "u": "https://www.arsenal.com/news/preview-arsenal-v-bournemouth-adIcP1V5i97u",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/01729a3df8fb-arsenalpremierleaguefixture16x9homebournemouth.png",
    "t": "Preview: Arsenal v Bournemouth"
-  }
+  },
+  "k": [
+   19,
+   22,
+   4,
+   10
+  ],
+  "p": [
+   18,
+   1,
+   2,
+   6
+  ],
+  "c": [
+   14
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2131949449383674052",
@@ -4892,6 +4946,23 @@
    "u": "https://www.arsenal.com/news/u18s-report-birmingham-city-2-3-arsenal-a4dZJ6B6NDq0",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/53636b6f5e40-gettyimages-2302822832.jpg",
    "t": "U18s report: Birmingham City 2-3 Arsenal"
-  }
+  },
+  "k": [
+   7,
+   2,
+   20
+  ],
+  "p": [
+   223,
+   183,
+   224
+  ],
+  "c": [
+   66
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]
