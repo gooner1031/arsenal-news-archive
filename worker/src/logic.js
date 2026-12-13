@@ -289,6 +289,35 @@ export function bKeyEq(a, b) {
   return d === 0;
 }
 
+// ===== みんなの観戦録（diary.js）=====
+export const D_TITLE_MAX = 80;           // タイトルの文字数
+export const D_BODY_MAX = 20000;         // 本文の文字数
+export const D_NAME_MAX = 20;            // 書いた人の名前の文字数
+export const D_EX = 90;                  // 一覧に出す本文の先頭の文字数
+// 一覧用：見出しの # や強調の ** などの記号を外した本文の先頭
+export function dExcerpt(body) {
+  const t = String(body || '').replace(/^\s*(#{1,6}|[-*・>]|\d+[.)])\s+/gm, '').replace(/^\s*-{3,}\s*$/gm, '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+  const a = [...t];
+  return a.length > D_EX ? a.slice(0, D_EX).join('') + '…' : t;
+}
+// 観戦録の入力を確かめて整える。m = 試合の日付（YYYY-MM-DD・任意）、o = 相手（サイトのクラブ名・m があるときだけ）
+export function dIn(b) {
+  const title = bClean(b.title || '', true), body = bClean(b.body || '', false), name = bClean(b.name || '', true);
+  if (!title || chars(title) > D_TITLE_MAX) return { err: 'タイトルは1〜' + D_TITLE_MAX + '文字です' };
+  if (!body) return { err: '本文を入力してください' };
+  if (chars(body) > D_BODY_MAX) return { err: '本文は' + D_BODY_MAX + '文字までです' };
+  if (chars(name) > D_NAME_MAX) return { err: '名前は' + D_NAME_MAX + '文字までです' };
+  const m = b.m == null || b.m === '' ? '' : b.m;
+  if (m && !(validMatch(m) && !isNaN(Date.parse(m)))) return { err: '試合の日付が正しくありません' };
+  const o = m ? bClean(b.o || '', true) : '';
+  if (chars(o) > 40) return { err: '相手の名前が長すぎます' };
+  return { title, body, name, m, o };
+}
+// 並び順：試合の日付（なければ書いた日・日本時間）の新しい順、同じ日は新しく書いたものが上
+export const dDay = x => x.m || new Date(x.ts + 9 * 3600e3).toISOString().slice(0, 10);
+export const dSort = list => list.slice().sort((a, b) => dDay(a) < dDay(b) ? 1 : dDay(a) > dDay(b) ? -1 : b.id - a.id);
+
+
 // スタメン取り込み（GitHub Actions の lineup）を起動すべきか。
 // GitHub の定期起動（cron）は混雑で間引かれ、数時間あくことがあるため、サーバーのタイマーから起動する。
 // 次の試合がキックオフ85分前〜キックオフ20分後にあり、その試合のスタメンがまだ lineup.json に入っていないときだけ true。

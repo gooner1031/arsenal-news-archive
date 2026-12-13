@@ -5,10 +5,11 @@
 //   POST /api/motm    {m, dev, p:[1位, 2位, 3位]}   同上
 //   GET  /api/season?y=YYYY   シーズン通算用に、受付が終わった試合ごとの採点の平均とMOTM上位3人（10分ごとに作り直す）
 // 試合の情報（キックオフ・結果・出場選手）はサイトの next.json / lineup.json / matchstats.json を読む。
-// 掲示板（/api/board…）は board.js、アクセス数（/api/hit・/api/count）は count.js。
+// 掲示板（/api/board…）は board.js、アクセス数（/api/hit・/api/count）は count.js、みんなの観戦録（/api/diary…）は diary.js。
 import * as L from './logic.js';
 import * as B from './board.js';
 import * as C from './count.js';
+import * as D from './diary.js';
 
 const json = (body, status, cors) => new Response(JSON.stringify(body), {
   status: status || 200,
@@ -223,15 +224,27 @@ export default {
         const t = await B.thread(env, id, L.validDev(dev) ? dev : '', before);
         return t ? json(t, 200, cors) : err('スレッドが見つかりません', 404, cors);
       }
+      if (req.method === 'GET' && url.pathname === '/api/diary') return json(await D.list(env), 200, cors);
+      if (req.method === 'GET' && url.pathname === '/api/diary/e') {
+        const id = +url.searchParams.get('id');
+        if (!Number.isInteger(id) || id <= 0) return err('観戦録の指定が正しくありません', 400, cors);
+        const e = await D.entry(env, id);
+        return e ? json(e, 200, cors) : err('観戦録が見つかりません', 404, cors);
+      }
       if (req.method === 'POST') {
         if (!cors['access-control-allow-origin']) return err('このサイトからだけ受け付けます', 403, cors);
         const len = +(req.headers.get('content-length') || 0);
-        if (len > (url.pathname === '/api/board/admin' ? 12000 : 4000)) return err('送信内容が大きすぎます', 413, cors);
+        if (len > (url.pathname === '/api/diary/admin' ? 90000 : url.pathname === '/api/board/admin' ? 12000 : 4000)) return err('送信内容が大きすぎます', 413, cors);
         let b; try { b = await req.json(); } catch (e) { return err('送信内容が読めません', 400, cors); }
         if (url.pathname === '/api/hit') return json(await C.hit(req, env, ctx, b), 200, cors);
         if (url.pathname === '/api/predict') return postPredict(req, env, b, cors);
         if (url.pathname === '/api/rate') return postBallot(req, env, b, cors, 'rate');
         if (url.pathname === '/api/motm') return postBallot(req, env, b, cors, 'motm');
+        if (url.pathname === '/api/diary/admin') {
+          // 管理人キーの間違いの数え方は掲示板と共通（同じ回線の印）
+          const r = await D.admin(env, b, await ipHash(req, env, 'board'));
+          return r.err ? err(r.err, r.code || 400, cors) : json(r, 200, cors);
+        }
         if (url.pathname.startsWith('/api/board/')) {
           // 掲示板の回線の印は試合ごとではなく共通（連投の制限・書き込み禁止に使う）
           const iph = await ipHash(req, env, 'board'), k = url.pathname.slice(11);

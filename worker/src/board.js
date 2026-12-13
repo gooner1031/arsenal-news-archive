@@ -202,7 +202,7 @@ async function reportThread(env, ctx, b, iph) {
 }
 
 // 管理人キーの確認。間違いは回線ごとに数え、15分に5回で締め出す
-async function auth(env, key, iph) {
+export async function auth(env, key, iph) {
   const want = env.ADMIN_KEY || '';
   if (want.length < L.B_KEY_MIN) return { err: '管理人キーが未設定です（README の「掲示板」を参照）', code: 503 };
   const now = Date.now();
