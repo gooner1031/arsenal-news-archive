@@ -2,8 +2,8 @@
 "note": "tools/stamp.py が自動で作るファイル。手で編集しない",
 "sections": {
 "table": {
-"t": "2026-12-14T01:14+09:00",
-"h": "9128a30c87f1",
+"t": "2026-12-14T07:22+09:00",
+"h": "df9900731c96",
 "f": "season.json",
 "ja": "プレミアリーグ順位表",
 "en": "Premier League table",
@@ -29,8 +29,8 @@
 "srcEn": "Sky Sports, BBC, Wikipedia etc. (checked in 2+ sources)"
 },
 "nextmatch": {
-"t": "2026-12-14T01:14+09:00",
-"h": "9b3cb1b6ac22",
+"t": "2026-12-14T07:22+09:00",
+"h": "54f4f60f1338",
 "f": "season.json",
 "ja": "次の試合（会場・相手の直近成績・過去の対戦）",
 "en": "Next match (venue, opponent form, head-to-head)",
