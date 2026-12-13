@@ -7,15 +7,15 @@
    "c": "プレミアリーグ",
    "ha": "H",
    "sc": "4-1",
-   "sig": "3fd283d03d",
+   "sig": "a96c8a1153",
    "rsig": "",
    "rated": false,
    "mom": 0,
-   "xg": false,
+   "xg": true,
    "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-14-2026-12-13",
    "text": {
-    "ja": "【試合結果】12/13 アーセナル 4-1 ボーンマス（プレミアリーグ）\n⚽ ハヴァーツ 9'（PK）／ウーデゴール 52'（PK）・75'／ギマランイス 56'\n#アーセナル\nArsenal News Archive",
-    "en": "Full time (13 Dec): Arsenal 4-1 Bournemouth (Premier League)\n⚽ Havertz 9' (PK) / Ødegaard 52' (PK), 75' / Guimarães 56'\n#Arsenal\nArsenal News Archive"
+    "ja": "【試合結果】12/13 アーセナル 4-1 ボーンマス（プレミアリーグ）\n⚽ ハヴァーツ 9'（PK）／ウーデゴール 52'（PK）・75'／ギマランイス 56'\nxG 3.95 - 1.70\n#アーセナル\nArsenal News Archive",
+    "en": "Full time (13 Dec): Arsenal 4-1 Bournemouth (Premier League)\n⚽ Havertz 9' (PK) / Ødegaard 52' (PK), 75' / Guimarães 56'\nxG 3.95 - 1.70\n#Arsenal\nArsenal News Archive"
    },
    "img": {
     "ja-light": "2026-12-13-ja-light.png",
@@ -23,7 +23,7 @@
     "en-light": "2026-12-13-en-light.png",
     "en-dark": "2026-12-13-en-dark.png"
    },
-   "at": "2026-12-14 01:14"
+   "at": "2026-12-14 01:32"
   },
   {
    "d": "2026-12-09",
