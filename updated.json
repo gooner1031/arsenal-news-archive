@@ -47,8 +47,8 @@
 "srcEn": "Premier League (appointments), transfermarkt, worldfootball.net etc."
 },
 "matchstats": {
-"t": "2026-12-14T01:14+09:00",
-"h": "ff4f60b0f198",
+"t": "2026-12-14T01:32+09:00",
+"h": "eeb4416bf430",
 "f": "matchstats.json",
 "ja": "試合スタッツ・今季の選手スタッツ",
 "en": "Match stats & season player stats",
@@ -740,8 +740,8 @@
 "h": "c13ea45cd71b"
 },
 "ms:2026-12-13": {
-"t": "2026-12-14T01:14+09:00",
-"h": "8bd556e1b519"
+"t": "2026-12-14T01:32+09:00",
+"h": "4968e821a345"
 }
 }
 }
