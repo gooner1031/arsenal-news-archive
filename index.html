@@ -6663,7 +6663,7 @@ function bdQ(c,to,ban){ bdAdm('com',{c:c,to:to,ban:ban}).then(j=>{ if(!j.ok){ BD
 /* ===== みんなの観戦録 =====
    試合を観て書いた記事を、試合にひもづけて並べる。読むのは誰でも（非公開にしたものは管理人の端末だけ）。載せる・直す・消すのは管理人だけ（掲示板と同じ管理人キー ana-bdk。#board-admin で1回登録）。
    載せ方：#diary-new に、書き上がった文章（ChatGPT などで整えたもの）を貼り付ける。見出し（# ）・強調（**…**）・箇条書き（- ）はそのまま整えて表示する（dyMd）。
-   書きかけは端末に控える（ana-dyf。アプリを行き来して画面が読み直されても消えない）。試合ページには、その試合の観戦録があるときだけ「観戦録」タブを出す（dySlot）。 */
+   書きかけは端末に控える（ana-dyf。アプリを行き来して画面が読み直されても消えない）。試合ページには、いつも「観戦録」タブを出す（dySlot）。 */
 const DY={list:null,at:0,p:null,E:{},form:null,err:'',msg:'',arm:'',pv:false};
 const DYERR={'タイトルは1〜80文字です':'The title must be 1 to 80 characters','本文を入力してください':'Please enter the text','本文は20000文字までです':'The text can be up to 20,000 characters','名前は20文字までです':'The name can be up to 20 characters','同じ内容の観戦録がすでにあります':'The same diary has already been posted','観戦録が見つかりません':'This diary was not found','管理人キーが違います':'Wrong admin key','送信内容が大きすぎます':'The text is too long'};
 const dyE=j=>{ const m=(j&&j.error)||''; return SPEN?(DYERR[m]||m||'Could not send. Please try again.'):(m||'送信できませんでした。通信状況を確認して、もう一度お試しください'); };
@@ -6732,13 +6732,16 @@ function dyDel(id){ const paint=()=>{ const el=document.getElementById('dye'); i
   if(DY.arm!=='del'){ DY.arm='del'; paint(); setTimeout(()=>{ if(DY.arm==='del'){ DY.arm=''; paint(); } },5000); return; }
   DY.arm=''; dyAdm('del',{id:id}).then(j=>{ if(!j.ok){ DY.err=dyE(j); return paint(); } delete DY.E[id]; DY.p=null; DY.list=null; go('diary'); }); }
 
-/* --- 試合ページの「観戦録」タブ：その試合の観戦録があるときだけ中身が入る（空のタブは mtSync が隠す） --- */
-function dySlot(club,d){ if(!club||!d) return ''; setTimeout(dyHydrate,0); return '<div class="dys" data-noi18n data-o="'+esc(club)+'" data-d="'+esc(d)+'"></div>'; }
+/* --- 試合ページの「観戦録」タブ：いつも出す。その試合の観戦録が並び、まだ無ければその旨を出す。管理人の端末には「この試合の観戦録を載せる」ボタンも出す --- */
+function dySlotHtml(o,d,items){ const L=(items||[]).filter(e=>e.m&&e.o===o&&dyNear(e.m,d));
+  return (bdKey()?'<button type="button" class="dygo" style="margin-top:4px" onclick="dyNewFor(this)">＋ '+SL('この試合の観戦録を載せる','Post a diary for this match')+'</button>':'')+
+    (L.length?'<div class="dyl">'+L.map(dyCard).join('')+'</div>':'<div class="bdempty">'+SL('この試合の観戦録はまだありません。','No diaries for this match yet.')+'</div>')+
+    '<a class="dylink" href="#diary">'+SL('みんなの観戦録をすべて見る','See all match diaries')+'<em>›</em></a>'; }
+function dySlot(club,d){ if(!club||!d) return ''; setTimeout(dyHydrate,0); return '<div class="dys" data-noi18n data-o="'+esc(club)+'" data-d="'+esc(d)+'">'+dySlotHtml(club,d,DY.list&&DY.list.items)+'</div>'; }
 function dyHydrate(){ if(!document.querySelector('.dys')) return;
-  dyList().then(j=>{ if(!j.items) return; let any=false;
-    document.querySelectorAll('.dys').forEach(el=>{ const L=j.items.filter(e=>e.m&&e.o===el.dataset.o&&dyNear(e.m,el.dataset.d)); if(!L.length){ el.innerHTML=''; return; } any=true;
-      el.innerHTML='<div class="dyl">'+L.map(dyCard).join('')+'</div><a class="dylink" href="#diary">'+SL('みんなの観戦録をすべて見る','See all match diaries')+'<em>›</em></a>'; });
-    if(any) mtSync(); }); }
+  dyList().then(j=>{ if(!j.items) return; document.querySelectorAll('.dys').forEach(el=>{ el.innerHTML=dySlotHtml(el.dataset.o,el.dataset.d,j.items); }); mtSync(); }); }
+// 試合ページの「この試合の観戦録を載せる」：その試合を選んだ状態で書く画面を開く
+function dyNewFor(b){ const el=b.closest('.dys'); if(!el) return; DY.pre=el.dataset.d+'|'+el.dataset.o; go('diary-new'); }
 
 /* --- 載せる・直す（#diary-new / #diary-edit-<番号>）。管理人だけ --- */
 function dyOpts(F){ const seen={}, out=[], add=(d,o,ha,c)=>{ const k=d+'|'+o; if(!o||seen[k]) return; seen[k]=1; out.push({k:k,d:d,o:o,ha:ha,c:c}); }, now=Date.now();
@@ -6750,6 +6753,7 @@ function dyOpts(F){ const seen={}, out=[], add=(d,o,ha,c)=>{ const k=d+'|'+o; if
 function dyFormNew(){ let F=null; try{ F=JSON.parse(localStorage.getItem('ana-dyf')||'null'); }catch(e){}
   if(!F||typeof F!=='object'||F.id) F=null;
   if(!F){ const o=dyOpts({}); let nm=''; try{ nm=localStorage.getItem('ana-dyn')||''; }catch(e){} F={id:0,mk:o.length?o[0].k:'',title:'',name:nm||'グナ島',body:'',pv:false}; }
+  if(DY.pre){ F.mk=DY.pre; DY.pre=''; }
   return F; }
 function dyKeep(){ const F=DY.form; if(!F||F.id) return; try{ if(F.title||F.body) localStorage.setItem('ana-dyf',JSON.stringify(F)); else localStorage.removeItem('ana-dyf'); }catch(e){} }
 function vDiaryForm(id){ bdStop(); DY.err=''; DY.msg=''; DY.pv=false;
