@@ -1740,7 +1740,7 @@
  },
  "inj": {
   "Bukayo Saka": "左大腿四頭筋・全体練習復帰まであと1週間〜10日（アルテタ監督12/11）",
-  "Martín Zubimendi": "ハムストリング・全体練習に復帰、12/13ボーンマス戦は出場可能の見込み（アルテタ監督12/11）"
+  "Martín Zubimendi": "ハムストリング・全体練習に復帰済みだが12/13ボーンマス戦はメンバー外（理由は未発表）"
  },
  "injx": {
   "Bukayo Saka": {
@@ -1769,19 +1769,19 @@
    },
    "src": [
     {
-     "n": "Daily Cannon",
-     "u": "https://dailycannon.com/2026/12/arsenal-bournemouth-injury-update/",
-     "d": "2026-12-11"
+     "n": "Evening Standard",
+     "u": "https://sports.yahoo.com/articles/arsenal-injury-bukayo-saka-martin-060057675.html",
+     "d": "2026-12-14"
     },
     {
-     "n": "Arsenal Core",
-     "u": "https://arsenalcore.com/bukayo-saka-return-date-arteta-update/",
+     "n": "Daily Cannon",
+     "u": "https://dailycannon.com/2026/12/arsenal-bournemouth-injury-update/",
      "d": "2026-12-11"
     }
    ]
   },
   "Martín Zubimendi": {
-   "of": "ハムストリング・全体練習に復帰、12/13ボーンマス戦は出場可能の見込み（アルテタ監督12/11）",
+   "of": "ハムストリング・全体練習に復帰済みだが12/13ボーンマス戦はメンバー外（理由は未発表）",
    "part": [
     "ハムストリング",
     "Hamstring"
@@ -1792,31 +1792,31 @@
    ],
    "st": "train",
    "now": [
-    "「出場できると思う」。土曜の最終確認を経てボーンマス戦に出場できる見込み（アルテタ監督・12月11日）",
-    "\"I think he is going to be available\" for Bournemouth, subject to a final check on Saturday (Arteta, 11 Dec)"
+    "火曜から全体練習に復帰し、監督は12月11日に「出場できると思う」と話したが、12月13日のボーンマス戦はメンバー外。クラブは理由を発表していない（Evening Standard・12月14日）",
+    "Back in full training and Arteta said on 11 Dec \"I think he is going to be available\", but he was left out of the squad against Bournemouth on 13 Dec; the club gave no reason (Evening Standard, 14 Dec)"
    ],
    "ret": {
-    "d": "2026-12-13",
-    "k": "club",
+    "d": "2026-12-20",
+    "k": "report",
     "t": [
-     "監督が出場可能の見込みと発言。前日の最終確認しだいです",
-     "The manager expects him to be available, subject to a final check the day before"
+     "メディアによる予想で、クラブは復帰日を示していません",
+     "A media estimate; the club has not given a return date"
     ]
    },
    "src": [
     {
-     "n": "Daily Cannon",
-     "u": "https://dailycannon.com/2026/12/arsenal-bournemouth-injury-update/",
-     "d": "2026-12-11"
+     "n": "Evening Standard",
+     "u": "https://sports.yahoo.com/articles/arsenal-injury-bukayo-saka-martin-060057675.html",
+     "d": "2026-12-14"
     },
     {
-     "n": "The False 9",
-     "u": "https://thefalse9.com/2026/12/arsenal-news-today-12-december-2026.html",
-     "d": "2026-12-12"
+     "n": "Now Arsenal",
+     "u": "https://www.nowarsenal.com/latest-news/arsenal-star-misses-out-on-bournemouth-squad-despite-earlier-return-claim/",
+     "d": "2026-12-13"
     }
    ]
   }
  },
- "injAsof": "2026-12-12",
+ "injAsof": "2026-12-14",
  "bioAsof": "2026-11-29"
 }
