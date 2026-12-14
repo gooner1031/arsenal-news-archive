@@ -274,6 +274,7 @@ ROWS = [
  ('other','アルファジョ・シセ','Alphadjo Cissè',['アルファジョ・シセ', 'Alphadjo Cissè', 'Alphadjo Cisse']),
  ('other','アリソン・サンタナ','Alisson Santana',['アリソン・サンタナ', 'Alisson Santana']),
  ('other','マルロン・ゴメス','Marlon Gomes',['マルロン・ゴメス', 'Marlon Gomes']),
+ ('other','タイラー・アダムス','Tyler Adams',['タイラー・アダムス', 'Tyler Adams']),
  # --- academy（academy.json の U21登録リストのうち、上にいない選手。meta.json の g は 'アカデミー'）
  # 姓だけの別名は、ほかの言葉や別人（サポーター、ハミルトン、父マシュー・アップソン等）に当たらないものだけ
  ('academy','ハキーム・アブバカル','Hakeem Abubakar',['Hakeem Abubakar']),

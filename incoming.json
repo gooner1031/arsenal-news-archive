@@ -5011,7 +5011,26 @@
   "img": [],
   "f": 55,
   "r": 0,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   20,
+   2
+  ],
+  "p": [
+   6,
+   39,
+   4,
+   26,
+   38,
+   411
+  ],
+  "c": [
+   14
+  ],
+  "so": [
+   24
+  ],
+  "rv": 1
  },
  {
   "id": "2132251772400066699",
@@ -5023,7 +5042,22 @@
   "img": [],
   "f": 101,
   "r": 0,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   20,
+   15
+  ],
+  "p": [
+   4,
+   26
+  ],
+  "c": [
+   14
+  ],
+  "so": [
+   2
+  ],
+  "rv": 1
  },
  {
   "id": "2132270349861761063",
@@ -5042,7 +5076,24 @@
    "u": "https://www.theguardian.com/football/2026/dec/13/mikel-arteta-martin-odegaard-arsenal-bournemouth-premier-league",
    "img": "https://i.guim.co.uk/img/media/07c979407ffd2c095e0023b05bd90656b16834cd/557_0_5569_4455/master/5569.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=ae9974d8d2c218596f4530edd917ef3c",
    "t": "Arteta praises Arsenal players for ‘taking ownership’ of form in Bournemouth victory"
-  }
+  },
+  "k": [
+   3,
+   20
+  ],
+  "p": [
+   0,
+   4
+  ],
+  "c": [
+   14,
+   4
+  ],
+  "so": [
+   18,
+   87
+  ],
+  "rv": 1
  },
  {
   "id": "2132291283750449312",
@@ -5062,7 +5113,23 @@
    "u": "https://www.arsenal.com/news/gallery-47-shots-from-our-bournemouth-victory-a12AA0u4tq4i",
    "img": "https://pbs.twimg.com/news_img/2132291292591947776/_ScFLPqc?format=jpg&name=orig",
    "t": "Gallery: 47 shots from our Bournemouth victory"
-  }
+  },
+  "k": [
+   2,
+   20
+  ],
+  "p": [
+   6,
+   4,
+   26
+  ],
+  "c": [
+   14
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2132313126708400143",
@@ -5081,7 +5148,22 @@
    "u": "https://www.arsenal.com/news/arteta-we-needed-that-win-aoH3q5h51Ez4",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/14218b767dfa-london-england-mikel-arteta-manager-of-arsenal-reacts-during-the-premier-league.jpeg",
    "t": "Arteta: \"We needed that win\""
-  }
+  },
+  "k": [
+   3,
+   20
+  ],
+  "p": [
+   0
+  ],
+  "c": [
+   14,
+   5
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2132314519821255099",
@@ -5090,7 +5172,19 @@
   "u": [],
   "img": [],
   "f": 18,
-  "r": 0
+  "r": 0,
+  "k": [
+   10,
+   20
+  ],
+  "p": [],
+  "c": [
+   14
+  ],
+  "so": [
+   67
+  ],
+  "rv": 1
  },
  {
   "id": "2132315063163978075",
@@ -5099,7 +5193,23 @@
   "u": [],
   "img": [],
   "f": 39,
-  "r": 0
+  "r": 0,
+  "k": [
+   20,
+   6
+  ],
+  "p": [
+   411,
+   39,
+   38
+  ],
+  "c": [
+   14
+  ],
+  "so": [
+   67
+  ],
+  "rv": 1
  },
  {
   "id": "2132315454169571362",
@@ -5108,7 +5218,22 @@
   "u": [],
   "img": [],
   "f": 90,
-  "r": 0
+  "r": 0,
+  "k": [
+   19,
+   22
+  ],
+  "p": [
+   1
+  ],
+  "c": [
+   5,
+   14
+  ],
+  "so": [
+   67
+  ],
+  "rv": 1
  },
  {
   "id": "2132321517589631365",
@@ -5120,7 +5245,25 @@
   "img": [],
   "f": 65,
   "r": 0,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   4,
+   15,
+   10
+  ],
+  "p": [
+   2,
+   18,
+   26,
+   15
+  ],
+  "c": [
+   4
+  ],
+  "so": [
+   0
+  ],
+  "rv": 1
  },
  {
   "id": "2132368898884522287",
@@ -5129,7 +5272,21 @@
   "u": [],
   "img": [],
   "f": 7,
-  "r": 0
+  "r": 0,
+  "k": [
+   10,
+   4
+  ],
+  "p": [
+   4
+  ],
+  "c": [
+   14
+  ],
+  "so": [
+   51
+  ],
+  "rv": 1
  },
  {
   "id": "2132369100882010510",
@@ -5138,7 +5295,21 @@
   "u": [],
   "img": [],
   "f": 40,
-  "r": 0
+  "r": 0,
+  "k": [
+   20,
+   13
+  ],
+  "p": [
+   13
+  ],
+  "c": [
+   14
+  ],
+  "so": [
+   51
+  ],
+  "rv": 1
  },
  {
   "id": "2132370419705590236",
@@ -5147,7 +5318,20 @@
   "u": [],
   "img": [],
   "f": 15,
-  "r": 0
+  "r": 0,
+  "k": [
+   20,
+   15,
+   13
+  ],
+  "p": [],
+  "c": [
+   14
+  ],
+  "so": [
+   46
+  ],
+  "rv": 1
  },
  {
   "id": "2132370524328411285",
@@ -5156,7 +5340,22 @@
   "u": [],
   "img": [],
   "f": 12,
-  "r": 0
+  "r": 0,
+  "k": [
+   20,
+   15
+  ],
+  "p": [
+   4
+  ],
+  "c": [
+   14,
+   4
+  ],
+  "so": [
+   46
+  ],
+  "rv": 1
  },
  {
   "id": "2132370615751578088",
@@ -5168,6 +5367,21 @@
   "r": 0,
   "kx": [
    3
-  ]
+  ],
+  "k": [
+   20,
+   3,
+   15
+  ],
+  "p": [
+   26
+  ],
+  "c": [
+   14
+  ],
+  "so": [
+   46
+  ],
+  "rv": 1
  }
 ]
