@@ -4873,7 +4873,7 @@
    "https://www.nytimes.com/athletic/7852757/2026/12/12/gabriel-interview-arsenal-brazil/"
   ],
   "img": [],
-  "f": 146,
+  "f": 147,
   "r": 6,
   "kx": [
    3
@@ -4973,7 +4973,7 @@
    "https://www.arsenal.com/news/odegaard-on-desire-to-regain-that-winning-feeling-a5llc6e1COGR"
   ],
   "img": [],
-  "f": 51,
+  "f": 52,
   "r": 0,
   "kx": [
    3
@@ -5009,7 +5009,7 @@
    "https://www.independent.co.uk/sport/football/arsenal-bournemouth-result-martin-odegaard-arteta-b3101863.html"
   ],
   "img": [],
-  "f": 35,
+  "f": 41,
   "r": 0,
   "ogx": 1
  },
@@ -5021,7 +5021,7 @@
    "https://www.thesun.co.uk/sport/41379793/arsenal-bournemouth-bruno-guimaraes-transfer/"
   ],
   "img": [],
-  "f": 50,
+  "f": 65,
   "r": 0,
   "ogx": 1
  },
@@ -5033,7 +5033,7 @@
    "https://www.theguardian.com/football/2026/dec/13/mikel-arteta-martin-odegaard-arsenal-bournemouth-premier-league"
   ],
   "img": [],
-  "f": 19,
+  "f": 43,
   "r": 1,
   "kx": [
    3
@@ -5042,6 +5042,26 @@
    "u": "https://www.theguardian.com/football/2026/dec/13/mikel-arteta-martin-odegaard-arsenal-bournemouth-premier-league",
    "img": "https://i.guim.co.uk/img/media/07c979407ffd2c095e0023b05bd90656b16834cd/557_0_5569_4455/master/5569.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=ae9974d8d2c218596f4530edd917ef3c",
    "t": "Arteta praises Arsenal players for ‘taking ownership’ of form in Bournemouth victory"
+  }
+ },
+ {
+  "id": "2132291283750449312",
+  "d": "2026-12-14 10:47",
+  "t": "【Arsenal】\n​📸 ボーンマス戦（4-1）のピッチサイド＆舞台裏を収めた公式ギャラリー（全47枚）が公開。\n​ハヴァーツの先制弾、ウーデゴールの後半2発、ギマランイスのゴールで2位に6ポイント差をつけクリスマス首位を確定させた一戦をクラブカメラマン2名が撮影。\nhttps://www.arsenal.com/news/gallery-47-shots-from-our-bournemouth-victory-a12AA0u4tq4i",
+  "u": [
+   "https://www.arsenal.com/news/gallery-47-shots-from-our-bournemouth-victory-a12AA0u4tq4i"
+  ],
+  "img": [
+   "https://pbs.twimg.com/media/HZdrm_GbMAArUyd.jpg",
+   "https://pbs.twimg.com/media/HZdrnXZbEAAYL95.jpg",
+   "https://pbs.twimg.com/media/HZdrnsla4AANy44.jpg"
+  ],
+  "f": 11,
+  "r": 0,
+  "og": {
+   "u": "https://www.arsenal.com/news/gallery-47-shots-from-our-bournemouth-victory-a12AA0u4tq4i",
+   "img": "https://pbs.twimg.com/news_img/2132291292591947776/_ScFLPqc?format=jpg&name=orig",
+   "t": "Gallery: 47 shots from our Bournemouth victory"
   }
  }
 ]
