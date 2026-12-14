@@ -34,12 +34,12 @@ const validId = n => Number.isInteger(n) && n > 0;
 
 async function recount(env, t) {
   await env.DB.prepare('UPDATE bthread SET nc = (SELECT COUNT(*) FROM bcom WHERE t = ?1 AND st = 0), last = COALESCE((SELECT MAX(ts) FROM bcom WHERE t = ?1 AND st = 0), ts) WHERE id = ?1').bind(t).run();
-  await drop('board-list', 'board-t-' + t + '-0');
+  await drop('board-list', 'board-t-' + t + '-0', 'diary-list');
 }
 
 export async function list(env) {
   return cached('board-list', 30, async () => {
-    const r = await env.DB.prepare(TSEL + 'WHERE t.del = 0 ORDER BY t.pin DESC, t.last DESC, t.id DESC LIMIT 100').all();
+    const r = await env.DB.prepare(TSEL + "WHERE t.del = 0 AND COALESCE(t.tag, '') != 'diary' ORDER BY t.pin DESC, t.last DESC, t.id DESC LIMIT 100").all();
     return { now: Date.now(), threads: r.results.map(tRow) };
   });
 }
@@ -87,7 +87,7 @@ async function notify(env, ctx, msg, link) {
 export async function post(env, ctx, b, iph, admin) {
   const t = +b.t, dev = b.dev;
   if (!validId(t) || !L.validDev(dev)) return { err: '入力が正しくありません' };
-  const th = await env.DB.prepare('SELECT id, locked, nocom, title FROM bthread WHERE id = ? AND del = 0').bind(t).first();
+  const th = await env.DB.prepare('SELECT id, locked, nocom, title, tag FROM bthread WHERE id = ? AND del = 0').bind(t).first();
   if (!th) return { err: 'スレッドが見つかりません', code: 404 };
   if (!admin && (th.locked || th.nocom)) return { err: 'このスレッドは書き込みを締め切りました', code: 409 };
   const chk = L.bCheck(b.name, b.body, admin);
@@ -116,7 +116,11 @@ export async function post(env, ctx, b, iph, admin) {
   if (chk.st === 0) {
     await recount(env, t);
     // 公開されたコメントも管理人に知らせる（管理人自身の書き込みは除く）
-    if (!admin) await notify(env, ctx, '掲示板：新しい書き込み（' + th.title + '）\n' + (chk.name ? chk.name + '：' : '') + excerpt(chk.body), '#board-' + t);
+    if (!admin) {
+      // 観戦録のコメント欄（tag = diary）への書き込みは、その観戦録が開くようにする
+      const dl = th.tag === 'diary' ? await env.DB.prepare('SELECT d FROM dlink WHERE t = ?').bind(t).first() : null;
+      await notify(env, ctx, (dl ? '' : '掲示板：') + '新しい書き込み（' + th.title + '）\n' + (chk.name ? chk.name + '：' : '') + excerpt(chk.body), dl ? '#diary-' + dl.d : '#board-' + t);
+    }
   } else await notify(env, ctx, '掲示板：確認待ちのコメントが1件あります（' + th.title + '）');
   return { ok: true, st: chk.st, com: { id, name: chk.name, body: chk.body, adm: !!admin, ts: now, re: par ? reRow(par.id, par) : undefined } };
 }
@@ -223,7 +227,7 @@ export async function admin(env, ctx, b, iph) {
   if (act === 'check') return { ok: true };
   if (act === 'queue') {
     const q = await env.DB.prepare('SELECT c.id, c.t, c.name, c.body, c.st, c.why, c.rep, c.ts, t.title FROM bcom c JOIN bthread t ON t.id = c.t WHERE c.st IN (1, 2) OR (c.st = 0 AND c.rep > 0 AND c.okd = 0) ORDER BY c.id DESC LIMIT 100').all();
-    const th = await env.DB.prepare(TSEL + 'WHERE t.del = 0 ORDER BY t.pin DESC, t.last DESC, t.id DESC LIMIT 100').all();
+    const th = await env.DB.prepare(TSEL + "WHERE t.del = 0 AND COALESCE(t.tag, '') != 'diary' ORDER BY t.pin DESC, t.last DESC, t.id DESC LIMIT 100").all();
     // 確認待ちのスレッド（自動チェック・通報で非表示）と、通報があった公開中のスレッド
     const tq = await env.DB.prepare('SELECT t.id, t.kind, t.title, t.body, t.opts, t.del, t.ts, o.why, (SELECT COUNT(*) FROM brep r WHERE r.c = -t.id) AS rep FROM bthread t JOIN bown o ON o.t = t.id WHERE t.del = 2 OR (t.del = 0 AND o.okd = 0 AND EXISTS (SELECT 1 FROM brep r WHERE r.c = -t.id)) ORDER BY t.id DESC LIMIT 100').all();
     return { ok: true, queue: q.results, tqueue: tq.results, threads: th.results.map(tRow) };

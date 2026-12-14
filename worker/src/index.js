@@ -228,7 +228,8 @@ export default {
       if (req.method === 'GET' && url.pathname === '/api/diary/e') {
         const id = +url.searchParams.get('id');
         if (!Number.isInteger(id) || id <= 0) return err('観戦録の指定が正しくありません', 400, cors);
-        const e = await D.entry(env, id);
+        const dv = url.searchParams.get('dev') || '';
+        const e = await D.entry(env, id, L.validDev(dv) ? dv : '');
         return e ? json(e, 200, cors) : err('観戦録が見つかりません', 404, cors);
       }
       if (req.method === 'POST') {
@@ -240,6 +241,10 @@ export default {
         if (url.pathname === '/api/predict') return postPredict(req, env, b, cors);
         if (url.pathname === '/api/rate') return postBallot(req, env, b, cors, 'rate');
         if (url.pathname === '/api/motm') return postBallot(req, env, b, cors, 'motm');
+        if (url.pathname === '/api/diary/like') {
+          const r = await D.like(env, b, await ipHash(req, env, 'board'));
+          return r.err ? err(r.err, r.code || 400, cors) : json(r, 200, cors);
+        }
         if (url.pathname === '/api/diary/admin') {
           // 管理人キーの間違いの数え方は掲示板と共通（同じ回線の印）
           const r = await D.admin(env, b, await ipHash(req, env, 'board'));
