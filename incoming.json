@@ -4843,7 +4843,7 @@
    "https://www.nytimes.com/athletic/7855192/2026/12/12/arsenal-goals-finishing-inconsistency/"
   ],
   "img": [],
-  "f": 50,
+  "f": 51,
   "r": 1,
   "ogx": 1,
   "k": [
@@ -4873,7 +4873,7 @@
    "https://www.nytimes.com/athletic/7852757/2026/12/12/gabriel-interview-arsenal-brazil/"
   ],
   "img": [],
-  "f": 144,
+  "f": 146,
   "r": 6,
   "kx": [
    3
@@ -4905,7 +4905,7 @@
    "https://www.arsenal.com/news/preview-arsenal-v-bournemouth-adIcP1V5i97u"
   ],
   "img": [],
-  "f": 71,
+  "f": 72,
   "r": 1,
   "og": {
    "u": "https://www.arsenal.com/news/preview-arsenal-v-bournemouth-adIcP1V5i97u",
@@ -4940,7 +4940,7 @@
    "https://www.arsenal.com/news/u18s-report-birmingham-city-2-3-arsenal-a4dZJ6B6NDq0"
   ],
   "img": [],
-  "f": 51,
+  "f": 52,
   "r": 2,
   "og": {
    "u": "https://www.arsenal.com/news/u18s-report-birmingham-city-2-3-arsenal-a4dZJ6B6NDq0",
@@ -4973,7 +4973,7 @@
    "https://www.arsenal.com/news/odegaard-on-desire-to-regain-that-winning-feeling-a5llc6e1COGR"
   ],
   "img": [],
-  "f": 49,
+  "f": 51,
   "r": 0,
   "kx": [
    3
@@ -5009,7 +5009,7 @@
    "https://www.independent.co.uk/sport/football/arsenal-bournemouth-result-martin-odegaard-arteta-b3101863.html"
   ],
   "img": [],
-  "f": 25,
+  "f": 35,
   "r": 0,
   "ogx": 1
  },
@@ -5021,8 +5021,27 @@
    "https://www.thesun.co.uk/sport/41379793/arsenal-bournemouth-bruno-guimaraes-transfer/"
   ],
   "img": [],
-  "f": 32,
+  "f": 50,
   "r": 0,
   "ogx": 1
+ },
+ {
+  "id": "2132270349861761063",
+  "d": "2026-12-14 09:24",
+  "t": "【Guardian】（@JacobSteinberg）\n​🎤 「選手たちが自ら責任を引き受けた」アルテタが語るレアル戦からの反発とウーデゴールへの賛辞\n\n​🔥 レアル戦の敗戦を糧にした選手たちの「当事者意識」\n公式戦7試合ぶりの白星を4-1の快勝で飾り、マンチェスター・シティに6ポイント差をつけてクリスマス首位を確定させたアーセナル。アルテタは試合後、「この結果はここ数日間に起きたこと、特にレアル・マドリード戦の敗戦の賜物だ。選手たちが自ら責任を引き受け、自分たちの間で何かを変えようと強く望んだことに大きな功績がある」とチームを称えた。直近の試合から周囲に緊張感が漂う中でも、見せた落ち着きと成熟度は「非常に印象的だった」と振り返っている。\n\n​🏆 リーグの難しさとボーンマスへの敬意\nタイトル防衛に向けて優位な立場に立ちながらも、アルテタに慢心はない。「クリスマスを首位で迎えられるのは非常に嬉しい」と語りつつ、「誰もが4連勝することさえこれほど難しいリーグのレベルは、おそらく前例がないほどだ。相手が本当に強いからこそ、さらなるレベルと相手を上回る別の方法を見つけなければならない」と気を引き締め、マルコ・ローゼ率いるボーンマスと監督を「まったくもって素晴らしい」と称賛した。\n\n​©️ 批判をはね返した主将ウーデゴールへの最大級の評価\n先週末のトッテナム戦でのパフォーマンスに批判が寄せられていたマルティン・ウーデゴールは、2本目のPKと流れの中からのゴールで2得点をマーク。タイラー・アダムスの2度のファウルにもアウェイ側に異議はなく、流れを掴み切った主将に対してアルテタは「他の人々を導き、鼓舞することであり、彼はそれを毎日やっている。ただ、このような状況下で今日彼がやってのけたことは驚異的だ」と最大級の賛辞を送った。https://www.theguardian.com/football/2026/dec/13/mikel-arteta-martin-odegaard-arsenal-bournemouth-premier-league",
+  "u": [
+   "https://www.theguardian.com/football/2026/dec/13/mikel-arteta-martin-odegaard-arsenal-bournemouth-premier-league"
+  ],
+  "img": [],
+  "f": 19,
+  "r": 1,
+  "kx": [
+   3
+  ],
+  "og": {
+   "u": "https://www.theguardian.com/football/2026/dec/13/mikel-arteta-martin-odegaard-arsenal-bournemouth-premier-league",
+   "img": "https://i.guim.co.uk/img/media/07c979407ffd2c095e0023b05bd90656b16834cd/557_0_5569_4455/master/5569.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=ae9974d8d2c218596f4530edd917ef3c",
+   "t": "Arteta praises Arsenal players for ‘taking ownership’ of form in Bournemouth victory"
+  }
  }
 ]
