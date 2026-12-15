@@ -5522,7 +5522,24 @@
    "u": "https://www.teamtalk.com/arsenal/berta-direct-talks-67m-alex-baena-transfer-one-of-seven-targets-exclusive",
    "img": "https://images.teamtalk.com/content/uploads/2026/12/15083729/Spain-winger-Alex-Baena-is-firmly-on-Arsenal-sporting-director-Andrea-Bertas-radar.jpg",
    "t": "Arsenal hold direct talks to sign 30-cap Spain star with £67m clause - he's one of seven Berta targets - Exclusive"
-  }
+  },
+  "k": [
+   0
+  ],
+  "p": [
+   414,
+   166,
+   19,
+   64
+  ],
+  "c": [
+   15,
+   34
+  ],
+  "so": [
+   14
+  ],
+  "rv": 1
  },
  {
   "id": "2132797579809464361",
@@ -5538,6 +5555,26 @@
    "u": "https://www.arsenal.com/news/loan-watch-ranson-saves-two-penalties-in-shootout-amEY21J28Ob4",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/ca59d9ec40d4-barnet-england-khari-ranson-of-arsenal-looks-on-during-the-vertu-trophy-match-be.jpeg",
    "t": "Loan Watch: Ranson saves two penalties in shootout"
-  }
+  },
+  "k": [
+   7,
+   2
+  ],
+  "p": [
+   206,
+   103,
+   10,
+   415,
+   211
+  ],
+  "c": [
+   35,
+   33,
+   26
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]

@@ -31,6 +31,7 @@ ROWS = [
  # --- on loan
  ('loan','イーサン・ヌワネリ','Ethan Nwaneri',['ヌワネリ','Nwaneri']),
  ('loan','トミー・セットフォード','Tommy Setford',['セットフォード']),
+ ('loan','イスマエル・カビア','Ismeal Kabia',['カビア','Kabia']),
  # --- former
  ('former','ガブリエル・マルティネッリ','Gabriel Martinelli',['マルティネッリ','ガビ','Martinelli']),
  ('former','ガブリエル・ジェズス','Gabriel Jesus',['ガブリエウ・ジェズス','ジェズス','Jesus']),
@@ -276,6 +277,7 @@ ROWS = [
  ('other','マルロン・ゴメス','Marlon Gomes',['マルロン・ゴメス', 'Marlon Gomes']),
  ('other','タイラー・アダムス','Tyler Adams',['タイラー・アダムス', 'Tyler Adams']),
  ('other','モー・ミサンガ','Mo Missanga',['ミサンガ', 'Missanga']),
+ ('other','アレックス・バエナ','Álex Baena',['バエナ','Baena']),
  # --- academy（academy.json の U21登録リストのうち、上にいない選手。meta.json の g は 'アカデミー'）
  # 姓だけの別名は、ほかの言葉や別人（サポーター、ハミルトン、父マシュー・アップソン等）に当たらないものだけ
  ('academy','ハキーム・アブバカル','Hakeem Abubakar',['Hakeem Abubakar']),
