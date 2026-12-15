@@ -5425,7 +5425,22 @@
   "img": [],
   "f": 60,
   "r": 2,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   0
+  ],
+  "p": [
+   6,
+   0
+  ],
+  "c": [
+   16
+  ],
+  "so": [
+   2,
+   50
+  ],
+  "rv": 1
  },
  {
   "id": "2132613308058599599",
@@ -5448,7 +5463,24 @@
    "u": "https://www.tuttosport.com/news/calcio/golden-boy/2026/12/14-153290468/berta_il_risveglio_arsenal_e_il_retroscena_sullitalia_sono_stato_contattato_ma",
    "img": "https://cdn.tuttosport.com/images/2026/12/14/073632203-26d0ba2e-3c25-45ca-b377-7c7004cf9608.jpg",
    "t": "Berta, il risveglio Arsenal e il retroscena sull’Italia: “Sono stato contattato, ma…”"
-  }
+  },
+  "k": [
+   3,
+   9,
+   6
+  ],
+  "p": [
+   19,
+   0,
+   413,
+   12,
+   47
+  ],
+  "c": [
+   15
+  ],
+  "so": [],
+  "rv": 1
  },
  {
   "id": "2132614983980843437",
@@ -5460,6 +5492,20 @@
   "img": [],
   "f": 51,
   "r": 0,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   15,
+   13
+  ],
+  "p": [
+   0
+  ],
+  "c": [
+   14
+  ],
+  "so": [
+   0
+  ],
+  "rv": 1
  }
 ]

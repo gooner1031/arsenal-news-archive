@@ -196,7 +196,7 @@ ROWS = [
  # --- managers / staff (current)
  ('staff','ミケル・アルテタ','Mikel Arteta',['アルテタ','ミケル','Arteta']),
  ('staff','アンドレア・ベルタ','Andrea Berta',['ベルタ','Berta']),
- ('staff','ニコラ・ジョヴェール','Nicolas Jover',['ジョヴェール','ジョベール','ジョーヴェル','Jover']),
+ ('staff','ニコラ・ジョヴェール','Nicolas Jover',['ジョヴェール','ジョベール','ジョーヴェル','ジョバー','Jover']),
  ('staff','アルベルト・スタイフェンベルフ','Albert Stuivenberg',['スタイフェンベルフ']),
  ('staff','ガブリエル・エインセ','Gabriel Heinze',['エインセ']),
  ('staff','イニャキ・カナ','Iñaki Caña',[]),
