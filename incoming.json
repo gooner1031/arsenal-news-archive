@@ -5753,7 +5753,17 @@
   "u": [],
   "img": [],
   "f": 53,
-  "r": 1
+  "r": 1,
+  "k": [
+   7,
+   9
+  ],
+  "p": [],
+  "c": [],
+  "so": [
+   29
+  ],
+  "rv": 1
  },
  {
   "id": "2133115606333546873",
@@ -5762,7 +5772,22 @@
   "u": [],
   "img": [],
   "f": 47,
-  "r": 2
+  "r": 2,
+  "k": [
+   7,
+   10,
+   6
+  ],
+  "p": [
+   223
+  ],
+  "c": [
+   8
+  ],
+  "so": [
+   29
+  ],
+  "rv": 1
  },
  {
   "id": "2133116027814973684",
@@ -5771,7 +5796,21 @@
   "u": [],
   "img": [],
   "f": 43,
-  "r": 0
+  "r": 0,
+  "k": [
+   7,
+   6
+  ],
+  "p": [
+   223
+  ],
+  "c": [
+   8
+  ],
+  "so": [
+   29
+  ],
+  "rv": 1
  },
  {
   "id": "2133117178191007815",
@@ -5780,7 +5819,23 @@
   "u": [],
   "img": [],
   "f": 20,
-  "r": 0
+  "r": 0,
+  "k": [
+   7,
+   10,
+   8
+  ],
+  "p": [
+   224,
+   223
+  ],
+  "c": [
+   2
+  ],
+  "so": [
+   29
+  ],
+  "rv": 1
  },
  {
   "id": "2133117414930018389",
@@ -5789,7 +5844,19 @@
   "u": [],
   "img": [],
   "f": 50,
-  "r": 2
+  "r": 2,
+  "k": [
+   7,
+   10
+  ],
+  "p": [
+   214
+  ],
+  "c": [],
+  "so": [
+   29
+  ],
+  "rv": 1
  },
  {
   "id": "2133117635948896645",
@@ -5798,7 +5865,19 @@
   "u": [],
   "img": [],
   "f": 40,
-  "r": 1
+  "r": 1,
+  "k": [
+   7,
+   10
+  ],
+  "p": [
+   184
+  ],
+  "c": [],
+  "so": [
+   29
+  ],
+  "rv": 1
  },
  {
   "id": "2133141405711401011",
@@ -5814,7 +5893,19 @@
    "u": "https://www.arsenal.com/news/jurrien-timber-signs-new-long-term-contract-ahgrm2Z5nQva",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/09943b3a2e52-sm31330hryh3sig.jpg",
    "t": "Jurrien Timber signs new long-term contract"
-  }
+  },
+  "k": [
+   1,
+   16
+  ],
+  "p": [
+   17
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2133142137743212634",
@@ -5833,7 +5924,22 @@
    "u": "https://www.arsenal.com/long-read/jurrien-timber-were-not-at-our-top-yet-aQG6D0G7dXBF",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/0dfd5a7b15bc-gettyimages-2278006032.webp",
    "t": "Jurrien Timber: \"We're not at our top yet\""
-  }
+  },
+  "k": [
+   3,
+   18
+  ],
+  "p": [
+   17,
+   5,
+   2,
+   1
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2133143871878201504",
@@ -5852,6 +5958,18 @@
    "u": "https://www.arsenal.com/news/five-talking-points-from-timbers-national-gallery-chat-agueu3x1hgLp",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/385efd9b416f-dsc397566nzaqvv.jpg",
    "t": "Five talking points from Timber's National Gallery chat"
-  }
+  },
+  "k": [
+   3,
+   6
+  ],
+  "p": [
+   17
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]
