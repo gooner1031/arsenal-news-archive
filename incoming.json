@@ -5594,7 +5594,25 @@
    "u": "https://www.arsenal.com/feature/young-gun-vincent-joseph-an4sY5s66D12",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/bcf51c136cda-london-colney-england-vincent-joseph-of-arsenal-with-his-hat-trick-ball-after-t.jpeg",
    "t": "Young Gun: Vincent Joseph"
-  }
+  },
+  "k": [
+   7,
+   3,
+   6
+  ],
+  "p": [
+   224,
+   223,
+   208,
+   174
+  ],
+  "c": [
+   2
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2132973316990484951",
@@ -5606,7 +5624,21 @@
   "r": 1,
   "kx": [
    3
-  ]
+  ],
+  "k": [
+   0,
+   3
+  ],
+  "p": [
+   166
+  ],
+  "c": [
+   34
+  ],
+  "so": [
+   10
+  ],
+  "rv": 1
  },
  {
   "id": "2132974528091557930",
@@ -5615,7 +5647,21 @@
   "u": [],
   "img": [],
   "f": 43,
-  "r": 1
+  "r": 1,
+  "k": [
+   0,
+   3
+  ],
+  "p": [
+   166
+  ],
+  "c": [
+   34
+  ],
+  "so": [
+   10
+  ],
+  "rv": 1
  },
  {
   "id": "2133007844157051105",
@@ -5627,7 +5673,22 @@
   "img": [],
   "f": 25,
   "r": 0,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   0,
+   16
+  ],
+  "p": [
+   6
+  ],
+  "c": [
+   16
+  ],
+  "so": [
+   0,
+   36
+  ],
+  "rv": 1
  },
  {
   "id": "2133008794104017174",
@@ -5639,7 +5700,22 @@
   "img": [],
   "f": 45,
   "r": 1,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   0
+  ],
+  "p": [
+   10,
+   416
+  ],
+  "c": [
+   9,
+   35
+  ],
+  "so": [
+   23
+  ],
+  "rv": 1
  },
  {
   "id": "2133010212978368692",
@@ -5655,6 +5731,19 @@
    "u": "https://www.football.london/arsenal-fc/fixtures-results/what-arsenal-stadium-dj-after-35050493",
    "img": "https://i2-prod.football.london/article35050498.ece/ALTERNATES/s1200d/0_Martin-Odegaard-and-Arsenal.jpg",
    "t": "What Arsenal stadium DJ did after Bournemouth win to dispel fan worries"
-  }
+  },
+  "k": [
+   13,
+   20
+  ],
+  "p": [],
+  "c": [
+   14
+  ],
+  "so": [
+   30,
+   79
+  ],
+  "rv": 1
  }
 ]

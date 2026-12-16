@@ -350,6 +350,7 @@ ROWS = [
  ('rival_mgr','ニコ・コヴァチ','Niko Kovač',['コヴァチ','コバチ','Kovač','Kovac']),
  ('rival_mgr','キース・アンドリュース','Keith Andrews',['Keith Andrews']),
  ('rival_mgr','ロベルト・デ・ゼルビ','Roberto De Zerbi',['デ・ゼルビ','De Zerbi']),
+ ('rival_mgr','スコット・パーカー','Scott Parker',['スコット・パーカー','Scott Parker']),
 ]
 # A display name that is also another person's alias (e.g. GK 'ネト' vs Pedro Neto's 'ネト')
 # is not used as a match alias, so tagging stays unambiguous.
