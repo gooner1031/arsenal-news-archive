@@ -502,11 +502,19 @@
     ]
    },
    "off": "https://www.arsenal.com/fixtures/men/players/jurrien-timber-aTeIX5r0HR7l",
-   "vid": {
-    "id": "L1gUUt4MA7M",
-    "t": "Welcome to The Arsenal, Jurrien Timber!",
-    "k": "welcome"
-   },
+   "vid": [
+    {
+     "id": "L1gUUt4MA7M",
+     "t": "Welcome to The Arsenal, Jurrien Timber!",
+     "k": "welcome"
+    },
+    {
+     "id": "fQo7urxXWz0",
+     "t": "GREATNESS IS NEVER FINISHED | Jurrien Timber signs new Arsenal contract",
+     "d": "2026-12-16",
+     "k": "renew"
+    }
+   ],
    "sns": {
     "x": "JurrienTimber",
     "ig": "jurrientimber",
