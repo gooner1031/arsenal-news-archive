@@ -288,7 +288,7 @@ body.menu-open .drawer{transform:none}body.menu-open .drawer-bg{opacity:1;pointe
 .nm-more{margin-top:12px;text-align:right;font-size:calc(12.5px*var(--fz,1));font-weight:800;opacity:.9}
 .mi-box{background:var(--card,var(--bg-ffffff));border:1px solid var(--hair-08);border-radius:12px;padding:10px 14px;margin-bottom:10px}
 .mi-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:calc(13.5px*var(--fz,1));border-bottom:1px solid var(--hair-06)}
-.mi-row:last-child{border:0}.mi-row span{color:var(--fg-8a8070);font-weight:700;white-space:nowrap}.mi-row b{text-align:right}
+.mi-row:last-child{border:0}.mi-row[hidden]{display:none}.mi-row b small{font-weight:700;color:var(--fg-8a8070);margin-left:2px}.fxi{margin-top:10px}.mi-row span{color:var(--fg-8a8070);font-weight:700;white-space:nowrap}.mi-row b{text-align:right}
 .mi-tb{width:100%;border-collapse:collapse;font-size:calc(13.5px*var(--fz,1))}.mi-tb th{font-size:calc(12px*var(--fz,1));color:var(--fg-8a8070);font-weight:700;text-align:center;padding:4px}
 .mi-tb td{padding:7px 4px;text-align:center;border-top:1px solid var(--hair-06)}.mi-tb td:nth-child(2){text-align:left;font-weight:800}.mi-tb tr.ars td{color:var(--fg-db0007)}
 .mi-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.mi-duo .mi-box{padding:10px}
@@ -362,7 +362,7 @@ td.tn{white-space:nowrap}td.tn .cico{width:20px;height:20px;font-size:calc(12px*
 .cdd{min-width:0;overflow:hidden;min-height:76px;border:1px solid var(--bd-efe8da);border-radius:7px;background:var(--bg-fffdf8);padding:3px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font:inherit;color:var(--fg-1a1a1a)}
 .cdd .dn{font-size:calc(12px*var(--fz,1));font-weight:800;align-self:flex-start;padding-left:3px}.cdd.we .dn{color:var(--fg-db0007)}.cdd.td{border-color:#DB0007;border-width:2px}.cdd.sel{background:var(--bg-fff1c9)}
 .cm{display:flex;flex-direction:column;align-items:center;border-radius:5px;padding:1px 0;width:100%;min-width:0;box-sizing:border-box}.cm .cico{margin:0;width:28px;height:28px;font-size:calc(13px*var(--fz,1))}.cm em{font-style:normal;font-family:"Barlow Condensed";font-weight:700;font-size:calc(13px*var(--fz,1));line-height:1.1}
-.cm.W{background:var(--bg-d9f2e3)}.cm.D{background:var(--bg-ece7dd)}.cm.L{background:var(--bg-fbd9da)}.cm.fx{background:var(--bg-e8eef8)}.cm.fx em{font-size:calc(12px*var(--fz,1));color:var(--fg-2b4c7e);letter-spacing:-.02em}.cm em{display:block;max-width:100%;overflow:hidden;white-space:nowrap}.cb{font-size:calc(15px*var(--fz,1));line-height:1}
+.cm.W{background:var(--bg-d9f2e3)}.cm.D{background:var(--bg-ece7dd)}.cm.L{background:var(--bg-fbd9da)}.cm.fx{background:var(--bg-e8eef8);display:flex;gap:0;padding:1px 0;margin:0;border:0;border-radius:5px}.cm.fx em{font-size:calc(12px*var(--fz,1));color:var(--fg-2b4c7e);letter-spacing:-.02em}.cm em{display:block;max-width:100%;overflow:hidden;white-space:nowrap}.cb{font-size:calc(15px*var(--fz,1));line-height:1}
 .ckey{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-size:calc(11.5px*var(--fz,1));color:var(--fg-6b6152);margin-top:8px}.ckey i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:3px;vertical-align:-1px}.ckey .W{background:var(--bg-d9f2e3)}.ckey .D{background:var(--bg-ece7dd)}.ckey .L{background:var(--bg-fbd9da)}.ckey .F{background:var(--bg-e8eef8)}
 .cdet{background:var(--card,var(--bg-ffffff));border:1px solid var(--hair-08);border-radius:12px;padding:10px 14px;margin-bottom:12px}.cdhd{font-weight:900;font-size:calc(14px*var(--fz,1));margin-bottom:6px}.cna{font-size:calc(12.5px*var(--fz,1));color:var(--fg-8a8070);padding:6px 0}
 .cdrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--hair-06);text-decoration:none;color:var(--fg-1a1a1a)}.cdrow span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-weight:800;font-size:calc(13px*var(--fz,1))}.cdrow span u{text-decoration:none}.cdrow span small{font-size:calc(12px*var(--fz,1));color:var(--fg-8a8070)}.cdrow b{font-family:"Barlow Condensed";font-size:calc(17px*var(--fz,1))}.cdrow b small{font-size:calc(11px*var(--fz,1));margin-left:2px;color:var(--fg-8a8070)}.cdrow em{font-style:normal;color:var(--fg-b0a694);font-weight:900}
@@ -2370,6 +2370,21 @@ function compBox(home){ const me=SEA.table.find(x=>x.t==='アーセナル'); con
     const out=last&&(last.r==='L'||/敗退/.test(last.nt||''));
     rows.push([c==='FA杯'?'FA':'EFL',c,out?'敗退':'勝ち残り',out?(R.length)+'試合目で敗退・vs '+last.o+' '+last.sc+(last.nt?'（'+last.nt+'）':''):(nx?'次戦 '+jdate(nx.d)+' vs '+nx.o:'次戦未定'),out?(mLink(last.o,last.d)||'#fixtures'):'#fixtures',out?'out':'live']); });
   return '<h2 class="sec">SEASON <small>26/27</small></h2>'+spCover((!home&&rankChart(['アーセナル'],1)?'<a class="mi-box rkbox" href="#table"><div class="mi-h">PL 順位の推移 <small>第1節〜第'+SEA.posHist['アーセナル'].length+'節</small></div>'+rankChart(['アーセナル'],1)+'</a>':'')+'<div class="comps">'+rows.map(r=>'<a class="cp '+r[5]+'" href="'+r[4]+'"><i class="ctag c-'+(r[0]==='PL'?'pl':r[0]==='CL'?'cl':'cup')+'">'+r[0]+'</i><span class="cn">'+esc(r[1])+'<small>'+esc(r[3])+'</small></span><b>'+r[2]+'</b></a>').join('')+'</div>'); }
+/* これからの試合のリンク先・会場・節。カレンダー、日程、試合前のページで同じものを使う */
+const STAD={'アストン・ヴィラ':'ヴィラ・パーク','ボーンマス':'ヴァイタリティ・スタジアム','ブレントフォード':'Gtechコミュニティ・スタジアム','ブライトン':'アメックス・スタジアム','チェルシー':'スタンフォード・ブリッジ','コヴェントリー':'コヴェントリー・ビルディング・ソサエティ・アリーナ','クリスタル・パレス':'セルハースト・パーク','エヴァートン':'ヒル・ディキンソン・スタジアム','フラム':'クレイヴン・コテージ','ハル・シティ':'MKMスタジアム','イプスウィッチ':'ポートマン・ロード','リーズ':'エランド・ロード','リヴァプール':'アンフィールド','マンチェスター・シティ':'エティハド・スタジアム','マンチェスター・ユナイテッド':'オールド・トラッフォード','ニューカッスル':'セント・ジェームズ・パーク','ノッティンガム・フォレスト':'シティ・グラウンド','トッテナム':'トッテナム・ホットスパー・スタジアム','サンダーランド':'スタジアム・オブ・ライト'};
+function fxLink(u){ if(u===nextMatch()) return '#matchinfo'; const ci=META.clubs.indexOf(u.o); return ci>=0?'#mx-'+ci+'-'+(u.jst?u.jst.slice(0,10):u.d):'#fixtures'; }
+function fxVenue(u){ const N=SEA.next; return (N&&N.venue&&N.o===u.o&&N.d===u.d)?N.venue:u.ha==='H'?'エミレーツ・スタジアム':(STAD[u.o]||u.o+'のホーム'); }
+function fxLg(u){ return u.c==='プレミアリーグ'?LGC.pl:u.c==='チャンピオンズリーグ'?LGC.cl:null; }
+function fxRound(u){ const X=fxLg(u), D=X&&X.d; if(!D) return ''; const C=D.clubs, A=D.alias||{}, ai=C.indexOf('アーセナル'), oi=C.findIndex(n=>n===u.o||(A[n]||[]).indexOf(u.o)>=0); if(ai<0||oi<0) return '';
+  const h=u.ha==='H'?ai:oi, a=u.ha==='H'?oi:ai, k=Object.keys(D.weeks).find(k=>D.weeks[k].some(r=>r[1]===h&&r[2]===a)); if(k==null) return '';
+  const w=D.wk&&D.wk.find(x=>String(x[0])===String(k)); return w?w[1]:'第'+k+'節'; }
+/* 節の行。リーグのデータ（league.json / cl.json）は後から届くので、届いたら行を埋める。カップ戦など節がない大会は行を出さない */
+function fxRoundRow(u){ const X=fxLg(u); if(!X) return ''; lgLoad(X); const r=fxRound(u); if(!r&&!X.done) X.p.then(()=>{ const e=document.getElementById('fxrd'), v=fxRound(u); if(e&&v){ e.querySelector('b').textContent=v; e.hidden=false; } });
+  return r||!X.done?'<div class="mi-row" id="fxrd"'+(r?'':' hidden')+'><span>節</span><b>'+esc(r)+'</b></div>':''; }
+function fxInfo(u){ const d=u.jst?u.jst.slice(0,10):u.d;
+  return '<div class="mi-box fxi"><div class="mi-row"><span>大会</span><b>'+esc(u.c)+'</b></div>'+fxRoundRow(u)+
+    '<div class="mi-row"><span>キックオフ</span><b>'+jdate(d)+' '+(u.jst?u.jst.slice(11,16)+'<small>（日本時間）</small>':'時間未定')+'</b></div>'+
+    '<div class="mi-row"><span>会場</span><b>'+esc(fxVenue(u))+'<small>（'+(u.ha==='H'?'ホーム':'アウェイ')+'）</small></b></div></div>'; }
 /* calendar */
 let CALM=null, CALD=null;
 function calEvents(){ const ev={}; const add=(d,o)=>(ev[d]=ev[d]||[]).push(o);
@@ -2389,14 +2404,14 @@ function vCalendar(){ const t=JST(); if(!CALM) CALM=[t.y,t.m]; if(!CALD) CALD=t.
   let det='<div class="cdet"><div class="cdhd">'+(+sel.slice(5,7))+'月'+(+sel.slice(8))+'日（'+WD[new Date(sel+'T00:00:00+09:00').getDay()]+'）</div>';
   if(!SE.length&&!SB.length) det+='<div class="cna">この日の予定はありません</div>';
   SE.forEach(e=>{ if(e.t==='res'){ const r=e.r, h=e.id?'#match-'+e.id:(mLink(r.o,r.d)||'#fixtures'); det+='<a class="cdrow" href="'+h+'">'+(spHide(r.d)?'<i class="rb D">?</i>':rb(r.r))+'<span>'+compTag(r.c)+'<u>'+(r.ha==='A'?'@ ':'vs ')+cName(r.o)+'</u></span><b>'+spV(r.d,esc(r.sc))+'</b><em>›</em></a>'; }
-    else { const u=e.u; det+='<a class="cdrow" href="'+(u===nextMatch()?'#matchinfo':'#fixtures')+'"><i class="rb F">予</i><span>'+compTag(u.c)+'<u>'+(u.ha==='A'?'@ ':'vs ')+cName(u.o)+'</u></span><b>'+(u.jst?u.jst.slice(11,16)+'<small>JST</small>':'時間未定')+'</b><em>›</em></a>'; } });
+    else { const u=e.u; det+='<a class="cdrow" href="'+fxLink(u)+'"><i class="rb F">予</i><span>'+compTag(u.c)+'<u>'+(u.ha==='A'?'@ ':'vs ')+cName(u.o)+'</u></span><b>'+(u.jst?u.jst.slice(11,16)+'<small>JST</small>':'時間未定')+'</b><em>›</em></a>'; } });
   SB.sort((a,b)=>b.cur-a.cur).forEach(b=>{ const P=META.people[b.i]; det+='<a class="cdrow" href="#person-'+b.i+'"><i class="rb B">🎂</i><span><u>'+esc(P.n)+'</u><small>'+esc(P.g.replace('過去の所属選手','元アーセナル').replace('アーセナル選手','現役').replace('OB・レジェンド','OB・レジェンド'))+'・'+b.age+'歳の誕生日</small></span><em>›</em></a>'; });
   det+='</div>';
   V().innerHTML=segBar('calendar')+'<div class="cal"><div class="calh"><button type="button" id="cp">‹</button><b>'+y+'年 '+m+'月</b><button type="button" id="cn">›</button></div><div class="cwk">'+['月','火','水','木','金','土','日'].map(w=>'<span>'+w+'</span>').join('')+'</div><div class="cgrid">'+g+'</div>'+
     '<div class="ckey"><span><i class="W"></i>勝</span><span><i class="D"></i>分</span><span><i class="L"></i>負</span><span><i class="F"></i>予定（日本時間）</span><span>🎂 誕生日（選手・スタッフ・OB）</span></div><div class="ckn">試合のある日をタップすると、その試合のページに飛びます（🎂をタップすると誕生日の一覧）</div></div>'+det+dsrc(['fixtures','birthdays']);
   $('#cp').onclick=()=>{ CALM=m===1?[y-1,12]:[y,m-1]; vCalendar(); }; $('#cn').onclick=()=>{ CALM=m===12?[y+1,1]:[y,m+1]; vCalendar(); };
   document.querySelectorAll('.cdd').forEach(b=>b.onclick=e=>{ const dk=b.dataset.d, E=ev[dk]||[];
-    if(E.length&&!(e.target.closest&&e.target.closest('.cb'))){ const x=E[0]; location.hash=(x.t==='res'?(x.id?'#match-'+x.id:(mLink(x.r.o,x.r.d)||'#fixtures')):(x.u===nextMatch()?'#matchinfo':'#fixtures')); return; }
+    if(E.length&&!(e.target.closest&&e.target.closest('.cb'))){ const x=E[0]; location.hash=(x.t==='res'?(x.id?'#match-'+x.id:(mLink(x.r.o,x.r.d)||'#fixtures')):fxLink(x.u)); return; }
     CALD=dk; vCalendar(); const d=$('.cdet'); if(d) d.scrollIntoView({behavior:'smooth',block:'nearest'}); });
 }
 /* transfer grid */
@@ -3598,7 +3613,7 @@ function vMx(ci,d){ const S=MSTAT[d], cl=META.clubs[ci];
     return vSimple(title,'試合',mxPosts(ci,d),{titleHtml:mtTitle(cl,S.ha,S.c),nobars:true,sort:'old',prepost:d,extra:'<div class="al" style="margin-top:6px">'+d.replace(/-/g,'/')+'｜'+esc(S.c||'')+'｜'+(S.ha==='H'?'ホーム':'アウェイ')+(S.sc?'｜'+spV(d,'<b style="color:#fff;font-family:Anton;font-size:calc(16px*var(--fz,1))">'+S.sc+'</b> '+r):'')+'</div>',wrap:mtPost({k:'mx:'+cl+d,club:cl,d,ha:S.ha,comp:S.c,n:mxPosts(ci,d).length})}); }
   const U=(SEA.upcoming||[]).find(x=>x.o===cl&&(x.jst?x.jst.slice(0,10):x.d)===d);
   if(U){ const title=(U.ha==='A'?cl+' vs アーセナル':'アーセナル vs '+cl);
-    return vSimple(title,'試合',mxPosts(ci,d),{titleHtml:mtTitle(cl,U.ha,U.c),nobars:true,sort:'old',prepost:d,extra:'<div class="al" style="margin-top:6px">'+d.replace(/-/g,'/')+(U.jst?' '+U.jst.slice(11,16)+' JST':'')+'｜'+esc(U.c||'')+'｜'+(U.ha==='H'?'ホーム':'アウェイ')+'｜試合前</div>',wrap:list=>mtWrap('mx:'+cl+d,[{id:'posts',j:'ポスト',e:'Posts',n:mxPosts(ci,d).length,h:list},{id:'pv',j:'予想',e:'Predict',h:typeof pvBox==='function'?pvBox(U):''},{id:'cmp',j:'比較',e:'Compare',h:cmpSlot({k:'mx:'+cl+d,comp:U.c,a:cl})}],mxPosts(ci,d).length?'posts':'pv')}); }
+    return vSimple(title,'試合',mxPosts(ci,d),{titleHtml:mtTitle(cl,U.ha,U.c),nobars:true,sort:'old',prepost:d,extra:'<div class="al" style="margin-top:6px">'+d.replace(/-/g,'/')+(U.jst?' '+U.jst.slice(11,16)+' JST':'')+'｜'+SL('試合前','Pre-match')+'</div>',after:fxInfo(U),wrap:list=>mtWrap('mx:'+cl+d,[{id:'posts',j:'ポスト',e:'Posts',n:mxPosts(ci,d).length,h:list},{id:'pv',j:'予想',e:'Predict',h:typeof pvBox==='function'?pvBox(U):''},{id:'cmp',j:'比較',e:'Compare',h:cmpSlot({k:'mx:'+cl+d,comp:U.c,a:cl})}],mxPosts(ci,d).length?'posts':'pv')}); }
   vSimple(cl+' 関連ポスト','試合',mxPosts(ci,d),{nobars:true,sort:'old',prepost:d,extra:'<div class="al" style="margin-top:6px">'+d.replace(/-/g,'/')+' 前後のポスト</div>'}); }
 function posChart(u){ const H=SEA.posHist||{}, a=H['アーセナル'], b=H[u.o]; if(!a||!b) return '';
   const n=Math.max(a.length,b.length), W=340, Ht=190, L=24, R=8, T=10, B=22, X=i=>L+(n<2?0:i*(W-L-R)/(n-1)), Y=p=>T+(p-1)*(Ht-T-B)/19;
@@ -3621,7 +3636,7 @@ function vMatchInfo(){
   const top='<button class="back" type="button" onclick="history.back()">← 戻る</button>'+nmCard(), pPred=(typeof pvPendBox==='function'?pvPendBox(u):'')+luBox()+(typeof pvBox==='function'?pvBox(u)+pvLast():'')+xiLink()+wgLink();
   let pInfo='', pOpp='', pRef='', pPosts='', pLast='', pTable='', pH2h='';
   pInfo+='<h2 class="sec">MATCH INFO <small>試合情報</small></h2><div class="mi-box"><div class="mi-row"><span>大会</span><b>'+esc(u.c)+'</b></div>'+
-     '<div class="mi-row"><span>会場</span><b>'+esc(N&&N.venue||(u.ha==='H'?'エミレーツ・スタジアム':u.o+'のホーム'))+'</b></div>'+
+     fxRoundRow(u)+'<div class="mi-row"><span>会場</span><b>'+esc(fxVenue(u))+'</b></div>'+
      (N&&N.ref?'<div class="mi-row"><span>主審</span><b>'+esc(N.ref)+'</b></div>':'')+'</div>';
   { const th=tmFor(u.o,u.c); if(th) pOpp+='<a class="tm-x bx" href="'+th+'" data-noi18n>'+cIco(u.o)+SL(esc(u.o)+'の選手・スタッツ・今季の成績を見る →','Opponent squad, stats & results →')+'</a>'; }
   pOpp+=cmpSlot({k:'mi:'+u.o+u.c,comp:u.c,a:u.o,fold:['スタッツをグラフで比べる（アーセナルと'+u.o+'）','Compare stats in charts']});
@@ -3659,7 +3674,7 @@ function nmCard(){
   const ars='<span class="tm ars">アーセナル</span>', op='<span class="tm">'+esc(u.o)+'</span>';
   const hc=clubCol(u.ha==='H'?'アーセナル':u.o);
   return '<a class="nm-card nm-link" href="#matchinfo" style="background:linear-gradient(150deg,'+hc[0]+' 0%,'+hc[0]+' 55%,'+hc[1]+' 100%);color:'+hc[2]+';--acc:'+hc[3]+'"><div class="nm-lbl">NEXT MATCH<span>'+esc(u.c)+'</span></div>'+
-   '<div class="nm-home">'+(u.ha==='H'?'HOME · エミレーツ・スタジアム':'AWAY · '+esc(u.o)+'のホーム')+'</div>'+
+   '<div class="nm-home">'+(u.ha==='H'?'HOME · エミレーツ・スタジアム':'AWAY · '+esc(fxVenue(u)))+'</div>'+
    '<div class="nm-vs">'+(u.ha==='H'?ars:op)+'<span class="v">VS</span>'+(u.ha==='H'?op:ars)+'</div>'+
    '<div class="nm-when">'+(u.jst?jdate(u.jst,true)+' キックオフ（日本時間）':jdate(u.d)+' 時間未定')+'</div>'+
    (u.jst?'<div class="cd" id="cd"><div><b>-</b><span>日</span></div><div><b>-</b><span>時間</span></div><div><b>-</b><span>分</span></div><div><b>-</b><span>秒</span></div></div>':'')+(location.hash==='#matchinfo'?'':'<div class="nm-more">マッチ情報を見る ›</div>')+'</a>';
@@ -3684,7 +3699,7 @@ function segBar(on){ return '<div class="seg"><a href="#calendar" class="'+(on==
 function vFixtures(){
   const nx=nextMatch();
   const up=SEA.upcoming.filter(u=>!nx||u.d>=nx.d);
-  const fx=u=>{ const ud=u.jst?u.jst.slice(0,10):u.d, ci=META.clubs.indexOf(u.o), lk=u===nx?'#matchinfo':(ci>=0?'#mx-'+ci+'-'+ud:''); return '<'+(lk?'a href="'+lk+'"':'div')+' class="fx'+(u===nx?' next':'')+'"><span class="dt">'+jdate(u.jst?u.jst.slice(0,10):u.d)+'<small>'+(u.jst?u.jst.slice(11,16)+' JST':'時間未定')+'</small></span><span class="ha" style="font-family:Anton;font-size:calc(12px*var(--fz,1));text-align:center;border-radius:4px;padding:2px 0;color:#fff;background:'+(u.ha==='H'?'var(--ars)':'var(--navy)')+'">'+u.ha+'</span><span class="op">'+esc(u.o)+'<small>'+esc(u.c)+'</small></span><span class="rs" style="font-size:calc(12px*var(--fz,1));color:var(--ink3)">'+(u===nx?'NEXT':'')+'</span></'+(lk?'a':'div')+'>'; };
+  const fx=u=>{ const ud=u.jst?u.jst.slice(0,10):u.d, lk=fxLink(u); return '<'+(lk?'a href="'+lk+'"':'div')+' class="fx'+(u===nx?' next':'')+'"><span class="dt">'+jdate(u.jst?u.jst.slice(0,10):u.d)+'<small>'+(u.jst?u.jst.slice(11,16)+' JST':'時間未定')+'</small></span><span class="ha" style="font-family:Anton;font-size:calc(12px*var(--fz,1));text-align:center;border-radius:4px;padding:2px 0;color:#fff;background:'+(u.ha==='H'?'var(--ars)':'var(--navy)')+'">'+u.ha+'</span><span class="op">'+esc(u.o)+'<small>'+esc(u.c)+'</small></span><span class="rs" style="font-size:calc(12px*var(--fz,1));color:var(--ink3)">'+(u===nx?'NEXT':'')+'</span></'+(lk?'a':'div')+'>'; };
   const rs=SEA.results.slice().map(r=>{ const id=(r.c==='プレミアリーグ'?'pl':'cx')+r.d.replace(/-/g,''); const has=MATCH[id];
     const lk=has?'#match-'+id:(mLink(r.o,r.d)||'#fixtures');
     return '<a class="fx" href="'+lk+'"><span class="dt">'+jdate(r.d)+'<small>'+(has?'ポスト'+MATCH[id].n+'件 →':(lk!=='#fixtures'?'スタッツ →':''))+'</small></span><span class="ha" style="font-family:Anton;font-size:calc(12px*var(--fz,1));text-align:center;border-radius:4px;padding:2px 0;color:#fff;background:'+(r.ha==='H'?'var(--ars)':'var(--navy)')+'">'+r.ha+'</span><span class="op">'+(nwRes(r.d)?'<span class="nb">NEW</span> ':'')+esc(r.o)+'<small>'+esc(r.c)+(r.nt?'・'+esc(r.nt):'')+'</small></span><span class="rs">'+spV(r.d,r.sc+rBadge(r.r))+'</span></a>'; }).join('');
@@ -4519,7 +4534,7 @@ function vCount(){ const off=cntOff(), E=SPEN;   // リンクは置かない（�
   '☕ 応援する':'☕ Support','応援する':'Support','このサイトは個人が無償で運営しています。気に入ったら、運営の支えになるご支援をいただけると嬉しいです。（任意・無料でも全機能が使えます）':'This site is run by one person for free. If you enjoy it, support is appreciated. (Optional: every feature is free.)',
   // competitions / tables
   'プレミアリーグ':'Premier League','チャンピオンズリーグ':'Champions League','カラバオ杯':'Carabao Cup','カラバオ':'Carabao','FA杯':'FA Cup','DFB杯':'DFB-Pokal','国王杯':'Copa','伊杯':'Coppa','仏杯':'CdF','ブンデスリーガ':'Bundesliga','ラ・リーガ':'La Liga','セリエA':'Serie A','リーグ・アン':'Ligue 1','DFBポカール':'DFB-Pokal','ヨーロッパリーグ':'Europa League','カンファレンスリーグ':'Conference League','コミュニティ・シールド':'Community Shield','チャンピオンズリーグ グループステージ':'Champions League group stage','その他の試合（推定）':'Other match (estimated)','CLリーグフェーズ':'CL league phase','リーグフェーズ':'League phase',
-  'クラブ':'Club','試':'P','勝':'W','分':'D','敗':'L','負':'L','差':'GD','点':'Pts','直近':'Form','勝点':'Pts','得失点':'GD','試合':'Matches','大会':'Competition','会場':'Venue','主審':'Referee','アウェイ':'Away','アウェー':'Away','他':'N',
+  'クラブ':'Club','試':'P','勝':'W','分':'D','敗':'L','負':'L','差':'GD','点':'Pts','直近':'Form','勝点':'Pts','得失点':'GD','試合':'Matches','大会':'Competition','会場':'Venue','節':'Matchday','キックオフ':'Kick-off','エミレーツ・スタジアム':'Emirates Stadium','ヴィラ・パーク':'Villa Park','ヴァイタリティ・スタジアム':'Vitality Stadium','Gtechコミュニティ・スタジアム':'Gtech Community Stadium','アメックス・スタジアム':'Amex Stadium','スタンフォード・ブリッジ':'Stamford Bridge','コヴェントリー・ビルディング・ソサエティ・アリーナ':'Coventry Building Society Arena','セルハースト・パーク':'Selhurst Park','ヒル・ディキンソン・スタジアム':'Hill Dickinson Stadium','クレイヴン・コテージ':'Craven Cottage','MKMスタジアム':'MKM Stadium','ポートマン・ロード':'Portman Road','エランド・ロード':'Elland Road','アンフィールド':'Anfield','エティハド・スタジアム':'Etihad Stadium','オールド・トラッフォード':'Old Trafford','セント・ジェームズ・パーク':'St James’ Park','シティ・グラウンド':'City Ground','トッテナム・ホットスパー・スタジアム':'Tottenham Hotspur Stadium','スタジアム・オブ・ライト':'Stadium of Light','主審':'Referee','アウェイ':'Away','アウェー':'Away','他':'N',
   'PL 順位の推移':'PL position by matchweek','節ごとの順位の推移':'Position by matchweek','横軸＝節':'x-axis = matchweek','緑帯＝CL圏（4位以内）・赤帯＝降格圏':'Green = CL places (top 4) · Red = relegation zone',
   '1〜8位：ベスト16へ':'1st–8th: Round of 16','9〜24位：プレーオフ':'9th–24th: play-offs','25位以下：敗退':'25th and below: eliminated','26/27 大会別の状況':'26/27 by competition','未登場':'Not yet entered','1月の3回戦から登場':'Enters in the 3rd round in January',
   '敗退':'Eliminated','勝ち残り':'Still in','優勝 🏆':'Winners 🏆','準優勝':'Runners-up','次戦未定':'Next match TBC','直近5試合（右が最新）':'Last 5 (latest on the right)','直近5試合（新しい順）':'Last 5 (newest first)','直近5試合':'Last 5',
