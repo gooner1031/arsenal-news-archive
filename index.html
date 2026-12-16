@@ -255,7 +255,7 @@ body.menu-open .drawer{transform:none}body.menu-open .drawer-bg{opacity:1;pointe
 .ast td{padding:7px 2px;text-align:center;font-weight:700;border-bottom:1px solid #3A342B}.ast td b{font-family:"Barlow Condensed";font-size:calc(18px*var(--fz,1))}.ast td small{display:block;font-size:calc(11px*var(--fz,1));color:var(--fg-9a9080);font-weight:600}.ast tr.tot td{border-bottom:0;color:#FF8A8A}
 .ast details{margin-top:8px}.ast summary{cursor:pointer;font-size:calc(12px*var(--fz,1));font-weight:700;color:#FF8A8A}.ast .am{display:flex;gap:8px;align-items:baseline;font-size:calc(12px*var(--fz,1));font-weight:700;color:#E8E0D2;padding:5px 0;border-bottom:1px dashed #3A342B}.ast .am:last-child{border-bottom:0}.ast .am time{font-family:"Barlow Condensed";color:var(--fg-9a9080);min-width:38px}.ast .am .o{flex:1}.ast .am a{color:inherit;text-decoration:none}.ast .am em{font-style:normal;font-size:calc(11.5px*var(--fz,1));color:var(--fg-9a9080)}
 .ast .none{margin:8px 0 2px;font-size:calc(12.5px*var(--fz,1));color:#E8E0D2;font-weight:600;line-height:1.6}.ast .hsrc{margin-top:10px;font-size:calc(11px*var(--fz,1));color:var(--fg-8a8070);text-align:right;line-height:1.5}
-.acn{font-size:calc(12px*var(--fz,1));color:var(--ink3);margin:2px 0 10px;line-height:1.6}.acn small{margin-left:6px}.loanb{display:inline-block;font-size:calc(11px*var(--fz,1));font-weight:800;color:#fff;background:#2F6FB0;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:middle}
+.acn{font-size:calc(12px*var(--fz,1));color:var(--ink3);margin:2px 0 10px;line-height:1.6}.acn small{margin-left:6px}.phsub{font-size:calc(12px*var(--fz,1));font-weight:700;color:inherit;opacity:.78;margin-top:3px;line-height:1.5}.phero h1 .loanb{font-family:inherit;letter-spacing:0;text-transform:none;line-height:1.5;position:relative;top:-2px}.loanb{display:inline-block;font-size:calc(11px*var(--fz,1));font-weight:800;color:#fff;background:#2F6FB0;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:middle}
 .profas{font-size:calc(11px*var(--fz,1));color:var(--fg-8a8070);text-align:right;margin-bottom:4px}
 /* ===== 出典・最終更新（dsrc）と訂正・更新履歴 ===== */
 .dsrc{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:2px 10px;margin:8px 2px 4px;font-size:calc(11.5px*var(--fz,1));line-height:1.6;color:var(--ink3);text-align:right}
@@ -2959,7 +2959,7 @@ function personIco(P,pr){ if(!P) return ''; if(P.g==='アーセナル選手'&&pr
   if(P.g==='監督・スタッフ'&&/監督|コーチ/.test((ROLE[P.e]||[])[0]||'')) return boardIco(); return ''; }
 function pHero(o){ const ch=(o.chips||[]).filter(Boolean);
   return '<div class="grp gc"><span>'+o.grp+'</span>'+(o.cnt?'<span class="pcnt" data-noi18n><b>'+fmt(o.cnt)+'</b>'+SL('ポスト','posts')+'</span>':'')+'</div>'+
-    '<div class="phero">'+(o.ico?'<span class="kit">'+o.ico+'</span>':o.no?'<b class="phno">'+esc(o.no)+'</b>':'')+'<div><h1>'+esc(o.name)+'</h1>'+(o.en&&!SPEN?'<div class="al en">'+esc(o.en)+'</div>':'')+'</div></div>'+
+    '<div class="phero">'+(o.ico?'<span class="kit">'+o.ico+'</span>':o.no?'<b class="phno">'+esc(o.no)+'</b>':'')+'<div><h1>'+esc(o.name)+(o.tag?' '+o.tag:'')+'</h1>'+(o.en&&!SPEN?'<div class="al en">'+esc(o.en)+'</div>':'')+(o.sub?'<div class="phsub" data-noi18n>'+esc(o.sub)+'</div>':'')+'</div></div>'+
     (ch.length?'<div class="pmeta">'+ch.join('')+'</div>':'')+(o.act?'<div class="pact">'+o.act+'</div>':''); }
 const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const posChip=p=>p?'<span class="ps">'+esc(p)+'</span>':'';
@@ -3034,6 +3034,11 @@ function profCard(P){ const pr=prOf(P.e)||{}, b=BDAY[P.e], lg=legOf(P.e)===pr;
     ['アーセナル通算','Arsenal career',lg&&pr.rec?'<span data-noi18n>'+esc(SL(pr.rec[0],pr.rec[1]))+'</span>':''],['主なタイトル','Honours at Arsenal',lg&&(pr.hon||[]).length?'<span data-noi18n>'+pr.hon.map(x=>esc(SL(x[0],x[1]))).join('<br>')+'</span>':''],...bioRows(pr),
     ['契約','Contract',pr.contract&&pr.contract!=='—'?conTxt(pr.contract)+(pr.note?'<small data-noi18n>'+esc(conNote(pr.note))+'</small>':'')+'<small class="mvs" data-noi18n><a href="#contracts">'+SL('全選手の契約満了を見る →','All contract expiries →')+'</a></small>':''],['週給（推定）','Weekly wage (est.)',wageRow(pr)],['市場価値','Market value',mvRow(pr)],vidLbl(pr).concat(vidRow(pr)),['SNS','SNS',snsRow(pr,1)]],pr.hist,pr.off,lg?legSrc(P):''); }
 const POSJ={GK:'GK',DF:'DF',MF:'MF',FW:'FW'};
+/* アカデミー選手のローン（academy.json の loan＝行き先と期間の日本語、loanEn＝英語、loanEnd＝終了日 YYYY-MM-DD）。
+   loanEnd を過ぎたら表示しない（短期ローンの消し忘れ防止）。延長されたら loan・loanEn・loanEnd を直す。 */
+function acLoan(x){ if(!x||!x.loan) return ''; if(x.loanEnd){ const t=JST(), [y,m,d]=x.loanEnd.split('-').map(Number); if(t.y>y||(t.y===y&&(t.m>m||(t.m===m&&t.d>d)))) return ''; }
+  return SL(x.loan,x.loanEn||x.loan); }
+const loanTag=()=>'<span class="loanb" data-noi18n>'+SL('ローン中','On loan')+'</span>';
 function ageFrom(b){ if(!b) return null; const [y,m,d]=b.split('-').map(Number), t=JST(); return t.y-y-((t.m<m||(t.m===m&&t.d<d))?1:0); }
 function acadList(q){
   const L=(ACAD&&ACAD.players)||[]; q=(q||'').trim();
@@ -3041,9 +3046,9 @@ function acadList(q){
   const ord={GK:0,DF:1,MF:2,FW:3}; f.sort((a,b)=>((ord[a[0].pos]??9)-(ord[b[0].pos]??9))||(a[0].e||'').localeCompare(b[0].e||''));
   const head='<div class="acn">アーセナル公式の2026/27 U21登録リスト（契約選手・スカラー）から。<small>'+esc(((ACAD&&ACAD.asof)||'').replace(/-/g,'/'))+'時点</small></div>';
   if(!f.length) return head+'<div class="empty">見つかりませんでした</div>';
-  return head+'<h2 class="sec">ACADEMY <small>U21・アカデミー '+f.length+'人</small></h2><div class="pgroup">'+f.map(([x,i])=>{ const ag=ageFrom(x.b);
+  return head+'<h2 class="sec">ACADEMY <small>U21・アカデミー '+f.length+'人</small></h2><div class="pgroup">'+f.map(([x,i])=>{ const ag=ageFrom(x.b), ln=acLoan(x);
     return '<a class="prow pl" href="#academy-'+i+'"><span class="pn">'+(x.no||'')+'</span>'+(x.pos?'<span class="pos pos-'+x.pos+'">'+POSJ[x.pos]+'</span>':'<span class="pos" style="visibility:hidden">·</span>')+
-      '<span class="nm">'+esc(x.j||x.e)+(x.loan?' <span class="loanb">ローン</span>':'')+(x.soon?' <span class="loanb">加入予定</span>':'')+((x.j||x.loan)?'<small>'+(x.j?esc(x.e):'')+(x.loan?(x.j?'｜':'')+esc(x.loan):'')+'</small>':'')+'</span><span class="pr-r">'+(x.nat&&FLAG[x.nat]?'<span class="flag">'+FLAG[x.nat]+'</span>':'')+(ag!=null?'<b>'+ag+'</b>歳':'')+'</span></a>'; }).join('')+'</div>';
+      '<span class="nm">'+esc(x.j||x.e)+(ln?' '+loanTag():'')+(x.soon?' <span class="loanb">加入予定</span>':'')+((x.j||ln)?'<small>'+(x.j?esc(x.e):'')+(ln?(x.j?'｜':'')+'<span data-noi18n>→ '+esc(ln)+'</span>':'')+'</small>':'')+'</span><span class="pr-r">'+(x.nat&&FLAG[x.nat]?'<span class="flag">'+FLAG[x.nat]+'</span>':'')+(ag!=null?'<b>'+ag+'</b>歳':'')+'</span></a>'; }).join('')+'</div>';
 }
 /* アカデミー選手の今季成績。アーセナル公式の試合レポート（Line-ups・得点者）を手で数えた academystats.json から集計 */
 function acadStats(e){
@@ -3069,12 +3074,12 @@ function vAcad(i){
   const x=(ACAD&&ACAD.players&&ACAD.players[i]); if(!x) return vPeople();
   // 人物タグ（meta.json の people）がある選手は、お気に入りボタンとタグの付いたポストも出す
   const pi=META.people.findIndex(p=>p.e===x.e), P=pi>=0?META.people[pi]:null, base=P?POSTS.filter(p=>(p.p||[]).includes(pi)):[];
-  const ag=ageFrom(x.b);
+  const ag=ageFrom(x.b), ln=acLoan(x);
   const card=pCard([['生年月日','Born',x.b?bdayTxt(x.b):''],['国籍','Nationality',x.nat?(FLAG[x.nat]?'<span class="flag">'+FLAG[x.nat]+'</span> ':'')+esc(x.nat):''],
-    ['加入','Joined',x.since?esc(x.since):''],['ローン','Loan',x.loan?esc(x.loan):''],['SNS','SNS',snsRow(x,1)]],x.hist,x.off);
+    ['加入','Joined',x.since?esc(x.since):''],['ローン','Loan',ln?'<span data-noi18n>'+esc(ln)+'</span>':''],['SNS','SNS',snsRow(x,1)]],x.hist,x.off);
   const head='<button class="back" type="button" onclick="history.back()">← 戻る</button><div class="dhead">'+
     pHero({grp:'ACADEMY｜'+(x.soon?esc(x.soon)+' 加入予定':'U21'+(x.team?'・'+esc(x.team):'')),no:x.no,name:x.j||x.e,en:x.j?x.e:'',cnt:base.length,
-      chips:[posChip(x.pos),natChip(x.nat),ageChip(ag),x.loan?'<span>ローン</span>':''],act:P?fvBtn(P):''})+
+      chips:[posChip(x.pos),natChip(x.nat),ageChip(ag)],tag:ln?loanTag():'',sub:ln?'→ '+ln:'',act:P?fvBtn(P):''})+
     (x.soon?'':acadStats(x.e))+card+
     (x.hist?'':'<div class="acn" style="margin-top:12px">ヒストリーは順次追加していきます。</div>')+'</div>';
   if(base.length) subFilter(base,h=>V().innerHTML=head+h); else V().innerHTML=head;
