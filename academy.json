@@ -690,6 +690,9 @@
 },
 {
 "e": "Khari Ranson",
+"loan": "ビレリキー・タウン（2027年1月18日まで）",
+"loanEn": "Billericay Town (until 18 Jan 2027)",
+"loanEnd": "2027-01-18",
 "pos": "GK",
 "j": "カリ・ランソン",
 "b": "2007-09-13",
@@ -821,6 +824,7 @@
 {
 "e": "Tommy Setford",
 "loan": "スティーヴネイジ（2026/27 シーズンローン）",
+"loanEn": "Stevenage (2026/27 season loan)",
 "pos": "GK",
 "b": "2006-03-13",
 "nat": "イングランド",
@@ -874,6 +878,9 @@
 },
 {
 "e": "Archie Stevens",
+"loan": "サットン・ユナイテッド（2027年1月10日まで）",
+"loanEn": "Sutton United (until 10 Jan 2027)",
+"loanEnd": "2027-01-10",
 "j": "アーチー・スティーヴンス",
 "pos": "FW",
 "b": "2006-01-11",
