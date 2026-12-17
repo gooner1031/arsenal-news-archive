@@ -5796,7 +5796,7 @@
   "u": [],
   "img": [],
   "f": 66,
-  "r": 0,
+  "r": 1,
   "k": [
    7,
    6
@@ -5980,8 +5980,8 @@
    "https://www.nytimes.com/athletic/7867769/2026/12/16/injuries-arsenal-premier-league-real-madrid-psg/"
   ],
   "img": [],
-  "f": 91,
-  "r": 4,
+  "f": 95,
+  "r": 5,
   "ogx": 1,
   "k": [
    5,
@@ -6005,8 +6005,8 @@
    "https://www.nytimes.com/athletic/7864970/2026/12/17/the-arsenal-goal-that-shows-why-nba-screening-works-in-the-premier-league/"
   ],
   "img": [],
-  "f": 36,
-  "r": 0,
+  "f": 40,
+  "r": 1,
   "ogx": 1
  }
 ]
