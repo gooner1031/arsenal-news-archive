@@ -6064,7 +6064,18 @@
    "u": "https://www.arsenal.com/news/mikel-reflects-on-seven-special-years-in-charge-aT8yK5z9Xg0e",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/9746b40d4387-topshot-arsenals-spanish-manager-mikel-arteta-is-thrown-into-the-air-by-his-pla.jpeg",
    "t": "Mikel reflects on seven \"special\" years in charge"
-  }
+  },
+  "k": [
+   3
+  ],
+  "p": [
+   0
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2134107127350481061",
@@ -6083,7 +6094,28 @@
    "u": "https://www.arsenal.com/news/every-word-of-mikels-pre-manchester-united-press-conference-aP4sq3h9x6Mk",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/e45ba05f5a19-gettyimages-2294673776.jpg",
    "t": "Every word of Mikel's pre-Manchester United press conference"
-  }
+  },
+  "k": [
+   19,
+   3,
+   22,
+   16
+  ],
+  "p": [
+   0,
+   1,
+   4,
+   17,
+   19,
+   168
+  ],
+  "c": [
+   5
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2134132734905987285",
@@ -6095,6 +6127,21 @@
   "img": [],
   "f": 64,
   "r": 1,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   16,
+   3
+  ],
+  "p": [
+   4,
+   0,
+   19
+  ],
+  "c": [],
+  "so": [
+   0,
+   51
+  ],
+  "rv": 1
  }
 ]
