@@ -2602,7 +2602,7 @@ document.addEventListener('click',e=>{ if(!e.target.closest('.fd-done')) return;
 /* ---- Transfer tracker ---- */
 const TR_ST=[['rumor','噂','#8A8A8A'],['talks','交渉中','#C9A227'],['agreed','合意','#1E7A46'],['medical','メディカル','#063672'],['done','完了','#DB0007']];
 const TR_RX={done:/加入🔴|公式発表|正式(に|な)?加入|加入が(正式|発表)|加入決定|完全移籍で加入|アーセナルに加入|が加入|移籍が完了|移籍完了|Welcome|ようこそ/i,
- medical:/メディカル/, agreed:/合意|here we go|HWG/i, talks:/交渉(?!の(レバレッジ|材料|カード|余地))|オファー|提示|入札|ビッド|会談|接触|問い合わせ/,
+ medical:/メディカル/, agreed:/合意|here we go|HWG/i /* 段階の判定は trAgreed()（クラブ間の合意だけ） */, talks:/交渉(?!の(レバレッジ|材料|カード|余地))|オファー|提示|入札|ビッド|会談|接触|問い合わせ/,
  dead:/絶対にない|把握していない|獲得(は|を)?(否定|考えて(い)?ない|予定はない)|(興味|関心)(は|が)(ない|なし)|事実無根|デマ|ガセ|可能性(は|が)?(ない|ほぼない|低い)|ありえない|あり得ない|破談|撤退|断念|諦め|頓挫|見送|手を引|興味を失|関心を失|白紙|決裂|(全く|まったく)そんなことはない|連絡を取っていない|噂を(一蹴|否定)|報道を(一蹴|否定)|残留を(明言|宣言)|売却(は|を)?否定|売却(される)?とは(思わない|考えにくい)|売る(つもり|予定)はない/, out:/退団|放出|売却|ローン移籍|レンタル移籍|移籍を希望|離れ|去就|買い手|売りに出|ローンで|行きが|行きの|行き合意|へ移籍/};
 const trWin=d=>{const y=+d.slice(0,4), m=+d.slice(5,7); return m<=2?y+'W':m<=9?y+'S':(y+1)+'W';};
 const trWinLbl=w=>{const y=+w.slice(0,4); return w.endsWith('S')?(String(y).slice(2)+'/'+String(y+1).slice(2)+' 夏'):(String(y-1).slice(2)+'/'+String(y).slice(2)+' 冬');};
@@ -2636,6 +2636,16 @@ function trIn(t,i){ if(!/アーセナル|ガナーズ|Arsenal/.test(t)) return f
   return TR_IN.test(t.slice(Math.max(0,k-50),k+90)); }
 // まとめ記事用：段階（交渉中など）は、その選手の名前から次の読点までの節だけで判定する（同じ文の別選手の話に巻き込まれないように）
 function trClause(t,nm){ const c=t.replace(/（[^）\n]*）/g,''); let o='', k=c.indexOf(nm); while(k>=0){ const r=c.slice(k).split(/[。\n]/)[0], q=r.split('、'); o+=(q[0].length-nm.length<8&&q[1]?q[0]+'、'+q[1]:q[0])+'\n'; k=c.indexOf(nm,k+1); } return o; }
+// 「合意」の段階にするのは、クラブ間の合意（移籍金・取引の合意、Here we go）が報じられたときだけ。
+// 選手・代理人側との合意（個人合意、「◯◯側と原則合意」など）だけでは所属クラブが応じたことにならないので「交渉中」にとどめる
+const TR_AG_CLUB=/クラブ間(で|の|での|では)?(の)?(原則|口頭|基本|完全)?(的に|的な)?合意/;
+const TR_AG_DEAL=/(移籍金|金額|総額|取引|ディール|買取|売却|放出|獲得|譲渡|ローン|レンタル|完全移籍)[^、。\n]{0,14}合意|完全合意|全(て|当事者|面)[^、。\n]{0,8}合意|[£€￡]\s?\d[^、。\n]{0,20}合意/;
+const TR_AG_NOT=/合意(へ|に(向け|近|迫)|できるよう|できれば|を目指|間近|が近|すれば|した場合|を取った場合|の目安|は(まだ|ない)|なし)/;
+const trAgPlayer=(s,nm)=>/個人(間)?(合意|条件)|選手側|本人(と|側)|代理人|陣営|給与|年俸|契約年数/.test(s)||new RegExp(nm+'(側|本人)?(と(の|は|も)?|は|が|も|、)[^。\n]*合意').test(s);
+const trAgLines=ww=>ww.split('\n').filter(s=>/合意/.test(s)&&!TR_AG_NOT.test(s));
+function trAgreed(ww,nm){ if(/here we go|HWG/i.test(ww)) return true;
+  return trAgLines(ww).some(s=>TR_AG_CLUB.test(s)||(TR_AG_DEAL.test(s)&&!trAgPlayer(s,nm))); }
+const trPlayerAgreed=(ww,nm)=>trAgLines(ww).some(s=>trAgPlayer(s,nm));
 const trLike=(t,nm)=>new RegExp(nm+'(級|クラス|タイプ|のような|のように|並み|二世|2世)').test(t);
 function trBuild(){
   if(TRC) return TRC;
@@ -2650,7 +2660,7 @@ function trBuild(){
     const w=trWin(p.d), tier=Math.max(0,...(p.so||[]).map(i=>META.tier[i]||0));
     
     
-    ps.forEach(i=>{const nm1=trNm(i); const ww=many?trClause(p.t,nm1):trCtx(p.t,nm1); let st='rumor'; for(const k of ['done','medical','agreed','talks']) if(TR_RX[k].test(ww)){st=k;break;} const dead=TR_RX.dead.test(ww); const key=i+'-'+w; (map[key]=map[key]||{i,w,posts:[],out:0,inn:0}).posts.push({p,st,tier,dead,many}); if(trOut(p.t,i)) map[key].out++; if(trIn(p.t,i)) map[key].inn++;});
+    ps.forEach(i=>{const nm1=trNm(i); const ww=many?trClause(p.t,nm1):trCtx(p.t,nm1); let st='rumor'; for(const k of ['done','medical','agreed','talks']) if(k==='agreed'?trAgreed(ww,nm1):(TR_RX[k].test(ww)||(k==='talks'&&trPlayerAgreed(ww,nm1)))){st=k;break;} const dead=TR_RX.dead.test(ww); const key=i+'-'+w; (map[key]=map[key]||{i,w,posts:[],out:0,inn:0}).posts.push({p,st,tier,dead,many}); if(trOut(p.t,i)) map[key].out++; if(trIn(p.t,i)) map[key].inn++;});
   });
   // 本人・クラブの否定は「移籍・噂」以外（インタビュー等）に入っていても破談・停滞として反映する
   POSTS.forEach(p=>{ if((p.k||[]).includes(ti)) return; const w=trWin(p.d);
