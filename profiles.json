@@ -1759,12 +1759,12 @@
   }
  },
  "inj": {
-  "Bukayo Saka": "左大腿四頭筋・全体練習復帰まであと1週間〜10日（アルテタ監督12/11）",
-  "Martín Zubimendi": "ハムストリング・全体練習に復帰済みだが12/13ボーンマス戦はメンバー外（理由は未発表）"
+  "Bukayo Saka": "左大腿四頭筋・全体練習への復帰は「もうすぐ」、試合復帰の時期は未定（アルテタ監督12/18）",
+  "Martín Zubimendi": "ハムストリング・全体練習に復帰済み、12/20マンチェスター・ユナイテッド戦でメンバー入りの見込み（報道）"
  },
  "injx": {
   "Bukayo Saka": {
-   "of": "左大腿四頭筋・全体練習復帰まであと1週間〜10日（アルテタ監督12/11）",
+   "of": "左大腿四頭筋・全体練習への復帰は「もうすぐ」、試合復帰の時期は未定（アルテタ監督12/18）",
    "part": [
     "左大腿四頭筋",
     "Left quadriceps"
@@ -1776,8 +1776,8 @@
    ],
    "st": "out",
    "now": [
-    "チーム練習への合流まで1週間から10日ほど。その後、試合に出るための調整が必要（アルテタ監督・12月11日）",
-    "A week or 10 days from training with the team, then needs fitness work before playing (Arteta, 11 Dec)"
+    "チーム練習への復帰は「もうすぐ」。ただし試合に出られるか、メンバーに入れるかは分からない（アルテタ監督・12月18日）",
+    "Back in training \"pretty soon\", but he does not know yet whether Saka can play or be around the squad (Arteta, 18 Dec)"
    ],
    "ret": {
     "d": "2026-12-27",
@@ -1789,19 +1789,24 @@
    },
    "src": [
     {
-     "n": "Evening Standard",
-     "u": "https://sports.yahoo.com/articles/arsenal-injury-bukayo-saka-martin-060057675.html",
-     "d": "2026-12-14"
+     "n": "Football London",
+     "u": "https://www.aol.co.uk/articles/every-word-mikel-arteta-said-145116000.html",
+     "d": "2026-12-18"
     },
     {
-     "n": "Daily Cannon",
-     "u": "https://dailycannon.com/2026/12/arsenal-bournemouth-injury-update/",
-     "d": "2026-12-11"
+     "n": "Evening Standard",
+     "u": "https://uk.sports.yahoo.com/news/arsenal-xi-vs-manchester-united-152631444.html",
+     "d": "2026-12-18"
+    },
+    {
+     "n": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/zubimendi-chances-saka-latest-arsenal-injury-suspension-list-vs-man-utd_611330.html",
+     "d": "2026-12-17"
     }
    ]
   },
   "Martín Zubimendi": {
-   "of": "ハムストリング・全体練習に復帰済みだが12/13ボーンマス戦はメンバー外（理由は未発表）",
+   "of": "ハムストリング・全体練習に復帰済み、12/20マンチェスター・ユナイテッド戦でメンバー入りの見込み（報道）",
    "part": [
     "ハムストリング",
     "Hamstring"
@@ -1812,8 +1817,8 @@
    ],
    "st": "train",
    "now": [
-    "火曜から全体練習に復帰し、監督は12月11日に「出場できると思う」と話したが、12月13日のボーンマス戦はメンバー外。クラブは理由を発表していない（Evening Standard・12月14日）",
-    "Back in full training and Arteta said on 11 Dec \"I think he is going to be available\", but he was left out of the squad against Bournemouth on 13 Dec; the club gave no reason (Evening Standard, 14 Dec)"
+    "ハムストリングの負傷から回復し、12月20日のマンチェスター・ユナイテッド戦に出場できる見込み。12月13日のボーンマス戦は登録メンバーから外れた（Evening Standard・12月18日）",
+    "Recovered from his hamstring injury and in contention to face Manchester United on 20 Dec; he missed out on the matchday squad against Bournemouth on 13 Dec (Evening Standard, 18 Dec)"
    ],
    "ret": {
     "d": "2026-12-20",
@@ -1826,17 +1831,17 @@
    "src": [
     {
      "n": "Evening Standard",
-     "u": "https://sports.yahoo.com/articles/arsenal-injury-bukayo-saka-martin-060057675.html",
-     "d": "2026-12-14"
+     "u": "https://uk.sports.yahoo.com/news/arsenal-xi-vs-manchester-united-152631444.html",
+     "d": "2026-12-18"
     },
     {
-     "n": "Now Arsenal",
-     "u": "https://www.nowarsenal.com/latest-news/arsenal-star-misses-out-on-bournemouth-squad-despite-earlier-return-claim/",
-     "d": "2026-12-13"
+     "n": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/zubimendi-chances-saka-latest-arsenal-injury-suspension-list-vs-man-utd_611330.html",
+     "d": "2026-12-17"
     }
    ]
   }
  },
- "injAsof": "2026-12-14",
+ "injAsof": "2026-12-19",
  "bioAsof": "2026-11-29"
 }
