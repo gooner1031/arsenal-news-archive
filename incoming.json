@@ -6330,7 +6330,25 @@
    "u": "https://www.arsenal.com/news/raya-we-expect-a-very-difficult-game-aCOdU8k8OwiY",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/f656311f185d-gettyimages-2309697664.jpg",
    "t": "Raya: “We expect a very difficult game”"
-  }
+  },
+  "k": [
+   3,
+   19
+  ],
+  "p": [
+   23,
+   8,
+   5,
+   37,
+   46
+  ],
+  "c": [
+   5
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2134614949796384939",
@@ -6349,6 +6367,22 @@
    "u": "https://www.arsenal.com/long-read/kepa-on-trophies-and-addiction-to-winning-agHBW5G9Gp9q",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/b7517ca16427-islington-england-arsenal-goalkeeping-coach-inaki-cana-pavov-with-david-raya-an.jpeg",
    "t": "Kepa on trophies and addiction to winning"
-  }
+  },
+  "k": [
+   3,
+   6
+  ],
+  "p": [
+   55,
+   18
+  ],
+  "c": [
+   4,
+   0
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]
