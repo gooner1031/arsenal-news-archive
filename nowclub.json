@@ -1,7 +1,7 @@
 {
 "note": "tools/now_club.py が自動で作るファイル。手で直すときは tools/now_club.json の fix に書く",
 "src": "Wikipedia (en) infobox, CC BY-SA 4.0",
-"asof": "2026-12-14",
+"asof": "2026-12-21",
 "players": {
 "Aaron Ramsdale": {
 "st": "club",
@@ -54,7 +54,7 @@
 "c": "Fulham",
 "y": "2023",
 "ars": "2015–2019",
-"upd": "2026-12-12",
+"upd": "2026-12-19",
 "u": "https://en.wikipedia.org/wiki/Alex_Iwobi",
 "cJ": "フラム"
 },
@@ -73,7 +73,7 @@
 "c": "Celtic",
 "y": "2026",
 "ars": "2011–2017",
-"upd": "2026-12-05",
+"upd": "2026-12-20",
 "u": "https://en.wikipedia.org/wiki/Alex_Oxlade-Chamberlain",
 "cJ": "セルティック"
 },
@@ -676,7 +676,7 @@
 "c": "Barcelona",
 "y": "2026",
 "ars": "2022–2026",
-"upd": "2026-12-12",
+"upd": "2026-12-19",
 "u": "https://en.wikipedia.org/wiki/Gabriel_Jesus",
 "cJ": "バルセロナ"
 },
@@ -685,7 +685,7 @@
 "c": "Al-Hilal",
 "y": "2026",
 "ars": "2019–2026",
-"upd": "2026-12-11",
+"upd": "2026-12-17",
 "u": "https://en.wikipedia.org/wiki/Gabriel_Martinelli",
 "cJ": "アル・ヒラル"
 },
@@ -765,13 +765,14 @@
 "u": "https://en.wikipedia.org/wiki/Gilles_Sunu"
 },
 "Giovanni van Bronckhorst": {
-"st": "staff",
-"c": "Feyenoord",
-"role": "head coach",
-"y": "2026",
+"st": "ret",
+"last": [
+"Feyenoord",
+"2007–2010"
+],
 "ars": "2001–2003",
 "u": "https://en.wikipedia.org/wiki/Giovanni_van_Bronckhorst",
-"cJ": "フェイエノールト"
+"lastJ": "フェイエノールト"
 },
 "Glen Kamara": {
 "st": "loan",
@@ -849,7 +850,7 @@
 "c": "Inter Milan",
 "y": "2022",
 "ars": "2018–2020",
-"upd": "2026-12-13",
+"upd": "2026-12-18",
 "u": "https://en.wikipedia.org/wiki/Henrikh_Mkhitaryan",
 "cJ": "インテル"
 },
@@ -907,6 +908,23 @@
 "upd": "2026-11-07",
 "u": "https://en.wikipedia.org/wiki/Isma%C3%ABl_Bennacer",
 "cJ": "アル・ガラファ"
+},
+"Ismeal Kabia": {
+"st": "loan",
+"c": "St Mirren",
+"parent": "Arsenal",
+"y": "2026",
+"ars": "2024–",
+"prev": [
+[
+"Shrewsbury Town",
+"2025–2026",
+"シュルーズベリー・タウン"
+]
+],
+"upd": "2026-10-19",
+"u": "https://en.wikipedia.org/wiki/Ismeal_Kabia",
+"parentJ": "アーセナル"
 },
 "Jack Wilshere": {
 "st": "staff",
@@ -1147,7 +1165,7 @@
 "c": "Werder Bremen",
 "y": "2026",
 "ars": "2018–2026",
-"upd": "2026-10-31",
+"upd": "2026-12-18",
 "u": "https://en.wikipedia.org/wiki/Karl_Hein_%28footballer%29",
 "cJ": "ヴェルダー・ブレーメン"
 },
@@ -1175,7 +1193,7 @@
 "c": "Celtic",
 "y": "2025",
 "ars": "2019–2025",
-"upd": "2026-12-05",
+"upd": "2026-12-20",
 "u": "https://en.wikipedia.org/wiki/Kieran_Tierney",
 "cJ": "セルティック"
 },
@@ -1204,7 +1222,7 @@
 "c": "West Ham United",
 "y": "2023",
 "ars": "2018–2022",
-"upd": "2026-12-12",
+"upd": "2026-12-19",
 "u": "https://en.wikipedia.org/wiki/Konstantinos_Mavropanos",
 "cJ": "ウェストハム"
 },
@@ -1222,7 +1240,7 @@
 "c": "Cardiff City",
 "y": "2026",
 "ars": "2015–2019",
-"upd": "2026-11-08",
+"upd": "2026-12-12",
 "u": "https://en.wikipedia.org/wiki/Krystian_Bielik",
 "cJ": "カーディフ"
 },
@@ -1594,11 +1612,11 @@
 },
 "Nelson Vivas": {
 "st": "staff",
-"c": "Atlético Madrid",
-"role": "assistant coach",
+"c": "Tigre",
+"role": "manager",
+"y": "2027",
 "ars": "1998–2001",
-"u": "https://en.wikipedia.org/wiki/Nelson_Vivas",
-"cJ": "アトレティコ・マドリード"
+"u": "https://en.wikipedia.org/wiki/Nelson_Vivas"
 },
 "Neto": {
 "st": "club",
@@ -1634,7 +1652,7 @@
 "c": "Villarreal",
 "y": "2024",
 "ars": "2019–2023",
-"upd": "2026-12-12",
+"upd": "2026-12-19",
 "u": "https://en.wikipedia.org/wiki/Nicolas_P%C3%A9p%C3%A9",
 "cJ": "ビジャレアル"
 },
@@ -1643,7 +1661,7 @@
 "c": "Lazio",
 "y": "2025",
 "ars": "2021–2025",
-"upd": "2026-12-13",
+"upd": "2026-12-18",
 "u": "https://en.wikipedia.org/wiki/Nuno_Tavares",
 "cJ": "ラツィオ"
 },
@@ -1997,7 +2015,7 @@
 "c": "Atalanta",
 "y": "2023",
 "ars": "2017–2022",
-"upd": "2026-11-22",
+"upd": "2026-12-14",
 "u": "https://en.wikipedia.org/wiki/Sead_Kola%C5%A1inac",
 "cJ": "アタランタ"
 },
@@ -2023,7 +2041,7 @@
 "c": "Bayern Munich",
 "y": "2017",
 "ars": "2012–2016",
-"upd": "2026-12-13",
+"upd": "2026-12-18",
 "u": "https://en.wikipedia.org/wiki/Serge_Gnabry",
 "cJ": "バイエルン・ミュンヘン"
 },
@@ -2191,7 +2209,7 @@
 "c": "Al-Shabab",
 "y": "2026",
 "ars": "2020–2025",
-"upd": "2026-12-12",
+"upd": "2026-12-16",
 "u": "https://en.wikipedia.org/wiki/Thomas_Partey",
 "cJ": "アル・シャバブ"
 },
