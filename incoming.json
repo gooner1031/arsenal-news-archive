@@ -6055,7 +6055,7 @@
    "https://www.arsenal.com/news/mikel-reflects-on-seven-special-years-in-charge-aT8yK5z9Xg0e"
   ],
   "img": [],
-  "f": 76,
+  "f": 77,
   "r": 1,
   "kx": [
    3
@@ -6125,7 +6125,7 @@
    "https://www.nytimes.com/athletic/7872863/2026/12/18/martin-odegaard-arsenal-contract-arteta/"
   ],
   "img": [],
-  "f": 115,
+  "f": 118,
   "r": 2,
   "ogx": 1,
   "k": [
@@ -6152,12 +6152,47 @@
    "https://www.dailymail.com/sport/football/article-16382169/Waking-5-30am-no-alarm-writing-journal-entries-outdoor-fire-annoying-family-falling-asleep-watching-films-Mikel-Arteta-opens-secrets-seven-years-charge-Arsenal.html"
   ],
   "img": [],
-  "f": 4,
-  "r": 1,
+  "f": 31,
+  "r": 3,
   "og": {
    "u": "https://www.dailymail.com/sport/football/article-16382169/Waking-5-30am-no-alarm-writing-journal-entries-outdoor-fire-annoying-family-falling-asleep-watching-films-Mikel-Arteta-opens-secrets-seven-years-charge-Arsenal.html",
    "img": "https://i.dailymail.com/1s/2026/12/19/16/113184193-0-image-m-23_1797698411471.jpg",
    "t": "Arteta opens up on secrets behind his seven years in charge of Arsenal"
+  }
+ },
+ {
+  "id": "2134488270235156835",
+  "d": "2026-12-20 12:17",
+  "t": "【Daily Mail】\n​🚨 サウジで「悪夢」のオリー・ワトキンスにアーセナルらプレミア4クラブが注目\n​8月に£51Mでアル・ヒラルへ移籍し、17試合15Gを挙げている30歳の🏴󠁧󠁢󠁥󠁮󠁧󠁿代表FW。中東情勢による家族の英国一時帰国や、同僚クリセンシオ・サマーヴィルとの口論騒動が報じられる中、アーセナル、マンU、トッテナム、エヴァートンが1月の獲得を内部で協議している模様https://www.dailymail.com/sport/football/article-16379375/ollie-watkins-saudi-arabia-premier-league.html",
+  "u": [
+   "https://www.dailymail.com/sport/football/article-16379375/ollie-watkins-saudi-arabia-premier-league.html"
+  ],
+  "img": [],
+  "f": 22,
+  "r": 2,
+  "og": {
+   "u": "https://www.dailymail.com/sport/football/article-16379375/ollie-watkins-saudi-arabia-premier-league.html",
+   "img": "https://i.dailymail.com/1s/2026/12/18/12/113163939-0-image-m-16_1797595294914.jpg",
+   "t": "Watkins' Saudi Arabian nightmare - he could return to PL in JANUARY"
+  }
+ },
+ {
+  "id": "2134490003350880290",
+  "d": "2026-12-20 12:24",
+  "t": "【TEAMtalk】（@subhankarjourno）\n​🔄 アントニオ・ヌサの1月放出をRBライプツィヒが拒否する中、アーセナルに「ハーヴェイ・バーンズ獲得」を推す声\n​『Sky Sports News』のライアル・トーマス記者が、ニューカッスルの29歳WGを代替案として言及。土曜のブレントフォード戦（4-1）で2ゴール1アシストを記録し、クラブ通算139試合40G17Aの「プレミアで実績ある得点源」と評している。\nhttps://www.teamtalk.com/arsenal/harvey-barnes-newcastle-united-arsenal-january-transfer-antonio-nusa-alternative",
+  "u": [
+   "https://www.teamtalk.com/arsenal/harvey-barnes-newcastle-united-arsenal-january-transfer-antonio-nusa-alternative"
+  ],
+  "img": [],
+  "f": 19,
+  "r": 2,
+  "kx": [
+   3
+  ],
+  "og": {
+   "u": "https://www.teamtalk.com/arsenal/harvey-barnes-newcastle-united-arsenal-january-transfer-antonio-nusa-alternative",
+   "img": "https://images.teamtalk.com/content/uploads/2026/12/19160519/TT-Harvey-Barnes-with-Arsenal-badge-1-1.jpg",
+   "t": "Arsenal tipped to sign Newcastle winger after RB Leipzig reach brutal Antonio Nusa decision"
   }
  }
 ]
