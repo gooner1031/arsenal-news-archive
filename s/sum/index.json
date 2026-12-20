@@ -2,6 +2,30 @@
  "note": "試合後のまとめ画像（自動生成・自動投稿はしない）。drafts.html で確認。作るのは tools/match_summary.py",
  "list": [
   {
+   "d": "2026-12-20",
+   "o": "マンチェスター・ユナイテッド",
+   "c": "プレミアリーグ",
+   "ha": "H",
+   "sc": "3-2",
+   "sig": "40ba9ecc21",
+   "rsig": "",
+   "rated": false,
+   "mom": 0,
+   "xg": false,
+   "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-5-2026-12-20",
+   "text": {
+    "ja": "【試合結果】12/20 アーセナル 3-2 マンチェスター・ユナイテッド（プレミアリーグ）\n⚽ ツォリス 7'／インカピエ 32'／ハヴァーツ 49'\n#アーセナル\nArsenal News Archive",
+    "en": "Full time (20 Dec): Arsenal 3-2 Manchester United (Premier League)\n⚽ Tzolis 7' / Hincapié 32' / Havertz 49'\n#Arsenal\nArsenal News Archive"
+   },
+   "img": {
+    "ja-light": "2026-12-20-ja-light.png",
+    "ja-dark": "2026-12-20-ja-dark.png",
+    "en-light": "2026-12-20-en-light.png",
+    "en-dark": "2026-12-20-en-dark.png"
+   },
+   "at": "2026-12-21 03:38"
+  },
+  {
    "d": "2026-12-13",
    "o": "ボーンマス",
    "c": "プレミアリーグ",
