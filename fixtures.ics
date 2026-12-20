@@ -10,18 +10,6 @@ X-WR-CALDESC:アーセナルの今後の試合。キックオフ時刻の
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:ars-2026-12-20-889f7724@gooner1031.github.io
-DTSTAMP:20261220T000000Z
-DTSTART:20261220T163000Z
-DTEND:20261220T183000Z
-SUMMARY:⚽ アーセナル vs マンチェスター・ユナイテッド
- ［PL］
-DESCRIPTION:プレミアリーグ / ホーム\n2026-12-21 01:30（日本時
- 間）\nhttps://gooner1031.github.io/arsenal-news-archive/widget.html
-URL:https://gooner1031.github.io/arsenal-news-archive/widget.html
-LOCATION:エミレーツ・スタジアム（ロンドン）
-END:VEVENT
-BEGIN:VEVENT
 UID:ars-2026-12-27-e3a2fa95@gooner1031.github.io
 DTSTAMP:20261220T000000Z
 DTSTART:20261227T190000Z
