@@ -278,6 +278,7 @@ ROWS = [
  ('other','タイラー・アダムス','Tyler Adams',['タイラー・アダムス', 'Tyler Adams']),
  ('other','モー・ミサンガ','Mo Missanga',['ミサンガ', 'Missanga']),
  ('other','アレックス・バエナ','Álex Baena',['バエナ','Baena']),
+ ('other','ハーヴェイ・バーンズ','Harvey Barnes',['ハーヴェイ・バーンズ','Harvey Barnes']),
  # --- academy（academy.json の U21登録リストのうち、上にいない選手。meta.json の g は 'アカデミー'）
  # 姓だけの別名は、ほかの言葉や別人（サポーター、ハミルトン、父マシュー・アップソン等）に当たらないものだけ
  ('academy','ハキーム・アブバカル','Hakeem Abubakar',['Hakeem Abubakar']),

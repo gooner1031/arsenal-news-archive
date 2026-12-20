@@ -6158,7 +6158,20 @@
    "u": "https://www.dailymail.com/sport/football/article-16382169/Waking-5-30am-no-alarm-writing-journal-entries-outdoor-fire-annoying-family-falling-asleep-watching-films-Mikel-Arteta-opens-secrets-seven-years-charge-Arsenal.html",
    "img": "https://i.dailymail.com/1s/2026/12/19/16/113184193-0-image-m-23_1797698411471.jpg",
    "t": "Arteta opens up on secrets behind his seven years in charge of Arsenal"
-  }
+  },
+  "k": [
+   3,
+   6
+  ],
+  "p": [
+   0
+  ],
+  "c": [],
+  "so": [
+   3,
+   29
+  ],
+  "rv": 1
  },
  {
   "id": "2134488270235156835",
@@ -6174,7 +6187,23 @@
    "u": "https://www.dailymail.com/sport/football/article-16379375/ollie-watkins-saudi-arabia-premier-league.html",
    "img": "https://i.dailymail.com/1s/2026/12/18/12/113163939-0-image-m-16_1797595294914.jpg",
    "t": "Watkins' Saudi Arabian nightmare - he could return to PL in JANUARY"
-  }
+  },
+  "k": [
+   0
+  ],
+  "p": [
+   79
+  ],
+  "c": [
+   67,
+   5,
+   3,
+   12
+  ],
+  "so": [
+   3
+  ],
+  "rv": 1
  },
  {
   "id": "2134490003350880290",
@@ -6193,7 +6222,24 @@
    "u": "https://www.teamtalk.com/arsenal/harvey-barnes-newcastle-united-arsenal-january-transfer-antonio-nusa-alternative",
    "img": "https://images.teamtalk.com/content/uploads/2026/12/19160519/TT-Harvey-Barnes-with-Arsenal-badge-1-1.jpg",
    "t": "Arsenal tipped to sign Newcastle winger after RB Leipzig reach brutal Antonio Nusa decision"
-  }
+  },
+  "k": [
+   0,
+   15
+  ],
+  "p": [
+   417,
+   166
+  ],
+  "c": [
+   6,
+   34
+  ],
+  "so": [
+   14,
+   8
+  ],
+  "rv": 1
  },
  {
   "id": "2134509524954587219",
@@ -6209,7 +6255,26 @@
    "u": "https://www.arsenal.com/news/preview-arsenal-v-manchester-united-ag0cd6c4vAeK",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/497ea9f093f5-arsenalpremierleaguefixture16x9homemanunited.png",
    "t": "Preview: Arsenal v Manchester United"
-  }
+  },
+  "k": [
+   19,
+   22,
+   10
+  ],
+  "p": [
+   0,
+   1,
+   18,
+   168,
+   4
+  ],
+  "c": [
+   5
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2134510942348324915",
@@ -6228,6 +6293,24 @@
    "u": "https://www.arsenal.com/news/raya-we-expect-a-very-difficult-game-aCOdU8k8OwiY",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/f656311f185d-gettyimages-2309697664.jpg",
    "t": "Raya: “We expect a very difficult game”"
-  }
+  },
+  "k": [
+   3,
+   19
+  ],
+  "p": [
+   23,
+   8,
+   5,
+   37,
+   46
+  ],
+  "c": [
+   5
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]
