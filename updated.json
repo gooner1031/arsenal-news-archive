@@ -20,8 +20,8 @@
 "srcEn": "NBC Sports, Wikipedia etc. (checked in 2+ sources)"
 },
 "fixtures": {
-"t": "2026-12-21T03:37+09:00",
-"h": "a974ae8a5008",
+"t": "2026-12-23T07:22+09:00",
+"h": "f2ba720fa8cb",
 "f": "season.json",
 "ja": "日程・結果",
 "en": "Fixtures & results",
@@ -137,8 +137,8 @@
 "srcEn": "English Wikipedia career statistics tables (CC BY-SA 4.0)"
 },
 "alumnistats": {
-"t": "2026-12-21T16:23+09:00",
-"h": "e8ba1c71b385",
+"t": "2026-12-22T16:24+09:00",
+"h": "f20837f8fbd0",
 "f": "alumnistats.json",
 "ja": "元選手のシーズン別成績（今季を含む）",
 "en": "Former players: season-by-season stats (incl. this season)",
