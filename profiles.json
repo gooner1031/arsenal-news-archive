@@ -597,7 +597,7 @@
    "nat": "エクアドル",
    "join": "2025 from Leverkusen (loan → permanent 2026)",
    "contract": "Jun 2032",
-   "note": "New deal signed (Nov 2026)",
+   "note": "New deal signed (Dec 2026)",
    "hist": {
     "bio": "エクアドル代表の左サイドのDF。レバークーゼンの2023-24ブンデスリーガ優勝に貢献し、2025年9月にアーセナルへローンで加入、2026年に完全移籍した。",
     "debut": "2025年9月16日 CL アスレティック・ビルバオ戦（途中出場）／プレミアリーグ初出場は10月26日 クリスタル・パレス戦（途中出場）",
@@ -625,6 +625,12 @@
        "In June 2026 Arsenal announced his permanent move. He played 39 games in all competitions, was key to the league title and won the Player of the Month award in February and April.",
        "Our post, 2026-06-25 (sharing an Arsenal announcement)",
        "https://x.com/gooner1031/status/2070132866491802029"
+      ],
+      [
+       "New contract signed",
+       "On 23 December 2026 Arsenal announced that Hincapie had signed a new long-term contract.",
+       "Arsenal.com",
+       "https://www.arsenal.com/news/piero-hincapie-signs-new-long-term-contract-akmD26i3Kefy"
       ]
      ]
     },
@@ -640,16 +646,30 @@
       "2026年6月、アーセナル公式は完全移籍を発表した。全公式戦39試合に出場し、リーグ優勝に欠かせない活躍をした。2月と4月に月間最優秀選手賞を受賞している。",
       "当サイトのポスト 2026-06-25（Arsenal公式の発表を紹介）",
       "https://x.com/gooner1031/status/2070132866491802029"
+     ],
+     [
+      "新契約にサイン",
+      "2026年12月23日、アーセナルはインカピエが新しい長期契約にサインしたと発表した。",
+      "Arsenal公式",
+      "https://www.arsenal.com/news/piero-hincapie-signs-new-long-term-contract-akmD26i3Kefy"
      ]
     ]
    },
    "off": "https://www.arsenal.com/fixtures/men/players/piero-hincapie-a4IK93p4eEgF",
-   "vid": {
-    "id": "JwwBthIixmg",
-    "t": "Welcome to The Arsenal, Piero Hincapie 💪",
-    "d": "2025-09-01",
-    "k": "welcome"
-   },
+   "vid": [
+    {
+     "id": "JwwBthIixmg",
+     "t": "Welcome to The Arsenal, Piero Hincapie 💪",
+     "d": "2025-09-01",
+     "k": "welcome"
+    },
+    {
+     "id": "ABq9ZJXEv9o",
+     "t": "FOR THE FAMILY | Piero Hincapie signs new Arsenal contract",
+     "d": "2026-12-23",
+     "k": "renew"
+    }
+   ],
    "sns": {
     "x": "pierohincapie",
     "ig": "pierohincapie",
