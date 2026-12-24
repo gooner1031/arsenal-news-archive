@@ -1759,11 +1759,11 @@
   }
  },
  "inj": {
-  "Bukayo Saka": "左大腿四頭筋・全体練習への復帰は「もうすぐ」、試合復帰の時期は未定（アルテタ監督12/18）"
+  "Bukayo Saka": "左大腿四頭筋・全体練習にはまだ未合流、順調なら今週末から一部合流。試合復帰の時期は未定（アルテタ監督12/23）"
  },
  "injx": {
   "Bukayo Saka": {
-   "of": "左大腿四頭筋・全体練習への復帰は「もうすぐ」、試合復帰の時期は未定（アルテタ監督12/18）",
+   "of": "左大腿四頭筋・全体練習にはまだ未合流、順調なら今週末から一部合流。試合復帰の時期は未定（アルテタ監督12/23）",
    "part": [
     "左大腿四頭筋",
     "Left quadriceps"
@@ -1775,36 +1775,41 @@
    ],
    "st": "out",
    "now": [
-    "チーム練習への復帰は「もうすぐ」。ただし試合に出られるか、メンバーに入れるかは分からない（アルテタ監督・12月18日）",
-    "Back in training \"pretty soon\", but he does not know yet whether Saka can play or be around the squad (Arteta, 18 Dec)"
+    "チーム練習にはまだ合流していないが、順調なら今週末に一部参加する見込み。予想より早く回復しているが復帰は急がせない（アルテタ監督・12月23日）",
+    "Not yet back in team training, but \"at the end of the week, if everything goes to plan, he will play a part\"; ahead of schedule but will not be rushed (Arteta, 23 Dec)"
    ],
    "ret": {
-    "d": "2026-12-27",
+    "d": "2026-12-30",
     "k": "report",
     "t": [
-     "メディアによる予想で、クラブは試合への復帰日を示していません",
-     "A media estimate; the club has not given a date for his match return"
+     "負傷者トラッカーによる予想で、クラブは試合への復帰日を示していません",
+     "A tracker estimate; the club has not given a date for his match return"
     ]
    },
    "src": [
     {
-     "n": "Football London",
-     "u": "https://www.aol.co.uk/articles/every-word-mikel-arteta-said-145116000.html",
-     "d": "2026-12-18"
+     "n": "Arseblog News",
+     "u": "https://arseblog.news/2026/12/arteta-expects-saka-to-hit-the-ground-running-but-hes-not-ready-just-yet/",
+     "d": "2026-12-23"
+    },
+    {
+     "n": "AFP",
+     "u": "https://www.freemalaysiatoday.com/category/sports/2026/12/24/arsenal-taking-no-risks-with-saka-ahead-of-return-says-arteta",
+     "d": "2026-12-23"
     },
     {
      "n": "Evening Standard",
-     "u": "https://uk.sports.yahoo.com/news/arsenal-xi-vs-manchester-united-152631444.html",
-     "d": "2026-12-18"
+     "u": "https://uk.sports.yahoo.com/news/arsenal-xi-vs-crystal-palace-155331791.html",
+     "d": "2026-12-23"
     },
     {
-     "n": "Sports Mole",
-     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/zubimendi-chances-saka-latest-arsenal-injury-suspension-list-vs-man-utd_611330.html",
-     "d": "2026-12-17"
+     "n": "Premier Injuries",
+     "u": "https://www.premierinjuries.com/injury-table.php",
+     "d": "2026-12-23"
     }
    ]
   }
  },
- "injAsof": "2026-12-21",
+ "injAsof": "2026-12-24",
  "bioAsof": "2026-11-29"
 }
