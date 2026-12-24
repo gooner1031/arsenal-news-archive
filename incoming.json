@@ -6984,7 +6984,24 @@
    "u": "https://www.teamtalk.com/news/liverpool-man-utd-among-suitors-50m-arsenal-star-ben-white-transfer",
    "img": "https://images.teamtalk.com/content/uploads/2026/12/24083252/Arsenal-stars-Ben-White-Kai-Havertz-and-Jurrien-Timber-during-a-training-session-at-London-Colney.jpg",
    "t": "Liverpool, Man Utd among suitors for £50m Arsenal star, as Arteta selection battle leaves door ajar"
-  }
+  },
+  "k": [
+   0
+  ],
+  "p": [
+   13,
+   17
+  ],
+  "c": [
+   2,
+   5,
+   16,
+   10
+  ],
+  "so": [
+   14
+  ],
+  "rv": 1
  },
  {
   "id": "2136054430995034436",
@@ -7000,6 +7017,31 @@
    "u": "https://www.skysports.com/football/news/13627209/arsenal-transfer-news-real-madrid-forward-vinicius-jr-could-be-targeted-again-in-january",
    "img": "https://e0.365dm.com/26/10/1600x900/skysports-vinicius-jr-real-madrid_7379399.jpg?20261017202815&outputformat=webp",
    "t": "Arsenal transfer news: Real Madrid forward Vinicius Jr could be targeted again in January window"
-  }
+  },
+  "k": [
+   0
+  ],
+  "p": [
+   43,
+   166,
+   117,
+   18,
+   87,
+   408,
+   420
+  ],
+  "c": [
+   4,
+   34,
+   14,
+   19,
+   31,
+   0,
+   2
+  ],
+  "so": [
+   8
+  ],
+  "rv": 1
  }
 ]
