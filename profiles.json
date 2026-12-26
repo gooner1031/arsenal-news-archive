@@ -1795,15 +1795,15 @@
    ],
    "st": "out",
    "now": [
-    "チーム練習にはまだ合流していないが、順調なら今週末に一部参加する見込み。予想より早く回復しているが復帰は急がせない（アルテタ監督・12月23日）",
-    "Not yet back in team training, but \"at the end of the week, if everything goes to plan, he will play a part\"; ahead of schedule but will not be rushed (Arteta, 23 Dec)"
+    "全体練習にはまだ合流していないが、クラブは復帰を急がない方針。順調なら週末に一部合流の見込み（アルテタ監督・12月23〜24日）",
+    "Not yet back in full training; the club says it will not be rushed. If things go to plan he could play some part by the end of the week (Arteta, 23-24 Dec)"
    ],
    "ret": {
-    "d": "2026-12-30",
+    "d": "2027-01-02",
     "k": "report",
     "t": [
-     "負傷者トラッカーによる予想で、クラブは試合への復帰日を示していません",
-     "A tracker estimate; the club has not given a date for his match return"
+     "負傷者トラッカーによる予想で、クラブは試合復帰日を示していません。12/30のフラム戦には間に合わない見込み",
+     "A tracker estimate; the club has given no match-return date and he is considered unlikely for the 30 Dec Fulham game"
     ]
    },
    "src": [
@@ -1813,23 +1813,23 @@
      "d": "2026-12-23"
     },
     {
-     "n": "AFP",
-     "u": "https://www.freemalaysiatoday.com/category/sports/2026/12/24/arsenal-taking-no-risks-with-saka-ahead-of-return-says-arteta",
-     "d": "2026-12-23"
+     "n": "SportsMole",
+     "u": "https://sportsmole.co.uk/football/arsenal/injury-news/news/the-price-of-rushing-arteta-warns-on-saka-gamble_611710.html",
+     "d": "2026-12-24"
     },
     {
-     "n": "Evening Standard",
-     "u": "https://uk.sports.yahoo.com/news/arsenal-xi-vs-crystal-palace-155331791.html",
-     "d": "2026-12-23"
+     "n": "SportsMole",
+     "u": "https://sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/saka-training-update-arsenal-injury-suspension-list-vs-crystal-palace_611727.html",
+     "d": "2026-12-24"
     },
     {
      "n": "Premier Injuries",
      "u": "https://www.premierinjuries.com/injury-table.php",
-     "d": "2026-12-23"
+     "d": "2026-12-26"
     }
    ]
   }
  },
- "injAsof": "2026-12-24",
+ "injAsof": "2026-12-26",
  "bioAsof": "2026-11-29"
 }
