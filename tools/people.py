@@ -205,11 +205,13 @@ ROWS = [
  ('staff','ジョシュ・クロエンケ','Josh Kroenke',['クロエンケ','Kroenke']),
  ('staff','ジュリエット・スロット','Juliet Slot',[]),
  ('staff','ミゲル・モリーナ','Miguel Molina',['ミゲル・モリーナ']),
+ ('staff','デイヴィッド・ホースマン','David Horseman',['ホースマン','Horseman']),
  # --- past staff (left the club; past managers who are club legends go under 'legend')
  ('past_staff','エドゥ','Edu Gaspar',['Edu']),
  ('past_staff','ティム・ルイス','Tim Lewis',['Tim Lewis']),
  ('past_staff','ジェイソン・エイト','Jason Ayto',[]),
  ('past_staff','サム・ウィルソン','Sam Wilson',['Sam Wilson']),
+ ('past_staff','キース・エデルマン','Keith Edelman',['エデルマン','Edelman']),
  # --- other clubs / targets
  ('other','ベンヤミン・シェシュコ','Benjamin Šeško',['シェシュコ']),
  ('other','アレクサンデル・イサク','Alexander Isak',['イサク']),
