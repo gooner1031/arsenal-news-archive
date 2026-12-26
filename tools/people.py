@@ -232,6 +232,7 @@ ROWS = [
  ('other','メイソン・マウント','Mason Mount',['マウント']),
  ('other','ジョナサン・デイビッド','Jonathan David',[]),
  ('other','ジョアン・ガルシア','Joan García',[]),
+ ('other','ロベルト・フェルナンデス','Roberto Fernández',[]),
  ('other','ミカ・ビエレス','Mika Biereth',['ビエレス']),
  ('other','ジェレミー・モンガ','Jeremy Monga',['モンガ']),
  ('other','オリー・ワトキンス','Ollie Watkins',['ワトキンス']),
