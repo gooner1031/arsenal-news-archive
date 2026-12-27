@@ -7219,7 +7219,17 @@
    "u": "https://www.arsenal.com/feature/stuart-macfarlane-selects-his-favourite-photos-of-2026-aMs3I0b3o7V6",
    "img": "https://pbs.twimg.com/news_img/2137111298152538112/wo4kAo-m?format=jpg&name=orig",
    "t": "Stuart MacFarlane selects his favourite photos of 2026"
-  }
+  },
+  "k": [
+   1,
+   6
+  ],
+  "p": [],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2137113394872484126",
@@ -7235,6 +7245,31 @@
    "u": "https://www.arsenal.com/news/preview-crystal-palace-v-arsenal-aCR755K7hsl8",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/a4c203831b5d-arsenalpremierleaguefixture16x9homealtcrystalpalace.png",
    "t": "Preview: Crystal Palace v Arsenal"
-  }
+  },
+  "k": [
+   19,
+   21,
+   14,
+   10
+  ],
+  "p": [
+   1,
+   8,
+   17,
+   32,
+   39,
+   105,
+   424,
+   425,
+   426,
+   427
+  ],
+  "c": [
+   8
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]
