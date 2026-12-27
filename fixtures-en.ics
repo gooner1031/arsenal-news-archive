@@ -10,16 +10,6 @@ X-WR-CALDESC:Upcoming Arsenal matches. Kick-off times update automatically.
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:ars-2026-12-27-e3a2fa95@gooner1031.github.io
-DTSTAMP:20261223T000000Z
-DTSTART:20261227T190000Z
-DTEND:20261227T210000Z
-SUMMARY:⚽ Crystal Palace vs Arsenal (PL)
-DESCRIPTION:Premier League / Away\n2026-12-28 04:00 JST\nhttps://gooner1031
- .github.io/arsenal-news-archive/widget.html
-URL:https://gooner1031.github.io/arsenal-news-archive/widget.html
-END:VEVENT
-BEGIN:VEVENT
 UID:ars-2026-12-30-1cf46a79@gooner1031.github.io
 DTSTAMP:20261223T000000Z
 DTSTART:20261230T193000Z
