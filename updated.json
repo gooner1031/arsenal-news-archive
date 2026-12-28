@@ -38,8 +38,8 @@
 "srcEn": "BBC, ESPN, 11v11.com etc. (checked in 2+ sources)"
 },
 "referee": {
-"t": "2026-12-28T18:09+09:00",
-"h": "979353099042",
+"t": "2026-12-29T07:25+09:00",
+"h": "4af99319f40a",
 "f": "season.json",
 "ja": "主審と直近のアーセナル戦",
 "en": "Referee & recent Arsenal matches",
@@ -47,8 +47,8 @@
 "srcEn": "Premier League (appointments), transfermarkt, worldfootball.net etc."
 },
 "matchstats": {
-"t": "2026-12-28T18:10+09:00",
-"h": "e5dad2980aaf",
+"t": "2026-12-29T07:25+09:00",
+"h": "8cdc21578f96",
 "f": "matchstats.json",
 "ja": "試合スタッツ・今季の選手スタッツ",
 "en": "Match stats & season player stats",
@@ -137,8 +137,8 @@
 "srcEn": "English Wikipedia career statistics tables (CC BY-SA 4.0)"
 },
 "alumnistats": {
-"t": "2026-12-28T08:40+09:00",
-"h": "25497fccba8b",
+"t": "2026-12-28T18:11+09:00",
+"h": "6f6ec1c4acf6",
 "f": "alumnistats.json",
 "ja": "元選手のシーズン別成績（今季を含む）",
 "en": "Former players: season-by-season stats (incl. this season)",
@@ -748,8 +748,8 @@
 "h": "0dd0d59c9e6e"
 },
 "ms:2026-12-27": {
-"t": "2026-12-28T18:10+09:00",
-"h": "95be422a6266"
+"t": "2026-12-29T07:25+09:00",
+"h": "f2e289b13fa2"
 }
 }
 }
