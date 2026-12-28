@@ -7289,7 +7289,22 @@
    "u": "https://www.arsenal.com/news/merino-looks-ahead-after-draw-at-palace-aOwZ35H7RNv2",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/1b8127876a2c-london-england-mikel-merino-of-arsenal-runs-with-the-ball-during-the-premier-le.jpeg",
    "t": "Merino looks ahead after draw at Palace"
-  }
+  },
+  "k": [
+   3,
+   20
+  ],
+  "p": [
+   35
+  ],
+  "c": [
+   8,
+   17
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2137326427506933932",
@@ -7305,6 +7320,25 @@
    "u": "https://www.arsenal.com/news/every-word-from-mikel-artetas-post-crystal-palace-presser-adzmF4b9KoZU",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/1224b0d01a7d-london-england-mikel-arteta-manager-of-arsenal-looks-on-before-the-premier-leag.jpeg",
    "t": "Every word from Mikel Arteta's post-Crystal Palace presser"
-  }
+  },
+  "k": [
+   20,
+   3,
+   4
+  ],
+  "p": [
+   0,
+   4,
+   6,
+   32,
+   15
+  ],
+  "c": [
+   8
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]
