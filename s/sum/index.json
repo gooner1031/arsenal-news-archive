@@ -7,15 +7,15 @@
    "c": "プレミアリーグ",
    "ha": "A",
    "sc": "1-1",
-   "sig": "2152501f5c",
+   "sig": "6e55753460",
    "rsig": "33ee0c1f",
    "rated": true,
    "mom": 1,
-   "xg": false,
+   "xg": true,
    "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-8-2026-12-27",
    "text": {
-    "ja": "【試合結果】12/27 クリスタル・パレス 1-1 アーセナル（プレミアリーグ）\n⚽ ハヴァーツ 71'\nみんなの採点 1位：サリバ 7.0\n#アーセナル\nArsenal News Archive",
-    "en": "Full time (27 Dec): Crystal Palace 1-1 Arsenal (Premier League)\n⚽ Havertz 71'\nTop fan rating: Saliba 7.0\n#Arsenal\nArsenal News Archive"
+    "ja": "【試合結果】12/27 クリスタル・パレス 1-1 アーセナル（プレミアリーグ）\n⚽ ハヴァーツ 71'\nxG 0.51 - 1.55\nみんなの採点 1位：サリバ 7.0\n#アーセナル\nArsenal News Archive",
+    "en": "Full time (27 Dec): Crystal Palace 1-1 Arsenal (Premier League)\n⚽ Havertz 71'\nxG 0.51 - 1.55\nTop fan rating: Saliba 7.0\n#Arsenal\nArsenal News Archive"
    },
    "img": {
     "ja-light": "2026-12-27-ja-light.png",
@@ -23,7 +23,7 @@
     "en-light": "2026-12-27-en-light.png",
     "en-dark": "2026-12-27-en-dark.png"
    },
-   "at": "2026-12-28 18:10"
+   "at": "2026-12-29 07:26"
   },
   {
    "d": "2026-12-20",
