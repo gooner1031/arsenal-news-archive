@@ -24,6 +24,30 @@
   "r": 17
  },
  {
+  "id": "tJCa7hRF738",
+  "t": "【🇯🇵鎌田大地が完璧アシスト｜クリスタル・パレス v アーセナル｜ショートハイライト】プレミアリーグ2026/27 第17節",
+  "p": "2026-12-27",
+  "u": "https://www.youtube.com/watch?v=tJCa7hRF738",
+  "src": "unext",
+  "h": "🇯🇵鎌田大地が完璧アシスト｜クリスタル・パレス",
+  "a": "アーセナル",
+  "c": "プレミアリーグ",
+  "s": 2026,
+  "r": 17
+ },
+ {
+  "id": "Sbvv4wy4wmc",
+  "t": "【マンチェスター・U v ノッティンガム・フォレスト｜ショートハイライト】プレミアリーグ2026/27 第17節",
+  "p": "2026-12-27",
+  "u": "https://www.youtube.com/watch?v=Sbvv4wy4wmc",
+  "src": "unext",
+  "h": "マンチェスター・U",
+  "a": "ノッティンガム・フォレスト",
+  "c": "プレミアリーグ",
+  "s": 2026,
+  "r": 17
+ },
+ {
   "id": "x08iV1K5J34",
   "t": "【アストン・ヴィラ v リーズ｜ショートハイライト】プレミアリーグ2026/27 第17節",
   "p": "2026-12-26",
@@ -1425,6 +1449,18 @@
   "a": "Manchester United",
   "sc": "3-2",
   "ext": true,
+  "s": 2026
+ },
+ {
+  "id": "aiE04YBn27Y",
+  "t": "Havertz on the scoresheet l Highlights l Crystal Palace vs Arsenal (1-1) l Premier League",
+  "p": "",
+  "u": "https://www.youtube.com/watch?v=aiE04YBn27Y",
+  "src": "arsenal",
+  "h": "Havertz on the scoresheet l Highlights l Crystal Palace",
+  "a": "Arsenal",
+  "sc": "1-1",
+  "ext": false,
   "s": 2026
  },
  {
