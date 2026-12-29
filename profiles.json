@@ -1779,11 +1779,11 @@
   }
  },
  "inj": {
-  "Bukayo Saka": "左大腿四頭筋・全体練習にはまだ未合流、順調なら今週末から一部合流。試合復帰の時期は未定（アルテタ監督12/23）"
+  "Bukayo Saka": "左大腿四頭筋・30日のフラム戦は出場できない公算が大きく、復帰は来年1月2日ごろとみられる(報道ベース)"
  },
  "injx": {
   "Bukayo Saka": {
-   "of": "左大腿四頭筋・全体練習にはまだ未合流、順調なら今週末から一部合流。試合復帰の時期は未定（アルテタ監督12/23）",
+   "of": "左大腿四頭筋・30日のフラム戦は出場できない公算が大きく、復帰は来年1月2日ごろとみられる(報道ベース)",
    "part": [
     "左大腿四頭筋",
     "Left quadriceps"
@@ -1795,41 +1795,41 @@
    ],
    "st": "out",
    "now": [
-    "全体練習にはまだ合流していないが、クラブは復帰を急がない方針。順調なら週末に一部合流の見込み（アルテタ監督・12月23〜24日）",
-    "Not yet back in full training; the club says it will not be rushed. If things go to plan he could play some part by the end of the week (Arteta, 23-24 Dec)"
+    "29日時点でまだ全体練習に合流できておらず、30日のフラム戦への出場は絶望的な情勢(報道、12月29日)",
+    "As of 29 December he still hasn't rejoined full training and looks set to miss the Fulham game on the 30th (reports, 29 Dec)"
    ],
    "ret": {
     "d": "2027-01-02",
     "k": "report",
     "t": [
-     "負傷者トラッカーによる予想で、クラブは試合復帰日を示していません。12/30のフラム戦には間に合わない見込み",
-     "A tracker estimate; the club has given no match-return date and he is considered unlikely for the 30 Dec Fulham game"
+     "負傷者トラッカーによる予想で、クラブは試合復帰日を示していません",
+     "A tracker estimate; the club has given no official match-return date"
     ]
    },
    "src": [
     {
-     "n": "Arseblog News",
-     "u": "https://arseblog.news/2026/12/arteta-expects-saka-to-hit-the-ground-running-but-hes-not-ready-just-yet/",
-     "d": "2026-12-23"
+     "n": "The False 9",
+     "u": "https://thefalse9.com/2026/12/fulham-vs-arsenal-lineups-team-news-saka-robinson-30-december.html",
+     "d": "2026-12-29"
+    },
+    {
+     "n": "Brit Brief",
+     "u": "https://britbrief.co.uk/sports/football/arsenal-near-full-strength-for-fulham-as-saka-nears-return.html",
+     "d": "2026-12-28"
     },
     {
      "n": "SportsMole",
-     "u": "https://sportsmole.co.uk/football/arsenal/injury-news/news/the-price-of-rushing-arteta-warns-on-saka-gamble_611710.html",
-     "d": "2026-12-24"
-    },
-    {
-     "n": "SportsMole",
-     "u": "https://sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/saka-training-update-arsenal-injury-suspension-list-vs-crystal-palace_611727.html",
-     "d": "2026-12-24"
+     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/saka-recovery-update-arsenal-injury-suspension-list-vs-fulham_611924.html",
+     "d": "2026-12-28"
     },
     {
      "n": "Premier Injuries",
      "u": "https://www.premierinjuries.com/injury-table.php",
-     "d": "2026-12-26"
+     "d": "2026-12-29"
     }
    ]
   }
  },
- "injAsof": "2026-12-26",
+ "injAsof": "2026-12-29",
  "bioAsof": "2026-11-29"
 }
