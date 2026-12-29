@@ -7371,7 +7371,19 @@
   "u": [],
   "img": [],
   "f": 35,
-  "r": 0
+  "r": 0,
+  "k": [
+   20,
+   15
+  ],
+  "p": [],
+  "c": [
+   8
+  ],
+  "so": [
+   67
+  ],
+  "rv": 1
  },
  {
   "id": "2137788203008745684",
@@ -7387,6 +7399,21 @@
    "u": "https://www.teamtalk.com/everton/roberto-fernandez-everton-arsenal-espanyol-january-transfer-latest",
    "img": "https://images.teamtalk.com/content/uploads/2026/12/27162049/arsenal-tottenham-striker-target-roberto-fernandez.jpg",
    "t": "Everton ready to trigger release clause to sign Spanish striker who WANTS to join Arsenal"
-  }
+  },
+  "k": [
+   0
+  ],
+  "p": [
+   423
+  ],
+  "c": [
+   12,
+   70
+  ],
+  "so": [
+   14,
+   90
+  ],
+  "rv": 1
  }
 ]
