@@ -7549,7 +7549,26 @@
   "img": [],
   "f": 32,
   "r": 0,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   0,
+   7
+  ],
+  "p": [
+   85,
+   184,
+   186,
+   103,
+   63
+  ],
+  "c": [
+   44,
+   71
+  ],
+  "so": [
+   2
+  ],
+  "rv": 1
  },
  {
   "id": "2138050197704028532",
@@ -7561,14 +7580,28 @@
   "img": [],
   "f": 45,
   "r": 0,
-  "kx": [
-   3
-  ],
   "og": {
    "u": "https://www.arsenal.com/news/mikel-on-fulham-and-dowmans-importance-awtEL3m2GcBF",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/c97b5a28633f-gettyimages-2308561515.jpg",
    "t": "Mikel on Fulham and Dowman’s importance"
-  }
+  },
+  "k": [
+   3,
+   19
+  ],
+  "p": [
+   0,
+   20
+  ],
+  "c": [
+   1,
+   8,
+   17
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2138111882842304683",
@@ -7584,7 +7617,27 @@
    "u": "https://www.arsenal.com/news/preview-fulham-v-arsenal-aIWmK3v7r2Gc",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/62c4d41f8534-arsenalpremierleaguefixture16x9homealtfulham.png",
    "t": "Preview: Fulham v Arsenal"
-  }
+  },
+  "k": [
+   19,
+   22
+  ],
+  "p": [
+   1,
+   32,
+   39,
+   8,
+   12,
+   6,
+   36
+  ],
+  "c": [
+   17
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2138144449997983884",
@@ -7600,6 +7653,19 @@
    "u": "https://www.arsenal.com/feature/the-story-of-how-arsenal-and-fulham-nearly-merged-aLWn32C03JJi",
    "img": "https://assets.arsenal.com/prod/images/gm_medium_list_thumbnail/428b66aa60e3-arsenal-fulham-1914.avif",
    "t": "The story of how Arsenal and Fulham nearly merged"
-  }
+  },
+  "k": [
+   6,
+   9
+  ],
+  "c": [
+   17,
+   0,
+   3
+  ],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]
