@@ -2,8 +2,8 @@
 "note": "tools/stamp.py が自動で作るファイル。手で編集しない",
 "sections": {
 "table": {
-"t": "2026-12-28T06:00+09:00",
-"h": "d07435ecb087",
+"t": "2026-12-31T06:33+09:00",
+"h": "51d639d6902d",
 "f": "season.json",
 "ja": "プレミアリーグ順位表",
 "en": "Premier League table",
@@ -20,8 +20,8 @@
 "srcEn": "NBC Sports, Wikipedia etc. (checked in 2+ sources)"
 },
 "fixtures": {
-"t": "2026-12-28T06:00+09:00",
-"h": "30cf28c78252",
+"t": "2026-12-31T06:33+09:00",
+"h": "164e03f3394e",
 "f": "season.json",
 "ja": "日程・結果",
 "en": "Fixtures & results",
@@ -47,8 +47,8 @@
 "srcEn": "Premier League (appointments), transfermarkt, worldfootball.net etc."
 },
 "matchstats": {
-"t": "2026-12-29T07:25+09:00",
-"h": "8cdc21578f96",
+"t": "2026-12-31T06:33+09:00",
+"h": "e1eb46743993",
 "f": "matchstats.json",
 "ja": "試合スタッツ・今季の選手スタッツ",
 "en": "Match stats & season player stats",
@@ -750,6 +750,10 @@
 "ms:2026-12-27": {
 "t": "2026-12-29T07:25+09:00",
 "h": "f2e289b13fa2"
+},
+"ms:2026-12-30": {
+"t": "2026-12-31T06:33+09:00",
+"h": "438bc8df70c2"
 }
 }
 }

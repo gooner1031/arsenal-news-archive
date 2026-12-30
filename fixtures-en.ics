@@ -10,16 +10,6 @@ X-WR-CALDESC:Upcoming Arsenal matches. Kick-off times update automatically.
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:ars-2026-12-30-1cf46a79@gooner1031.github.io
-DTSTAMP:20261229T000000Z
-DTSTART:20261230T193000Z
-DTEND:20261230T213000Z
-SUMMARY:⚽ Fulham vs Arsenal (PL)
-DESCRIPTION:Premier League / Away\n2026-12-31 04:30 JST\nhttps://gooner1031
- .github.io/arsenal-news-archive/widget.html
-URL:https://gooner1031.github.io/arsenal-news-archive/widget.html
-END:VEVENT
-BEGIN:VEVENT
 UID:ars-2027-01-02-969021e9@gooner1031.github.io
 DTSTAMP:20261229T000000Z
 DTSTART:20270102T150000Z
