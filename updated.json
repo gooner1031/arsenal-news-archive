@@ -47,8 +47,8 @@
 "srcEn": "Premier League (appointments), transfermarkt, worldfootball.net etc."
 },
 "matchstats": {
-"t": "2026-12-31T06:46+09:00",
-"h": "306c802974f7",
+"t": "2026-12-31T07:03+09:00",
+"h": "70b3e0e944f0",
 "f": "matchstats.json",
 "ja": "試合スタッツ・今季の選手スタッツ",
 "en": "Match stats & season player stats",
@@ -137,8 +137,8 @@
 "srcEn": "English Wikipedia career statistics tables (CC BY-SA 4.0)"
 },
 "alumnistats": {
-"t": "2026-12-28T18:11+09:00",
-"h": "6f6ec1c4acf6",
+"t": "2026-12-31T06:47+09:00",
+"h": "3542b91ae4f0",
 "f": "alumnistats.json",
 "ja": "元選手のシーズン別成績（今季を含む）",
 "en": "Former players: season-by-season stats (incl. this season)",
@@ -752,8 +752,8 @@
 "h": "f2e289b13fa2"
 },
 "ms:2026-12-30": {
-"t": "2026-12-31T06:46+09:00",
-"h": "1afbb125e160"
+"t": "2026-12-31T07:03+09:00",
+"h": "0345443173a2"
 }
 }
 }
