@@ -29,8 +29,8 @@
 "srcEn": "Sky Sports, BBC, Wikipedia etc. (checked in 2+ sources)"
 },
 "nextmatch": {
-"t": "2026-12-28T06:14+09:00",
-"h": "521196dfb993",
+"t": "2026-12-31T06:45+09:00",
+"h": "8cfa35036456",
 "f": "season.json",
 "ja": "次の試合（会場・相手の直近成績・過去の対戦）",
 "en": "Next match (venue, opponent form, head-to-head)",
@@ -92,8 +92,8 @@
 "srcEn": "arsenal.com, Wikipedia, BBC, Sky Sports etc."
 },
 "milestones": {
-"t": "2026-12-28T18:10+09:00",
-"h": "9d7accd46bdd",
+"t": "2026-12-31T06:45+09:00",
+"h": "7fe0b3472460",
 "f": "milestones.json",
 "ja": "記念試合（プレミアリーグ出場数）",
 "en": "Milestones (Premier League appearances)",
