@@ -2,6 +2,30 @@
  "note": "試合後のまとめ画像（自動生成・自動投稿はしない）。drafts.html で確認。作るのは tools/match_summary.py",
  "list": [
   {
+   "d": "2026-12-30",
+   "o": "フラム",
+   "c": "プレミアリーグ",
+   "ha": "A",
+   "sc": "2-1",
+   "sig": "2a2f261925",
+   "rsig": "",
+   "rated": false,
+   "mom": 0,
+   "xg": false,
+   "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-17-2026-12-30",
+   "text": {
+    "ja": "【試合結果】12/30 フラム 1-2 アーセナル（プレミアリーグ）\n⚽ インカピエ 20'／ツォリス 41'\n#アーセナル\nArsenal News Archive",
+    "en": "Full time (30 Dec): Fulham 1-2 Arsenal (Premier League)\n⚽ Hincapié 20' / Tzolis 41'\n#Arsenal\nArsenal News Archive"
+   },
+   "img": {
+    "ja-light": "2026-12-30-ja-light.png",
+    "ja-dark": "2026-12-30-ja-dark.png",
+    "en-light": "2026-12-30-en-light.png",
+    "en-dark": "2026-12-30-en-dark.png"
+   },
+   "at": "2026-12-31 06:34"
+  },
+  {
    "d": "2026-12-27",
    "o": "クリスタル・パレス",
    "c": "プレミアリーグ",
@@ -120,30 +144,6 @@
     "en-dark": "2026-12-06-en-dark.png"
    },
    "at": "2026-12-07 16:05"
-  },
-  {
-   "d": "2026-12-02",
-   "o": "ブレントフォード",
-   "c": "プレミアリーグ",
-   "ha": "A",
-   "sc": "1-1",
-   "sig": "ed67bd05b2",
-   "rsig": "af510ea8",
-   "rated": true,
-   "mom": 1,
-   "xg": true,
-   "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-19-2026-12-02",
-   "text": {
-    "ja": "【試合結果】12/2 ブレントフォード 1-1 アーセナル（プレミアリーグ）\n⚽ エゼ 29'\nxG 1.02 - 3.17\nみんなの採点 1位：エゼ 7.1\n#アーセナル\nArsenal News Archive",
-    "en": "Full time (2 Dec): Brentford 1-1 Arsenal (Premier League)\n⚽ Eze 29'\nxG 1.02 - 3.17\nTop fan rating: Eze 7.1\n#Arsenal\nArsenal News Archive"
-   },
-   "img": {
-    "ja-light": "2026-12-02-ja-light.png",
-    "ja-dark": "2026-12-02-ja-dark.png",
-    "en-light": "2026-12-02-en-light.png",
-    "en-dark": "2026-12-02-en-dark.png"
-   },
-   "at": "2026-12-03 20:13"
   }
  ]
 }
