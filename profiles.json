@@ -1779,11 +1779,11 @@
   }
  },
  "inj": {
-  "Bukayo Saka": "左大腿四頭筋・30日のフラム戦は出場できない公算が大きく、復帰は来年1月2日ごろとみられる(報道ベース)"
+  "Bukayo Saka": "左大腿四頭筋・30日のフラム戦は予定通り欠場。1月2日のイプスウィッチ戦での復帰を目指すが出場は不透明(報道ベース)"
  },
  "injx": {
   "Bukayo Saka": {
-   "of": "左大腿四頭筋・30日のフラム戦は出場できない公算が大きく、復帰は来年1月2日ごろとみられる(報道ベース)",
+   "of": "左大腿四頭筋・30日のフラム戦は予定通り欠場。1月2日のイプスウィッチ戦での復帰を目指すが出場は不透明(報道ベース)",
    "part": [
     "左大腿四頭筋",
     "Left quadriceps"
@@ -1795,8 +1795,8 @@
    ],
    "st": "out",
    "now": [
-    "29日時点でまだ全体練習に合流できておらず、30日のフラム戦への出場は絶望的な情勢(報道、12月29日)",
-    "As of 29 December he still hasn't rejoined full training and looks set to miss the Fulham game on the 30th (reports, 29 Dec)"
+    "30日のフラム戦は予想通り欠場(アーセナル2-1で勝利)。1月2日のイプスウィッチ戦の出場も依然「大きな疑問符」がつく状態(報道、12月31日)",
+    "As expected he missed the 30 December win at Fulham, and he remains a \"major doubt\" for the Ipswich match on 2 January (reports, 31 Dec)"
    ],
    "ret": {
     "d": "2027-01-02",
@@ -1808,28 +1808,28 @@
    },
    "src": [
     {
+     "n": "Sports Mole",
+     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/saka-latest-arsenal-injury-suspension-list-vs-ipswich-town_612132.html",
+     "d": "2026-12-31"
+    },
+    {
      "n": "The False 9",
-     "u": "https://thefalse9.com/2026/12/fulham-vs-arsenal-lineups-team-news-saka-robinson-30-december.html",
+     "u": "https://thefalse9.com/2026/12/arsenal-news-today-31-december-2026.html",
+     "d": "2026-12-31"
+    },
+    {
+     "n": "dave.sport",
+     "u": "https://dave.sport/news/arsenal-news-today-29-december-2026/",
      "d": "2026-12-29"
-    },
-    {
-     "n": "Brit Brief",
-     "u": "https://britbrief.co.uk/sports/football/arsenal-near-full-strength-for-fulham-as-saka-nears-return.html",
-     "d": "2026-12-28"
-    },
-    {
-     "n": "SportsMole",
-     "u": "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/saka-recovery-update-arsenal-injury-suspension-list-vs-fulham_611924.html",
-     "d": "2026-12-28"
     },
     {
      "n": "Premier Injuries",
      "u": "https://www.premierinjuries.com/injury-table.php",
-     "d": "2026-12-29"
+     "d": "2026-12-30"
     }
    ]
   }
  },
- "injAsof": "2026-12-29",
+ "injAsof": "2026-12-31",
  "bioAsof": "2026-11-29"
 }
