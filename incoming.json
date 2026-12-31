@@ -7762,7 +7762,30 @@
    "u": "https://www.theguardian.com/football/2026/dec/30/fulham-arsenal-premier-league-match-report",
    "img": "https://i.guim.co.uk/img/media/7655a3f0ea6137341bd19b7865003636a207ff9f/843_0_5548_4441/master/5548.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=a41c4c864876c839b50aa76aca401e3a",
    "t": "Tzolis seals comeback as scattergun Arsenal edge out battling Fulham"
-  }
+  },
+  "k": [
+   2,
+   15,
+   20
+  ],
+  "p": [
+   0,
+   6,
+   12,
+   20,
+   23,
+   32,
+   39,
+   42
+  ],
+  "c": [
+   17
+  ],
+  "so": [
+   18,
+   85
+  ],
+  "rv": 1
  },
  {
   "id": "2138598603119845577",
@@ -7774,7 +7797,22 @@
   "img": [],
   "f": 60,
   "r": 6,
-  "ogx": 1
+  "ogx": 1,
+  "k": [
+   0
+  ],
+  "p": [
+   0,
+   15,
+   117
+  ],
+  "c": [
+   0
+  ],
+  "so": [
+   23
+  ],
+  "rv": 1
  },
  {
   "id": "2138606468253601955",
@@ -7790,7 +7828,20 @@
    "u": "https://www.arsenal.com/news/max-dowman-signs-long-term-professional-contract-aL1Nb9Z1SiD3",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/2a0e18816197-19496.jpg",
    "t": "Max Dowman signs long-term professional contract"
-  }
+  },
+  "k": [
+   1,
+   7,
+   16
+  ],
+  "p": [
+   20
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  },
  {
   "id": "2138606932600483871",
@@ -7809,6 +7860,18 @@
    "u": "https://www.arsenal.com/news/dowman-aims-to-keep-making-history-after-crazy-start-aMWQe6S16OKt",
    "img": "https://assets.arsenal.com/prod/images/gm_preview/fb99cddf3008-gettyimages-2278004284.jpg",
    "t": "Dowman aims to keep making history after \"crazy\" start"
-  }
+  },
+  "k": [
+   3,
+   7
+  ],
+  "p": [
+   20
+  ],
+  "c": [],
+  "so": [
+   1
+  ],
+  "rv": 1
  }
 ]
