@@ -7,15 +7,15 @@
    "c": "プレミアリーグ",
    "ha": "A",
    "sc": "2-1",
-   "sig": "d03d6f04ad",
-   "rsig": "",
-   "rated": false,
-   "mom": 0,
+   "sig": "e3ceaaea08",
+   "rsig": "0f588f5f",
+   "rated": true,
+   "mom": 1,
    "xg": true,
    "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-17-2026-12-30",
    "text": {
-    "ja": "【試合結果】12/30 フラム 1-2 アーセナル（プレミアリーグ）\n⚽ インカピエ 20'／ツォリス 41'\nxG 1.26 - 2.95\n#アーセナル\nArsenal News Archive",
-    "en": "Full time (30 Dec): Fulham 1-2 Arsenal (Premier League)\n⚽ Hincapié 20' / Tzolis 41'\nxG 1.26 - 2.95\n#Arsenal\nArsenal News Archive"
+    "ja": "【試合結果】12/30 フラム 1-2 アーセナル（プレミアリーグ）\n⚽ インカピエ 20'／ツォリス 41'\nxG 1.26 - 2.95\nみんなの採点 1位：インカピエ 7.1\n#アーセナル\nArsenal News Archive",
+    "en": "Full time (30 Dec): Fulham 1-2 Arsenal (Premier League)\n⚽ Hincapié 20' / Tzolis 41'\nxG 1.26 - 2.95\nTop fan rating: Hincapié 7.1\n#Arsenal\nArsenal News Archive"
    },
    "img": {
     "ja-light": "2026-12-30-ja-light.png",
@@ -23,7 +23,7 @@
     "en-light": "2026-12-30-en-light.png",
     "en-dark": "2026-12-30-en-dark.png"
    },
-   "at": "2026-12-31 07:04"
+   "at": "2026-12-31 19:57"
   },
   {
    "d": "2026-12-27",
