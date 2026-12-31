@@ -2769,8 +2769,10 @@ new MutationObserver(()=>wcInit()).observe(document.getElementById('view')||docu
 function hzHero(){ const u=nextMatch(), rc=tdRecent(u);
   const team=(n)=>'<div class="hz-tm">'+cIco(n)+'<b>'+esc(n)+'</b></div>';
   if(rc){ const r=rc.r, href=mLink(r.o,r.d)||'#fixtures', H=r.ha==='H';
+    // r.sc は常に「アーセナル-相手」順。アウェイ戦はカードの左右が「相手-アーセナル」なので、表示だけ入れ替える
+    const scLR=H?r.sc:String(r.sc).split('-').reverse().join('-');
     return '<a class="hz hz-res" href="'+href+'"><div class="hz-top"><span class="hz-c">'+esc(r.c)+'</span><span>'+tdL('試合終了','Full time')+' · '+tdDate(r.ft||r.jst||r.d)+'</span></div>'+
-      '<div class="hz-mid">'+team(H?'アーセナル':r.o)+'<div class="hz-ctr"><b class="hz-sc">'+spV(r.d,esc(r.sc))+'</b>'+(spHide(r.d)?'':'<em class="hz-r r'+esc(r.r)+'">'+(r.r==='W'?tdL('勝利','Win'):r.r==='L'?tdL('敗戦','Loss'):tdL('引き分け','Draw'))+'</em>')+'</div>'+team(H?r.o:'アーセナル')+'</div>'+
+      '<div class="hz-mid">'+team(H?'アーセナル':r.o)+'<div class="hz-ctr"><b class="hz-sc">'+spV(r.d,esc(scLR))+'</b>'+(spHide(r.d)?'':'<em class="hz-r r'+esc(r.r)+'">'+(r.r==='W'?tdL('勝利','Win'):r.r==='L'?tdL('敗戦','Loss'):tdL('引き分け','Draw'))+'</em>')+'</div>'+team(H?r.o:'アーセナル')+'</div>'+
       (u?'<div class="hz-bot"><span>'+tdL('次','Next')+'</span>'+cIco(u.o)+'<b>'+esc(u.o)+'</b><small>'+(u.jst?tdDate(u.jst,true):tdDate(u.d))+'</small></div>':'')+'<span class="hz-go" data-noi18n>'+tdL('スコア・スタッツ・採点を見る ›','Score, stats & ratings ›')+'</span></a>'+momLine(r,href)+(typeof pvBubble==='function'?pvBubble('rate',r.d,href)+pvPendBubble():''); }
   if(!u) return '';
   const H=u.ha==='H', isToday=u.jst&&u.jst.slice(0,10)===ydKey(0);
