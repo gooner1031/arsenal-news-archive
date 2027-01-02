@@ -7,15 +7,15 @@
    "c": "プレミアリーグ",
    "ha": "H",
    "sc": "2-0",
-   "sig": "b55818f80b",
+   "sig": "c7cbe3c143",
    "rsig": "",
    "rated": false,
    "mom": 0,
-   "xg": false,
+   "xg": true,
    "url": "https://gooner1031.github.io/arsenal-news-archive/#mx-43-2027-01-02",
    "text": {
-    "ja": "【試合結果】1/2 アーセナル 2-0 イプスウィッチ（プレミアリーグ）\n⚽ ウーデゴール 54'・83'\n#アーセナル\nArsenal News Archive",
-    "en": "Full time (2 Jan): Arsenal 2-0 Ipswich (Premier League)\n⚽ Ødegaard 54', 83'\n#Arsenal\nArsenal News Archive"
+    "ja": "【試合結果】1/2 アーセナル 2-0 イプスウィッチ（プレミアリーグ）\n⚽ ウーデゴール 54'・83'\nxG 1.60 - 0.80\n#アーセナル\nArsenal News Archive",
+    "en": "Full time (2 Jan): Arsenal 2-0 Ipswich (Premier League)\n⚽ Ødegaard 54', 83'\nxG 1.60 - 0.80\n#Arsenal\nArsenal News Archive"
    },
    "img": {
     "ja-light": "2027-01-02-ja-light.png",
@@ -23,7 +23,7 @@
     "en-light": "2027-01-02-en-light.png",
     "en-dark": "2027-01-02-en-dark.png"
    },
-   "at": "2027-01-03 02:00"
+   "at": "2027-01-03 02:34"
   },
   {
    "d": "2026-12-30",
