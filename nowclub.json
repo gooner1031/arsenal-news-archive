@@ -1,7 +1,7 @@
 {
 "note": "tools/now_club.py が自動で作るファイル。手で直すときは tools/now_club.json の fix に書く",
 "src": "Wikipedia (en) infobox, CC BY-SA 4.0",
-"asof": "2026-12-28",
+"asof": "2027-01-02",
 "players": {
 "Aaron Ramsdale": {
 "st": "club",
@@ -14,12 +14,12 @@
 },
 "Aaron Ramsey": {
 "st": "staff",
-"c": "Oxford United",
+"c": "Bristol City",
 "role": "head coach",
 "y": "2026",
 "ars": "2008–2019",
 "u": "https://en.wikipedia.org/wiki/Aaron_Ramsey",
-"cJ": "オックスフォード・ユナイテッド"
+"cJ": "ブリストル・シティ"
 },
 "Abou Diaby": {
 "st": "ret",
@@ -54,7 +54,7 @@
 "c": "Fulham",
 "y": "2023",
 "ars": "2015–2019",
-"upd": "2026-12-26",
+"upd": "2026-12-30",
 "u": "https://en.wikipedia.org/wiki/Alex_Iwobi",
 "cJ": "フラム"
 },
@@ -73,7 +73,7 @@
 "c": "Celtic",
 "y": "2026",
 "ars": "2011–2017",
-"upd": "2026-12-26",
+"upd": "2026-12-30",
 "u": "https://en.wikipedia.org/wiki/Alex_Oxlade-Chamberlain",
 "cJ": "セルティック"
 },
@@ -106,13 +106,15 @@
 "cJ": "ネオム"
 },
 "Alexis Sánchez": {
-"st": "club",
-"c": "CF Montréal",
-"y": "2026",
+"st": "free",
+"last": [
+"CF Montréal",
+"2026"
+],
 "ars": "2014–2018",
 "upd": "2026-11-08",
 "u": "https://en.wikipedia.org/wiki/Alexis_S%C3%A1nchez",
-"cJ": "CFモントリオール"
+"lastJ": "CFモントリオール"
 },
 "Amaury Bischoff": {
 "st": "ret",
@@ -231,7 +233,7 @@
 "c": "Fulham",
 "y": "2022",
 "ars": "2018–2022",
-"upd": "2026-12-03",
+"upd": "2026-12-30",
 "u": "https://en.wikipedia.org/wiki/Bernd_Leno",
 "cJ": "フラム"
 },
@@ -314,21 +316,17 @@
 "parentJ": "デポルティボ・ラ・コルーニャ"
 },
 "Chido Obi": {
-"st": "loan",
-"c": "Willem II",
-"parent": "Manchester United",
-"y": "2026",
+"st": "club",
+"c": "Manchester United)",
 "upd": "2026-11-22",
-"u": "https://en.wikipedia.org/wiki/Chido_Obi",
-"cJ": "ヴィレムII",
-"parentJ": "マンチェスター・ユナイテッド"
+"u": "https://en.wikipedia.org/wiki/Chido_Obi"
 },
 "Chris Willock": {
 "st": "club",
 "c": "Cardiff City",
 "y": "2024",
 "ars": "2016–2017",
-"upd": "2026-12-13",
+"upd": "2027-01-01",
 "u": "https://en.wikipedia.org/wiki/Chris_Willock",
 "cJ": "カーディフ"
 },
@@ -385,7 +383,7 @@
 "c": "Eastbourne Borough",
 "y": "2025",
 "ars": "2009–2013",
-"upd": "2026-12-08",
+"upd": "2026-12-28",
 "u": "https://en.wikipedia.org/wiki/Craig_Eastmond",
 "cJ": "イーストボーン・ボロ"
 },
@@ -509,7 +507,7 @@
 "c": "Crystal Palace",
 "y": "2024",
 "ars": "2017–2024",
-"upd": "2026-11-29",
+"upd": "2026-12-27",
 "u": "https://en.wikipedia.org/wiki/Eddie_Nketiah",
 "cJ": "クリスタル・パレス"
 },
@@ -538,7 +536,7 @@
 "c": "Fulham",
 "y": "2024",
 "ars": "2018–2024",
-"upd": "2026-10-10",
+"upd": "2026-12-30",
 "u": "https://en.wikipedia.org/wiki/Emile_Smith_Rowe",
 "cJ": "フラム"
 },
@@ -547,7 +545,7 @@
 "c": "Chelsea",
 "y": "2026",
 "ars": "2012–2020",
-"upd": "2026-12-27",
+"upd": "2026-12-30",
 "u": "https://en.wikipedia.org/wiki/Emiliano_Martinez",
 "cJ": "チェルシー"
 },
@@ -591,6 +589,11 @@
 "Marseille",
 "2026",
 "マルセイユ"
+],
+[
+"Borussia Dortmund",
+"2026",
+"ドルトムント"
 ]
 ],
 "upd": "2026-12-13",
@@ -684,7 +687,7 @@
 "c": "Al-Hilal",
 "y": "2026",
 "ars": "2019–2026",
-"upd": "2026-12-21",
+"upd": "2027-01-01",
 "u": "https://en.wikipedia.org/wiki/Gabriel_Martinelli",
 "cJ": "アル・ヒラル"
 },
@@ -921,7 +924,7 @@
 "シュルーズベリー・タウン"
 ]
 ],
-"upd": "2026-12-22",
+"upd": "2026-12-30",
 "u": "https://en.wikipedia.org/wiki/Ismeal_Kabia",
 "parentJ": "アーセナル"
 },
@@ -939,7 +942,7 @@
 "c": "Porto",
 "y": "2026",
 "ars": "2023–2026",
-"upd": "2026-12-21",
+"upd": "2026-12-28",
 "u": "https://en.wikipedia.org/wiki/Jakub_Kiwior",
 "cJ": "ポルト"
 },
@@ -1192,7 +1195,7 @@
 "c": "Celtic",
 "y": "2025",
 "ars": "2019–2025",
-"upd": "2026-12-26",
+"upd": "2026-12-30",
 "u": "https://en.wikipedia.org/wiki/Kieran_Tierney",
 "cJ": "セルティック"
 },
@@ -1221,7 +1224,7 @@
 "c": "West Ham United",
 "y": "2023",
 "ars": "2018–2022",
-"upd": "2026-12-26",
+"upd": "2027-01-01",
 "u": "https://en.wikipedia.org/wiki/Konstantinos_Mavropanos",
 "cJ": "ウェストハム"
 },
@@ -1239,7 +1242,7 @@
 "c": "Cardiff City",
 "y": "2026",
 "ars": "2015–2019",
-"upd": "2026-12-27",
+"upd": "2026-12-30",
 "u": "https://en.wikipedia.org/wiki/Krystian_Bielik",
 "cJ": "カーディフ"
 },
@@ -1326,7 +1329,7 @@
 "c": "Galatasaray",
 "y": "2022",
 "ars": "2018–2022",
-"upd": "2026-12-05",
+"upd": "2026-12-19",
 "u": "https://en.wikipedia.org/wiki/Lucas_Torreira",
 "cJ": "ガラタサライ"
 },
@@ -1468,7 +1471,7 @@
 "c": "Stevenage",
 "y": "2026",
 "ars": "2020–2023",
-"upd": "2026-12-13",
+"upd": "2027-01-01",
 "u": "https://en.wikipedia.org/wiki/Matt_Smith_%28footballer%2C_born_2000%29",
 "cJ": "スティーヴネイジ"
 },
@@ -1580,15 +1583,10 @@
 "lastJ": "1860ミュンヘン"
 },
 "Nacer Barazite": {
-"st": "free",
-"last": [
-"Buriram United",
-"2019–2020"
-],
+"st": "club",
+"c": "Quick 1888",
 "ars": "2007–2011",
-"upd": "2018-12-24",
-"u": "https://en.wikipedia.org/wiki/Nacer_Barazite",
-"lastJ": "ブリーラム・ユナイテッド"
+"u": "https://en.wikipedia.org/wiki/Nacer_Barazite"
 },
 "Nacho Monreal": {
 "st": "ret",
@@ -2104,13 +2102,14 @@
 "lastJ": "ニューカッスル"
 },
 "Stephan Lichtsteiner": {
-"st": "staff",
-"c": "FC Basel",
-"role": "head coach",
-"y": "2026",
+"st": "ret",
+"last": [
+"Augsburg",
+"2019–2020"
+],
 "ars": "2018–2019",
 "u": "https://en.wikipedia.org/wiki/Stephan_Lichtsteiner",
-"cJ": "バーゼル"
+"lastJ": "アウクスブルク"
 },
 "Stuart Taylor": {
 "st": "ret",
@@ -2237,7 +2236,7 @@
 "parent": "Arsenal",
 "y": "2026",
 "ars": "2024–",
-"upd": "2026-12-01",
+"upd": "2027-01-01",
 "u": "https://en.wikipedia.org/wiki/Tommy_Setford",
 "until": "2026/27シーズン終了まで",
 "untilEn": "Until end of 2026/27",
