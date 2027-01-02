@@ -2,8 +2,8 @@
 "note": "tools/stamp.py が自動で作るファイル。手で編集しない",
 "sections": {
 "table": {
-"t": "2027-01-03T02:00+09:00",
-"h": "9b0090cf3b15",
+"t": "2027-01-03T02:14+09:00",
+"h": "fd4c40d54e80",
 "f": "season.json",
 "ja": "プレミアリーグ順位表",
 "en": "Premier League table",
@@ -29,8 +29,8 @@
 "srcEn": "Sky Sports, BBC, Wikipedia etc. (checked in 2+ sources)"
 },
 "nextmatch": {
-"t": "2027-01-02T07:27+09:00",
-"h": "0e7c61ca41c0",
+"t": "2027-01-03T02:14+09:00",
+"h": "836fe679e0fd",
 "f": "season.json",
 "ja": "次の試合（会場・相手の直近成績・過去の対戦）",
 "en": "Next match (venue, opponent form, head-to-head)",
@@ -92,8 +92,8 @@
 "srcEn": "arsenal.com, Wikipedia, BBC, Sky Sports etc."
 },
 "milestones": {
-"t": "2026-12-31T06:45+09:00",
-"h": "7fe0b3472460",
+"t": "2027-01-03T02:14+09:00",
+"h": "9a949f0e2156",
 "f": "milestones.json",
 "ja": "記念試合（プレミアリーグ出場数）",
 "en": "Milestones (Premier League appearances)",
